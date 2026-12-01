@@ -189,3 +189,7 @@ All three featured yachts and three featured properties have a quick view with e
 The six featured cards open redesigned full listings with MCC typography, compact editorial galleries and a photo lightbox. The yacht pages show White Bay imagery. The villa pages use a Frenchman’s Cay overview. Each listing presents the published rate with short-stay context, property details, crew where applicable, and links back to Sail + Stay. Songbird and AD ASTRA 5.4 retain the published five-night minimum. Availability links use the existing property-specific prefill.
 
 The embedded drone-video button was removed from the full listing pages. AD ASTRA 5.4 displays the corrected portraits for Captain Julle Gylling and Chef Anna Komninou. Both Aquanimity listings show Captain Alfie Whelan and Chef Chanel Botha from the supplied brochure.
+
+### BVI history article (Implemented)
+
+The original history route now has a Norman Island cave hero with scroll reveal and reduced-motion support, sticky era navigation, an early history split, a piracy callout, an emancipation timeline, and a modern culture grid. The closing charter banner links to the destination, fleet and contact page. The original canonical URL, article title and social image are retained.
