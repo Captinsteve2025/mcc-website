@@ -1,8 +1,8 @@
 const photos = "/images/sail-stay";
-const norman = { image: `${photos}/norman.webp`, alt: "Clear water and a rocky shoreline seen from a boat near Norman Island" };
-const anegada = { image: `${photos}/anegada.webp`, alt: "White-sand beach and thatched roofs on Anegada" };
+const norman = { image: `${photos}/itinerary/norman-island-caves.webp`, alt: "Clear water and the rocky caves at Norman Island seen from a boat" };
+const anegada = { image: `${photos}/itinerary/anegada.jpg`, alt: "White-sand beach and thatched roofs on Anegada" };
 const northSound = { image: `${photos}/north-sound.webp`, alt: "Waterfront deck at Bitter End Yacht Club" };
-const jost = { image: `${photos}/white-bay.webp`, alt: "Boats anchored in White Bay, Jost Van Dyke" };
+const jost = { image: `${photos}/itinerary/white-bay.webp`, alt: "Boats anchored in White Bay, Jost Van Dyke" };
 const villaPhoto = { image: `${photos}/villa.webp`, alt: "Private villa pool overlooking the British Virgin Islands" };
 
 export const itinerary = [
@@ -49,7 +49,7 @@ export const itinerary = [
   {
     shortName: "Cane Garden Bay",
     name: "Cane Garden Bay",
-    image: `${photos}/cane-garden-bay.webp`,
+    image: `${photos}/itinerary/cane-garden-bay.jpg`,
     alt: "Beachfront and turquoise water at Cane Garden Bay, Tortola",
     phase: "ashore",
     description: "Spend the day exploring Tortola at your own pace. Cane Garden Bay is an easy choice for swimming, beach time and casual dining, while your MCC itinerary can also include other beaches, restaurants and island experiences according to your interests.",
@@ -58,7 +58,7 @@ export const itinerary = [
   {
     shortName: "Smuggler’s Cove",
     name: "Smuggler’s Cove",
-    image: `${photos}/smugglers-cove.webp`,
+    image: `${photos}/itinerary/smugglers-cove.jpg`,
     alt: "Turquoise water and a sandy beach at Smuggler’s Cove, Tortola",
     phase: "ashore",
     description: "Make the most of your final full day in the BVI with a relaxed visit to Smuggler’s Cove or another favorite Tortola beach. Keep the day unhurried, enjoy the water and return to your villa for a final evening overlooking the islands.",
@@ -67,8 +67,8 @@ export const itinerary = [
   {
     shortName: "Departure",
     name: "Departure",
-    image: `${photos}/west-end.webp`,
-    alt: "View across the water from Frenchman’s Cay, Tortola",
+    image: `${photos}/itinerary/sopers-hole.jpg`,
+    alt: "Aerial view of boats moored in Soper’s Hole, Tortola",
     phase: "ashore",
     description: "Enjoy a final morning at the villa before check-out. Your departure transfer can be coordinated to the appropriate ferry terminal or airport based on your onward travel arrangements.",
     highlights: ["Villa Check-Out", "Coordinated Transfer"],

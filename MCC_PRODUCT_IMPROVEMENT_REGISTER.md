@@ -177,3 +177,5 @@ The migrated `/sail-stay-bvi` page condenses the existing yacht and villa packag
 The Sail + Stay revision places the eight-day itinerary under the overview, gives each day its own photo, adds a water backdrop for the three feature cards, and presents flexible splits in a single information box. The season and budget guides use their existing canonical paths and expandable sections. The new two-step enquiry collects trip preferences and reply method through the existing proposal endpoint. WhatsApp is recorded as a reply preference for the charter team.
 
 The two Sail + Stay information sections now use navy cards over the same clear-water backdrop. The background sticks briefly as guests scroll and remains static with reduced motion. Both planning guides display their text in visible cards with pill-shaped headings. The enquiry section displays the bookings email from the existing proposal routing.
+
+The eight-day itinerary now uses the six photos MCC supplied in `destinations.zip` for Norman Island, Anegada, White Bay, Cane Garden Bay, Smuggler’s Cove and the Soper’s Hole departure. North Sound and the villa check-in use their existing photos.
