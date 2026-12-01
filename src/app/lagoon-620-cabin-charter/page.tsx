@@ -13,12 +13,13 @@ export const metadata: Metadata = {
 };
 
 const slides = [
-  { src: "/images/lagoon-cabin/under-sail.webp", label: "Under sail", alt: "Lagoon 620 catamaran sailing across blue water" },
+  { src: "/images/lagoon-cabin/under-sail-detail.webp", label: "Under sail", alt: "Lagoon 620 catamaran sailing across blue water", credit: "Photo by Nicolas Claris" },
   { src: "/images/lagoon-cabin/deck.webp", label: "Deck", alt: "Cushioned deck lounge shaded by a canopy" },
   { src: "/images/lagoon-cabin/cabin.webp", label: "Private cabin", alt: "Double berth with bedside lighting and timber cabinetry" },
   { src: "/images/lagoon-cabin/galley.webp", label: "Galley", alt: "Lagoon 620 galley with an island counter and panoramic windows" },
   { src: "/images/lagoon-cabin/saloon.webp", label: "Saloon", alt: "Lagoon 620 saloon with dining and lounge seating opening onto the cockpit" },
-  { videoId: "KQPjirCuDA0", label: "Yacht Walkthrough", poster: "/images/lagoon-cabin/under-sail.webp" },
+  { src: "/images/lagoon-cabin/deck-plan.webp", label: "Deck plan", alt: "Lagoon 620 deck plan with three guest cabins in each hull and a central galley and saloon", fit: "contain" },
+  { videoId: "KQPjirCuDA0", label: "Yacht Walkthrough", poster: "/images/lagoon-cabin/under-sail-detail.webp" },
 ] as const;
 
 const exclusions = [

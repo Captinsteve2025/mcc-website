@@ -165,3 +165,7 @@ Local Chromium verified that the Yacht Walkthrough participates in gallery navig
 The Lagoon 620 card opens its migrated detail page. Both yacht detail routes share the same layout, Tortola background video, arrival controls, and destination imagery. The Lagoon gallery uses five supplied photos and the Lagoon walkthrough. The Lagoon page describes Scrub Island Marina boarding and disembarkation, lists the existing seasonal rates as a guide, and itemizes what the package excludes. Booking and enquiry links preselect Lagoon 620 without adding dates or rates to the availability calendar.
 
 The production build, TypeScript, and lint checks passed. Local Chromium verified both yacht entry points, their assigned photos and video embeds, Lagoon exclusions, and boat preselection at 1440, 768, 390, and 320 px.
+
+The Lagoon gallery includes a fully visible six-cabin deck-plan slide with a full-size link. The sailing shot and walkthrough poster use a larger copy of the same Nicolas Claris photo. The deck plan matches MCC’s supplied reference. [Lagoon dealer photo source](https://www.lagoon-catamaran.de/en/lagoon-models/lagoon-620-catamaran/) · [Deck plan source](https://www.scan2sail.com/images/yacht/lagoon-620/10229029-dream-guadeloupe-ii/10229029-layout.jpg)
+
+The production build, TypeScript and lint checks passed. Local Chromium verified the deck-plan slide and gallery navigation at 1440, 768, 390 and 320 px.

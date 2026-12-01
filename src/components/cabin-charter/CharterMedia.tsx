@@ -77,7 +77,7 @@ type Walkthrough = {
 
 export type GallerySlide = {
   label: string;
-} & ({ src: string; alt: string } | Walkthrough);
+} & ({ src: string; alt: string; fit?: "contain"; credit?: string } | Walkthrough);
 
 export const pillClass = "min-h-11 rounded-full border border-[#061625]/20 px-4 py-2 text-sm font-semibold text-[#061625] transition-colors hover:bg-[#EE9739]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D85F2D] focus-visible:ring-offset-2 aria-pressed:border-[#061625] aria-pressed:bg-[#061625] aria-pressed:text-white";
 
@@ -117,6 +117,7 @@ export function CharterGallery({ slides, yachtName }: { slides: readonly [Galler
   const [active, setActive] = useState(0);
   const slide = slides[active];
   const isWalkthrough = "videoId" in slide;
+  const contain = !isWalkthrough && slide.fit === "contain";
 
   function step(offset: number) {
     setActive(index => (index + offset + slides.length) % slides.length);
@@ -131,12 +132,14 @@ export function CharterGallery({ slides, yachtName }: { slides: readonly [Galler
           width={1024}
           height={711}
           sizes="(min-width: 1152px) 1120px, calc(100vw - 32px)"
-          className="aspect-[4/3] w-full object-cover sm:aspect-[2/1]"
+          className={"aspect-[4/3] w-full sm:aspect-[2/1] " + (contain ? "bg-white object-contain" : "object-cover")}
         />}
-        <figcaption className={"flex items-end justify-between gap-3 p-4 text-white sm:p-6 " + (isWalkthrough ? "" : "absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061625]/90 to-transparent pt-12 sm:pt-16")}>
+        <figcaption className={"flex items-end justify-between gap-3 p-4 text-white sm:p-6 " + (isWalkthrough || contain ? "" : "absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061625]/90 to-transparent pt-12 sm:pt-16")}>
           <div>
             <p aria-live="polite" className="font-display text-xl italic sm:text-2xl">{slide.label}</p>
             {isWalkthrough && <a href={`https://www.youtube.com/watch?v=${slide.videoId}${slide.start ? `&t=${slide.start}s` : ""}`} className="mt-1 inline-block text-sm underline underline-offset-4">Watch on YouTube</a>}
+            {!isWalkthrough && slide.credit && <p className="mt-1 text-xs">{slide.credit}</p>}
+            {contain && <a href={slide.src} className="mt-1 inline-block text-sm underline underline-offset-4">Open full deck plan</a>}
           </div>
           <div className="flex gap-2">
             <Button type="button" variant="outline" size="icon" aria-label="Previous slide" onClick={() => step(-1)} className="rounded-full border-white/60 bg-[#061625]/75 text-white hover:bg-[#061625]"><ChevronLeft aria-hidden="true" /></Button>
