@@ -183,3 +183,7 @@ The eight-day itinerary now uses the six photos MCC supplied in `destinations.zi
 ### Sail + Stay property quick view (Implemented)
 
 All three featured yachts and three featured properties have a quick view with existing listing photography, specifications, a short overview, and notes on how the property might fit a three- or four-night split. The full listing opens in a new tab. The availability link carries the guest’s property interest to the existing enquiry form. The drawer works as a bottom sheet on mobile and returns focus to the triggering card on ordinary dismissal.
+
+### Sail + Stay full listing pages (Implemented)
+
+The six featured cards open redesigned full listings with MCC typography, compact editorial galleries and a photo lightbox. The yacht pages show White Bay imagery and offer embedded aerial footage. The villa pages use a Frenchman’s Cay overview. Each listing presents the published rate with short-stay context, property details, crew where applicable, and links back to Sail + Stay. Songbird and AD ASTRA 5.4 retain the published five-night minimum. Availability links use the existing property-specific prefill.

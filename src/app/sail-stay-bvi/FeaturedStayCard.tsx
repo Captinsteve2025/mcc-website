@@ -16,16 +16,21 @@ export function FeaturedStayCard({ item }: { item: FeaturedStay }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(0);
   const track = useRef<HTMLUListElement>(null);
-  const leavingForEnquiry = useRef(false);
+  const leavingDrawer = useRef(false);
   const photo = item.photos[current];
   const villa = item.kind === "villa";
 
   function changeOpen(next: boolean) {
     if (next) {
-      leavingForEnquiry.current = false;
+      leavingDrawer.current = false;
       setCurrent(0);
     }
     setOpen(next);
+  }
+
+  function closeToNavigate() {
+    leavingDrawer.current = true;
+    setOpen(false);
   }
 
   function goToPhoto(index: number) {
@@ -50,13 +55,13 @@ export function FeaturedStayCard({ item }: { item: FeaturedStay }) {
           </Dialog.Trigger>
         </div>
       </Card>
-      <noscript><a href={item.href}>View full details for {item.name}</a></noscript>
+      <noscript><a href={`/sail-stay-bvi/${item.id}`}>View full details for {item.name}</a></noscript>
       <Dialog.Portal>
         <Dialog.Overlay className={styles.stayScrim} />
         <Dialog.Content
           className={styles.stayDrawer}
           onCloseAutoFocus={event => {
-            if (leavingForEnquiry.current) event.preventDefault();
+            if (leavingDrawer.current) event.preventDefault();
           }}
         >
           <header className="relative shrink-0 border-b border-[#061625]/10 px-5 py-4 pr-16 sm:px-6 sm:pr-16">
@@ -103,15 +108,12 @@ export function FeaturedStayCard({ item }: { item: FeaturedStay }) {
           </div>
           <footer className={`${styles.stayFooter} flex shrink-0 flex-wrap items-center gap-2 border-t border-[#061625]/10 bg-white px-5 pt-4 sm:px-6`}>
             <Button asChild className="min-h-11 rounded-full px-4 text-[#061625]">
-              <a href={item.href} target="_blank" rel="noreferrer">
+              <Link href={`/sail-stay-bvi/${item.id}`} onNavigate={closeToNavigate}>
                 View Full {villa ? "Villa" : "Yacht"} Page <ArrowUpRight aria-hidden="true" />
-              </a>
+              </Link>
             </Button>
             <Button asChild variant="outline" className="min-h-11 rounded-full px-4">
-              <Link href={`/sail-stay-bvi?interest=${item.id}#lets-start-planning`} onNavigate={() => {
-                leavingForEnquiry.current = true;
-                setOpen(false);
-              }}>
+              <Link href={`/sail-stay-bvi?interest=${item.id}#lets-start-planning`} onNavigate={closeToNavigate}>
                 Ask About Availability
               </Link>
             </Button>
