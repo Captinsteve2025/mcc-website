@@ -143,7 +143,7 @@ export function getStayDetail(slug: string): { item: FeaturedStay; info: StayInf
   const details = info[slug];
   if (!item || !details) return;
   const [cover, second, third, fourth] = item.photos;
-  const photos = item.id === "nanny-cay-condo" && third && fourth
+  const photos = item.kind === "villa" && third && fourth
     ? [cover, second, fourth, third]
     : [...item.photos];
   return {
