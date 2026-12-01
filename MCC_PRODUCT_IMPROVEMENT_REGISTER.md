@@ -179,3 +179,7 @@ The Sail + Stay revision places the eight-day itinerary under the overview, give
 The two Sail + Stay information sections now use navy cards over the same clear-water backdrop. The background sticks briefly as guests scroll and remains static with reduced motion. Both planning guides display their text in visible cards with pill-shaped headings. The enquiry section displays the bookings email from the existing proposal routing.
 
 The eight-day itinerary now uses the six photos MCC supplied in `destinations.zip` for Norman Island, Anegada, White Bay, Cane Garden Bay, Smuggler’s Cove and the Soper’s Hole departure. North Sound and the villa check-in use their existing photos.
+
+### Sail + Stay property quick view (Implemented)
+
+All three featured yachts and three featured properties have a quick view with existing listing photography, specifications, a short overview, and notes on how the property might fit a three- or four-night split. The full listing opens in a new tab. The availability link carries the guest’s property interest to the existing enquiry form. The drawer works as a bottom sheet on mobile and returns focus to the triggering card on ordinary dismissal.

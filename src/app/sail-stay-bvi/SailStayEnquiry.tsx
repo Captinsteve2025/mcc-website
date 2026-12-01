@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,7 +17,7 @@ type Status = "idle" | "sending" | "saved" | "email-pending" | "error";
 const dateLabel = new Intl.DateTimeFormat("en", { timeZone: "UTC", month: "long", year: "numeric" });
 const seasons = ["Winter", "Spring", "Summer", "Fall"];
 
-export function SailStayEnquiry({ year, month }: { year: number; month: number }) {
+export function SailStayEnquiry({ year, month, interest }: { year: number; month: number; interest?: string }) {
   const months = Array.from({ length: 18 }, (_, index) => dateLabel.format(new Date(Date.UTC(year, month + index, 1))));
   const firstSeason = Math.floor((month + 1) / 3);
   const seasonLabels = Array.from({ length: 6 }, (_, index) => {
@@ -64,6 +65,7 @@ export function SailStayEnquiry({ year, month }: { year: number; month: number }
         "Preferred split: " + split,
         "Group: " + (group || "Not specified"),
         "Reply preference: " + (whatsapp ? "WhatsApp" : "Email"),
+        ...(interest ? ["Interested in: " + interest] : []),
       ].join("\n");
       const body = JSON.stringify({
         yacht_slug: "sail-stay-bvi",
@@ -120,6 +122,12 @@ export function SailStayEnquiry({ year, month }: { year: number; month: number }
       <h3 ref={panel} tabIndex={-1} className="mt-2 rounded font-display text-2xl font-normal italic focus-visible:outline-[#D85F2D] sm:text-3xl">
         {step === 1 ? "Your Trip Shape" : "Where Should We Send Your Options?"}
       </h3>
+      {interest && (
+        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-[#F8F7F4] px-4 py-3 text-sm">
+          <span>Asking about <strong>{interest}</strong></span>
+          {!locked && <Link href="/sail-stay-bvi#lets-start-planning" scroll={false} className="rounded underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D85F2D]">Clear selection</Link>}
+        </p>
+      )}
       {step === 1 ? (
         <div className="mt-6 space-y-5">
           <fieldset>

@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { SailStayItinerary } from "./SailStayExplorer";
 import { SailStayEnquiry } from "./SailStayEnquiry";
+import { FeaturedStayCard } from "./FeaturedStayCard";
+import { featuredVillas, featuredYachts, type FeaturedStay } from "./featured-stays";
 import styles from "./sail-stay.module.css";
 
 const mcc = "https://www.mycaribbeancharters.com";
@@ -43,18 +45,6 @@ const planningGuides = [
   { icon: Wallet, title: "Guide to BVI Yacht Charter Costs", copy: "Compare rates, inclusions and expenses to budget for.", href: "/bvi-yacht-charter-cost" },
 ];
 
-const featuredYachts = [
-  { name: "Songbird", image: "songbird.webp", href: `${mcc}/?mc_sail_stay=songbird` },
-  { name: "AD ASTRA 5.4", image: "ad-astra.webp", href: `${mcc}/managed-yachts/ad-astra-5-4/` },
-  { name: "Aquanimity", image: "aquanimity.webp", href: "/managed-yachts/aquanimity" },
-];
-
-const featuredVillas = [
-  { name: "Nanny Cay Condo", image: "nanny-cay.webp", href: `${mcc}/?mc_sail_stay=nanny-cay-condo` },
-  { name: "Frenchmans Paradise", image: "frenchmans.webp", href: `${mcc}/?mc_sail_stay=frenchmans-paradise` },
-  { name: "Island Spice", image: "island-spice.webp", href: `${mcc}/?mc_sail_stay=island-spice` },
-];
-
 const container = "container mx-auto max-w-6xl px-4 sm:px-6";
 const heading = "font-display text-3xl font-normal italic md:text-4xl";
 const primaryPill = "h-auto min-h-12 max-w-full whitespace-normal rounded-full px-5 py-3 text-center text-[#061625] sm:px-7";
@@ -77,7 +67,7 @@ function WaterBackdrop() {
 function FeaturedCollection({ headingId, title, items, browseHref, browseLabel }: {
   headingId: string;
   title: string;
-  items: typeof featuredYachts;
+  items: readonly FeaturedStay[];
   browseHref: string;
   browseLabel: string;
 }) {
@@ -88,27 +78,17 @@ function FeaturedCollection({ headingId, title, items, browseHref, browseLabel }
         <Button asChild className={primaryPill}><a href={browseHref}>{browseLabel} <ArrowUpRight aria-hidden="true" /></a></Button>
       </div>
       <ul className="grid gap-4 sm:grid-cols-3 sm:gap-5">
-        {items.map(({ name, image, href }) => (
-          <li key={name}>
-            <Card className="overflow-hidden rounded-2xl border-[#061625]/10 bg-white text-[#061625]">
-              <a className="group block focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#D85F2D]" href={href}>
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image src={`${photos}/${image}`} alt="" fill sizes="(min-width: 1200px) 360px, (min-width: 640px) 32vw, 100vw" className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
-                </div>
-                <div className="flex min-h-16 items-center justify-between gap-3 px-4 py-3">
-                  <h3 className="font-display text-xl font-normal italic">{name}</h3>
-                  <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
-                </div>
-              </a>
-            </Card>
-          </li>
+        {items.map(item => (
+          <li key={item.id}><FeaturedStayCard item={item} /></li>
         ))}
       </ul>
     </section>
   );
 }
 
-export default function SailStayPage() {
+export default async function SailStayPage({ searchParams }: { searchParams: Promise<{ interest?: string | string[] }> }) {
+  const { interest } = await searchParams;
+  const selected = [...featuredYachts, ...featuredVillas].find(item => item.id === interest);
   const travelDate = new Intl.DateTimeFormat("en", { timeZone: "America/Tortola", year: "numeric", month: "numeric" }).formatToParts();
   const year = Number(travelDate.find(part => part.type === "year")?.value);
   const month = Number(travelDate.find(part => part.type === "month")?.value) - 1;
@@ -212,7 +192,7 @@ export default function SailStayPage() {
           </div>
         </div>
 
-        <section id="lets-start-planning" aria-labelledby="sail-stay-enquiry" className="scroll-mt-20 bg-[#061625] text-white">
+        <section id="lets-start-planning" tabIndex={-1} aria-labelledby="sail-stay-enquiry" className="scroll-mt-20 bg-[#061625] text-white">
           <div className={`${container} grid gap-7 py-12 md:py-16 lg:grid-cols-[1fr_2fr] lg:gap-10`}>
             <div>
               <h2 id="sail-stay-enquiry" className={heading}>Plan Your BVI Sail & Stay</h2>
@@ -225,7 +205,7 @@ export default function SailStayPage() {
                 </a>
               </p>
             </div>
-            <SailStayEnquiry year={year} month={month} />
+            <SailStayEnquiry year={year} month={month} interest={selected?.name} />
           </div>
         </section>
       </div>
