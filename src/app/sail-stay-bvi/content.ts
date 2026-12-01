@@ -2,42 +2,8 @@ const photos = "/images/sail-stay";
 const norman = { image: `${photos}/norman.webp`, alt: "Clear water and a rocky shoreline seen from a boat near Norman Island" };
 const anegada = { image: `${photos}/anegada.webp`, alt: "White-sand beach and thatched roofs on Anegada" };
 const northSound = { image: `${photos}/north-sound.webp`, alt: "Waterfront deck at Bitter End Yacht Club" };
-const jost = { image: `${photos}/jost.webp`, alt: "Boats anchored in White Bay, Jost Van Dyke" };
-export const villaPhoto = { image: `${photos}/villa.webp`, alt: "Private villa pool overlooking the British Virgin Islands" };
-
-export const sailHighlights = [
-  {
-    name: "Norman Island",
-    category: "Dining & Nightlife",
-    ...norman,
-    description: "Dine beachfront at Pirates Bight Restaurant, then tender over for a lively evening aboard the legendary Willy T floating bar.",
-  },
-  {
-    name: "The Indians & The Caves",
-    category: "Snorkeling",
-    image: `${photos}/snorkeling.webp`,
-    alt: "Two guests preparing to swim from the back of a boat beside rocky caves",
-    description: "Drop anchor at two of the BVI’s most iconic snorkel sites—exploring sunlit sea caves and vibrant coral pinnacles.",
-  },
-  {
-    name: "Anegada",
-    category: "Secluded Beaches",
-    ...anegada,
-    description: "Escape to Anegada’s endless white-sand beaches, flat coral landscape, and laid-back island rhythm, with optional lobster dining ashore.",
-  },
-  {
-    name: "North Sound",
-    category: "Resort Vibes & Views",
-    ...northSound,
-    description: "Pull into North Sound to visit the world-renowned Bitter End Yacht Club and Saba Rock for waterfront dining, live entertainment, and panoramic views.",
-  },
-  {
-    name: "Jost Van Dyke",
-    category: "Iconic Beach Bars",
-    ...jost,
-    description: "Sip a Painkiller on the sand at the Soggy Dollar Bar, dance under the stars at Foxy’s, and unwind at Tamarind Bar.",
-  },
-];
+const jost = { image: `${photos}/white-bay.webp`, alt: "Boats anchored in White Bay, Jost Van Dyke" };
+const villaPhoto = { image: `${photos}/villa.webp`, alt: "Private villa pool overlooking the British Virgin Islands" };
 
 export const itinerary = [
   {
@@ -83,7 +49,8 @@ export const itinerary = [
   {
     shortName: "Cane Garden Bay",
     name: "Cane Garden Bay",
-    ...villaPhoto,
+    image: `${photos}/cane-garden-bay.webp`,
+    alt: "Beachfront and turquoise water at Cane Garden Bay, Tortola",
     phase: "ashore",
     description: "Spend the day exploring Tortola at your own pace. Cane Garden Bay is an easy choice for swimming, beach time and casual dining, while your MCC itinerary can also include other beaches, restaurants and island experiences according to your interests.",
     highlights: ["Tortola", "Swimming", "Casual Dining"],
@@ -91,7 +58,8 @@ export const itinerary = [
   {
     shortName: "Smuggler’s Cove",
     name: "Smuggler’s Cove",
-    ...villaPhoto,
+    image: `${photos}/smugglers-cove.webp`,
+    alt: "Turquoise water and a sandy beach at Smuggler’s Cove, Tortola",
     phase: "ashore",
     description: "Make the most of your final full day in the BVI with a relaxed visit to Smuggler’s Cove or another favorite Tortola beach. Keep the day unhurried, enjoy the water and return to your villa for a final evening overlooking the islands.",
     highlights: ["Smuggler’s Cove", "Beach Time", "Evening at the Villa"],
@@ -99,7 +67,8 @@ export const itinerary = [
   {
     shortName: "Departure",
     name: "Departure",
-    ...villaPhoto,
+    image: `${photos}/west-end.webp`,
+    alt: "View across the water from Frenchman’s Cay, Tortola",
     phase: "ashore",
     description: "Enjoy a final morning at the villa before check-out. Your departure transfer can be coordinated to the appropriate ferry terminal or airport based on your onward travel arrangements.",
     highlights: ["Villa Check-Out", "Coordinated Transfer"],

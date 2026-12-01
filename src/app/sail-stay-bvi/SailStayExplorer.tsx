@@ -4,40 +4,13 @@ import Image from "next/image";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { itinerary, sailHighlights } from "./content";
+import { itinerary } from "./content";
 import styles from "./sail-stay.module.css";
 
 const pillClass = "min-h-11 shrink-0 rounded-full border border-[#061625]/20 px-4 py-2 text-sm font-semibold transition-colors hover:border-[#D85F2D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D85F2D] aria-pressed:border-[#061625] aria-pressed:bg-[#061625] aria-pressed:text-white";
 const railClass = "flex items-center gap-2 overflow-x-auto px-1 pb-3 pt-1";
 const imageSizes = "(min-width: 1200px) 600px, (min-width: 768px) 52vw, 100vw";
 const cardClass = "grid overflow-hidden rounded-2xl border border-[#061625]/10 bg-white shadow-sm md:grid-cols-[1.07fr_1fr]";
-
-export function SailHighlights() {
-  const [active, setActive] = useState(0);
-  const highlight = sailHighlights[active];
-
-  return (
-    <>
-      <div className={railClass} role="group" aria-label="Sailing destinations">
-        {sailHighlights.map(({ name }, index) => (
-          <button key={name} type="button" className={pillClass} aria-pressed={active === index} onClick={() => setActive(index)}>
-            {name}
-          </button>
-        ))}
-      </div>
-      <article className={cardClass} aria-live="polite">
-        <div className="relative aspect-[4/3] overflow-hidden bg-[#F8F7F4] md:aspect-auto md:min-h-80">
-          <Image key={highlight.image} src={highlight.image} alt={highlight.alt} fill sizes={imageSizes} className={`object-cover ${styles.photoReveal}`} />
-        </div>
-        <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-12">
-          <p className={styles.eyebrow}>{highlight.category}</p>
-          <h4 className="mt-3 font-display text-3xl font-normal italic lg:text-4xl">{highlight.name}</h4>
-          <p className="mt-4 leading-relaxed text-[#061625]/80">{highlight.description}</p>
-        </div>
-      </article>
-    </>
-  );
-}
 
 export function SailStayItinerary() {
   const [active, setActive] = useState(0);
@@ -81,7 +54,7 @@ export function SailStayItinerary() {
             <p className={`${styles.eyebrow} inline-block rounded-full px-3 py-1.5 ${atSea ? "bg-[#061625] text-white" : "bg-[#EE9739] text-[#061625]"}`}>
               {atSea ? "At Sea · Yacht Portion" : "Ashore · Villa Portion"}
             </p>
-            <h3 id="sail-stay-current-day" className="mt-4 font-display text-3xl font-normal italic">Day {dayNumber} — {day.name}</h3>
+            <h4 id="sail-stay-current-day" className="mt-4 font-display text-3xl font-normal italic">Day {dayNumber} — {day.name}</h4>
             <p className="mt-4 leading-relaxed text-[#061625]/80">{day.description}</p>
           </div>
           <ul aria-label="Day highlights" className="mt-5 flex flex-wrap gap-2">

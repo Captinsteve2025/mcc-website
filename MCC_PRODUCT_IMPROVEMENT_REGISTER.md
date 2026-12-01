@@ -173,3 +173,5 @@ The production build, TypeScript and lint checks passed. Local Chromium verified
 ### BVI Sail + Stay page (Implemented)
 
 The migrated `/sail-stay-bvi` page condenses the existing yacht and villa package into an overview, interactive sailing highlights, a private villa chapter, and an eight-day sample itinerary. It retains MCC’s featured yachts and villas, planning guides, package seasonality, SEO metadata, and the existing Sail & Stay proposal form link. The opening uses the requested photograph of The Indians from MCC’s media library. The page uses the supplied sailing photos and existing property photography.
+
+The Sail + Stay revision places the eight-day itinerary under the overview, gives each day its own photo, adds a water backdrop for the three feature cards, and presents flexible splits in a single information box. The season and budget guides use their existing canonical paths and expandable sections. The new two-step enquiry collects trip preferences and reply method through the existing proposal endpoint. WhatsApp is recorded as a reply preference for the charter team.
