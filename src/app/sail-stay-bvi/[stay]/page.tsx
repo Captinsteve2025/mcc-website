@@ -8,7 +8,6 @@ import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { StayGallery } from "./StayGallery";
-import { WhiteBayFilm } from "./WhiteBayFilm";
 import { getStayDetail, stays } from "./stay-detail-data";
 import styles from "../sail-stay.module.css";
 
@@ -64,10 +63,7 @@ export default async function StayPage({ params }: Props) {
           <div className="pt-20">
             <p className={`${styles.eyebrow} text-[#EE9739]`}>{info.location}</p>
             <h1 id="stay-title" className="mt-2 font-display text-5xl font-normal italic sm:text-6xl lg:text-7xl">{item.name}</h1>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Button asChild className={orange}><Link href={enquiryHref}>Ask About Availability <ArrowRight aria-hidden="true" /></Link></Button>
-              {!villa && <WhiteBayFilm />}
-            </div>
+            <Button asChild className={`mt-5 ${orange}`}><Link href={enquiryHref}>Ask About Availability <ArrowRight aria-hidden="true" /></Link></Button>
             {villa && <p className="mt-3 text-xs text-white/85">Pictured above is Frenchman’s Cay, Tortola.</p>}
           </div>
         </div>

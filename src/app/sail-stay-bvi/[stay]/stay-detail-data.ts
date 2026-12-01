@@ -55,8 +55,8 @@ const info: Readonly<Partial<Record<string, StayInfo>>> = {
       { label: "Published minimum", value: "5 nights" },
     ],
     crew: [
-      { name: "Julle Gylling", role: "Captain", bio: "Julle leads the sailing and itinerary. He and Anna have shared a life on the water for more than 12 years.", photo: "/images/sail-stay/full-view/ad-astra-julle.webp", photoAlt: "Julle Gylling" },
-      { name: "Anna Komninou", role: "Chef / First Mate", bio: "Anna prepares menus that combine fresh island ingredients with international influences and adapts dishes to guest preferences.", photo: "/images/sail-stay/full-view/ad-astra-anna.webp", photoAlt: "Anna Komninou" },
+      { name: "Julle Gylling", role: "Captain", bio: "Julle leads the sailing and itinerary. He and Anna have shared a life on the water for more than 12 years.", photo: "/images/sail-stay/full-view/ad-astra-captain-julle.webp", photoAlt: "Julle Gylling" },
+      { name: "Anna Komninou", role: "Chef / First Mate", bio: "Anna prepares menus that combine fresh island ingredients with international influences and adapts dishes to guest preferences.", photo: "/images/sail-stay/full-view/ad-astra-chef-anna.webp", photoAlt: "Anna Komninou" },
     ],
     additionalPhotos: [
       ["ad-astra-under-sail.webp", "AD ASTRA 5.4 under sail"],

@@ -153,18 +153,18 @@ export const aquanimityAbout = {
 
 export const aquanimityCrew: YachtCrewMember[] = [
   {
-    name: "Sariese Barker",
-    role: "Chef / First Mate",
-    bio: "Growing up by the ocean, Sariese developed a natural love for life on the water and a passion for creating memorable experiences for guests. Combining warm Australian hospitality with hands-on maritime experience, she brings an energetic, attentive approach aboard AQUANIMITY. Sariese has worked across both the culinary and operational sides of yachting, preparing and presenting meals for charter guests while also assisting with provisioning, deck operations, mooring, anchoring, line handling and watersports. An active PADI Divemaster, her qualifications also include STCW, Food Safe Handling, Food Allergen Awareness and Security Awareness. In the galley, she enjoys preparing fresh, flavorful meals tailored to guest preferences and dietary requirements.",
-    photo: "/images/aquanimity/sariese-barker.png",
-    photoAlt: "Sariese Barker, Chef / First Mate aboard Aquanimity",
+    name: "Alfie Whelan",
+    role: "Captain",
+    bio: "Alfie is an RYA Yachtmaster Offshore (Sail) with approximately 4,250 nautical miles logged in the Mediterranean and Caribbean. Before joining Aquanimity, he captained a charter catamaran in the British Virgin Islands and the wider Caribbean. His offshore sailing and hospitality experience helps him tailor each trip to guests’ interests, from days under sail to snorkeling and quiet anchorages.",
+    photo: "/images/aquanimity/alfie.webp",
+    photoAlt: "Alfie Whelan, Captain aboard Aquanimity",
   },
   {
-    name: "Bailey Rawe",
-    role: "Captain",
-    bio: "Bailey grew up on the southwest coast of England in a family with a strong sailing and boatbuilding heritage. A qualified RYA Yachtmaster Offshore, he has experience in charter operations, offshore yacht deliveries and professional deck work. His maritime qualifications also include MCA STCW, RYA Radar, Short Range Radio, Diesel Engine Maintenance and Powerboat Level 2, and he is a PADI Advanced Open Water and Rescue Diver. Bailey is also an experienced watersports instructor, with experience teaching sailing, kitesurfing, wakeboarding, kayaking, paddleboarding and snorkeling. As Captain, he enjoys creating a safe, relaxed and fun atmosphere while sharing his knowledge of sailing and the Caribbean.",
-    photo: "/images/aquanimity/bailey-rawe.png",
-    photoAlt: "Bailey Rawe, Captain aboard Aquanimity",
+    name: "Chanel Botha",
+    role: "Chef",
+    bio: "Chanel grew up on a farm in South Africa, gained hospitality experience in Thailand, and trained as a chef in Cape Town. She has since cooked aboard Caribbean sailing catamarans. Her menus draw on her South African and Thai roots and the cuisines she has explored on her travels.",
+    photo: "/images/aquanimity/chanel.webp",
+    photoAlt: "Chanel Botha, Chef aboard Aquanimity",
   },
 ];
 
