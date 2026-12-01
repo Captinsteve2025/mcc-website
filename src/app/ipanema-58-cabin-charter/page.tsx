@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const photos = [
-  { file: "sandy-spit", label: "Sandy Spit", alt: "A sailboat passing the white sand and turquoise shallows of Sandy Spit" },
+  { file: "sandy-cay", label: "Sandy Cay", alt: "A palm-lined path leading to the beach on Sandy Cay" },
   { file: "guana", label: "Guana Island", alt: "Aerial view of the green hillside and rocky coastline of Guana Island" },
   { file: "white-bay", label: "White Bay", alt: "Boats at anchor in the blue waters of White Bay, Jost Van Dyke" },
 ];
@@ -28,7 +28,7 @@ const steps = [
   { icon: Anchor, title: "Settle into your suite", text: "Meet your crew at the charter base and settle into your private cabin before heading out." },
   { icon: Waves, title: "Snorkel Monkey Point", text: "Head to Monkey Point on Guana Island to discover the marine life beneath the surface." },
   { icon: Footprints, title: "Stroll Cane Garden Bay", text: "Take your time along the shoreline or stop for a dip off this Tortola beach." },
-  { icon: MapPin, title: "Explore Sandy Cay and Sandy Spit", text: "Walk the trails on Sandy Cay, visit the tiny beach at Sandy Spit, or stop at the nearby Soggy Dollar Bar on Jost Van Dyke." },
+  { icon: MapPin, title: "Explore Sandy Cay", text: "Walk the trails on Sandy Cay, relax on its beach, or stop at the nearby Soggy Dollar Bar on Jost Van Dyke." },
 ];
 
 const packageInclusions = [
@@ -77,7 +77,10 @@ export default function IpanemaCabinCharterPage() {
           <div className="rounded-3xl border border-[#061625]/10 bg-white px-6 py-9 text-center shadow-sm sm:px-12 sm:py-11">
             <h2 id="rhythms-heading" className={heading + " uppercase tracking-wide"}>Follow the rhythms of the sea and tropical trade winds</h2>
             <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-[#061625]/85 md:text-lg">
-              <strong>Here’s how it works:</strong> Book your own private en-suite cabin aboard a luxury catamaran, trading crowded cruise ships for a few new friends. Our captain handles the sailing while your private chef prepares fresh, island-inspired meals (sometimes featuring Mahi-Mahi or Tuna caught right off the stern!). Settle into the rhythm of the trade winds as our catamaran’s shallow draft takes you straight into secluded coves and hidden snorkeling spots big ships can’t reach.
+              <strong>Here’s how it works:</strong> Book your own private en-suite cabin aboard a luxury catamaran, trading crowded cruise ships for a few new friends. Our captain handles the sailing while your private chef prepares fresh, island-inspired meals (sometimes featuring Mahi-Mahi or Tuna caught right off the stern!).
+            </p>
+            <p className="mx-auto mt-3 max-w-3xl text-base leading-relaxed text-[#061625]/85 md:text-lg">
+              Settle into the rhythm of the trade winds as our catamaran’s shallow draft takes you straight into secluded coves and hidden snorkeling spots big ships can’t reach.
             </p>
           </div>
           <CharterGallery />
@@ -95,11 +98,14 @@ export default function IpanemaCabinCharterPage() {
             <div className="grid grid-cols-2 gap-4 px-4 pb-4 sm:gap-5 sm:px-5 sm:pb-5 lg:grid-cols-4">
               {photos.map((photo, index) => (
                 <figure key={photo.file} className={"relative m-0 min-h-40 overflow-hidden rounded-3xl sm:min-h-52 lg:min-h-64 " + (index === 0 ? "col-span-2" : "")}>
-                  <Image src={"/images/ipanema-cabin/" + photo.file + ".webp"} alt={photo.alt} fill sizes={index === 0 ? "(min-width: 1152px) 530px, (min-width: 1024px) 50vw, 100vw" : "(min-width: 1152px) 260px, (min-width: 1024px) 25vw, 50vw"} className="object-cover" />
+                  <Image src={"/images/ipanema-cabin/" + photo.file + ".webp"} alt={photo.alt} fill sizes={index === 0 ? "(min-width: 1152px) 530px, (min-width: 1024px) 50vw, 100vw" : "(min-width: 1152px) 260px, (min-width: 1024px) 25vw, 50vw"} className={index === 0 ? "object-cover object-[center_66%]" : "object-cover"} />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061625]/90 to-transparent px-4 pb-3 pt-8 text-sm font-semibold text-white">{photo.label}</figcaption>
                 </figure>
               ))}
             </div>
+            <p className="px-5 pb-4 text-xs text-[#061625]/75">
+              Sandy Cay photo cropped from <a href="https://commons.wikimedia.org/wiki/File:Sandy_Cay_near_Jost_Van_Dyke,_BVI_-_panoramio.jpg" className="underline underline-offset-2">David Broad</a> · <a href="https://creativecommons.org/licenses/by/3.0/" className="underline underline-offset-2">CC BY 3.0</a>
+            </p>
           </div>
           <div className="mt-8">
             <ArrivalRoutes />
@@ -118,14 +124,14 @@ export default function IpanemaCabinCharterPage() {
                 </li>
               ))}
             </ol>
-            <div className="mt-8 grid overflow-hidden rounded-3xl bg-[#061625] text-white md:grid-cols-[1fr_0.85fr]">
+            <div className="mt-8 grid overflow-hidden rounded-3xl bg-[#061625] text-white md:grid-cols-[5fr_7fr]">
               <div className="self-center p-6 sm:p-9">
                 <h3 className="font-display text-2xl italic md:text-3xl">The Tortola Dream Premium Cruise</h3>
                 <p className="mt-4 max-w-lg leading-relaxed text-white/90">All in all, the Tortola Dream Premium cruise is the ultimate treat. A crewed, catered, fully planned sailing gives you a view of the BVI you won’t want to miss.</p>
                 <Button asChild className="mt-5 rounded-full text-[#061625] focus-visible:ring-offset-[#061625]"><Link href="/bvi-cabin-charter#enquire">Enquire About Ipanema 58 <ArrowRight aria-hidden="true" /></Link></Button>
               </div>
-              <div className="relative min-h-64 overflow-hidden">
-                <Image src="/images/ipanema-cabin/hiking.webp" alt="Hikers looking out over the British Virgin Islands from a rocky trail" fill sizes="(min-width: 1152px) 530px, (min-width: 768px) 46vw, 100vw" className="object-cover object-[center_30%]" />
+              <div className="relative aspect-[6/5] overflow-hidden md:aspect-[4/3]">
+                <Image src="/images/ipanema-cabin/hiking-wide.webp" alt="Hikers looking out over the British Virgin Islands from a rocky trail" fill sizes="(min-width: 1152px) 654px, (min-width: 768px) 58vw, calc(100vw - 32px)" className="object-cover object-[center_46%]" />
               </div>
             </div>
           </section>
@@ -144,6 +150,9 @@ export default function IpanemaCabinCharterPage() {
           <div className="rounded-3xl bg-white p-6 sm:p-8">
             <h2 className={heading}>Itinerary and Rates</h2>
             <p className="mt-4 leading-relaxed">The crew adapts the route to conditions and your departure marina. Check the calendar for sailing dates and cabin prices.</p>
+            <a href="/images/ipanema-cabin/bvi-map.webp" aria-label="Open the full British Virgin Islands map" className="mt-4 block max-w-xs rounded-xl border border-[#061625]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE9739] focus-visible:ring-offset-2">
+              <Image src="/images/ipanema-cabin/bvi-map.webp" alt="Map of the British Virgin Islands showing Tortola, Jost Van Dyke, Virgin Gorda and Anegada" width={612} height={407} sizes="(max-width: 390px) calc(100vw - 80px), 320px" className="h-auto w-full rounded-xl" />
+            </a>
             <details className="mt-4 rounded-2xl border border-[#061625]/15 p-4">
               <summary className="cursor-pointer font-semibold">Sample eight-day itinerary</summary>
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
@@ -152,7 +161,6 @@ export default function IpanemaCabinCharterPage() {
             </details>
             <div className="mt-5 flex flex-wrap items-center gap-4">
               <Button asChild variant="outline" className="rounded-full"><Link href="/bvi-cabin-charter#dates">See dates and pricing</Link></Button>
-              <a href="https://www.youtube.com/watch?v=uN67fcT5uEo" className="text-sm font-semibold underline underline-offset-4">Watch the yacht walkthrough</a>
               <a href="https://www.mycaribbeancharters.com/cabin-charter-cancellation/" className="text-sm font-semibold underline underline-offset-4">Cancellation policy</a>
             </div>
           </div>

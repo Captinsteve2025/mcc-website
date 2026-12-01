@@ -75,12 +75,38 @@ const photos = [
   { file: "cabin", label: "Private cabin", alt: "Double cabin with timber storage and a sea-view window" },
   { file: "guest-cabin", label: "Guest cabin", alt: "Double berth with fresh linens and bedside reading lights" },
   { file: "saloon", label: "Saloon", alt: "Panoramic windows across the saloon and galley" },
-  { file: "cockpit", label: "Cockpit", alt: "Covered cockpit with a set dining table and wraparound seating" },
+  { file: "cockpit-detail", label: "Cockpit", alt: "Covered cockpit with a dining table and lounge seating overlooking the beach" },
   { file: "table", label: "Table setting", alt: "Outdoor table set for a meal beside the water" },
   { file: "dining", label: "Dining aboard", alt: "Guests sharing a meal aboard a charter catamaran" },
 ];
 
 export const pillClass = "min-h-11 rounded-full border border-[#061625]/20 px-4 py-2 text-sm font-semibold text-[#061625] transition-colors hover:bg-[#EE9739]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D85F2D] focus-visible:ring-offset-2 aria-pressed:border-[#061625] aria-pressed:bg-[#061625] aria-pressed:text-white";
+
+function CockpitWalkthrough() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="mt-4 rounded-2xl border border-[#061625]/10 bg-white p-4 sm:p-5">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Button type="button" variant="outline" aria-expanded={open} aria-controls="cockpit-walkthrough" onClick={() => setOpen(!open)} className="rounded-full">
+          {open ? "Close yacht walkthrough" : "Play yacht walkthrough"}
+          {!open && <Play aria-hidden="true" />}
+        </Button>
+        <a href="https://www.youtube.com/watch?v=uN67fcT5uEo&t=28s" className="text-sm font-semibold underline underline-offset-4">Watch on YouTube</a>
+      </div>
+      <div id="cockpit-walkthrough" hidden={!open}>
+        {open && <iframe
+          className="mt-4 aspect-video w-full rounded-xl bg-[#061625]"
+          title="Ipanema 58 yacht walkthrough"
+          src="https://www.youtube-nocookie.com/embed/uN67fcT5uEo?start=28&autoplay=1"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />}
+      </div>
+    </div>
+  );
+}
 
 export function CharterGallery() {
   const [active, setActive] = useState(0);
@@ -116,6 +142,7 @@ export function CharterGallery() {
           </button>
         ))}
       </div>
+      {photo.file === "cockpit-detail" && <CockpitWalkthrough />}
     </div>
   );
 }
