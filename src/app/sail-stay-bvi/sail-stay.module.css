@@ -27,6 +27,43 @@
   scrollbar-color: rgb(6 22 37 / 40%) #f8f7f4;
 }
 
+.waterSection {
+  position: relative;
+  isolation: isolate;
+  background-color: #061625;
+}
+
+.waterBackdrop,
+.waterFrame,
+.waterPhoto {
+  position: absolute;
+  inset: 0;
+}
+
+.waterBackdrop {
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (overflow: clip) {
+    .waterSection {
+      overflow: clip;
+    }
+
+    .waterFrame {
+      position: sticky;
+      inset: auto;
+      top: 4rem;
+      height: calc(100% - 4rem);
+    }
+
+    .waterPhoto {
+      inset: -4rem 0;
+    }
+  }
+}
+
 @media (max-width: 639px) {
   .heroOverlay {
     background: linear-gradient(180deg, rgb(6 22 37 / 59%), rgb(6 22 37 / 67%) 55%, rgb(6 22 37 / 40%));

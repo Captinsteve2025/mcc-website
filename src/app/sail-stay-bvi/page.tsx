@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Compass, House, Sailboat, Wallet } from "lucide-react";
 import { Footer } from "@/components/Footer";
+import { HOLD_BOOKINGS_EMAIL } from "@/lib/hold-request";
 import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
@@ -57,7 +58,21 @@ const featuredVillas = [
 const container = "container mx-auto max-w-6xl px-4 sm:px-6";
 const heading = "font-display text-3xl font-normal italic md:text-4xl";
 const primaryPill = "h-auto min-h-12 max-w-full whitespace-normal rounded-full px-5 py-3 text-center text-[#061625] sm:px-7";
+const waterPanel = "rounded-2xl border-white/30 bg-[#061625]/85 text-white backdrop-blur-sm";
 const textLink = "inline-flex items-center gap-1 text-sm font-semibold underline decoration-[#061625]/40 underline-offset-4 hover:decoration-[#D85F2D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D85F2D]";
+
+function WaterBackdrop() {
+  return (
+    <div className={styles.waterBackdrop} aria-hidden="true">
+      <div className={styles.waterFrame}>
+        <div className={styles.waterPhoto}>
+          <Image src="/images/caribbean-water-bg.webp" alt="" fill sizes="100vw" className="object-cover object-center" />
+          <div className="absolute inset-0 bg-[#061625]/20" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function FeaturedCollection({ headingId, title, items, browseHref, browseLabel }: {
   headingId: string;
@@ -122,12 +137,11 @@ export default function SailStayPage() {
           </section>
         </div>
 
-        <section id="sail-stay-experience" aria-label="The Sail and Stay experience" className="relative isolate scroll-mt-24 overflow-hidden bg-[#061625]">
-          <Image src="/images/caribbean-water-bg.webp" alt="" fill sizes="100vw" className="-z-20 object-cover object-center" />
-          <div className="absolute inset-0 -z-10 bg-[#061625]/20" aria-hidden="true" />
+        <section id="sail-stay-experience" aria-label="The Sail and Stay experience" className={`${styles.waterSection} scroll-mt-24`}>
+          <WaterBackdrop />
           <div className={`${container} grid gap-4 py-10 sm:grid-cols-3 sm:gap-5 md:py-14`}>
             {features.map(({ icon: Icon, title: name, copy }) => (
-              <Card key={name} className="rounded-2xl border-white/30 bg-[#061625]/85 text-white backdrop-blur-sm">
+              <Card key={name} className={waterPanel}>
                 <CardContent className="p-5 lg:p-7">
                   <span className="mb-4 inline-flex size-11 items-center justify-center rounded-full bg-[#EE9739] text-[#061625]">
                     <Icon className="size-5" aria-hidden="true" />
@@ -154,12 +168,13 @@ export default function SailStayPage() {
           </div>
         </section>
 
-        <section aria-labelledby="sail-stay-options" className="bg-[#F8F7F4]">
+        <section aria-labelledby="sail-stay-options" className={styles.waterSection}>
+          <WaterBackdrop />
           <div className={`${container} py-10 md:py-14`}>
-            <Card className="rounded-2xl border-[#061625]/10 bg-white text-[#061625]">
+            <Card className={waterPanel}>
               <CardContent className="grid items-start gap-5 p-6 sm:p-8 md:grid-cols-[1fr_2fr] md:gap-10">
                 <h2 id="sail-stay-options" className={heading}>How Sail & Stay Works</h2>
-                <div className="space-y-4 leading-relaxed text-[#061625]/85">
+                <div className="space-y-4 leading-relaxed text-white/95">
                   <p>A Sail & Stay itinerary combines time aboard a private yacht with time ashore in a BVI villa. The number of yacht and villa nights can be tailored around availability, travel dates, group size and budget.</p>
                   <p>A popular example is four nights aboard a private catamaran followed by three nights in a villa, but this is a sample rather than a fixed package. We can also reverse the order, adjust the number of nights, and recommend yacht and villa combinations that fit your group.</p>
                 </div>
@@ -203,6 +218,12 @@ export default function SailStayPage() {
               <h2 id="sail-stay-enquiry" className={heading}>Plan Your BVI Sail & Stay</h2>
               <p className="mt-4 max-w-md leading-relaxed text-white/90">Tell us how you’d like to split your time. Our charter team will put together yacht and villa options for your group.</p>
               <a href="https://wa.me/17865201558" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/50 px-4 text-sm font-semibold transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EE9739]">WhatsApp +1 786-520-1558 <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+              <p className="mt-4 text-sm leading-relaxed">
+                Email{" "}
+                <a href={`mailto:${HOLD_BOOKINGS_EMAIL}`} className="rounded underline decoration-white/60 underline-offset-4 hover:decoration-[#EE9739] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EE9739]">
+                  {HOLD_BOOKINGS_EMAIL}
+                </a>
+              </p>
             </div>
             <SailStayEnquiry year={year} month={month} />
           </div>

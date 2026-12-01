@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
@@ -51,17 +51,15 @@ export function CharterGuide({ guide }: { guide: Guide }) {
           {guide.sections.map(section => (
             <section key={section.title}>
               <h2 className="mb-4 font-display text-3xl font-normal italic md:text-4xl">{section.title}</h2>
-              <div className="grid items-start gap-4 md:grid-cols-2">
+              <ul className="grid gap-4 md:grid-cols-2">
                 {section.entries.map(entry => (
-                  <details className="group rounded-2xl border border-[#061625]/15 bg-[#F8F7F4] p-3 shadow-sm" key={entry.title}>
-                    <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-full bg-white px-4 py-2 text-sm font-semibold transition-colors hover:bg-[#EE9739]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D85F2D] group-open:bg-[#061625] group-open:text-white [&::-webkit-details-marker]:hidden">
-                      {entry.title} <Plus className="size-4 shrink-0 group-open:rotate-45" aria-hidden="true" />
-                    </summary>
-                    <p className="px-4 pb-2 pt-4 leading-relaxed text-[#061625]/85">{entry.copy}</p>
-                    {entry.link && <a className="mx-4 mb-3 inline-flex items-center gap-1 rounded text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-[#D85F2D]" href={entry.link.href}>{entry.link.text} <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></a>}
-                  </details>
+                  <li className="rounded-2xl border border-[#061625]/15 bg-[#F8F7F4] p-4 shadow-sm sm:p-5" key={entry.title}>
+                    <h3 className="inline-flex min-h-10 items-center rounded-full bg-[#061625] px-4 py-2 text-sm font-semibold text-white">{entry.title}</h3>
+                    <p className="mt-3 leading-relaxed text-[#061625]/85">{entry.copy}</p>
+                    {entry.link && <a className="mt-3 inline-flex items-center gap-1 rounded text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-[#D85F2D]" href={entry.link.href}>{entry.link.text} <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></a>}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           ))}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#061625]/10 bg-[#F8F7F4] p-5 sm:p-7">
