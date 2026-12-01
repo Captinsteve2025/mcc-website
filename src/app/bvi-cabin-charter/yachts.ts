@@ -4,7 +4,7 @@ export const cabinYachts = [
     name: "Ipanema 58",
     image: "/images/cabin-charter/ipanema-58-bay.webp",
     description: "A crewed sailing catamaran with private cabins and shared spaces for dining and unwinding.",
-    href: "https://www.mycaribbeancharters.com/ipanema-58-cabin-charter/",
+    href: "/ipanema-58-cabin-charter",
   },
   {
     id: "lagoon-620",

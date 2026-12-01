@@ -145,3 +145,11 @@ The inclusions panel uses MCC’s supplied eggs Benedict and salmon platter phot
 The hero leads with What’s Included, the inclusions copy follows the latest MCC wording, and both yacht cards use MCC’s supplied covers. Future dates on either yacht are open to requests by default. Requested holds route through the existing proposal intake to the cabin booking inbox and await broker confirmation. The staff calendar editor can override date status and a trip-specific double-cabin rate once its Supabase migration and staff access are configured.
 
 Local Chromium verified both yacht images, the hero anchors, calendar states, rate overrides and the enquiry at 1440, 768, 390 and 320 px. With mocked services, the staff token gate and date edits passed, and a saved hold retried a failed broker email without resending the guest receipt. Live staff storage and email delivery remain unverified.
+
+### Ipanema 58 cabin charter detail page (Implemented)
+
+The cabin charter yacht card opens the migrated Ipanema detail page. It uses the MCC typography, palette, and shared controls. The page includes a looping, silent Tortola harbour video with a pause control and a static reduced-motion view, eight supplied gallery photos, an asymmetrical strip of three BVI photos, two arrival routes, and a connected itinerary preview with a hiking photo. Rates and enquiries link to the existing cabin charter flow. Arrival guidance links to the Scrub Island operator and the BVI Tourist Board and identifies the separate Soper’s Hole boarding point.
+
+Background footage is a cropped, shortened version of [Tortola, Virgin Islands, Caribbean by LAWJR](https://pixabay.com/videos/tortola-virgin-islands-caribbean-171678/) under the [Pixabay Content License](https://pixabay.com/service/license-summary/).
+
+The production build, TypeScript, and lint checks passed. Local Chromium verified the route, eight gallery slides, both arrival panels, the connected steps, booking link, video playback controls, and reduced-motion fallback at 1440, 768, 390, and 320 px. Review on the protected Vercel preview is pending.
