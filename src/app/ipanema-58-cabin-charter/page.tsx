@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const photos = [
-  { file: "sandy-cay", label: "Sandy Cay", alt: "A palm-lined path leading to the beach on Sandy Cay" },
+  { file: "sandy-spit", label: "Sandy Cay", alt: "A sailboat passing a small sandy island surrounded by turquoise water" },
   { file: "guana", label: "Guana Island", alt: "Aerial view of the green hillside and rocky coastline of Guana Island" },
   { file: "white-bay", label: "White Bay", alt: "Boats at anchor in the blue waters of White Bay, Jost Van Dyke" },
 ];
@@ -98,14 +98,11 @@ export default function IpanemaCabinCharterPage() {
             <div className="grid grid-cols-2 gap-4 px-4 pb-4 sm:gap-5 sm:px-5 sm:pb-5 lg:grid-cols-4">
               {photos.map((photo, index) => (
                 <figure key={photo.file} className={"relative m-0 min-h-40 overflow-hidden rounded-3xl sm:min-h-52 lg:min-h-64 " + (index === 0 ? "col-span-2" : "")}>
-                  <Image src={"/images/ipanema-cabin/" + photo.file + ".webp"} alt={photo.alt} fill sizes={index === 0 ? "(min-width: 1152px) 530px, (min-width: 1024px) 50vw, 100vw" : "(min-width: 1152px) 260px, (min-width: 1024px) 25vw, 50vw"} className={index === 0 ? "object-cover object-[center_66%]" : "object-cover"} />
+                  <Image src={"/images/ipanema-cabin/" + photo.file + ".webp"} alt={photo.alt} fill sizes={index === 0 ? "(min-width: 1152px) 530px, (min-width: 1024px) 50vw, 100vw" : "(min-width: 1152px) 260px, (min-width: 1024px) 25vw, 50vw"} className="object-cover" />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061625]/90 to-transparent px-4 pb-3 pt-8 text-sm font-semibold text-white">{photo.label}</figcaption>
                 </figure>
               ))}
             </div>
-            <p className="px-5 pb-4 text-xs text-[#061625]/75">
-              Sandy Cay photo cropped from <a href="https://commons.wikimedia.org/wiki/File:Sandy_Cay_near_Jost_Van_Dyke,_BVI_-_panoramio.jpg" className="underline underline-offset-2">David Broad</a> · <a href="https://creativecommons.org/licenses/by/3.0/" className="underline underline-offset-2">CC BY 3.0</a>
-            </p>
           </div>
           <div className="mt-8">
             <ArrivalRoutes />

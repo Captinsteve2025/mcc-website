@@ -154,6 +154,6 @@ Background footage is a cropped, shortened version of [Tortola, Virgin Islands, 
 
 The production build, TypeScript, and lint checks passed. Local Chromium verified the route, eight gallery slides, both arrival panels, the connected steps, booking link, video playback controls, and reduced-motion fallback at 1440, 768, 390, and 320 px. Review on the protected Vercel preview is pending.
 
-The Ipanema introduction is split into two paragraphs. The destination strip and route use Sandy Cay, with a credited photo of the cay. The wider closing photo uses the original source resolution. The Cockpit slide uses MCC’s replacement image and loads the walkthrough on request from 0:28. The itinerary card includes MCC’s supplied BVI map.
+The Ipanema introduction is split into two paragraphs. The destination strip shows MCC’s original photo with the requested Sandy Cay caption. The wider closing photo uses the original source resolution. The Cockpit slide uses MCC’s replacement image and loads the walkthrough on request from 0:28. The itinerary card includes MCC’s supplied BVI map.
 
 Chromium verified the image crops, map link, and walkthrough controls at 1440, 768, 390, and 320 px. YouTube reports that the supplied walkthrough is playable in an embed. The production build, TypeScript, and lint checks passed.
