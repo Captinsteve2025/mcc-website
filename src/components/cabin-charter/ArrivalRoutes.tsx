@@ -8,14 +8,14 @@ const resortFerry = "https://www.scrubisland.com/location/";
 const bviFerries = "https://www.bvitourism.com/ferry-schedules";
 const ferryLink = "font-semibold underline decoration-[#D85F2D] underline-offset-4 hover:decoration-2";
 
-export function ArrivalRoutes() {
+export function ArrivalRoutes({ boardingNote }: { boardingNote: string }) {
   const [route, setRoute] = useState<"air" | "ferry">("air");
 
   return (
     <section id="getting-here" aria-labelledby="getting-here-heading" className="scroll-mt-24 rounded-3xl border border-[#061625]/10 bg-white p-6 sm:p-10">
       <h2 id="getting-here-heading" className="font-display text-3xl font-normal italic md:text-4xl">Getting to Scrub Island</h2>
       <p className="mt-3 max-w-3xl leading-relaxed text-[#061625]/80">
-        Use this guide for departures that board at Scrub Island. Some Ipanema sailings board at Soper’s Hole Marina, so check your departure before planning transfers.
+        {boardingNote}
       </p>
       <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Arrival options">
         <button type="button" className={pillClass + " inline-flex items-center gap-2"} aria-pressed={route === "air"} aria-controls="arrival-route" onClick={() => setRoute("air")}><Plane size={17} aria-hidden="true" /> Fly to Beef Island</button>

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { MCC_PHONE_HREF } from "@/lib/managed-yachts";
 import { CabinEnquiry } from "./CabinEnquiry";
 import { cabinBookingEmail, calendarStatuses, type CalendarDay } from "./calendar";
-import { cabinYachts } from "./yachts";
+import { cabinYachts, type CabinYacht } from "./yachts";
 
 const weekdayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const monthFormat = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
@@ -33,7 +33,7 @@ type Cabin = {
 
 export type CabinDeparture = {
   id: string;
-  yachtId: (typeof cabinYachts)[number]["id"];
+  yachtId: CabinYacht["id"];
   name: string;
   startsOn: string;
   endsOn: string;
@@ -50,11 +50,16 @@ const formatDate = (value: string) => dateFormat.format(new Date(value + "T12:00
 const whatsappHref = "https://wa.me/" + MCC_PHONE_HREF.replace(/\D/g, "");
 const selectClass = "mt-1 block h-11 w-full rounded-md border border-[#061625]/25 bg-white px-3 text-base";
 
-export function CabinBooking({ today, departures, calendarDays }: { today: string; departures: CabinDeparture[]; calendarDays: CalendarDay[] | null }) {
-  const upcoming = departures.find(item => item.startsOn >= today);
+export function CabinBooking({ today, departures, calendarDays, preferredYachtId }: {
+  today: string;
+  departures: CabinDeparture[];
+  calendarDays: CalendarDay[] | null;
+  preferredYachtId?: CabinYacht["id"];
+}) {
+  const upcoming = departures.find(item => item.startsOn >= today && (!preferredYachtId || item.yachtId === preferredYachtId));
   const [month, setMonth] = useState((upcoming?.startsOn ?? today).slice(0, 7) + "-01");
   const [nights, setNights] = useState("");
-  const [yachtId, setYachtId] = useState<string>(upcoming?.yachtId ?? cabinYachts[0].id);
+  const [yachtId, setYachtId] = useState<string>(preferredYachtId ?? upcoming?.yachtId ?? cabinYachts[0].id);
   const [date, setDate] = useState(upcoming?.startsOn ?? "");
   const [departureId, setDepartureId] = useState("");
   const [cabinId, setCabinId] = useState("");

@@ -159,3 +159,9 @@ The Ipanema introduction is split into two paragraphs. The destination strip sho
 Chromium verified the image crops, map link, and walkthrough controls at 1440, 768, 390, and 320 px. YouTube reports that the supplied walkthrough is playable in an embed. The production build, TypeScript, and lint checks passed.
 
 Local Chromium verified that the Yacht Walkthrough participates in gallery navigation, loads on Play at 0:28, and unloads when guests choose another slide. The gallery passed desktop, tablet, and mobile layout checks.
+
+### Lagoon 620 cabin charter detail page (Implemented)
+
+The Lagoon 620 card opens its migrated detail page. Both yacht detail routes share the same layout, Tortola background video, arrival controls, and destination imagery. The Lagoon gallery uses five supplied photos and the Lagoon walkthrough. The Lagoon page describes Scrub Island Marina boarding and disembarkation, lists the existing seasonal rates as a guide, and itemizes what the package excludes. Booking and enquiry links preselect Lagoon 620 without adding dates or rates to the availability calendar.
+
+The production build, TypeScript, and lint checks passed. Local Chromium verified both yacht entry points, their assigned photos and video embeds, Lagoon exclusions, and boat preselection at 1440, 768, 390, and 320 px.

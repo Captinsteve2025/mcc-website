@@ -64,7 +64,11 @@ const sectionHeading = "font-display text-3xl font-normal italic md:text-4xl";
 
 export const dynamic = "force-dynamic";
 
-export default async function BVICabinCharterPage() {
+export default async function BVICabinCharterPage({
+  searchParams,
+}: { searchParams: Promise<{ yacht?: string | string[] }> }) {
+  const { yacht } = await searchParams;
+  const preferredYacht = cabinYachts.find(option => option.id === yacht);
   const today = cabinCalendarToday();
   const calendarDays = await loadCabinCalendar(today);
   return (
@@ -209,7 +213,7 @@ export default async function BVICabinCharterPage() {
         />
       </figure>
 
-      <CabinBooking today={today} departures={publishedDepartures} calendarDays={calendarDays} />
+      <CabinBooking key={preferredYacht?.id} preferredYachtId={preferredYacht?.id} today={today} departures={publishedDepartures} calendarDays={calendarDays} />
 
       <Footer />
     </>

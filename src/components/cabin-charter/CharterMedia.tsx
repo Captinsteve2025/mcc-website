@@ -69,34 +69,32 @@ export function CharterBackdrop() {
   );
 }
 
-const slides = [
-  { file: "at-anchor", label: "At anchor", alt: "A sailing catamaran anchored beside a sandy tropical beach" },
-  { file: "deck", label: "Deck", alt: "Overhead view of the Ipanema 58 deck and bow trampolines" },
-  { file: "cabin", label: "Private cabin", alt: "Double cabin with timber storage and a sea-view window" },
-  { file: "guest-cabin", label: "Guest cabin", alt: "Double berth with fresh linens and bedside reading lights" },
-  { file: "saloon", label: "Saloon", alt: "Panoramic windows across the saloon and galley" },
-  { file: "cockpit-detail", label: "Cockpit", alt: "Covered cockpit with a dining table and lounge seating overlooking the beach" },
-  { file: "walkthrough", label: "Yacht Walkthrough" },
-  { file: "table", label: "Table setting", alt: "Outdoor table set for a meal beside the water" },
-  { file: "dining", label: "Dining aboard", alt: "Guests sharing a meal aboard a charter catamaran" },
-];
+type Walkthrough = {
+  videoId: string;
+  poster: string;
+  start?: number;
+};
+
+export type GallerySlide = {
+  label: string;
+} & ({ src: string; alt: string } | Walkthrough);
 
 export const pillClass = "min-h-11 rounded-full border border-[#061625]/20 px-4 py-2 text-sm font-semibold text-[#061625] transition-colors hover:bg-[#EE9739]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D85F2D] focus-visible:ring-offset-2 aria-pressed:border-[#061625] aria-pressed:bg-[#061625] aria-pressed:text-white";
 
 const mediaFrame = "relative aspect-[4/3] w-full sm:aspect-[2/1]";
-const walkthroughUrl = "https://www.youtube.com/watch?v=uN67fcT5uEo&t=28s";
 
-function WalkthroughSlide() {
+function WalkthroughSlide({ yachtName, videoId, poster, start }: Walkthrough & { yachtName: string }) {
   const [playing, setPlaying] = useState(false);
 
   if (playing) {
+    const params = start ? `start=${start}&autoplay=1` : "autoplay=1";
     return (
       <div className={mediaFrame}>
         <iframe
           ref={frame => { frame?.focus(); }}
           className="absolute inset-0 size-full"
-          title="Ipanema 58 yacht walkthrough"
-          src="https://www.youtube-nocookie.com/embed/uN67fcT5uEo?start=28&autoplay=1"
+          title={yachtName + " yacht walkthrough"}
+          src={`https://www.youtube-nocookie.com/embed/${videoId}?${params}`}
           allow="autoplay; encrypted-media; picture-in-picture"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
@@ -106,7 +104,7 @@ function WalkthroughSlide() {
   }
   return (
     <div className={mediaFrame + " grid place-items-center"}>
-      <Image src={assetDirectory + "cockpit-detail.webp"} alt="" fill sizes="(min-width: 1152px) 1120px, calc(100vw - 32px)" className="object-cover" />
+      <Image src={poster} alt="" fill sizes="(min-width: 1152px) 1120px, calc(100vw - 32px)" className="object-cover" />
       <div className="absolute inset-0 bg-[#061625]/40" />
       <Button type="button" size="lg" onClick={() => setPlaying(true)} className="relative rounded-full px-5 text-[#061625]">
         <Play aria-hidden="true" /> Play yacht walkthrough
@@ -115,10 +113,10 @@ function WalkthroughSlide() {
   );
 }
 
-export function CharterGallery() {
+export function CharterGallery({ slides, yachtName }: { slides: readonly [GallerySlide, ...GallerySlide[]]; yachtName: string }) {
   const [active, setActive] = useState(0);
   const slide = slides[active];
-  const isWalkthrough = slide.file === "walkthrough";
+  const isWalkthrough = "videoId" in slide;
 
   function step(offset: number) {
     setActive(index => (index + offset + slides.length) % slides.length);
@@ -127,9 +125,9 @@ export function CharterGallery() {
   return (
     <div className="mt-8" role="group" aria-label="Charter gallery">
       <figure className="relative m-0 overflow-hidden rounded-3xl bg-[#061625]">
-        {isWalkthrough ? <WalkthroughSlide /> : <Image
-          src={assetDirectory + slide.file + ".webp"}
-          alt={slide.alt ?? ""}
+        {isWalkthrough ? <WalkthroughSlide {...slide} yachtName={yachtName} /> : <Image
+          src={slide.src}
+          alt={slide.alt}
           width={1024}
           height={711}
           sizes="(min-width: 1152px) 1120px, calc(100vw - 32px)"
@@ -138,7 +136,7 @@ export function CharterGallery() {
         <figcaption className={"flex items-end justify-between gap-3 p-4 text-white sm:p-6 " + (isWalkthrough ? "" : "absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061625]/90 to-transparent pt-12 sm:pt-16")}>
           <div>
             <p aria-live="polite" className="font-display text-xl italic sm:text-2xl">{slide.label}</p>
-            {isWalkthrough && <a href={walkthroughUrl} className="mt-1 inline-block text-sm underline underline-offset-4">Watch on YouTube</a>}
+            {isWalkthrough && <a href={`https://www.youtube.com/watch?v=${slide.videoId}${slide.start ? `&t=${slide.start}s` : ""}`} className="mt-1 inline-block text-sm underline underline-offset-4">Watch on YouTube</a>}
           </div>
           <div className="flex gap-2">
             <Button type="button" variant="outline" size="icon" aria-label="Previous slide" onClick={() => step(-1)} className="rounded-full border-white/60 bg-[#061625]/75 text-white hover:bg-[#061625]"><ChevronLeft aria-hidden="true" /></Button>
@@ -148,8 +146,8 @@ export function CharterGallery() {
       </figure>
       <div className="mt-4 flex flex-wrap justify-center gap-2" role="group" aria-label="Choose a slide">
         {slides.map((item, index) => (
-          <button key={item.file} type="button" aria-pressed={active === index} onClick={() => setActive(index)} className={pillClass}>
-            {item.file === "walkthrough" && <Play size={14} className="mr-1 inline-block" aria-hidden="true" />}
+          <button key={item.label} type="button" aria-pressed={active === index} onClick={() => setActive(index)} className={pillClass}>
+            {"videoId" in item && <Play size={14} className="mr-1 inline-block" aria-hidden="true" />}
             {item.label}
           </button>
         ))}
