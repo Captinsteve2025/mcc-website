@@ -169,3 +169,7 @@ The production build, TypeScript, and lint checks passed. Local Chromium verifie
 The Lagoon gallery includes a fully visible six-cabin deck-plan slide with a full-size link. The sailing shot and walkthrough poster use a larger copy of the same Nicolas Claris photo. The deck plan matches MCC’s supplied reference. [Lagoon dealer photo source](https://www.lagoon-catamaran.de/en/lagoon-models/lagoon-620-catamaran/) · [Deck plan source](https://www.scan2sail.com/images/yacht/lagoon-620/10229029-dream-guadeloupe-ii/10229029-layout.jpg)
 
 The production build, TypeScript and lint checks passed. Local Chromium verified the deck-plan slide and gallery navigation at 1440, 768, 390 and 320 px.
+
+### BVI Sail + Stay page (Implemented)
+
+The migrated `/sail-stay-bvi` page condenses the existing yacht and villa package into an overview, interactive sailing highlights, a private villa chapter, and an eight-day sample itinerary. It retains MCC’s featured yachts and villas, planning guides, package seasonality, SEO metadata, and the existing Sail & Stay proposal form link. The opening uses the requested photograph of The Indians from MCC’s media library. The page uses the supplied sailing photos and existing property photography.

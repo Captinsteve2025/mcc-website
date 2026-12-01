@@ -1,0 +1,76 @@
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.hero {
+  min-height: max(570px, 78svh);
+}
+
+.heroPhoto,
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.heroOverlay {
+  background:
+    linear-gradient(90deg, rgb(6 22 37 / 79%), rgb(6 22 37 / 54%) 47%, rgb(6 22 37 / 13%) 100%),
+    linear-gradient(180deg, rgb(6 22 37 / 58%), transparent 24%, transparent 65%, rgb(6 22 37 / 35%));
+}
+
+.dayRail {
+  scrollbar-color: rgb(6 22 37 / 40%) #f8f7f4;
+}
+
+@media (max-width: 639px) {
+  .heroOverlay {
+    background: linear-gradient(180deg, rgb(6 22 37 / 59%), rgb(6 22 37 / 67%) 55%, rgb(6 22 37 / 40%));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photoReveal {
+    animation: reveal-photo 320ms ease-out both;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (min-width: 768px) and (min-height: 680px) {
+      .heroTrack {
+        min-height: calc(max(620px, 78svh) + 11svh);
+        view-timeline-name: --sail-stay-hero;
+      }
+
+      .hero {
+        position: sticky;
+        top: 0;
+        min-height: max(620px, 78svh);
+      }
+
+      .heroTrack + section {
+        position: relative;
+        margin-top: -11svh;
+      }
+
+      .heroPhoto {
+        animation: hero-parallax linear both;
+        animation-timeline: --sail-stay-hero;
+        animation-range: exit 0% exit 70%;
+      }
+    }
+  }
+}
+
+@keyframes reveal-photo {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@keyframes hero-parallax {
+  from { transform: scale(1.03); }
+  to { transform: translateY(5%) scale(1.17); }
+}
