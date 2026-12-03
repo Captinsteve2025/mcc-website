@@ -59,7 +59,7 @@ export default function BviHistoryPage() {
   return (
     <>
       <Header />
-      <article className={`${styles.page} bg-white text-[#061625]`}>
+      <article className={`${styles.page} bg-[#F8F7F4] text-[#061625]`}>
         <div className={styles.heroTrack}>
           <section className={`${styles.hero} relative isolate flex items-end overflow-hidden bg-[#061625] text-white`} aria-labelledby="bvi-history-title">
             <div className={styles.heroPhoto}>
@@ -79,7 +79,7 @@ export default function BviHistoryPage() {
             <li aria-hidden="true" className="hidden shrink-0 pe-1 text-sm font-semibold xl:block">Jump to era</li>
             {eras.map(({ id, date, label }) => (
               <li key={id} className="shrink-0">
-                <a href={`#${id}`} className="inline-flex min-h-11 items-center gap-1 rounded-full border border-[#061625]/20 bg-white px-3 text-sm font-semibold transition-colors hover:border-[#D85F2D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D85F2D]">
+                <a href={`#${id}`} className="inline-flex min-h-11 items-center gap-1 rounded-full border border-transparent bg-[#EE9739] px-3 text-sm font-semibold transition-colors hover:bg-[#EA6F33] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#061625] active:bg-[#D85F2D]">
                   {date} · {label}
                 </a>
               </li>
@@ -87,36 +87,34 @@ export default function BviHistoryPage() {
           </ul>
         </nav>
 
-        <div className={styles.chartSection}>
-          <div className={`${container} space-y-8 py-12 md:space-y-12 md:py-16`}>
-            <section aria-labelledby="history-intro" className="grid items-center gap-6 md:grid-cols-2 md:gap-10">
-              <div className="rounded-2xl bg-[#F8F7F4]/95 p-6 sm:p-8">
-                <h2 id="history-intro" className={heading}>Centuries of life on the water</h2>
-                <p className={`mt-4 ${body}`}>Sailors know the British Virgin Islands for clear water, sheltered anchorages, and short passages between islands. Those same channels have carried people and goods for centuries, from Indigenous communities traveling by canoe to the crews who sail them today.</p>
-                <p className={`mt-4 ${body}`}>The islands’ history runs through European exploration, piracy, colonial rule, and the struggle for freedom and local representation. Its influence is still felt ashore, from the ruins of former industries to the food and music at the Emancipation Festival.</p>
-              </div>
-              <HistoryPhoto src="/images/bvi-history/shoreline.webp" alt="Clear turquoise shallows bordering a sandy beach and palm trees in the British Virgin Islands" title="The BVI from the water" sizes={halfWidth} frame="wide" />
-            </section>
+        <div className={`${container} space-y-8 py-12 md:space-y-12 md:py-16`}>
+          <section aria-labelledby="history-intro" className="grid items-center gap-6 md:grid-cols-2 md:gap-10">
+            <div className="px-1 sm:px-0">
+              <h2 id="history-intro" className={heading}>Centuries of life on the water</h2>
+              <p className={`mt-4 ${body}`}>Sailors know the British Virgin Islands for clear water, sheltered anchorages, and short passages between islands. Those same channels have carried people and goods for centuries, from Indigenous communities traveling by canoe to the crews who sail them today.</p>
+              <p className={`mt-4 ${body}`}>The islands’ history runs through European exploration, piracy, colonial rule, and the struggle for freedom and local representation. Its influence is still felt ashore, from the ruins of former industries to the food and music at the Emancipation Festival.</p>
+            </div>
+            <HistoryPhoto src="/images/bvi-history/shoreline.webp" alt="Clear turquoise shallows bordering a sandy beach and palm trees in the British Virgin Islands" title="The BVI from the water" sizes={halfWidth} frame="wide" />
+          </section>
 
-            <Card className="overflow-hidden rounded-2xl border-[#061625]/15 bg-[#F8F7F4] text-[#061625]">
-              <CardContent className="grid items-start p-0 md:grid-cols-2">
-                <section id="taino-carib" tabIndex={-1} className={`${styles.era} p-6 sm:p-8 lg:p-10`} aria-labelledby="taino-title">
-                  <p className={eyebrow}>Before 1493</p>
-                  <h2 id="taino-title" className={`mt-3 ${heading}`}>Taíno and Carib histories</h2>
-                  <p className={`mt-4 ${body}`}>Indigenous communities lived in and traveled through the Virgin Islands long before European ships arrived. Archaeological finds on Tortola, including pottery, tell part of that story. Arawakan-speaking communities farmed, fished, and traded with neighboring islands by canoe.</p>
-                  <p className={`mt-4 ${body}`}>Taíno and Carib peoples were skilled navigators in the wider Caribbean. Early European accounts give a partial picture of how Indigenous groups interacted. The close-set cays and sheltered passages help explain why travel by water mattered so much.</p>
-                  <HistoryPhoto src="/images/bvi-history/nautical-chart.webp" alt="1962 nautical chart showing Tortola, neighboring cays, Virgin Gorda, the Sir Francis Drake Channel, and recorded depths" title="1962 British Virgin Islands nautical chart" sizes={halfWidth} fit="contain" className="mt-6" credit={<a className="underline underline-offset-4" href="https://hullspeeddesigns.com/products/british-virgin-islands-map-tortola-to-virgin-gorda-1962">Chart via HullSpeed Designs</a>} />
-                </section>
-                <section id="columbus" tabIndex={-1} aria-labelledby="columbus-title" className={`${styles.era} h-full border-t border-[#061625]/10 bg-white p-6 sm:p-8 md:border-l md:border-t-0 lg:p-10`}>
-                  <p aria-hidden="true" className="font-display text-6xl leading-none md:text-7xl">1493</p>
-                  <h2 id="columbus-title" className={`mt-3 ${heading}`}>Columbus sights the islands</h2>
-                  <p className={`mt-4 ${body}`}>In 1493, on his second Atlantic voyage, Christopher Columbus sighted the Virgin Islands. He called them <em>Las Once Mil Vírgenes</em>, or “The Eleven Thousand Virgins,” after Saint Ursula and her legendary companions. He established no settlement in the islands.</p>
-                  <p className={`mt-4 ${body}`}>European powers later competed for influence over Caribbean trade routes. The Virgin Islands’ position made the archipelago valuable, while the rugged terrain and limited fresh water complicated early attempts to settle.</p>
-                  <HistoryPhoto src="/images/sail-stay/hero.webp" alt="Sailboats passing either side of The Indians rock formations in the British Virgin Islands" title="The Indians, near Norman Island" sizes={halfWidth} className="mt-6" />
-                </section>
-              </CardContent>
-            </Card>
-          </div>
+          <Card className="overflow-hidden rounded-2xl border-[#061625]/15 bg-[#F8F7F4] text-[#061625]">
+            <CardContent className="grid items-start p-0 md:grid-cols-2">
+              <section id="taino-carib" tabIndex={-1} className={`${styles.era} p-6 sm:p-8 lg:p-10`} aria-labelledby="taino-title">
+                <p className={eyebrow}>Before 1493</p>
+                <h2 id="taino-title" className={`mt-3 ${heading}`}>Taíno and Carib histories</h2>
+                <p className={`mt-4 ${body}`}>Indigenous communities lived in and traveled through the Virgin Islands long before European ships arrived. Archaeological finds on Tortola, including pottery, tell part of that story. Arawakan-speaking communities farmed, fished, and traded with neighboring islands by canoe.</p>
+                <p className={`mt-4 ${body}`}>Taíno and Carib peoples were skilled navigators in the wider Caribbean. Early European accounts give a partial picture of how Indigenous groups interacted. The close-set cays and sheltered passages help explain why travel by water mattered so much.</p>
+                <HistoryPhoto src="/images/bvi-history/nautical-chart.webp" alt="1962 nautical chart showing Tortola, neighboring cays, Virgin Gorda, the Sir Francis Drake Channel, and recorded depths" title="1962 British Virgin Islands nautical chart" sizes={halfWidth} fit="contain" className="mt-6" credit={<a className="underline underline-offset-4" href="https://hullspeeddesigns.com/products/british-virgin-islands-map-tortola-to-virgin-gorda-1962">Chart via HullSpeed Designs</a>} />
+              </section>
+              <section id="columbus" tabIndex={-1} aria-labelledby="columbus-title" className={`${styles.era} h-full border-t border-[#061625]/10 bg-white p-6 sm:p-8 md:border-l md:border-t-0 lg:p-10`}>
+                <p aria-hidden="true" className="font-display text-6xl leading-none md:text-7xl">1493</p>
+                <h2 id="columbus-title" className={`mt-3 ${heading}`}>Columbus sights the islands</h2>
+                <p className={`mt-4 ${body}`}>In 1493, on his second Atlantic voyage, Christopher Columbus sighted the Virgin Islands. He called them <em>Las Once Mil Vírgenes</em>, or “The Eleven Thousand Virgins,” after Saint Ursula and her legendary companions. He established no settlement in the islands.</p>
+                <p className={`mt-4 ${body}`}>European powers later competed for influence over Caribbean trade routes. The Virgin Islands’ position made the archipelago valuable, while the rugged terrain and limited fresh water complicated early attempts to settle.</p>
+                <HistoryPhoto src="/images/sail-stay/hero.webp" alt="Sailboats passing either side of The Indians rock formations in the British Virgin Islands" title="The Indians, near Norman Island" sizes={halfWidth} className="mt-6" />
+              </section>
+            </CardContent>
+          </Card>
         </div>
 
         <section id="pirates" tabIndex={-1} aria-labelledby="pirates-title" className={`${styles.era} ${styles.waterSection}`}>
@@ -159,7 +157,7 @@ export default function BviHistoryPage() {
           </div>
         </section>
 
-        <section aria-labelledby="self-governance" className={styles.linenSection}>
+        <section aria-labelledby="self-governance">
           <div className={`${container} grid items-center gap-7 py-12 md:grid-cols-2 md:gap-10 md:py-16`}>
             <div>
               <p className={eyebrow}>1800s–1950</p>
@@ -171,7 +169,7 @@ export default function BviHistoryPage() {
           </div>
         </section>
 
-        <section id="modern-bvi" tabIndex={-1} aria-labelledby="modern-title" className={`${styles.era} bg-[#F8F7F4]`}>
+        <section id="modern-bvi" tabIndex={-1} aria-labelledby="modern-title" className={styles.era}>
           <div className={`${container} py-12 md:py-16`}>
             <p className={eyebrow}>1950–Today</p>
             <h2 id="modern-title" className={`mt-3 ${heading}`}>Modern BVI, on land and at sea</h2>
@@ -199,16 +197,18 @@ export default function BviHistoryPage() {
           </div>
         </section>
 
-        <section aria-labelledby="history-charter" className={`${container} py-12 md:py-16`}>
-          <div className="rounded-2xl border border-[#EE9739]/50 bg-[#EE9739]/15 p-6 sm:p-8 md:p-10">
-            <h2 id="history-charter" className={heading}>Experience the BVI With Local Charter Experts</h2>
-            <p className={`mt-3 max-w-2xl ${body}`}>From crewed catamarans and bareboat charters to flotillas and managed yachts, our team helps you plan every leg on the water.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild className="min-h-11 rounded-full text-[#061625]"><Link href="/destinations/british-virgin-islands">BVI Yacht Charters <ArrowRight aria-hidden="true" /></Link></Button>
-              <Button asChild variant="outline" className="min-h-11 rounded-full"><Link href={fleet}>Crewed &amp; Bareboat Fleet</Link></Button>
-              <Button asChild variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal rounded-full py-2 text-center"><a href={`${mcc}/contact-us/`}>Contact My Caribbean Charters</a></Button>
+        <section aria-labelledby="history-charter" className={styles.chartSection}>
+          <div className={`${container} py-12 md:py-16`}>
+            <div className="max-w-3xl rounded-2xl border border-[#EE9739]/50 bg-[#F8F7F4]/95 p-6 sm:p-8 md:p-10">
+              <h2 id="history-charter" className={heading}>Experience the BVI With Local Charter Experts</h2>
+              <p className={`mt-3 max-w-2xl ${body}`}>From crewed catamarans and bareboat charters to flotillas and managed yachts, our team helps you plan every leg on the water.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button asChild className="min-h-11 rounded-full text-[#061625]"><Link href="/destinations/british-virgin-islands">BVI Yacht Charters <ArrowRight aria-hidden="true" /></Link></Button>
+                <Button asChild variant="outline" className="min-h-11 rounded-full"><Link href={fleet}>Crewed &amp; Bareboat Fleet</Link></Button>
+                <Button asChild variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal rounded-full py-2 text-center"><a href={`${mcc}/contact-us/`}>Contact My Caribbean Charters</a></Button>
+              </div>
+              <p className="mt-4 text-sm"><a href="mailto:info@mycaribbeancharters.com" className="break-words font-semibold underline underline-offset-4">info@mycaribbeancharters.com</a></p>
             </div>
-            <p className="mt-4 text-sm"><a href="mailto:info@mycaribbeancharters.com" className="break-words font-semibold underline underline-offset-4">info@mycaribbeancharters.com</a></p>
           </div>
         </section>
       </article>

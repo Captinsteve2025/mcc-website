@@ -41,8 +41,7 @@
 .page:has([id="sugar-emancipation"]:target) .eraBar a[href="#sugar-emancipation"],
 .page:has([id="modern-bvi"]:target) .eraBar a[href="#modern-bvi"] {
   border-color: #061625;
-  background: #061625;
-  color: #fff;
+  background-color: #d85f2d;
 }
 
 @media (min-width: 1024px) {
@@ -87,16 +86,15 @@
 }
 
 .chartSection,
-.waterSection,
-.linenSection {
+.waterSection {
   background-color: #f8f7f4;
 }
 
 .chartSection {
   background-image:
-    linear-gradient(rgb(248 247 244 / 84%), rgb(248 247 244 / 95%)),
+    linear-gradient(rgb(248 247 244 / 62%), rgb(248 247 244 / 72%)),
     url("/images/bvi-history/chart-backdrop.webp");
-  background-position: top center;
+  background-position: center;
   background-size: cover;
 }
 
@@ -106,10 +104,4 @@
     url("/images/caribbean-water-bg.webp");
   background-position: center;
   background-size: cover;
-}
-
-.linenSection {
-  background-image:
-    repeating-linear-gradient(0deg, transparent 0 3px, rgb(6 22 37 / 3%) 3px 4px),
-    repeating-linear-gradient(90deg, transparent 0 4px, rgb(6 22 37 / 3%) 4px 5px);
 }
