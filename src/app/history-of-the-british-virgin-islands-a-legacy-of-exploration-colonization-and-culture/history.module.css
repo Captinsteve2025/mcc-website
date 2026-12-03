@@ -1,6 +1,19 @@
 .page {
   --site-header: 4rem;
   --reveal: 10svh;
+  --chart-image: url("/images/bvi-history/chart-backdrop.webp");
+  background-image:
+    linear-gradient(
+      to bottom,
+      #f8f7f4,
+      rgb(248 247 244 / 84%) 16%,
+      rgb(248 247 244 / 84%) 84%,
+      #f8f7f4
+    ),
+    var(--chart-image);
+  background-position: top center;
+  background-size: max(64rem, 100vw) max(48rem, 75vw);
+  background-repeat: repeat-y;
 }
 
 .hero {
@@ -93,7 +106,7 @@
 .chartSection {
   background-image:
     linear-gradient(rgb(248 247 244 / 62%), rgb(248 247 244 / 72%)),
-    url("/images/bvi-history/chart-backdrop.webp");
+    var(--chart-image);
   background-position: center;
   background-size: cover;
 }
