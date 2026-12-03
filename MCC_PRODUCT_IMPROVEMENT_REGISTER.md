@@ -195,3 +195,7 @@ The embedded drone-video button was removed from the full listing pages. AD ASTR
 The original history route now has a Norman Island cave hero with scroll reveal and reduced-motion support, sticky era navigation, an early history split, a piracy callout, an emancipation timeline, and a modern culture grid. The closing charter banner links to the destination, fleet and contact page. The original canonical URL, article title and social image are retained.
 
 The follow-up expands the article to cover post-emancipation livelihoods and the road to self-government, and adds seven enlargeable images throughout the eras. The faded 1962 nautical chart runs behind the article below the cave hero and is more prominent behind the closing banner. The piracy section retains its water backdrop. The chart can also be opened at full resolution in the early history section. The sticky era pills use the MCC orange palette with a darker active state.
+
+### BVI hidden gems lookbook (Implemented)
+
+The original article route has a sticky Bubbly Pool photo reveal, five jump links and alternating destination cards with three highlights for each stop. The layout uses the MCC typography and colors, gives Norman Island two additional photos in a disclosure and closes with existing charter links. The original canonical URL, article title and social image are retained. The supplied drone file exceeds the attachment transfer limit.

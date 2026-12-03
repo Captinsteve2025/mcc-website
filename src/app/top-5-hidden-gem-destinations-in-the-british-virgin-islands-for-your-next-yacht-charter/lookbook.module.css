@@ -1,0 +1,65 @@
+.page {
+  --header-height: 4rem;
+  --cover-height: max(30rem, 78svh);
+}
+
+.hero {
+  min-height: var(--cover-height);
+}
+
+.heroPhoto,
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero::after {
+  content: "";
+  background:
+    linear-gradient(90deg, rgb(6 22 37 / 48%), transparent 70%),
+    linear-gradient(0deg, rgb(6 22 37 / 92%), rgb(6 22 37 / 24%) 64%, rgb(6 22 37 / 30%));
+}
+
+.stop {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+@media (min-width: 1024px) {
+  .page {
+    --header-height: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .heroTrack {
+      height: calc(var(--cover-height) + 12svh);
+      view-timeline-name: --hidden-gems-cover;
+    }
+
+    .hero {
+      position: sticky;
+      top: 0;
+    }
+
+    .heroTrack + nav {
+      margin-top: -12svh;
+    }
+
+    .heroPhoto {
+      animation: cover-reveal linear both;
+      animation-timeline: --hidden-gems-cover;
+      animation-range: exit 0% exit 75%;
+    }
+  }
+}
+
+@keyframes cover-reveal {
+  from { transform: scale(1.01); }
+  to { transform: translateY(3%) scale(1.10); }
+}
+
+.footer a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
