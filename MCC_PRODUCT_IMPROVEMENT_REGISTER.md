@@ -193,3 +193,5 @@ The embedded drone-video button was removed from the full listing pages. AD ASTR
 ### BVI history article (Implemented)
 
 The original history route now has a Norman Island cave hero with scroll reveal and reduced-motion support, sticky era navigation, an early history split, a piracy callout, an emancipation timeline, and a modern culture grid. The closing charter banner links to the destination, fleet and contact page. The original canonical URL, article title and social image are retained.
+
+The follow-up expands the article to cover post-emancipation livelihoods and the road to self-government, and adds seven enlargeable images throughout the eras. A 1962 nautical chart, softly layered water and a linen texture sit below the retained cave hero. The chart can also be opened at its full source resolution.

@@ -85,3 +85,31 @@
 .footer a[href^="mailto:"] {
   overflow-wrap: anywhere;
 }
+
+.chartSection,
+.waterSection,
+.linenSection {
+  background-color: #f8f7f4;
+}
+
+.chartSection {
+  background-image:
+    linear-gradient(rgb(248 247 244 / 84%), rgb(248 247 244 / 95%)),
+    url("/images/bvi-history/chart-backdrop.webp");
+  background-position: top center;
+  background-size: cover;
+}
+
+.waterSection {
+  background-image:
+    linear-gradient(rgb(248 247 244 / 65%), rgb(248 247 244 / 75%)),
+    url("/images/caribbean-water-bg.webp");
+  background-position: center;
+  background-size: cover;
+}
+
+.linenSection {
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(6 22 37 / 3%) 3px 4px),
+    repeating-linear-gradient(90deg, transparent 0 4px, rgb(6 22 37 / 3%) 4px 5px);
+}
