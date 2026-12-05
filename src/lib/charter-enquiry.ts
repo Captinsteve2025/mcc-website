@@ -172,6 +172,11 @@ type Services = NonNullable<ReturnType<typeof enquiryServices>>;
 type Delivery = "accepted" | "pending" | "failed" | "needs_review";
 type DeliveryPair = Record<Audience, Delivery>;
 
+function deliveryKey(reference: string, audience: Audience) {
+  // Share the provider key with the previous deployment during a rolling release.
+  return `yacht-proposal/${reference}/${audience}`;
+}
+
 export async function saveEnquiry(services: Services, proposal: Enquiry, ip: string) {
   return services.db.rpc("submit_charter_enquiry", {
     p_enquiry: proposal,
@@ -202,7 +207,7 @@ async function deliver(services: Services, reference: string, audience: Audience
   let messageId: string | null = null;
   let rejected = false;
   try {
-    const response = await sendResendEmail(apiKey, `charter-enquiry/${reference}/${audience}`, data.message);
+    const response = await sendResendEmail(apiKey, deliveryKey(reference, audience), data.message);
     if (response.ok) {
       const message = await response.json();
       if (typeof message.id === "string" && message.id) messageId = message.id;
@@ -240,7 +245,7 @@ export async function deliverLegacyEnquiry(services: Services, reference: string
     try {
       const email = proposalEmail(record, audience, true);
       const receipt = audience === "guest" ? { ...email, ...guestReceipt(record) } : email;
-      const response = await sendResendEmail(apiKey, `yacht-proposal/${reference}/${audience}`, receipt, audience === "guest" ? email : undefined);
+      const response = await sendResendEmail(apiKey, deliveryKey(reference, audience), receipt, audience === "guest" ? email : undefined);
       if (!response.ok) return "pending";
       const message = await response.json();
       if (typeof message.id !== "string" || !message.id) return "pending";

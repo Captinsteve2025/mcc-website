@@ -59,6 +59,7 @@ test("saves one conversion, filters attribution and sends branded notifications"
     budget_usd, originating_page, submission_page from public.yacht_enquiries where client_request_id = '${reference}'`))
     .toBe("approved|f|f|t|12000|/destinations/bahamas/|/request-my-yacht-proposal/");
   expect(sent(reference)).toHaveLength(2);
+  expect(sent(reference).map(mail => mail.key).sort()).toEqual([`yacht-proposal/${reference}/broker`, `yacht-proposal/${reference}/guest`]);
   expect(sent(reference).find(mail => mail.audience === "broker").message.to).toEqual(["bookings@mycaribbeancharters.com"]);
   const acknowledgement = sent(reference).find(mail => mail.audience === "guest").message;
   expect(acknowledgement.html).toContain("My Caribbean Charters");
@@ -137,6 +138,18 @@ for (const audience of ["broker", "guest"]) {
     expect((await (await recover(request, reference, "inspect")).json()).delivery[audience]).toEqual({ outcome: "accepted", providerEvent: "delivered" });
   });
 }
+
+test("adopts broker acceptance recorded by the previous endpoint", async ({ request }) => {
+  const data = proposal("lost-save");
+  const reference = data.client_request_id;
+  expect((await post(request, data)).status()).toBe(503);
+  sql(`update public.yacht_enquiries set proposal_broker_email_id = 'previous-endpoint-fixture'
+    where client_request_id = '${reference}'`);
+  expect((await (await recover(request, reference)).json()).delivery).toEqual({ broker: "accepted", guest: "accepted" });
+  expect(sent(reference).map(mail => mail.audience)).toEqual(["guest"]);
+  expect(sql(`select provider_message_id from public.charter_enquiry_notifications where reference = '${reference}' and audience = 'broker'`))
+    .toBe("previous-endpoint-fixture");
+});
 
 test("replays an ambiguous provider attempt inside its window and freezes an old one", async ({ request }) => {
   const data = proposal("lost-mail");

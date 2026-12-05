@@ -102,11 +102,24 @@ as $$
 declare
   notification public.charter_enquiry_notifications;
   attempted_at timestamptz := clock_timestamp();
+  recorded_message_id text;
 begin
   select * into notification from public.charter_enquiry_notifications
     where reference = p_reference and audience = p_audience for update;
   if not found then return null; end if;
   if notification.outcome = 'accepted' then return jsonb_build_object('status', 'accepted'); end if;
+
+  -- The original endpoint can record acceptance during an overlapping deployment.
+  select case when p_audience = 'broker' then proposal_broker_email_id else proposal_guest_email_id end
+    into recorded_message_id from public.yacht_enquiries where client_request_id = p_reference;
+  if recorded_message_id is not null then
+    update public.charter_enquiry_notifications set
+      provider_message_id = recorded_message_id, accepted_at = attempted_at, message = '{}'::jsonb,
+      outcome = 'accepted', attempt_id = null, lease_until = null
+    where reference = p_reference and audience = p_audience;
+    return jsonb_build_object('status', 'accepted');
+  end if;
+
   if notification.first_attempt_at <= attempted_at - interval '23 hours' then
     return jsonb_build_object('status', 'needs_review');
   end if;

@@ -12,7 +12,7 @@ Captured on the local production build with CYA and Resend fixtures and a dispos
 ## Automated checks
 
 - Node 22 TypeScript, ESLint and Next.js production build passed. ESLint reported 11 warnings in existing files.
-- The isolated enquiry suite passed 19 Chromium checks with real PostgreSQL and PostgREST, mocked CYA and Resend, and no live mail. It covered general success and validation, durable conversion deduplication, simultaneous requests, a lost database response and a lost browser response, database failure, both rate limits, separate broker and customer failures, staff retry and inspection, expired ambiguous attempts, legacy payloads, the three existing product forms, campaign handoff and all four viewport widths.
+- The isolated enquiry suite covers 20 Chromium checks with real PostgreSQL and PostgREST, mocked CYA and Resend, and no live mail. It covered general success and validation, durable conversion deduplication, simultaneous requests, a lost database response and a lost browser response, database failure, both rate limits, separate broker and customer failures, staff retry and inspection, expired ambiguous attempts, overlapping deployment acceptance, legacy payloads, the three existing product forms, campaign handoff and all four viewport widths.
 - PostgreSQL migration replay and privilege checks passed. Legacy anonymous and authenticated inserts remained available, while public reads and queue or RPC access were denied.
 - The existing desktop and mobile Chromium fixture projects passed all 20 checks.
 - The local Playwright CDN and browser image mirror blocked the WebKit download. The existing GitHub validation workflow covers the additional iPhone WebKit project.
