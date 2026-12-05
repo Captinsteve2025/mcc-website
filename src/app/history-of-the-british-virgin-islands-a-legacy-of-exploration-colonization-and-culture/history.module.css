@@ -1,0 +1,120 @@
+.page {
+  --site-header: 4rem;
+  --reveal: 10svh;
+  --chart-image: url("/images/bvi-history/chart-backdrop.webp");
+  background-image:
+    linear-gradient(
+      to bottom,
+      #f8f7f4,
+      rgb(248 247 244 / 84%) 16%,
+      rgb(248 247 244 / 84%) 84%,
+      #f8f7f4
+    ),
+    var(--chart-image);
+  background-position: top center;
+  background-size: max(64rem, 100vw) max(48rem, 75vw);
+  background-repeat: repeat-y;
+}
+
+.hero {
+  min-height: max(30rem, 72svh);
+}
+
+.heroPhoto,
+.heroShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.heroShade {
+  background:
+    linear-gradient(90deg, rgb(6 22 37 / 78%), rgb(6 22 37 / 35%) 54%, transparent 90%),
+    linear-gradient(0deg, rgb(6 22 37 / 88%), transparent 65%, rgb(6 22 37 / 28%));
+}
+
+.eraBar {
+  position: sticky;
+  top: var(--site-header);
+  z-index: 30;
+}
+
+.eraRail {
+  scrollbar-color: rgb(6 22 37 / 42%) transparent;
+  scrollbar-width: thin;
+}
+
+.era {
+  scroll-margin-top: calc(var(--site-header) + 5rem);
+}
+
+.page:has([id="taino-carib"]:target) .eraBar a[href="#taino-carib"],
+.page:has([id="columbus"]:target) .eraBar a[href="#columbus"],
+.page:has([id="pirates"]:target) .eraBar a[href="#pirates"],
+.page:has([id="sugar-emancipation"]:target) .eraBar a[href="#sugar-emancipation"],
+.page:has([id="modern-bvi"]:target) .eraBar a[href="#modern-bvi"] {
+  border-color: #061625;
+  background-color: #d85f2d;
+}
+
+@media (min-width: 1024px) {
+  .page {
+    --site-header: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .heroTrack {
+      --hero-height: max(30rem, 72svh);
+      min-height: calc(var(--hero-height) + var(--reveal));
+      view-timeline-name: --history-hero;
+    }
+
+    .hero {
+      position: sticky;
+      top: 0;
+      min-height: var(--hero-height);
+    }
+
+    .heroTrack + .eraBar {
+      margin-top: calc(-1 * var(--reveal));
+    }
+
+    .heroPhoto {
+      animation: cave-parallax linear both;
+      animation-timeline: --history-hero;
+      animation-range: exit 0% exit 75%;
+    }
+  }
+}
+
+@keyframes cave-parallax {
+  from { transform: scale(1.01); }
+  to { transform: translateY(4%) scale(1.13); }
+}
+
+.footer a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
+.chartSection,
+.waterSection {
+  background-color: #f8f7f4;
+}
+
+.chartSection {
+  background-image:
+    linear-gradient(rgb(248 247 244 / 62%), rgb(248 247 244 / 72%)),
+    var(--chart-image);
+  background-position: center;
+  background-size: cover;
+}
+
+.waterSection {
+  background-image:
+    linear-gradient(rgb(248 247 244 / 65%), rgb(248 247 244 / 75%)),
+    url("/images/caribbean-water-bg.webp");
+  background-position: center;
+  background-size: cover;
+}

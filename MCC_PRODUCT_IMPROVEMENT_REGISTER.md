@@ -128,6 +128,78 @@ Desktop thumbnail rows fill the height of the hero image, with consistent gutter
 
 Detailed specifications are open when the catalogue yacht page loads. Visitors can collapse and reopen the section. The build and all 18 desktop and mobile Chromium fixture checks passed. Production verification is pending.
 
+### BVI cabin charter landing page (Implemented)
+
+The British Virgin Islands destination page and Charter Styles menu link to the shared-cabin landing page. It describes scheduled departures and typical inclusions, features the Lagoon 620 and Ipanema 58, and uses the existing proposal form for availability requests. The page uses the mandatory MCC styling packet, including the approved palette, Playfair Display and Inter, and shared buttons and cards. Compared with the live homepage and the BVI and Bahamas destination pages. Local Chromium checks passed at 1440, 768, 390 and 320 px, including button states and mobile navigation. The production build, type check and lint passed. Vercel preview review and commercial acceptance are pending.
+
+The cabin charter page includes a departure calendar, cabin pricing and a short enquiry with date and cabin carryover. MCC supplied the February 27–March 6, 2027 Ipanema 58 sailing and USD 7,400 double-cabin rate. Inventory is unconfirmed and MCC requested enquiries in the interim. Hold questions go to the broker through the existing proposal intake. A live inventory feed, confirmed courtesy holds and instant deposits are pending a verified source or booking provider.
+
+The production build, TypeScript and lint passed for the enquiry update. Chromium checks at 1440, 768, 390 and 320 px covered departure selection, rates, itinerary, callback and enquiry retry with a mocked response.
+
+The cabin charter page now opens with the Lagoon 51 hero and the updated welcome copy. A single section explains the cabin charter experience and inclusions, followed by yacht options and a panoramic image of The Baths. The calendar and enquiry close the page. The ferry inclusion applies to Scrub Island departures.
+
+The charter overview uses a White Bay backdrop and dining imagery from MCC’s media library. The layers move with scroll and respect reduced-motion preferences. The Lagoon 620 card uses the matching Arcachon photograph by Nicolas Claris. Yacht and trip-length preferences are selected before dates and carry through to flexible or date-specific enquiries. Published rates and availability records are preserved. The build, TypeScript and lint passed. Chromium verified the layout, backdrop movement and enquiry preferences at desktop and mobile sizes.
+
+The inclusions panel uses MCC’s supplied eggs Benedict and salmon platter photos. Both are served as responsive WebP images. Local Chromium verified image loading and layout at 1440, 768, 390 and 320 px. The production build, TypeScript and lint checks passed.
+
+The hero leads with What’s Included, the inclusions copy follows the latest MCC wording, and both yacht cards use MCC’s supplied covers. Future dates on either yacht are open to requests by default. Requested holds route through the existing proposal intake to the cabin booking inbox and await broker confirmation. The staff calendar editor can override date status and a trip-specific double-cabin rate once its Supabase migration and staff access are configured.
+
+Local Chromium verified both yacht images, the hero anchors, calendar states, rate overrides and the enquiry at 1440, 768, 390 and 320 px. With mocked services, the staff token gate and date edits passed, and a saved hold retried a failed broker email without resending the guest receipt. Live staff storage and email delivery remain unverified.
+
+### Ipanema 58 cabin charter detail page (Implemented)
+
+The cabin charter yacht card opens the migrated Ipanema detail page. It uses the MCC typography, palette, and shared controls. The page includes a looping, silent Tortola harbour video with a pause control and a static reduced-motion view, eight supplied gallery photos, an asymmetrical strip of three BVI photos, two arrival routes, and a connected itinerary preview with a hiking photo. Rates and enquiries link to the existing cabin charter flow. Arrival guidance links to the Scrub Island operator and the BVI Tourist Board and identifies the separate Soper’s Hole boarding point.
+
+Background footage is a cropped, shortened version of [Tortola, Virgin Islands, Caribbean by LAWJR](https://pixabay.com/videos/tortola-virgin-islands-caribbean-171678/) under the [Pixabay Content License](https://pixabay.com/service/license-summary/).
+
+The production build, TypeScript, and lint checks passed. Local Chromium verified the route, eight gallery slides, both arrival panels, the connected steps, booking link, video playback controls, and reduced-motion fallback at 1440, 768, 390, and 320 px. Review on the protected Vercel preview is pending.
+
+The Ipanema introduction is split into two paragraphs. The destination strip shows MCC’s original photo with the requested Sandy Cay caption. The wider closing photo uses the original source resolution. The Cockpit slide uses MCC’s replacement image. The Yacht Walkthrough is a separate gallery slide beside the Cockpit photo and loads the video on request from 0:28. The itinerary card includes MCC’s supplied BVI map.
+
+Chromium verified the image crops, map link, and walkthrough controls at 1440, 768, 390, and 320 px. YouTube reports that the supplied walkthrough is playable in an embed. The production build, TypeScript, and lint checks passed.
+
+Local Chromium verified that the Yacht Walkthrough participates in gallery navigation, loads on Play at 0:28, and unloads when guests choose another slide. The gallery passed desktop, tablet, and mobile layout checks.
+
+### Lagoon 620 cabin charter detail page (Implemented)
+
+The Lagoon 620 card opens its migrated detail page. Both yacht detail routes share the same layout, Tortola background video, arrival controls, and destination imagery. The Lagoon gallery uses five supplied photos and the Lagoon walkthrough. The Lagoon page describes Scrub Island Marina boarding and disembarkation, lists the existing seasonal rates as a guide, and itemizes what the package excludes. Booking and enquiry links preselect Lagoon 620 without adding dates or rates to the availability calendar.
+
+The production build, TypeScript, and lint checks passed. Local Chromium verified both yacht entry points, their assigned photos and video embeds, Lagoon exclusions, and boat preselection at 1440, 768, 390, and 320 px.
+
+The Lagoon gallery includes a fully visible six-cabin deck-plan slide with a full-size link. The sailing shot and walkthrough poster use a larger copy of the same Nicolas Claris photo. The deck plan matches MCC’s supplied reference. [Lagoon dealer photo source](https://www.lagoon-catamaran.de/en/lagoon-models/lagoon-620-catamaran/) · [Deck plan source](https://www.scan2sail.com/images/yacht/lagoon-620/10229029-dream-guadeloupe-ii/10229029-layout.jpg)
+
+The production build, TypeScript and lint checks passed. Local Chromium verified the deck-plan slide and gallery navigation at 1440, 768, 390 and 320 px.
+
+### BVI Sail + Stay page (Implemented)
+
+The migrated `/sail-stay-bvi` page condenses the existing yacht and villa package into an overview, interactive sailing highlights, a private villa chapter, and an eight-day sample itinerary. It retains MCC’s featured yachts and villas, planning guides, package seasonality, SEO metadata, and the existing Sail & Stay proposal form link. The opening uses the requested photograph of The Indians from MCC’s media library. The page uses the supplied sailing photos and existing property photography.
+
+The Sail + Stay revision places the eight-day itinerary under the overview, gives each day its own photo, adds a water backdrop for the three feature cards, and presents flexible splits in a single information box. The season and budget guides use their existing canonical paths and expandable sections. The new two-step enquiry collects trip preferences and reply method through the existing proposal endpoint. WhatsApp is recorded as a reply preference for the charter team.
+
+The two Sail + Stay information sections now use navy cards over the same clear-water backdrop. The background sticks briefly as guests scroll and remains static with reduced motion. Both planning guides display their text in visible cards with pill-shaped headings. The enquiry section displays the bookings email from the existing proposal routing.
+
+The eight-day itinerary now uses the six photos MCC supplied in `destinations.zip` for Norman Island, Anegada, White Bay, Cane Garden Bay, Smuggler’s Cove and the Soper’s Hole departure. North Sound and the villa check-in use their existing photos.
+
+### Sail + Stay property quick view (Implemented)
+
+All three featured yachts and three featured properties have a quick view with existing listing photography, specifications, a short overview, and notes on how the property might fit a three- or four-night split. The full listing opens in a new tab. The availability link carries the guest’s property interest to the existing enquiry form. The drawer works as a bottom sheet on mobile and returns focus to the triggering card on ordinary dismissal.
+
+### Sail + Stay full listing pages (Implemented)
+
+The six featured cards open redesigned full listings with MCC typography, compact editorial galleries and a photo lightbox. The yacht pages show White Bay imagery. The villa pages use a Frenchman’s Cay overview. Each listing presents the published rate with short-stay context, property details, crew where applicable, and links back to Sail + Stay. Songbird and AD ASTRA 5.4 retain the published five-night minimum. Availability links use the existing property-specific prefill.
+
+The embedded drone-video button was removed from the full listing pages. AD ASTRA 5.4 displays the corrected portraits for Captain Julle Gylling and Chef Anna Komninou. Both Aquanimity listings show Captain Alfie Whelan and Chef Chanel Botha from the supplied brochure.
+
+### BVI history article (Implemented)
+
+The original history route now has a Norman Island cave hero with scroll reveal and reduced-motion support, sticky era navigation, an early history split, a piracy callout, an emancipation timeline, and a modern culture grid. The closing charter banner links to the destination, fleet and contact page. The original canonical URL, article title and social image are retained.
+
+The follow-up expands the article to cover post-emancipation livelihoods and the road to self-government, and adds seven enlargeable images throughout the eras. The faded 1962 nautical chart runs behind the article below the cave hero and is more prominent behind the closing banner. The piracy section retains its water backdrop. The chart can also be opened at full resolution in the early history section. The sticky era pills use the MCC orange palette with a darker active state.
+
+### BVI hidden gems lookbook (Implemented)
+
+The original article route has a sticky Bubbly Pool photo reveal, five jump links and alternating destination cards with three highlights for each stop. The layout uses the MCC typography and colors, gives Norman Island two additional photos in a disclosure and closes with existing charter links. The original canonical URL, article title and social image are retained. The supplied drone file exceeds the attachment transfer limit.
+
 ### Catalogue yacht accommodation descriptions (Deployed)
 
 The shared catalogue template shows the published CYA accommodation description once in a card that spans the Accommodation section. The stabilizers fields are hidden on all catalogue listings. The build and 18 desktop and mobile Chromium fixture checks passed. A check against ESCAPADE’s CYA record confirmed that the complete description is retained. Vercel assigned commit `d252bcb` to the production hostname on November 26, 2026. The live ESCAPADE HTML returned HTTP 200 and contained the full description once in Accommodation, with no stabilizers field. Production browser verification is pending.
