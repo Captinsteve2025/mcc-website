@@ -1,6 +1,6 @@
 // Preloaded only in the isolated test server. Never make a live Resend call.
-const { appendFileSync } = require("node:fs");
-const { createHash } = require("node:crypto");
+const { appendFileSync } = process.getBuiltinModule("node:fs");
+const { createHash } = process.getBuiltinModule("node:crypto");
 const upstream = globalThis.fetch;
 const log = process.env.ENQUIRY_FIXTURE_EMAIL_LOG;
 const attempts = new Map();
