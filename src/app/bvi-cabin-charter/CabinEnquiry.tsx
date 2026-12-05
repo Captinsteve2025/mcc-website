@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { charterAttribution } from "@/lib/charter-attribution";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -27,6 +28,7 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current || status === "saved") return;
+    const retrying = status === "email-pending";
     const fields = new FormData(event.currentTarget);
     const value = (key: string) => String(fields.get(key) ?? "").trim();
     const yacht = cabinYachts.find(item => item.id === value("yacht"))?.name;
@@ -39,6 +41,8 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
       value("notes") && "Notes: " + value("notes"),
     ].filter(Boolean).join("\n");
     const data = JSON.stringify({
+      ...charterAttribution(),
+      cruising_area: "british-virgin-islands",
       yacht_slug: "bvi-cabin-charter",
       yacht_name: yacht,
       full_name: value("name"),
@@ -49,7 +53,6 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
       guest_count: Number(value("guests")),
       additional_requests: details,
       privacy_consent: fields.get("consent") === "on",
-      landing_page_url: window.location.origin + window.location.pathname,
     });
     if (status !== "email-pending" && attempt.current?.data !== data) attempt.current = { data, id: crypto.randomUUID() };
     const submission = attempt.current;
@@ -65,9 +68,9 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
       const result = await response.json();
       setStatus(response.ok && result.saved === true
         ? result.brokerEmailPending === true ? "email-pending" : "saved"
-        : "error");
+        : retrying ? "email-pending" : "error");
     } catch {
-      setStatus("error");
+      setStatus(retrying ? "email-pending" : "error");
     } finally {
       sending.current = false;
     }
@@ -78,13 +81,14 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
       <div role="status" className="rounded-xl bg-white p-6 text-[#061625] sm:p-8">
         <h3 className="font-display text-2xl font-normal italic">Your request is in</h3>
         <p className="mt-2">Our charter team will follow up. Your cabin and any hold are subject to confirmation.</p>
+        <p className="mt-3 break-words text-sm">Reference {attempt.current?.id}</p>
         <Button type="button" variant="outline" className="mt-4" onClick={() => { attempt.current = undefined; setStatus("idle"); }}>Send another request</Button>
       </div>
     );
   }
 
   return (
-    <form aria-label="Cabin charter enquiry" aria-busy={status === "sending"} onSubmit={submit} className="space-y-4 rounded-xl bg-white p-5 text-[#061625] shadow-sm sm:p-8">
+    <form method="post" action="/api/yacht-enquiries" aria-label="Cabin charter enquiry" aria-busy={status === "sending"} onSubmit={submit} className="space-y-4 rounded-xl bg-white p-5 text-[#061625] shadow-sm sm:p-8">
       <h3 className="font-display text-2xl font-normal italic">{callback ? "Request a callback" : mode === "hold" ? "Request a cabin hold" : "Quick enquiry"}</h3>
       {nights && <p className="rounded-md bg-[#F8F7F4] px-3 py-2 text-sm font-medium">{nights} nights</p>}
       {mode === "hold" && <p className="text-sm">Our team will confirm whether a hold is available and when it expires.</p>}

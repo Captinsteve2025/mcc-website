@@ -13,7 +13,8 @@
     "lint": "eslint src tests playwright*.config.ts",
     "format": "biome format --write",
     "test:browser": "playwright test --config=playwright.fixture.config.ts",
-    "test:browser:live": "playwright test tests/browser-verification.spec.ts"
+    "test:browser:live": "playwright test tests/browser-verification.spec.ts",
+    "test:enquiry": "bash tests/fixtures/run-charter-enquiries.sh"
   },
   "dependencies": {
     "@netlify/plugin-nextjs": "^5.16.8",

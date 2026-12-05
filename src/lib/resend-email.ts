@@ -1,6 +1,6 @@
 import "server-only";
 
-type Email = {
+export type Email = {
   from: string;
   to: string[];
   reply_to: string;

@@ -6,6 +6,7 @@ import { CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { trackEvent } from "@/lib/analytics";
+import { charterAttribution } from "@/lib/charter-attribution";
 import { MCC_PHONE_DISPLAY, MCC_PHONE_HREF } from "@/lib/managed-yachts";
 
 interface YachtEnquiryFormProps {
@@ -50,8 +51,6 @@ const EMPTY_VALUES: FormValues = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"] as const;
-
 function validate(values: FormValues, maxGuests: number): FieldErrors {
   const errors: FieldErrors = {};
   if (!values.fullName.trim()) errors.fullName = "Please enter your full name.";
@@ -63,23 +62,6 @@ function validate(values: FormValues, maxGuests: number): FieldErrors {
   }
   if (!values.privacyConsent) errors.privacyConsent = "Please agree to the privacy policy to continue.";
   return errors;
-}
-
-function readAttribution(): { utm: Record<string, string>; leadSource: string } {
-  const params = new URLSearchParams(window.location.search);
-  const utm: Record<string, string> = {};
-  for (const key of ATTRIBUTION_KEYS) {
-    const value = params.get(key);
-    if (value) utm[key] = value.slice(0, 200);
-  }
-  let referrerHost = "";
-  try {
-    referrerHost = document.referrer ? new URL(document.referrer).hostname : "";
-  } catch {
-    referrerHost = "";
-  }
-  const leadSource = utm.utm_source || referrerHost || "direct";
-  return { utm, leadSource: leadSource.slice(0, 200) };
 }
 
 async function submitProposal(body: string): Promise<boolean> {
@@ -114,7 +96,7 @@ export function YachtEnquiryForm({ yachtSlug, yachtName, cyaYachtId, initialDate
   useEffect(() => {
     if (status === "saved") confirmation.current?.focus();
   }, [status]);
-  const [requestId] = useState(() => crypto.randomUUID());
+  const attempt = useRef<{ data: string; id: string }>();
   const startTracked = useRef(false);
 
   // The availability calendar publishes selected dates on this event; the
@@ -161,15 +143,13 @@ export function YachtEnquiryForm({ yachtSlug, yachtName, cyaYachtId, initialDate
     }
 
     if (values.website) {
-      setSubmitted(values);
-      setStatus("saved");
+      setServerError("Please check your details and try again or call");
       return;
     }
 
     setStatus("submitting");
-    const { utm, leadSource } = readAttribution();
-    const body = JSON.stringify({
-      client_request_id: requestId,
+    const data = {
+      ...charterAttribution(),
       yacht_slug: yachtSlug,
       yacht_name: yachtName,
       ...(cyaYachtId ? { cya_yacht_id: cyaYachtId } : {}),
@@ -183,10 +163,10 @@ export function YachtEnquiryForm({ yachtSlug, yachtName, cyaYachtId, initialDate
       additional_requests: values.additionalRequests.trim() || null,
       marketing_opt_in: values.marketingOptIn,
       privacy_consent: values.privacyConsent,
-      lead_source: leadSource,
-      utm_params: utm,
-      landing_page_url: `${window.location.origin}${window.location.pathname}`,
-    });
+    };
+    const serialized = JSON.stringify(data);
+    if (attempt.current?.data !== serialized) attempt.current = { data: serialized, id: crypto.randomUUID() };
+    const body = JSON.stringify({ ...data, client_request_id: attempt.current.id });
     try {
       setEmailPending(await submitProposal(body));
       submittedBody.current = body;
@@ -198,7 +178,6 @@ export function YachtEnquiryForm({ yachtSlug, yachtName, cyaYachtId, initialDate
 
     setSubmitted(values);
     setStatus("saved");
-    trackEvent("yacht_enquiry_submit_success", { yacht_id: cyaYachtId ?? yachtSlug });
   };
 
   const retryEmail = async () => {
@@ -227,6 +206,7 @@ export function YachtEnquiryForm({ yachtSlug, yachtName, cyaYachtId, initialDate
           Our charter team will check availability and contact you at <strong className="break-words">{submitted.email.trim()}</strong> about your personalized proposal.
           Your dates are subject to confirmation.
         </p>
+        <p className="mt-4 break-words text-sm text-[#3D4B59]">Reference {attempt.current?.id}</p>
         {emailPending && (
           <div className="mt-4 text-sm text-[#3D4B59]">
             <p>Your request is saved. Email delivery is pending.</p>
@@ -249,7 +229,7 @@ export function YachtEnquiryForm({ yachtSlug, yachtName, cyaYachtId, initialDate
   const submitting = status === "submitting";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5 rounded-2xl bg-white p-6 shadow-xl sm:p-8" aria-label="Charter proposal request" aria-busy={submitting} onFocus={trackStart}>
+    <form method="post" action="/api/yacht-enquiries" onSubmit={handleSubmit} noValidate className="space-y-5 rounded-2xl bg-white p-6 shadow-xl sm:p-8" aria-label="Charter proposal request" aria-busy={submitting} onFocus={trackStart}>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="preferredDates" className={labelClass}>Preferred charter dates <span aria-hidden="true">*</span></label>

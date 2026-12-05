@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { CharterAttribution } from "@/components/CharterAttribution";
 import { OrganizationSchema, WebSiteSchema, LocalBusinessSchema } from "@/components/StructuredData";
 
 export const dynamic = 'force-dynamic';
@@ -44,6 +45,8 @@ export default function RootLayout({
         <OrganizationSchema />
         <WebSiteSchema />
         <LocalBusinessSchema />
+
+        <CharterAttribution />
 
         {/* Skip link for accessibility */}
         <a
