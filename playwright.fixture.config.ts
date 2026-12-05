@@ -8,7 +8,7 @@ const chromiumOptions = chromiumPath ? { launchOptions: { executablePath: chromi
 
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "fixture-smoke.spec.ts",
+  testMatch: ["fixture-smoke.spec.ts", "**/migration/*.spec.ts"],
   outputDir: ".playwright/fixture-results",
   reporter: [["list"], ["html", { open: "never", outputFolder: ".playwright/fixture-report" }]],
   use: { baseURL, trace: "retain-on-failure" },
