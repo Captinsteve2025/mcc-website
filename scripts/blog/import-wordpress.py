@@ -261,6 +261,19 @@ def remove_repeated_cover(body, featured, images, source):
     return alt
 
 
+def card_image(asset):
+    source = asset["src"]
+    if not source.startswith("/images/charter-blog/") or not source.endswith(".webp"):
+        return source
+    original = ROOT / "public" / source.lstrip("/")
+    target = original.with_stem(original.stem + "-card")
+    if not target.exists():
+        with Image.open(original) as photo:
+            photo.thumbnail((800, 800), Image.Resampling.LANCZOS)
+            photo.save(target, "WEBP", quality=80, method=3)
+    return source.removesuffix(".webp") + "-card.webp"
+
+
 def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -393,7 +406,8 @@ def main():
         record = {
             "slug": slug, "title": title, "date": date[:10],
             "author": author, "summary": summary,
-            "image": {**asset, "alt": alt}, "existingRoute": slug in existing_routes,
+            "image": {**asset, "alt": alt}, "cardImage": card_image(asset),
+            "existingRoute": slug in existing_routes,
         }
         index.append(record)
         if slug in existing_routes:

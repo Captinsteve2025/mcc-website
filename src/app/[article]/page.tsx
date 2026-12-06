@@ -80,8 +80,7 @@ export default async function CharterBlogArticle(props: Props) {
         </header>
         <div className="container mx-auto max-w-5xl px-4 pt-6 sm:px-6 md:pt-8">
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#061625] sm:aspect-[16/8]">
-            <Image src={article.image.src} alt={article.image.alt} fill priority className="object-cover"
-              sizes="(min-width: 1024px) 980px, 100vw" />
+            <Image src={article.image.src} alt={article.image.alt} fill priority unoptimized className="object-cover" />
           </div>
         </div>
         <div className="container mx-auto max-w-3xl px-4 py-9 sm:px-6 md:py-14">

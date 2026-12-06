@@ -18,8 +18,7 @@ function ArticleCard({ article }: { article: ArticleSummary }) {
     <article className="group overflow-hidden rounded-2xl border border-[#061625]/10 bg-white shadow-sm">
       <a href={articleHref(article)} className="block h-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#EE9739]">
         <div className="relative aspect-[16/10] bg-[#061625]">
-          <Image src={article.image.src} alt={article.image.alt} fill className="object-cover"
-            sizes="(min-width: 1152px) 365px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+          <Image src={article.cardImage} alt={article.image.alt} fill unoptimized className="object-cover" />
         </div>
         <div className="space-y-3 p-5 sm:p-6">
           <ArticleDate article={article} />
@@ -56,8 +55,7 @@ export function BlogArchive({ page }: { page: number }) {
             <article className="mb-8 overflow-hidden rounded-2xl border border-[#061625]/10 bg-white shadow-sm md:mb-10">
               <a href={articleHref(featured)} className="group grid focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#EE9739] md:grid-cols-[1.35fr_1fr]">
                 <div className="relative aspect-[16/10] min-h-full bg-[#061625]">
-                  <Image src={featured.image.src} alt={featured.image.alt} fill priority className="object-cover"
-                    sizes="(min-width: 1152px) 645px, (min-width: 768px) 58vw, 100vw" />
+                  <Image src={featured.image.src} alt={featured.image.alt} fill priority unoptimized className="object-cover" />
                 </div>
                 <div className="flex flex-col items-start justify-center gap-4 p-6 md:p-8 lg:p-10">
                   <ArticleDate article={featured} />
