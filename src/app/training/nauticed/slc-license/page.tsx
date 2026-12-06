@@ -1,10 +1,12 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { CheckCircle2, Mail, Phone, ArrowRight, Globe, MapPin } from "lucide-react";
+import { CheckCircle2, Mail, Phone, Globe, MapPin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { Header } from "@/components/Header";
+import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
+import { TrainingEnquiryForm } from "../../TrainingEnquiryForm";
 import { Footer } from "@/components/Footer";
 // MCC Brand Colors
 export default function SLCLicensePage() {
@@ -238,7 +240,7 @@ export default function SLCLicensePage() {
         </div>
       </section>
       {/* Enquiry Form */}
-      <section id="enquire" className="bg-gradient-to-br from-[#061625] to-[#0a2540] py-20">
+      <section id="enquire" className="scroll-mt-20 bg-gradient-to-br from-[#061625] to-[#0a2540] py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-2xl">
             <div className="mb-12 text-center">
@@ -248,52 +250,15 @@ export default function SLCLicensePage() {
               </p>
             </div>
             <Card className="border-0 shadow-2xl">
-              <CardContent className="p-8">
-                <form className="space-y-6">
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <div>
-                      <label className="mb-2 block text-sm font-medium text-[#061625]">First Name *</label>
-                      <input type="text" required placeholder="John" className="flex h-11 w-full rounded-[10px] border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                    <div>
-                      <label className="mb-2 block text-sm font-medium text-[#061625]">Last Name *</label>
-                      <input type="text" required placeholder="Smith" className="flex h-11 w-full rounded-[10px] border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                  </div>
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <div>
-                      <label className="mb-2 block text-sm font-medium text-[#061625]">Email *</label>
-                      <input type="email" required placeholder="john@example.com" className="flex h-11 w-full rounded-[10px] border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                    <div>
-                      <label className="mb-2 block text-sm font-medium text-[#061625]">Phone</label>
-                      <input type="tel" placeholder="+1 (555) 123-4567" className="flex h-11 w-full rounded-[10px] border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="mb-2 block text-sm font-medium text-[#061625]">Where Do You Want to Charter?</label>
-                    <input type="text" placeholder="e.g., Mediterranean, Caribbean, Thailand" className="flex h-11 w-full rounded-[10px] border border-input bg-background px-4 py-2 text-sm" />
-                  </div>
-                  <div>
-                    <label className="mb-2 block text-sm font-medium text-[#061625]">Current Sailing Experience</label>
-                    <select className="flex h-11 w-full rounded-[10px] border border-input bg-background px-4 py-2 text-sm">
-                      <option value="">Select your experience level</option>
-                      <option value="beginner">Beginner - Learning to sail</option>
-                      <option value="some">Some experience - Can crew</option>
-                      <option value="intermediate">Intermediate - Can skipper</option>
-                      <option value="experienced">Experienced - Regular sailor</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="mb-2 block text-sm font-medium text-[#061625]">Message</label>
-                    <textarea rows={4} placeholder="Tell us about your charter plans..." className="flex w-full rounded-[10px] border border-input bg-background px-4 py-3 text-sm" />
-                  </div>
-                  <input type="hidden" name="certification" value="slc-license" />
-                  <Button className="w-full bg-[#EE9739] text-[#061625] hover:bg-[#EA6F33]" size="lg">
-                    Request License Info
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </form>
+              <CardContent className="p-4 sm:p-8">
+                <TrainingEnquiryForm
+                  programme="slc-license"
+                  submitLabel="Request License Info"
+                  fields={[
+                    { name: "charterArea", label: "Where do you want to charter?" },
+                    { name: "experience", label: "Current sailing experience", options: ["Learning to sail", "Can crew", "Can skipper", "Regular sailor"] },
+                  ]}
+                />
               </CardContent>
             </Card>
             <div className="mt-8 text-center">
@@ -302,8 +267,8 @@ export default function SLCLicensePage() {
                 <a href="tel:+17865201558" className="flex items-center gap-2 text-white hover:text-[#EE9739]">
                   <Phone className="h-5 w-5" />+1 (786) 520-1558
                 </a>
-                <a href="mailto:info@mycaribbeancharters.com" className="flex items-center gap-2 text-white hover:text-[#EE9739]">
-                  <Mail className="h-5 w-5" />info@mycaribbeancharters.com
+                <a href={`mailto:${MCC_BOOKINGS_EMAIL}`} className="flex min-w-0 items-center gap-2 text-white hover:text-[#EE9739]">
+                  <Mail className="h-5 w-5 shrink-0" /><span className="break-all">{MCC_BOOKINGS_EMAIL}</span>
                 </a>
               </div>
             </div>

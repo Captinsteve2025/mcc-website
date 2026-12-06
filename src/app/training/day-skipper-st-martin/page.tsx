@@ -804,13 +804,13 @@ export default function DaySkipperStMartinPage() {
             <p className="text-sm text-green-700">Book any course starting before April 2026</p>
           </div>
 
-          <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-2">
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 lg:grid-cols-2">
             {/* Standard Package */}
             <Card className="border-2 border-[#061625]/20 shadow-lg">
-              <CardContent className="p-8">
+              <CardContent className="p-4 sm:p-8">
                 <div className="mb-6 text-center">
                   <p className="text-sm font-bold uppercase tracking-wide text-[#061625]">Standard Bareboat Charter Master</p>
-                  <div className="mt-2 flex items-center justify-center gap-3">
+                  <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3">
                     <span className="text-2xl text-muted-foreground line-through">$4,500</span>
                     <span className="text-4xl font-bold text-[#061625]">$3,825</span>
                   </div>
@@ -845,7 +845,7 @@ export default function DaySkipperStMartinPage() {
                 <Button
                   variant="gold"
                   size="lg"
-                  className="w-full"
+                  className="h-auto min-h-12 w-full whitespace-normal py-2 text-[#061625]"
                   onClick={() => {
                     setPreset({ passage: "6-Day Bareboat Charter Master St. Martin - Standard Package", pkg: "standard" });
                     setDialogOpen(true);
@@ -859,13 +859,13 @@ export default function DaySkipperStMartinPage() {
             {/* VIP Package */}
             <Card className="relative border-2 border-[#EE9739] shadow-xl">
               {/* VIP Badge */}
-              <div className="absolute -right-3 -top-3 rounded-full bg-[#EE9739] px-4 py-1.5 text-sm font-bold text-[#061625] shadow-lg">
+              <div className="absolute right-0 -top-3 sm:-right-3 rounded-full bg-[#EE9739] px-4 py-1.5 text-sm font-bold text-[#061625] shadow-lg">
                 VIP
               </div>
-              <CardContent className="p-8">
+              <CardContent className="p-4 sm:p-8">
                 <div className="mb-6 text-center">
                   <p className="text-sm font-bold uppercase tracking-wide text-[#EE9739]">VIP Bareboat Charter Master Experience</p>
-                  <div className="mt-2 flex items-center justify-center gap-3">
+                  <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3">
                     <span className="text-2xl text-muted-foreground line-through">$12,000</span>
                     <span className="text-4xl font-bold text-[#061625]">$10,200</span>
                   </div>
@@ -907,7 +907,7 @@ export default function DaySkipperStMartinPage() {
                 <Button
                   variant="gold"
                   size="lg"
-                  className="w-full"
+                  className="h-auto min-h-12 w-full whitespace-normal py-2 text-[#061625]"
                   onClick={() => {
                     setPreset({ passage: "6-Day Bareboat Charter Master St. Martin - VIP Experience", pkg: "vip" });
                     setDialogOpen(true);
@@ -1074,13 +1074,17 @@ export default function DaySkipperStMartinPage() {
       </section>
 
       {/* Contact CTA */}
-      <section id="contact" className="bg-[#061625] py-16">
+      <section id="contact" className="scroll-mt-20 bg-[#061625] py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">Questions About the St. Martin Program?</h2>
           <p className="mx-auto mb-8 max-w-2xl text-lg text-white/80">
             Contact us to discuss dates, NauticEd prerequisites, or custom training options
           </p>
           <div className="flex flex-wrap justify-center gap-4">
+            <Button variant="gold" size="lg" className="text-[#061625]" onClick={() => {
+              setPreset({});
+              setDialogOpen(true);
+            }}>Enquire about training</Button>
             <Button variant="secondary" size="lg" asChild>
               <Link href="/training">View All Programs</Link>
             </Button>
@@ -1094,7 +1098,7 @@ export default function DaySkipperStMartinPage() {
         </div>
       </section>
 
-      <EnquiryDialog open={dialogOpen} onClose={() => setDialogOpen(false)} preset={preset} />
+      <EnquiryDialog programme="day-skipper-st-martin" open={dialogOpen} onClose={() => setDialogOpen(false)} preset={preset} />
 
       <Footer />
     </div>
