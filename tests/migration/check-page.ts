@@ -72,7 +72,7 @@ export function checkMigrationPage(spec: MigrationPage) {
         const target = new URL(href);
         if (target.origin !== current.origin) continue;
 
-        const linkedPage = await request.get(target.href);
+        const linkedPage = await request.get(target.href, { timeout: spec.linkCheckTimeout });
         expect(linkedPage.status(), href).toBe(200);
         if (target.hash) {
           const id = decodeURIComponent(target.hash.slice(1));
