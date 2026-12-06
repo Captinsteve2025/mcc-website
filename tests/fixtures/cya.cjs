@@ -82,6 +82,51 @@ const catalogue = [
   { ...catalogueYacht, id: "6a023831ce6b8709506dfeed", yachtName: "Misclassified Trimaran" },
 ];
 
+// Synthetic charter data for the homepage browser suite. IDs match the register
+// so the tests exercise the same lookup path used against live CYA.
+const homepageListings = [
+  ["6a02975bce6b8709506dffee", "AQUANIMITY", "Dufour"],
+  ["6ad1205f98bf0985e90c6763", "ATLAS", "Aquila"],
+  ["6a873c1014a03f6e63589afd", "ATHENA", "Lagoon"],
+  ["6af35196bf0715879cfe009e", "ESCAPADE", "Lagoon"],
+  ["6ab6870ed2f6223ab118f2ff", "SONGBIRD", "Royal Cape"],
+];
+
+const virginIslands = [{ id: 15, label: "Caribbean Virgin Islands (US/BVI)" }];
+const homepageSeason = {
+  title: "Fixture season",
+  start_date: "2000-01-01",
+  end_date: "2099-12-31",
+  charter_type: "Inclusive",
+  currency: "USD",
+  location_areas: virginIslands,
+};
+
+function homepageFleetDetail(id, yacht) {
+  const listing = homepageListings.find(([yachtId]) => yachtId === id);
+  if (!listing) return null;
+
+  const [, yachtName, builder_name] = listing;
+  return {
+    ...yacht,
+    _id: id,
+    id,
+    yachtName,
+    builder_name,
+    viewyacht_show: true,
+    main_image: `https://fixture-images.invalid/${id}.png`,
+    crewDetails: [
+      { crewName: "Fixture Captain", crewPosition: "Captain" },
+      { crewName: "Fixture Chef", crewPosition: "Chef" },
+    ],
+    seasons: [
+      { ...homepageSeason, start_date: "1990-01-01", end_date: "1999-12-31", base_price: 1000 },
+      { ...homepageSeason, start_date: "1990-01-01", location_areas: [{ id: 6, label: "Bahamas" }], base_price: 2000 },
+      { ...homepageSeason, base_price: 24000 },
+    ],
+  };
+}
+
 const originalFetch = globalThis.fetch;
 const escapadeId = "6af35196bf0715879cfe009e";
 globalThis.fetch = (input, init) => {
@@ -97,10 +142,9 @@ globalThis.fetch = (input, init) => {
   if (url.pathname === `/yachts_get/${yacht.id}`) {
     return Promise.resolve(Response.json(yacht));
   }
-  if (url.pathname === `/yachts_get/${escapadeId}`) {
-    return Promise.resolve(Response.json({ ...yacht, id: escapadeId, yachtName: "ESCAPADE" }));
-  }
   if (url.pathname.startsWith("/yachts_get/")) {
+    const fleetDetail = homepageFleetDetail(url.pathname.split("/").at(-1), yacht);
+    if (fleetDetail) return Promise.resolve(Response.json(fleetDetail));
     const listing = catalogue.find((record) => url.pathname.endsWith(`/${record.id}`));
     if (listing) {
       const dates = listing.yachtName === "Expired Rate" ? { start_date: "2000-01-01", end_date: "2000-12-31" } : futureDates;
