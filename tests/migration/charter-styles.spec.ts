@@ -20,6 +20,8 @@ for (const charter of charterStyles) {
     title: `Caribbean ${charter.name} | My Caribbean Charters`,
     description: charter.description,
     canonical: `https://www.mycaribbeancharters.com${path}/`,
+    // The catalogue and each linked yacht share the fixture server's rate limit.
+    linkCheckTimeout: charter.slug === "crewed" || charter.slug === "luxury" ? 120_000 : undefined,
     callsToAction: [
       { name: "Plan my charter", href: "#enquire" },
       ...(charter.slug === "luxury" || charter.slug === "crewed"
@@ -108,8 +110,25 @@ test("crewed samples enforce the length cutoff and exclude incompatible catalogu
   ]);
 });
 
+test("Crewed Charters tags six distinct Virgin Islands special offers", async ({ page }) => {
+  await page.goto("/charters/crewed");
+  const selection = page.getByRole("region", { name: "BVI & USVI Special Offers" });
+  const cards = selection.getByRole("listitem");
+  await expect(cards.getByRole("heading")).toHaveText([
+    "Fixture Crewed Power Cat", "Fixture Crewed Sailing Cat", "Fixture Crewed Catamaran",
+    "Fixture Offer Alpha", "Fixture Offer Bravo", "Fixture Offer Charlie",
+  ]);
+  await expect(cards.getByText("Special Offer", { exact: true })).toHaveCount(6);
+  await expect(cards.getByText("US Virgin Islands", { exact: true })).toHaveCount(3);
+  const enquiry = selection.getByRole("link", { name: "Ask about the special offer on Fixture Crewed Power Cat" });
+  await expect(enquiry).toHaveAttribute("href", "/charter-yachts/720000000000000000000001#enquire");
+  await enquiry.click();
+  await expect(page.locator("#enquire")).toBeVisible();
+});
+
 test("Bareboat Charters leaves out the featured listings and search button", async ({ page }) => {
   await page.goto("/charters/bareboat");
   await expect(page.getByRole("list", { name: "Featured yacht listings" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Yacht Search", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "BVI & USVI Special Offers" })).toHaveCount(0);
 });

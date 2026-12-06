@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Vercel Speed Insights (Implemented)
+
+The root layout loads Vercel Speed Insights to collect real-user Web Vitals across the site. Preview deployment and production reporting are pending.
+
 ### M1 — CYA availability calendar (Shipped · Verified in production)
 Public per-yacht availability from the CYA bookings feed: confirmed bookings → Booked, active holds → Hold (expired holds dropped), transit → Transit, other → Unavailable. Empty bookings are never shown as "available". Hydration fix: the calendar always renders three months, with the second and third hidden on mobile via CSS.
 
@@ -265,6 +269,10 @@ The Featured BVI Charter Catamarans row adds up to three live sailing or power c
 ### Crewed catamaran samples and catalogue search (Implemented)
 
 The Crewed Charters guide uses the existing Luxury Yachts card layout to show up to six Caribbean or Bahamas catamarans longer than 50 feet with a captain and chef listed by Central Yacht Agent. Each card opens the existing yacht detail page. Yacht Search appears beneath the cards and stays available when the catalogue is unavailable. The charter-style suite covers the six-card limit, the exact cutoff in feet and metres, crew and vessel eligibility, and the search handoff. Preview and commercial verification are tracked separately.
+
+### BVI and USVI crewed yacht special offers (Implemented)
+
+The Crewed Charters guide displays up to six distinct crewed yachts with current Central Yacht Agent specials and published cruising areas in the BVI or USVI. Each card shows a Special Offer tag and links to the yacht and its existing enquiry form. The public cards omit CYA's free-text broker terms and unstructured pricing. Production and commercial verification are pending.
 
 ### Managed Yachts roster additions (Implemented)
 
