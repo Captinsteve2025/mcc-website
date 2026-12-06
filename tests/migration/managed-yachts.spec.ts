@@ -5,6 +5,9 @@ const yachts = [
   { name: "ATLAS", id: "6ad1205f98bf0985e90c6763", href: "/managed-yachts/atlas" },
   { name: "ATHENA", id: "6a873c1014a03f6e63589afd", href: "/charter-yachts/6a873c1014a03f6e63589afd" },
   { name: "ESCAPADE", id: "6af35196bf0715879cfe009e", href: "/charter-yachts/6af35196bf0715879cfe009e" },
+  { name: "AD ASTRA", id: "6a082e23ce6b8709506e0234", href: "/charter-yachts/6a082e23ce6b8709506e0234" },
+  { name: "AQUATIC ODYSSEY", id: "69f83c328ae166becdd09e57", href: "/charter-yachts/69f83c328ae166becdd09e57" },
+  { name: "SEA MONKEYS", id: "6a947ca05e5fe48061ee4ea5", href: "/charter-yachts/6a947ca05e5fe48061ee4ea5" },
 ];
 
 for (const width of [1440, 768, 390, 320]) {
