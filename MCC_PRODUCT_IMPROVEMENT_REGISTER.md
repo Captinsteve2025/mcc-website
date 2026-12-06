@@ -223,3 +223,7 @@ The homepage cards and Charter Styles navigation link to guides for Luxury Yacht
 ### Luxury yacht samples and catalogue search (Implemented)
 
 The Luxury Yachts guide shows up to three Caribbean or Bahamas listings longer than 100 feet, with length checked in the unit supplied by Central Yacht Agent. Each uses its catalogue photo and links to its yacht details. Yacht Search opens the existing catalogue below the samples and stays accessible when samples are unavailable. The desktop, tablet and mobile charter-style suite covers the sample list, length boundaries and search link. Preview and commercial verification are tracked separately.
+
+### British Virgin Islands destination fleet links (Implemented)
+
+The BVI destination page removes the three static yacht cards and fixed fleet count. Both fleet buttons open the existing catalogue with the British Virgin Islands filter selected. Featured inventory requires verified BVI listings and matching photography. Preview and production verification are pending.
