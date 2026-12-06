@@ -2,54 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Users, Anchor, Crown, Compass } from "lucide-react";
-
-const charterStylesData = [
-  {
-    id: "luxury",
-    name: "Luxury Yachts",
-    slug: "luxury",
-    tagline: "Ultimate Elegance",
-    description: "Experience the pinnacle of yachting with world-class superyachts and mega catamarans. Unparalleled sophistication, service, and style.",
-    image: "/images/luxury-yacht-superyacht.webp",
-    icon: Crown,
-    features: ["Superyachts", "5-Star Service", "Exclusive Destinations", "Bespoke Experiences"],
-    color: "#c9a962",
-  },
-  {
-    id: "crewed",
-    name: "Crewed Charters",
-    slug: "crewed",
-    tagline: "All-Inclusive Luxury",
-    description: "Relax while your professional captain and chef create an unforgettable experience. Gourmet meals, premium drinks, and personalized service included.",
-    image: "/images/crewed-charter-catamaran.webp",
-    icon: Users,
-    features: ["Captain & Chef", "All Meals Included", "Premium Bar", "Water Toys"],
-    color: "#EE9739",
-  },
-  {
-    id: "sail-stay",
-    name: "Sail & Stay Experiences",
-    slug: "sail-stay",
-    tagline: "Sea Meets Shore",
-    description: "The perfect blend of sailing adventure and land-based luxury. Split your time between yacht and villa for the ultimate Caribbean escape.",
-    image: "/images/sail-stay-villa.jpg",
-    icon: Compass,
-    features: ["Yacht + Villa", "Island Hopping", "Beach Resorts", "Flexible Itinerary"],
-    color: "#6bb5a2",
-  },
-  {
-    id: "bareboat",
-    name: "Bareboat Charters",
-    slug: "bareboat",
-    tagline: "Captain Your Adventure",
-    description: "For certified sailors ready to explore at their own pace. Full freedom to chart your course through paradise.",
-    image: "/images/bareboat-catamaran.webp",
-    icon: Anchor,
-    features: ["Full Independence", "Flexible Itinerary", "Cost Effective", "Sailing Freedom"],
-    color: "#5a9fd4",
-  },
-];
+import { ArrowRight } from "lucide-react";
+import { charterStyleIcons } from "@/components/charter-style-icons";
+import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
 
 export function CharterStyles() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -75,15 +30,15 @@ export function CharterStyles() {
 
         {/* Charter Style Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4">
-          {charterStylesData.map((style, index) => {
-            const Icon = style.icon;
+          {charterStyles.map((style, index) => {
+            const Icon = charterStyleIcons[style.slug];
             const isHovered = hoveredIndex === index;
 
             return (
               <Link
-                key={style.id}
-                href={`/search?type=${style.slug}`}
-                className="group relative"
+                key={style.slug}
+                href={charterStyleHref(style.slug)}
+                className="group relative rounded-2xl"
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
               >
@@ -182,7 +137,7 @@ export function CharterStyles() {
           <p className="text-[#061625]/60 text-base mb-5">Not sure which style is right for you?</p>
           <Link
             href="#enquire"
-            className="inline-flex items-center gap-3 bg-[#EE9739] hover:bg-[#EA6F33] text-white px-8 py-4 rounded-full font-medium text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 group"
+            className="inline-flex items-center gap-3 bg-[#EE9739] hover:bg-[#EA6F33] text-[#061625] px-8 py-4 rounded-full font-medium text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 group"
           >
             <span>Let our experts guide you</span>
             <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />

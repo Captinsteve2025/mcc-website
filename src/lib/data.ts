@@ -46,52 +46,12 @@ export interface Destination {
   description: string;
 }
 
-export interface CharterStyle {
-  id: string;
-  name: string;
-  slug: string;
-  description: string;
-  image: string;
-}
-
 export interface Collection {
   id: string;
   name: string;
   slug: string;
   description: string;
 }
-
-// Charter Styles
-export const charterStyles: CharterStyle[] = [
-  {
-    id: "crewed",
-    name: "Crewed Charters",
-    slug: "crewed",
-    description: "All-inclusive luxury with captain and chef",
-    image: "https://images.unsplash.com/photo-1540946485063-a40da27545f8?w=800&q=80",
-  },
-  {
-    id: "bareboat",
-    name: "Bareboat Charters",
-    slug: "bareboat",
-    description: "Captain your own adventure",
-    image: "https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?w=800&q=80",
-  },
-  {
-    id: "cabin",
-    name: "Cabin Charters",
-    slug: "cabin",
-    description: "Book by the cabin, share the journey",
-    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80",
-  },
-  {
-    id: "sail-stay",
-    name: "Sail & Stay",
-    slug: "sail-stay",
-    description: "Combine sailing with boutique resorts",
-    image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80",
-  },
-];
 
 // Destinations
 export const destinations: Destination[] = [

@@ -6,7 +6,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone, Mail, MapPin, Facebook, Instagram, Youtube } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import { destinations, charterStyles } from "@/lib/data";
+import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
+import { destinations } from "@/lib/data";
 
 const accentColor = "#337891";
 
@@ -52,7 +53,12 @@ export function Footer() {
           </div>
           <div>
             <h4 className="font-semibold text-lg mb-4">Charter Styles</h4>
-            <ul className="space-y-2">{charterStyles.map((style) => <li key={style.id}><Link href={`/search?type=${style.slug}`} className="text-white/70 hover:text-white text-sm transition-colors">{style.name}</Link></li>)}</ul>
+            <ul className="space-y-2">
+              {charterStyles.map((style) => (
+                <li key={style.slug}><Link href={charterStyleHref(style.slug)} className="text-white/70 hover:text-white text-sm transition-colors">{style.name}</Link></li>
+              ))}
+              <li><Link href="/bvi-cabin-charter" className="text-white/70 hover:text-white text-sm transition-colors">BVI Cabin Charters</Link></li>
+            </ul>
           </div>
           <div>
             <h4 className="font-semibold text-lg mb-4">Destinations</h4>
