@@ -16,7 +16,7 @@ import subprocess
 from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
 
 from lxml import etree, html
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageOps, ImageStat
 
 SITE = "https://www.mycaribbeancharters.com"
 HOSTS = {"www.mycaribbeancharters.com", "mycaribbeancharters.com"}
@@ -238,6 +238,29 @@ def safe_body(body, source, routes, images, alt_text):
     return markup.strip()
 
 
+def remove_repeated_cover(body, featured, images, source):
+    first = next(body.iter("img"), None)
+    if first is None or first.xpath('ancestor::a | ancestor::figure[figcaption] | preceding::text()[normalize-space()]'):
+        return ""
+    inline_url = image_url(first.get("src", ""), source)
+    inline = images.get(image_key(inline_url))
+    if not inline or not featured["src"].startswith("/images/charter-blog/"):
+        return ""
+    first_path = ROOT / "public" / inline["src"].lstrip("/")
+    cover_path = ROOT / "public" / featured["src"].lstrip("/")
+    with Image.open(first_path) as first_photo, Image.open(cover_path) as cover_photo:
+        ratio = (first_photo.width / first_photo.height) / (cover_photo.width / cover_photo.height)
+        if not 0.97 <= ratio <= 1.03:
+            return ""
+        first_preview = first_photo.convert("RGB").resize((24, 24), Image.Resampling.LANCZOS)
+        cover_preview = cover_photo.convert("RGB").resize((24, 24), Image.Resampling.LANCZOS)
+        if max(ImageStat.Stat(ImageChops.difference(first_preview, cover_preview)).mean) > 7:
+            return ""
+    alt = first.get("alt", "")
+    first.drop_tree()
+    return alt
+
+
 def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -359,6 +382,9 @@ def main():
         if not author or "@" in author or author == "mycaribbeancharters_admin":
             author = "My Caribbean Charters"
         body = bodies[slug]
+        if slug not in existing_routes:
+            repeated_alt = remove_repeated_cover(body, asset, images, source)
+            alt = alt or repeated_alt
         summary = description_from_body(body)
         date = field(item, "wp:post_date")
         robots = set(re.split(r"[,\s]+", post.get("robots", "").lower()))
