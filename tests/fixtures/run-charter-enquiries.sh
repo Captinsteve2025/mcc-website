@@ -44,6 +44,7 @@ fixture_port="$(docker port "$fixture-rest" 3000/tcp | cut -d: -f2)"
 export ENQUIRY_FIXTURE_URL="http://127.0.0.1:$fixture_port"
 export ENQUIRY_FIXTURE_EMAIL_LOG="$fixture_dir/email.jsonl"
 export ENQUIRY_FIXTURE_PG="$fixture-pg"
+: > "$ENQUIRY_FIXTURE_EMAIL_LOG"
 for _ in $(seq 1 20); do
   if curl --noproxy '*' -fs "$ENQUIRY_FIXTURE_URL/" -o /dev/null; then break; fi
   sleep 1

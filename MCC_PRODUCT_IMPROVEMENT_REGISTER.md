@@ -83,7 +83,7 @@ Catalogue and managed-yacht proposals use the same server endpoint. It saves the
 
 ### P0 unified charter enquiry intake (Implemented for review)
 
-The homepage enquiry form previously displayed a thank-you and logged guest details without saving or sending the enquiry. The homepage and the first-party proposal page now use the same server-backed form. The API confirms durable receipt and returns a reference, keeps the yacht, BVI Cabin and Sail & Stay request contracts, and queues broker and guest notifications independently. Approved campaign attribution and once-per-enquiry conversions are recorded first-party. See the [review brief, recovery guide and release checklist](docs/unified-charter-enquiries.md). Independent technical and production acceptance remain pending.
+The homepage enquiry form previously displayed a thank-you and logged guest details without saving or sending the enquiry. The homepage and the first-party proposal page now use the same server-backed form. The API confirms durable receipt and returns a reference, keeps the yacht, BVI Cabin and Sail & Stay request contracts, and queues broker and guest notifications independently. Release preparation centralises broker and reply-to routing at the approved bookings inbox, adds captain-only charter and yacht prefill, and holds retired-address snapshots for staff review. A read-only production audit identified one potentially affected historical Cabin enquiry. Approved campaign attribution and once-per-enquiry conversions are recorded first-party. See the [review brief, recovery guide and release checklist](docs/unified-charter-enquiries.md). Independent technical and production acceptance remain pending.
 
 ### Other enquiry actions (Audited)
 

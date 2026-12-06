@@ -6,7 +6,7 @@ import { CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { trackEvent } from "@/lib/analytics";
-import { charterAttribution } from "@/lib/charter-attribution";
+import { charterSubmissionContext } from "@/lib/charter-attribution";
 import { MCC_PHONE_DISPLAY, MCC_PHONE_HREF } from "@/lib/managed-yachts";
 
 interface YachtEnquiryFormProps {
@@ -149,7 +149,7 @@ export function YachtEnquiryForm({ yachtSlug, yachtName, cyaYachtId, initialDate
 
     setStatus("submitting");
     const data = {
-      ...charterAttribution(),
+      ...charterSubmissionContext(),
       yacht_slug: yachtSlug,
       yacht_name: yachtName,
       ...(cyaYachtId ? { cya_yacht_id: cyaYachtId } : {}),

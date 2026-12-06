@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Minus, Plus } from "lucide-react";
-import { charterAttribution } from "@/lib/charter-attribution";
+import { charterSubmissionContext } from "@/lib/charter-attribution";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import styles from "./sail-stay.module.css";
@@ -69,7 +69,7 @@ export function SailStayEnquiry({ year, month, interest }: { year: number; month
         ...(interest ? ["Interested in: " + interest] : []),
       ].join("\n");
       const body = JSON.stringify({
-        ...charterAttribution(),
+        ...charterSubmissionContext(),
         cruising_area: "british-virgin-islands",
         yacht_slug: "sail-stay-bvi",
         yacht_name: "BVI Sail & Stay (yacht and villa to be matched)",

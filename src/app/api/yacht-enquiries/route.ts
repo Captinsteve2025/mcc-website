@@ -1,5 +1,6 @@
+import { isIP } from "node:net";
 import { NextResponse } from "next/server";
-import { deliverEnquiry, deliverLegacyEnquiry, enquiryServices, pendingDelivery, saveEnquiry, validateEnquiry } from "@/lib/charter-enquiry";
+import { deliverEnquiry, legacyEnquiryDelivery, enquiryServices, pendingDelivery, saveEnquiry, validateEnquiry } from "@/lib/charter-enquiry";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -31,6 +32,10 @@ async function readBody(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (process.env.CHARTER_ENQUIRY_INTAKE_PAUSED === "true") {
+    return NextResponse.json({ error: "Proposal intake is temporarily unavailable." }, { status: 503, headers });
+  }
+
   if (request.headers.get("sec-fetch-site") === "cross-site") {
     return NextResponse.json({ error: "Please submit from the charter enquiry form." }, { status: 403, headers });
   }
@@ -45,7 +50,8 @@ export async function POST(request: Request) {
 
   const services = enquiryServices();
   if (!services) return NextResponse.json({ error: "Proposal intake is temporarily unavailable." }, { status: 503, headers });
-  const ip = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const source = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ?? "";
+  const ip = isIP(source) ? source.toLowerCase() : "unknown";
   let status;
   try {
     const result = await saveEnquiry(services, enquiry, ip);
@@ -64,7 +70,7 @@ export async function POST(request: Request) {
   }
 
   const reference = enquiry.client_request_id;
-  const delivery = await (status === "legacy" ? deliverLegacyEnquiry(services, reference) : deliverEnquiry(services, reference))
+  const delivery = await (status === "legacy" ? legacyEnquiryDelivery(services, reference) : deliverEnquiry(services, reference))
     .catch(() => null) ?? pendingDelivery();
   const emailPending = delivery.broker !== "accepted" || delivery.guest !== "accepted";
   return NextResponse.json({

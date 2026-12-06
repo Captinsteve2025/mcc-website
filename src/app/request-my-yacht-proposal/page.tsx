@@ -3,6 +3,7 @@ import Image from "next/image";
 import { CharterEnquiryForm } from "@/components/CharterEnquiryForm";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { resolveEnquiryYacht } from "@/lib/enquiry-yacht";
 import { isCruisingArea, proposalPath } from "@/lib/charter-enquiry-fields";
 
 export const metadata: Metadata = {
@@ -11,8 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.mycaribbeancharters.com" + proposalPath },
 };
 
-export default async function RequestYachtProposal({ searchParams }: { searchParams: Promise<{ destination?: string | string[] }> }) {
-  const { destination } = await searchParams;
+export default async function RequestYachtProposal({ searchParams }: { searchParams: Promise<{ destination?: string | string[]; yacht?: string | string[] }> }) {
+  const { destination, yacht } = await searchParams;
+  const preferredYacht = await resolveEnquiryYacht(yacht);
   return (
     <>
       <Header />
@@ -31,7 +33,7 @@ export default async function RequestYachtProposal({ searchParams }: { searchPar
       <section id="enquire" aria-label="Request form" className="scroll-mt-24 bg-[#F8F7F4] px-4 py-9 sm:py-14 md:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="max-w-3xl">
-            <CharterEnquiryForm initialArea={isCruisingArea(destination) ? destination : undefined} />
+            <CharterEnquiryForm initialArea={isCruisingArea(destination) ? destination : undefined} initialYacht={preferredYacht ?? undefined} />
           </div>
         </div>
       </section>

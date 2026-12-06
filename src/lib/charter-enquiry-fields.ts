@@ -13,14 +13,31 @@ export const cruisingAreas = {
 
 export const charterTypes = {
   crewed: "Private crewed yacht",
+  "captain-only": "Captain-only charter",
   bareboat: "Bareboat charter",
-  cabin: "Cabin charter",
+  cabin: "BVI Cabin Charter",
   "sail-and-stay": "Sail & Stay",
   undecided: "Help me choose",
 } as const;
 
 export type CruisingArea = keyof typeof cruisingAreas;
 export type CharterType = keyof typeof charterTypes;
+
+export const cabinRequestTypes = {
+  enquiry: "BVI Cabin Charter",
+  hold: "Cabin Hold Request",
+  callback: "Cabin Callback Request",
+} as const;
+
+export function isCabinRequest(value: unknown): value is keyof typeof cabinRequestTypes {
+  return typeof value === "string" && Object.hasOwn(cabinRequestTypes, value);
+}
+
+export function validGuestBreakdown(guests: number, adults: unknown, children: unknown): boolean {
+  const valid = (count: unknown) => count === null || (typeof count === "number" && Number.isInteger(count) && count >= 0 && count <= guests);
+  if (!valid(adults) || !valid(children)) return false;
+  return typeof adults !== "number" || typeof children !== "number" || adults + children === guests;
+}
 
 export function isCruisingArea(value: unknown): value is CruisingArea {
   return typeof value === "string" && Object.hasOwn(cruisingAreas, value);

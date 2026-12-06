@@ -3,17 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CharterEnquiryForm } from "@/components/CharterEnquiryForm";
-import { charterAttribution } from "@/lib/charter-attribution";
+import { charterAttribution, proposalHref } from "@/lib/charter-attribution";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 
 export function EnquiryCTA() {
   const [href, setHref] = useState(proposalPath);
 
   useEffect(() => {
-    const context = charterAttribution();
-    const params = new URLSearchParams({ ...context.utm_params, origin: context.originating_page });
-    if (context.cruising_area) params.set("destination", context.cruising_area);
-    setHref(`${proposalPath}?${params}`);
+    setHref(proposalHref(charterAttribution()));
   }, []);
 
   return (

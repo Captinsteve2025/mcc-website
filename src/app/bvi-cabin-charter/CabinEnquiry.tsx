@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { charterAttribution } from "@/lib/charter-attribution";
+import { charterSubmissionContext } from "@/lib/charter-attribution";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,6 +20,7 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
   onYachtChange: (yachtId: string) => void;
 }) {
   const [status, setStatus] = useState<"idle" | "sending" | "saved" | "email-pending" | "error">("idle");
+  const [brokerPending, setBrokerPending] = useState(false);
   const attempt = useRef<{ data: string; id: string }>();
   const sending = useRef(false);
   const callback = mode === "callback";
@@ -41,9 +42,10 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
       value("notes") && "Notes: " + value("notes"),
     ].filter(Boolean).join("\n");
     const data = JSON.stringify({
-      ...charterAttribution(),
+      ...charterSubmissionContext(),
       cruising_area: "british-virgin-islands",
       yacht_slug: "bvi-cabin-charter",
+      cabin_request: mode,
       yacht_name: yacht,
       full_name: value("name"),
       email: value("email"),
@@ -66,9 +68,12 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
         body: JSON.stringify({ ...JSON.parse(submission.data), client_request_id: submission.id }),
       });
       const result = await response.json();
-      setStatus(response.ok && result.saved === true
-        ? result.brokerEmailPending === true ? "email-pending" : "saved"
-        : retrying ? "email-pending" : "error");
+      if (response.ok && result.saved === true) {
+        setBrokerPending(result.brokerEmailPending === true);
+        setStatus(result.emailPending === true || result.brokerEmailPending === true ? "email-pending" : "saved");
+      } else {
+        setStatus(retrying ? "email-pending" : "error");
+      }
     } catch {
       setStatus(retrying ? "email-pending" : "error");
     } finally {
@@ -130,7 +135,7 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
           </label>
         </fieldset>
         {status === "email-pending" && <p role="alert" className="font-medium">
-          We saved your request. The notification to our team is pending. Retry here or <a className="underline" href={"mailto:" + cabinBookingEmail}>email MCC</a>.
+          We saved your request. {brokerPending ? "The notification to our team is pending." : "Your email acknowledgement is pending."} Retry here or <a className="underline" href={"mailto:" + cabinBookingEmail}>email MCC</a>. <span className="block break-words">Reference {attempt.current?.id}</span>
         </p>}
         {status === "error" && <p role="alert" className="font-medium">We couldn’t confirm receipt. Please try again or contact MCC directly.</p>}
         <Button type="submit" className="text-[#061625]">{status === "sending" ? "Sending…" : status === "email-pending" ? "Retry email" : action}</Button>

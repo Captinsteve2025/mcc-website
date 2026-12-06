@@ -7,11 +7,22 @@ const attempts = new Map();
 const lostSaves = new Set();
 
 globalThis.fetch = async function (input, init) {
-  const url = new URL(input instanceof Request ? input.url : input, "http://localhost");
+  let url = new URL(input instanceof Request ? input.url : input, "http://localhost");
+  if (url.hostname === "abababababababababab.supabase.co") {
+    url = new URL(url.pathname + url.search, process.env.SUPABASE_URL);
+  }
+  if (url.hostname === "namxtdeusrcwrwffqxte.supabase.co") {
+    appendFileSync(log + ".unexpected-live-access", "blocked\n");
+    throw new Error("The isolated fixture blocks production database requests");
+  }
   if (url.origin === process.env.SUPABASE_URL && url.pathname.startsWith("/rest/v1/")) {
     url.pathname = url.pathname.slice("/rest/v1".length);
     if (!url.pathname.endsWith("/rpc/submit_charter_enquiry")) return upstream(url, init);
     const { p_enquiry: enquiry } = JSON.parse(init.body);
+    if (enquiry.email.startsWith("db-timeout-")) {
+      const signal = init.signal;
+      await new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason), { once: true }));
+    }
     if (enquiry.email.startsWith("db-down-")) return Response.json({ code: "fixture_db_outage" }, { status: 503 });
     if (enquiry.email.startsWith("lost-save-") && !lostSaves.has(enquiry.client_request_id)) {
       lostSaves.add(enquiry.client_request_id);
@@ -33,7 +44,7 @@ globalThis.fetch = async function (input, init) {
   attempts.set(key, attempt);
   appendFileSync(log, JSON.stringify({ key, audience, attempt, message }) + "\n");
   const failure = message.to[0].startsWith(audience + "-fail-") || message.text.includes("<" + audience + "-fail-");
-  if (failure && attempt === 1) return Response.json({ name: "validation_error" }, { status: 422 });
+  if ((failure || message.to[0].startsWith("both-fail-") || /both-fail-/.test(message.text)) && attempt === 1) return Response.json({ name: "validation_error" }, { status: 422 });
   await new Promise(resolve => setTimeout(resolve, 100));
   const id = createHash("sha256").update(key).digest("hex");
   if (message.to[0].startsWith("lost-mail-") && attempt === 1) throw new Error("Fixture dropped the provider response");

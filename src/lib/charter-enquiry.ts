@@ -2,11 +2,13 @@ import "server-only";
 
 import { createHash, createHmac } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
-import { cabinBookingEmail } from "@/app/bvi-cabin-charter/calendar";
 import { cabinYachts } from "@/app/bvi-cabin-charter/yachts";
 import { guestRequestReceipt } from "@/lib/guest-request-email";
-import { HOLD_BOOKINGS_EMAIL as bookingsEmail } from "@/lib/hold-request";
-import { campaignAttribution, charterTypes, cruisingAreas, enquiryPage, isCharterType, isCruisingArea } from "./charter-enquiry-fields";
+import { MCC_BOOKINGS_EMAIL } from "./bookings-contact";
+import { MCC_BOOKINGS_ENVELOPE, approvedBookingsEnvelope, isRetiredBookingsAddress } from "./bookings-email";
+import { isIsolatedPreviewDatabase, isNonProductionVercel } from "./enquiry-environment";
+import { resolveEnquiryYacht } from "./enquiry-yacht";
+import { cabinRequestTypes, campaignAttribution, charterTypes, cruisingAreas, enquiryPage, isCabinRequest, isCharterType, isCruisingArea, validGuestBreakdown } from "./charter-enquiry-fields";
 import { sendResendEmail, type Email } from "./resend-email";
 
 const emailPattern = /^[^\s@<>;,:]+@[^\s@<>;,:]+\.[^\s@<>;,:]+$/;
@@ -28,22 +30,31 @@ export function validateEnquiry(body: Record<string, unknown>) {
   const kind = general ? "general" : slug === "bvi-cabin-charter" ? "cabin" : slug === "sail-stay-bvi" ? "sail-and-stay" : "yacht";
   const name = field("full_name");
   const email = field("email");
-  const dates = field("preferred_dates");
+  const dates = field("preferred_dates") || (general ? "Flexible dates" : "");
   const phone = field("phone");
   const occasion = field("special_occasion");
   const notes = field("additional_requests");
   const guests = body.guest_count;
   const budget = body.budget_usd ?? null;
   const area = body.cruising_area;
+  const marketingArea = body.marketing_destination;
+  const adults = body.adult_count ?? null;
+  const children = body.child_count ?? null;
+  const preferredYacht = field("preferred_yacht");
+  const preferredYachtId = field("preferred_yacht_id");
+  const cabinRequest = body.cabin_request;
   const charterType = body.charter_type;
 
   if (
     !enquiryReferencePattern.test(id) || (body.enquiry_kind != null && body.enquiry_kind !== kind) ||
     (general ? Boolean(slug || yacht || cyaId) : !slug || !yacht) || slug.length > 100 || yacht.length > 100 ||
-    cyaId.length > 64 || !name || name.length > 120 || email.length > 254 || !emailPattern.test(email) ||
+    cyaId.length > 64 || !name || name.length > 120 || email.length > 254 || !emailPattern.test(email) || isRetiredBookingsAddress(email) ||
     !dates || dates.length > 200 || (phone && (phone.length < 5 || phone.length > 40)) ||
     occasion.length > 200 || notes.length > 2000 ||
     typeof guests !== "number" || !Number.isInteger(guests) || guests < 1 || guests > 100 ||
+    !validGuestBreakdown(guests, adults, children) || preferredYacht.length > 100 || preferredYachtId.length > 64 ||
+    (cabinRequest != null && (kind !== "cabin" || !isCabinRequest(cabinRequest))) ||
+    (marketingArea != null && !isCruisingArea(marketingArea)) ||
     (budget !== null && (typeof budget !== "number" || !Number.isInteger(budget) || budget < 1 || budget > 100_000_000)) ||
     (area != null && !isCruisingArea(area)) || (charterType != null && !isCharterType(charterType)) ||
     (general && (!isCruisingArea(area) || !isCharterType(charterType))) ||
@@ -77,7 +88,7 @@ export function validateEnquiry(body: Record<string, unknown>) {
     email,
     phone: phone || null,
     preferred_dates: dates,
-    flexible_dates: body.flexible_dates === true,
+    flexible_dates: body.flexible_dates === true || (general && !field("preferred_dates")),
     guest_count: guests,
     special_occasion: occasion || null,
     additional_requests: notes || null,
@@ -91,76 +102,80 @@ export function validateEnquiry(body: Record<string, unknown>) {
     cruising_area: isCruisingArea(area) ? area : kind === "cabin" || kind === "sail-and-stay" ? "british-virgin-islands" : null,
     charter_type: isCharterType(charterType) ? charterType : kind === "cabin" ? "cabin" : kind === "sail-and-stay" ? "sail-and-stay" : null,
     budget_usd: budget,
+    adult_count: adults,
+    child_count: children,
+    preferred_yacht: preferredYacht || null,
+    preferred_yacht_id: preferredYachtId || null,
+    marketing_destination: isCruisingArea(marketingArea) ? marketingArea : null,
+    cabin_request: kind === "cabin"
+      ? isCabinRequest(cabinRequest) ? cabinRequest
+        : notes.startsWith("Request: Broker-reviewed cabin hold") ? "hold"
+          : notes.startsWith("Request: Callback") ? "callback" : "enquiry"
+      : null,
   } as const;
 }
 
 type Enquiry = NonNullable<ReturnType<typeof validateEnquiry>>;
-type LegacyEnquiry = Pick<Enquiry, "client_request_id" | "yacht_slug" | "yacht_name" | "cya_yacht_id" | "full_name" |
-  "email" | "phone" | "preferred_dates" | "flexible_dates" | "guest_count" | "special_occasion" | "additional_requests"> &
-  { created_at: string; proposal_broker_email_id: string | null; proposal_guest_email_id: string | null };
+function brokerSubject(proposal: Enquiry): string {
+  if (proposal.cabin_request) return cabinRequestTypes[proposal.cabin_request];
+  if (proposal.enquiry_kind === "sail-and-stay") return "Sail & Stay";
+  if (proposal.enquiry_kind === "yacht") return `Yacht Enquiry | ${proposal.yacht_name?.replace(/\s+/g, " ")}`;
+  if (proposal.charter_type === "captain-only") return "Captain-Only Charter";
+  if (proposal.charter_type === "bareboat") return "Bareboat Charter";
+  return "General Charter Enquiry";
+}
 
-function proposalEmail(proposal: LegacyEnquiry | Enquiry, audience: Audience, legacy = false): Email {
-  const cabin = proposal.yacht_slug === "bvi-cabin-charter";
-  const recipient = cabin ? cabinBookingEmail : bookingsEmail;
-  const details = [
-    proposal.yacht_name && `Yacht: ${proposal.yacht_name}`,
-    `Preferred dates: ${proposal.preferred_dates}${proposal.flexible_dates ? " (flexible)" : ""}`,
-    `Guests: ${proposal.guest_count}`,
-  ].filter(Boolean).join("\n");
-  const reference = `Reference: ${proposal.client_request_id}`;
-  const broker = audience === "broker";
-
+function proposalEmails(proposal: Enquiry): { broker: Email; guest: Email } {
+  const dates = proposal.preferred_dates + (proposal.flexible_dates && proposal.preferred_dates !== "Flexible dates" ? " (flexible)" : "");
+  const yachtName = proposal.yacht_name ?? proposal.preferred_yacht ?? undefined;
   return {
-    from: `My Caribbean Charters <${bookingsEmail}>`,
-    reply_to: recipient,
-    to: [broker ? recipient : proposal.email],
-    subject: broker
-      ? cabin ? "New BVI cabin charter request" : "New charter proposal request"
-      : "We received your charter proposal request",
-    text: (broker ? [
-      details,
-      ...(!legacy && "enquiry_kind" in proposal ? [
-        `Enquiry: ${proposal.enquiry_kind}`,
+    broker: {
+      ...MCC_BOOKINGS_ENVELOPE,
+      to: [MCC_BOOKINGS_EMAIL],
+      subject: `MCC | ${brokerSubject(proposal)}`,
+      text: [
+        `Reference: ${proposal.client_request_id}`,
+        proposal.yacht_name && `Yacht: ${proposal.yacht_name}`,
+        proposal.preferred_yacht && `Preferred yacht: ${proposal.preferred_yacht}`,
+        `Preferred dates: ${dates}`,
+        `Guests: ${proposal.guest_count}`,
+        proposal.adult_count != null && `Adults: ${proposal.adult_count}`,
+        proposal.child_count != null && `Children: ${proposal.child_count}`,
         proposal.cruising_area && `Cruising area: ${cruisingAreas[proposal.cruising_area]}`,
         proposal.charter_type && `Charter type: ${charterTypes[proposal.charter_type]}`,
         proposal.budget_usd && `Budget (USD): ${proposal.budget_usd}`,
         proposal.originating_page && `Originating page: ${proposal.originating_page}`,
         proposal.submission_page && `Submission page: ${proposal.submission_page}`,
-      ] : []),
-      `Guest: ${proposal.full_name} <${proposal.email}>`,
-      proposal.phone && `Telephone or WhatsApp: ${proposal.phone}`,
-      proposal.special_occasion && `Special occasion: ${proposal.special_occasion}`,
-      proposal.additional_requests && `Additional requests: ${proposal.additional_requests}`,
-      proposal.cya_yacht_id && `CYA yacht ID: ${proposal.cya_yacht_id}`,
-      reference,
-    ] : [
-      `Hello ${proposal.full_name},`,
-      "Thank you for getting in touch with My Caribbean Charters.",
-      details,
-      "Our charter team will check availability and contact you about your personalized proposal. Your dates are subject to confirmation.",
-      reference,
-    ]).filter(Boolean).join("\n\n"),
+        proposal.marketing_destination && `Marketing destination: ${cruisingAreas[proposal.marketing_destination]}`,
+        `Guest: ${proposal.full_name} <${proposal.email}>`,
+        proposal.phone && `Telephone or WhatsApp: ${proposal.phone}`,
+        proposal.special_occasion && `Special occasion: ${proposal.special_occasion}`,
+        proposal.additional_requests && `Additional requests: ${proposal.additional_requests}`,
+        proposal.cya_yacht_id && `CYA yacht ID: ${proposal.cya_yacht_id}`,
+      ].filter(Boolean).join("\n\n"),
+    },
+    guest: {
+      ...MCC_BOOKINGS_ENVELOPE,
+      to: [proposal.email],
+      ...guestRequestReceipt({
+        kind: proposal.cabin_request === "hold" ? "hold" : "proposal",
+        fullName: proposal.full_name,
+        yachtName,
+        cruisingArea: proposal.cruising_area ? cruisingAreas[proposal.cruising_area] : undefined,
+        charterType: proposal.charter_type ? charterTypes[proposal.charter_type] : undefined,
+        dates,
+        guests: proposal.guest_count,
+        reference: proposal.client_request_id,
+      }),
+    },
   };
 }
 
-function guestReceipt(proposal: Enquiry | LegacyEnquiry) {
-  const area = "cruising_area" in proposal ? proposal.cruising_area : null;
-  return guestRequestReceipt({
-    kind: "proposal",
-    fullName: proposal.full_name,
-    yachtName: proposal.yacht_name ?? undefined,
-    cruisingArea: area ? cruisingAreas[area] : undefined,
-    dates: proposal.preferred_dates + (proposal.flexible_dates && proposal.preferred_dates !== "Flexible dates" ? " (flexible)" : ""),
-    guests: proposal.guest_count,
-    reference: proposal.client_request_id,
-  });
-}
-
 export function enquiryServices() {
-  const preview = process.env.VERCEL_ENV === "preview" || process.env.VERCEL_TARGET_ENV === "preview" || (process.env.VERCEL === "1" && process.env.VERCEL_ENV !== "production");
+  const preview = isNonProductionVercel();
   const url = preview ? process.env.PREVIEW_ENQUIRY_SUPABASE_URL : process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = preview ? process.env.PREVIEW_ENQUIRY_SUPABASE_SERVICE_ROLE_KEY : process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return null;
+  if (!url || !key || (preview && !isIsolatedPreviewDatabase(url))) return null;
   return {
     db: createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } }),
     apiKey: preview ? undefined : process.env.RESEND_API_KEY,
@@ -178,13 +193,16 @@ function deliveryKey(reference: string, audience: Audience) {
 }
 
 export async function saveEnquiry(services: Services, proposal: Enquiry, ip: string) {
+  const preferred = proposal.preferred_yacht_id ? await resolveEnquiryYacht(proposal.preferred_yacht_id) : null;
+  const saved = { ...proposal, preferred_yacht: preferred?.name ?? proposal.preferred_yacht, preferred_yacht_id: preferred?.id ?? null };
+  const messages = proposalEmails(saved);
   return services.db.rpc("submit_charter_enquiry", {
-    p_enquiry: proposal,
+    p_enquiry: saved,
     p_requester_hash: services.requesterHash(ip),
     p_payload_hash: createHash("sha256").update(JSON.stringify(proposal)).digest("hex"),
-    p_broker_message: proposalEmail(proposal, "broker"),
-    p_guest_message: { ...proposalEmail(proposal, "guest"), ...guestReceipt(proposal) },
-  });
+    p_broker_message: messages.broker,
+    p_guest_message: messages.guest,
+  }).abortSignal(AbortSignal.timeout(7_000));
 }
 
 function missingDelivery(status: unknown): Delivery {
@@ -204,23 +222,24 @@ async function deliver(services: Services, reference: string, audience: Audience
   if (error || !data) return "pending";
   if (!data.attempt) return missingDelivery(data.status);
 
+  const routingReview = !approvedBookingsEnvelope(data.message, audience);
   let messageId: string | null = null;
   let rejected = false;
   try {
-    const response = await sendResendEmail(apiKey, deliveryKey(reference, audience), data.message);
-    if (response.ok) {
+    const response = routingReview ? null : await sendResendEmail(apiKey, deliveryKey(reference, audience), data.message);
+    if (response?.ok) {
       const message = await response.json();
       if (typeof message.id === "string" && message.id) messageId = message.id;
     }
     // A timeout, server error or idempotency conflict may follow acceptance.
-    rejected = [400, 401, 403, 404, 422, 429].includes(response.status);
+    rejected = response !== null && [400, 401, 403, 404, 422, 429].includes(response.status);
   } catch {
     // Preserve the ambiguous attempt for idempotent replay or staff review.
   }
 
   const { data: outcome } = await db.rpc("finish_charter_notification", {
     p_reference: reference, p_audience: audience, p_attempt: data.attempt,
-    p_message_id: messageId, p_rejected: rejected,
+    p_message_id: messageId, p_rejected: rejected, p_routing_review: routingReview,
   });
   return missingDelivery(outcome);
 }
@@ -230,33 +249,15 @@ export async function deliverEnquiry(services: Services, reference: string): Pro
   return { broker, guest };
 }
 
-export async function deliverLegacyEnquiry(services: Services, reference: string): Promise<DeliveryPair | null> {
+export async function legacyEnquiryDelivery(services: Services, reference: string): Promise<DeliveryPair | null> {
   const { data, error } = await services.db.from("yacht_enquiries")
-    .select("client_request_id,yacht_slug,yacht_name,cya_yacht_id,full_name,email,phone,preferred_dates,flexible_dates,guest_count,special_occasion,additional_requests,created_at,proposal_broker_email_id,proposal_guest_email_id")
+    .select("proposal_broker_email_id,proposal_guest_email_id")
     .eq("client_request_id", reference).is("enquiry_kind", null).not("proposal_requester_hash", "is", null).maybeSingle();
   if (error || !data) return null;
-  const record = data as LegacyEnquiry;
-  const [broker, guest] = await Promise.all(audiences.map(async (audience): Promise<Delivery> => {
-    const column = deliveryColumns[audience];
-    if (record[column]) return "accepted";
-    if (Date.now() - Date.parse(record.created_at) >= 23 * 60 * 60 * 1000) return "needs_review";
-    const apiKey = services.apiKey;
-    if (!apiKey) return "pending";
-    try {
-      const email = proposalEmail(record, audience, true);
-      const receipt = audience === "guest" ? { ...email, ...guestReceipt(record) } : email;
-      const response = await sendResendEmail(apiKey, deliveryKey(reference, audience), receipt, audience === "guest" ? email : undefined);
-      if (!response.ok) return "pending";
-      const message = await response.json();
-      if (typeof message.id !== "string" || !message.id) return "pending";
-      const { error: updateError } = await services.db.from("yacht_enquiries")
-        .update({ [column]: message.id }).eq("client_request_id", reference).is(column, null);
-      return updateError ? "pending" : "accepted";
-    } catch {
-      return "pending";
-    }
-  }));
-  return { broker, guest };
+  return {
+    broker: data.proposal_broker_email_id ? "accepted" : "needs_review",
+    guest: data.proposal_guest_email_id ? "accepted" : "needs_review",
+  };
 }
 
 export function pendingDelivery(): DeliveryPair {
@@ -291,8 +292,8 @@ export async function inspectEnquiryDelivery(services: Services, reference: stri
     const messageId = data[deliveryColumns[audience]];
     const item = queue?.data.find(row => row.audience === audience);
     const since = data.enquiry_kind ? item?.first_attempt_at : data.created_at;
-    const outcome = messageId ? "accepted" : since && Date.now() - Date.parse(since) >= 23 * 60 * 60 * 1000
-      ? "needs_review" : missingDelivery(item?.outcome);
+    const review = !data.enquiry_kind || (since && Date.now() - Date.parse(since) >= 23 * 60 * 60 * 1000);
+    const outcome = messageId ? "accepted" : review ? "needs_review" : missingDelivery(item?.outcome);
     return { outcome, providerEvent: await providerDelivery(apiKey, messageId) };
   }));
   return { broker, guest };

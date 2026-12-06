@@ -1,5 +1,7 @@
 import "server-only";
 
+import { approvedBookingsEnvelope } from "./bookings-email";
+
 export type Email = {
   from: string;
   to: string[];
@@ -10,6 +12,9 @@ export type Email = {
 };
 
 export async function sendResendEmail(apiKey: string, key: string, email: Email, earlierTemplate?: Email): Promise<Response> {
+  if (!approvedBookingsEnvelope(email) || (earlierTemplate && !approvedBookingsEnvelope(earlierTemplate))) {
+    return new Response(null, { status: 422 });
+  }
   const signal = AbortSignal.timeout(8_000);
   const send = (body: Email) => fetch("https://api.resend.com/emails", {
     method: "POST",

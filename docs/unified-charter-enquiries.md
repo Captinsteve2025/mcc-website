@@ -4,11 +4,11 @@ Review branch `fix/unified-charter-enquiries`, based on verified `origin/collabo
 
 ## Design and compatibility
 
-The homepage `#enquire` and `/request-my-yacht-proposal/` share one accessible form. Both post to the same API used by catalogue and managed yachts, BVI Cabin Charter, and BVI Sail & Stay. The general form needs only party size, a destination and charter type or help choosing, contact name, email, and consent to respond. Dates can be flexible. Budget, phone and trip notes are optional. The public reference is a random UUID shared by the enquiry and its email jobs.
+The homepage `#enquire` and `/request-my-yacht-proposal/` share one accessible form. Both post to the same API used by catalogue and managed yachts, BVI Cabin Charter, and BVI Sail & Stay. The general form needs only party size, a destination and charter type or help choosing, contact name, email, and consent to respond. Dates can be flexible. Budget, phone, preferred yacht, adult and child counts, occasion, and trip notes are optional. The guest can change the prefilled area or yacht. The public reference is a random UUID shared by the enquiry and its email jobs.
 
-The database retains `yacht_enquiries` and its CRM fields. The migration relaxes the yacht-column requirement for general requests and keeps the existing requirement for all other rows, including anonymous legacy inserts. It adds classification, budget, page attribution, a payload fingerprint, and a private notification queue. A service-only RPC saves the enquiry and its two jobs in one transaction. Existing yacht/Cabin/Sail & Stay payloads infer their type from the existing slug. The previous RPC and anonymous/authenticated insert grants remain available. Staff views and integrations that assumed every row had a yacht need to handle a null yacht.
+The database retains `yacht_enquiries` and its CRM fields. The migration relaxes the yacht-column requirement for general requests and keeps the existing requirement for all other rows, including anonymous legacy inserts. It adds classification, budget, page attribution, a payload fingerprint, and a private notification queue. A service-only RPC saves the enquiry and its two jobs in one transaction. Existing yacht/Cabin/Sail & Stay payloads infer their type from the existing slug. The previous RPC stays compatible with legacy callers and rejects references already owned by the new queue. Anonymous/authenticated insert grants remain available. Staff views and integrations that assumed every row had a yacht need to handle a null yacht.
 
-An identical UUID and normalized body replay the original enquiry, including after a lost response. A different body with the same UUID gets a conflict. Account for genuine duplicate enquiries that arrive with different UUIDs in the broker's CRM workflow. The general form holds the original payload in memory on an unconfirmed save so retrying safely resends it. A visitor who closes the page can ask staff to find an enquiry via the private database. No public GET or public lookup exists. Saved requests from the original server RPC retain their existing provider keys and retry behavior. Anonymous legacy rows have no delivery history and require staff review.
+An identical UUID and normalized body replay the original enquiry, including after a lost response. A different body with the same UUID gets a conflict. Account for genuine duplicate enquiries that arrive with different UUIDs in the broker's CRM workflow. The general form holds the original payload in memory on an unconfirmed save so retrying safely resends it. A visitor who closes the page can ask staff to find an enquiry via the private database. No public GET or public lookup exists. The new queue retains the existing per-audience provider key namespace. Legacy server rows expose recorded acceptance to authorised recovery and require staff reconciliation for missing or misrouted notifications. Anonymous legacy rows have no provider history.
 
 ## API request and response
 
@@ -20,10 +20,14 @@ An identical UUID and normalized body replay the original enquiry, including aft
 | `enquiry_kind` | `general` required for yacht-free requests. Omit for the legacy contract, or send the matching `yacht`, `cabin`, or `sail-and-stay` value. |
 | `yacht_slug`, `yacht_name`, `cya_yacht_id` | Omit for general requests. Other requests require a slug and name up to 100 characters. Optional CYA ID up to 64 characters. BVI Cabin uses the `bvi-cabin-charter` slug and a recognised cabin yacht name. |
 | `full_name`, `email`, `phone` | Name up to 120 characters and email up to 254 are required. Phone is optional, 5–40 characters when provided. The current BVI Cabin flow still requires a phone. |
-| `preferred_dates`, `flexible_dates`, `guest_count` | Required date description up to 200 characters and integer party size from 1 to 100. Optional flex flag. The general form sends “Flexible dates” when no dates are entered. |
+| `preferred_dates`, `flexible_dates`, `guest_count` | Date description up to 200 characters and integer party size from 1 to 100. Optional flex flag. Legacy product requests supply a date description. The general form sends “Flexible dates” when no dates are entered. |
 | `cruising_area` | Required for general, optional otherwise. Codes are `british-virgin-islands`, `us-virgin-islands`, `st-martin`, `antigua`, `grenadines`, `bahamas`, `other`, and `undecided`. BVI Cabin and Sail & Stay always use the BVI code. |
-| `charter_type` | Required for general, optional otherwise. Codes are `crewed`, `bareboat`, `cabin`, `sail-and-stay`, and `undecided`. Dedicated BVI Cabin and Sail & Stay requests use their corresponding types. |
+| `charter_type` | Required for general, optional otherwise. Codes are `crewed`, `captain-only`, `bareboat`, `cabin`, `sail-and-stay`, and `undecided`. Dedicated BVI Cabin and Sail & Stay requests use their corresponding types. |
 | `budget_usd`, `special_occasion`, `additional_requests` | Optional. Positive whole USD amount up to 100 million, occasion up to 200 characters, notes up to 2,000 characters. |
+| `adult_count`, `child_count` | Optional integers. Each is between zero and party size. If both are provided, their sum must equal party size. |
+| `preferred_yacht`, `preferred_yacht_id` | Optional name up to 100 characters and managed slug or CYA ID. The server resolves known IDs and takes the registered name. A free-text preference can still be saved if a record is unavailable. The operational yacht columns remain null for general leads. |
+| `cabin_request` | Dedicated Cabin only. `enquiry`, `hold` or `callback`. Older forms are supported by recognising their request prefix. |
+| `marketing_destination` | Optional original destination code, kept independently of the selected `cruising_area`. |
 | `privacy_consent`, `marketing_opt_in` | `privacy_consent: true` is required for handling the request. Existing separate marketing opt-in remains optional. |
 | `originating_page`, `submission_page`, `utm_params` | Optional first-party path fields and allowlisted campaign metadata. Existing `landing_page_url` input supplies a path fallback. `lead_source` is derived from validated UTM source or the historical Sail & Stay marker. |
 
@@ -40,14 +44,9 @@ A request's exact submitted contact details, recipient addresses, and delivery h
 
 ## Routing and recovery
 
-| Intake | Broker and guest reply-to | Guest acknowledgement |
-| --- | --- | --- |
-| General, yacht, Sail & Stay | `bookings@mycaribbeancharters.com` | MCC branded HTML and plain text |
-| Dedicated BVI Cabin | `booking@mycaribbeancharters.com` | Same MCC design with cabin yacht, dates and reference |
+Every broker notification and customer reply-to uses `bookings@mycaribbeancharters.com`. The sender remains `My Caribbean Charters <bookings@mycaribbeancharters.com>`. Broker subjects classify general charter, yacht, captain-only, bareboat, dedicated Cabin enquiry, Cabin hold, Cabin callback, and Sail & Stay. A general lead with a Cabin or Sail & Stay preference remains a general request. Both messages carry the enquiry reference.
 
-Both routes keep the established bookings sender. A cabin or Sail & Stay preference on the general form stays in general lead intake, where the team can qualify it. The dedicated BVI Cabin route deliberately uses the singular inbox. Confirm both inboxes have active owners and that staff can receive and reply from the Cabin inbox during release acceptance. Code and fixture checks confirm routing. Mailbox ownership, DNS, deliverability and inbox receipt require owner verification.
-
-The broker and guest jobs have independent provider acceptance, attempts and leases. The provider request uses the existing `yacht-proposal` idempotency namespace per audience and the saved template snapshot. Any acceptance recorded by an overlapping legacy deployment is adopted by the new queue. A definitive rejection can be retried after a short cooldown. After an ambiguous response, a 30-second lease prevents concurrent sends and a subsequent attempt uses the same key within 23 hours. Once that safety window expires, staff must reconcile the provider history before resending. Provider acceptance is recorded with the message ID. Authorized inspection reads the provider’s latest event separately. Accepted rows discard the redundant message snapshot.
+The broker and guest jobs have independent provider acceptance, attempts and leases. The provider request uses the existing `yacht-proposal` idempotency namespace per audience and the saved template snapshot. A prior acceptance already recorded for the same reference is adopted without a further send. The legacy RPC fences newly queued references. A snapshot with a retired recipient or mismatched broker/reply-to is retained with `needs_review` and is held before delivery. A definitive rejection can be retried after a short cooldown. After an ambiguous response, a 30-second lease prevents concurrent sends and a subsequent attempt uses the same key within 23 hours. Once that safety window expires, staff must reconcile the provider history before resending. Provider acceptance is recorded with the message ID. Authorized inspection reads the provider’s latest event separately. Accepted rows discard the redundant message snapshot.
 
 Use the private Supabase dashboard or an approved database client to find pending jobs. Keep results in the staff workspace.
 
@@ -60,7 +59,7 @@ where n.accepted_at is null
 order by e.created_at;
 ```
 
-For older server enquiries check rows with `enquiry_kind is null`, a non-null `proposal_requester_hash`, and either missing proposal message ID. Their original 23-hour safe retry window starts at creation.
+For older server enquiries check rows with `enquiry_kind is null`, a non-null `proposal_requester_hash`, and either missing proposal message ID. Historical records are reconciled manually and are excluded from automatic delivery attempts. See the [staff audit and reconciliation procedure](charter-enquiry-release.md#historical-routing-audit).
 
 Configure a dedicated `CHARTER_ENQUIRY_RECOVERY_TOKEN` in the server environment. Authorized staff can retry from a trusted terminal. Supply the secret through the staff secret manager or terminal environment.
 
@@ -78,20 +77,13 @@ For `needs_review`, find the message by reference, recipient and send time in Re
 
 ## Attribution and privacy
 
-The first-party navigation context keeps a validated originating path, a destination slug, and five approved campaign keys in memory during site navigation. The homepage proposal link also carries them through an explicit link, which supports a new tab or reload from that link. An arbitrary hard reload on a URL without context starts a new attribution journey. The form accepts `?destination=bahamas` and the other exact cruising-area slugs listed in the contract. Unrecognised, external, and query-bearing paths are ignored. Campaign values use short campaign names and codes. Click IDs, arbitrary query strings, full referrers and contact information are excluded from analytics. Form handling uses no analytics cookie or session storage. Contact information goes to the enquiry database and the approved email recipients.
+The first-party navigation context keeps a validated originating path, the original marketing destination, five approved UTM keys and any selected public yacht context in the current tab for up to 30 minutes. The proposal link carries the same approved fields explicitly for a new tab. Unrelated direct entries begin a new journey. New tabs opened from an untagged URL without a carried context or referrer can start a new journey. The user’s selected cruising area is submitted separately. The form accepts an exact area slug such as `?destination=bahamas` and a verified `yacht` slug or CYA ID. Customer data and form fields stay out of browser storage and analytics. Third-party conversion tracking awaits the [consent-managed measurement brief](charter-enquiry-measurement.md).
 
-The private `charter_enquiry_conversion_counts` view counts each new durable enquiry once. It has no third-party destination. Replay, mail failure, and recovery leave the count unchanged. Keep GA/Ads conversion export out of release until MCC has approved a consent-managed integration. Confirm database and email retention, notice wording, and staff access in the release review.
+The private `charter_enquiry_conversion_counts` view counts each new durable enquiry once, including enquiries with pending email. A replay, mail failure or recovery leaves the count unchanged.
 
-## Migration, rollback and release checklist
+## Release and review
 
-- [ ] Have an independent reviewer verify the [migration](../supabase/migrations/20261205170000_unified_charter_enquiries.sql), the form and recovery contract, rate limits, and the routing matrix.
-- [ ] Compare production grants and schema read-only with the repository definitions. Confirm the original email delivery migration is present. Update any CRM integrations that require a yacht for every row.
-- [ ] Record a database restore point. Apply the migration to staging first and run `npm run build` and `npm run test:enquiry` using isolated fixtures. Review both desktop and mobile evidence.
-- [ ] Provision an optional isolated Vercel Preview database with `PREVIEW_ENQUIRY_SUPABASE_URL` and `PREVIEW_ENQUIRY_SUPABASE_SERVICE_ROLE_KEY` after applying the migration there. The preview explicitly ignores production database credentials and disables sending for this endpoint.
-- [ ] Confirm server-only Supabase, Resend and recovery credentials, sender-domain configuration, separate inbox ownership, staff queue monitoring, and data retention and privacy acceptance. Test with approved dedicated mailboxes only after authorization.
-- [ ] Apply the reviewed SQL to production before deploying the new API. Verify service-only RPC access, unchanged legacy insert privileges, and healthy queue discovery. Release and production browser verification need separate approval.
-- [ ] If the UI needs rollback, revert its entry points while leaving the new intake and recovery API deployed. Keep the new schema and saved requests. If the API also needs rollback, pause intake, drain or reconcile queued and ambiguous messages, and preserve the enquiries, classifications, and notification IDs. Confirm ambiguous attempts with the provider before resuming intake. The previous deployment shares the provider key but lacks the new queue’s leases, evidence and staff controls.
-- [ ] A physical schema down migration requires owner approval and a backup. Consider it only before any v2 rows exist, after new code is removed and the queue is empty. In that case remove the counts view and three RPCs, drop the queue and the new enquiry constraint and columns, then restore both original yacht `NOT NULL` constraints. Keep the legacy RPC, original status fields and grants. Once new rows exist, retain the forward migration to preserve yacht-free enquiries and their history.
+See the [production schema audit, deployment and rollback checklist, and mailbox acceptance plan](charter-enquiry-release.md), plus the [staff dashboard brief](charter-enquiry-staff-dashboard.md).
 
 ## Future CTA updates
 
@@ -99,9 +91,24 @@ The following links remain follow-up work, subject to their page owners’ appro
 
 - Destination pages `/destinations/british-virgin-islands`, `/destinations/us-virgin-islands`, `/destinations/st-martin`, `/destinations/bahamas`, `/destinations/grenadines` and `/destinations/antigua`. Point general header and “Contact Our Experts” CTAs to the proposal route with the corresponding destination slug.
 - `/charter-yachts` and `/managed-yachts`. Fix the generic header's missing local enquiry target. Keep detail-page yacht-specific forms.
-- `/top-5-hidden-gem-destinations-in-the-british-virgin-islands-for-your-next-yacht-charter`, `/best-time-bvi-yacht-charter`, `/bvi-yacht-charter-cost`, and the BVI history article. Review editorial CTA handoff and use the BVI prefill where the intent is a general charter quote.
-- `/training`, Day Skipper, Day Skipper St Martin, Offshore Passages, Owner Program and the five NauticEd course pages. Review their training-specific intake and general header CTA under the training assignment.
+- `/top-5-hidden-gem-destinations-in-the-british-virgin-islands-for-your-next-yacht-charter`, `/best-time-bvi-yacht-charter`, `/bvi-yacht-charter-cost`, and the BVI history article. Review editorial CTA handoff and use the BVI prefill where the intent is a general charter quote. The history article currently links to the existing contact page and general information mailbox. Its charter CTA needs the approved proposal link when the page owner updates it.
+- `/training`, Day Skipper, Day Skipper St Martin, Offshore Passages, Owner Program and the five NauticEd course pages. Review their training-specific intake and general header CTA under the training assignment. The course paths are `/training/nauticed/bareboat-charter-master`, `/training/nauticed/captain-rank`, `/training/nauticed/catamaran-sailing-confidence`, `/training/nauticed/skipper-large-powerboat`, and `/training/nauticed/slc-license`.
 - Keep dedicated BVI Cabin, Lagoon 620, Ipanema 58, Sail & Stay, and yacht-detail CTAs on their product-specific paths. Review shared header/footer enquiry links by page intent as part of the content migration.
+
+### CTA instructions for content agents
+
+Use a first-party link such as `/request-my-yacht-proposal/?destination=bahamas&origin=%2Fyour-page%2F` on the general proposal CTA. Use `destination=us-virgin-islands`, `british-virgin-islands`, `st-martin` or another approved code where the itinerary has an unambiguous primary region. Use no destination default for broad multi-region commercial pages. Use `yacht` only for an established managed-yacht slug or the verified full CYA ID. Keep existing public URLs, headings, metadata and canonical links. Dedicated Cabin and Sail & Stay availability and hold CTAs retain their product forms.
+
+| Assigned page | Prefill guidance |
+| --- | --- |
+| Bahamas Yacht Charters | Bahamas |
+| US Virgin Islands Yacht Charters | US Virgin Islands |
+| Seven-Day BVI Sailing Itinerary | British Virgin Islands |
+| Seven-Night Exumas Sailing Itinerary | Bahamas |
+| All-Inclusive Crewed Yacht Charters and Caribbean Yacht Charters | Leave destination open unless the CTA is attached to a specific region |
+| St Martin, St Barths and Anguilla | St Martin for the regional journey |
+| BVI Bareboat Charters and BVI Managed Yachts | British Virgin Islands, retain any separate vessel-specific CTA |
+| BVI Yacht Charter Pricing Guide | Lady owns the page. British Virgin Islands is the proposal default after her approval |
 
 ## Review evidence
 

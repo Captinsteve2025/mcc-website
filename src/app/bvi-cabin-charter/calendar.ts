@@ -19,4 +19,4 @@ export const cabinCalendarToday = () => new Intl.DateTimeFormat("sv-SE", {
   timeZone: "America/Tortola", year: "numeric", month: "2-digit", day: "2-digit",
 }).format(new Date());
 
-export const cabinBookingEmail = "booking@mycaribbeancharters.com";
+export { MCC_BOOKINGS_EMAIL as cabinBookingEmail } from "@/lib/bookings-contact";

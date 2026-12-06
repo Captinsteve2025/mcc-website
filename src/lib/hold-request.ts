@@ -1,4 +1,4 @@
-export const HOLD_BOOKINGS_EMAIL = "bookings@mycaribbeancharters.com";
+export { MCC_BOOKINGS_EMAIL as HOLD_BOOKINGS_EMAIL } from "./bookings-contact";
 export const HOLD_GUEST_LIMIT = 100;
 export const CYA_YACHT_ID_PATTERN = /^[a-f0-9]{8,32}$/i;
 export const MANAGED_YACHT_HOLD_PREFIX = "managed:";
