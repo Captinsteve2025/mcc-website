@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronDown, Mail, MapPin, Phone } from "lucide-react";
 import { Footer } from "@/components/Footer";
+import { charterStyleIcons } from "@/components/charter-style-icons";
 import { Header } from "@/components/Header";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
@@ -44,7 +45,7 @@ export default async function CharterPage({ params }: PageProps) {
   if (!charter) notFound();
 
   const content = charterContent[charter.slug];
-  const Icon = charter.icon;
+  const Icon = charterStyleIcons[charter.slug];
   const email = `mailto:${MCC_BOOKINGS_EMAIL}?subject=${encodeURIComponent(
     `Caribbean ${charter.name} enquiry`,
   )}`;
@@ -74,7 +75,7 @@ export default async function CharterPage({ params }: PageProps) {
               <ArrowLeft aria-hidden="true" className="size-4" />
               All charter styles
             </Link>
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#061625] px-3 py-2" style={{ color: "#EE9739" }}>
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#061625] px-3 py-2 text-[#EE9739]">
               <Icon aria-hidden="true" className="size-4 shrink-0" />
               <p className="text-xs font-semibold uppercase tracking-[0.16em]">{charter.tagline}</p>
             </div>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { charterStyleIcons } from "@/components/charter-style-icons";
 import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
 
 export function CharterStyles() {
@@ -30,7 +31,7 @@ export function CharterStyles() {
         {/* Charter Style Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4">
           {charterStyles.map((style, index) => {
-            const Icon = style.icon;
+            const Icon = charterStyleIcons[style.slug];
             const isHovered = hoveredIndex === index;
 
             return (
