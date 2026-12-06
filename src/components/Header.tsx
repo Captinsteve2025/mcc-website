@@ -9,16 +9,14 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/Logo";
 import { destinations } from "@/lib/data";
+import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
 import { charterAttribution, proposalHref } from "@/lib/charter-attribution";
 import { cruisingAreaForDestinationPath, enquiryPage, proposalPath } from "@/lib/charter-enquiry-fields";
 import { trainingProgrammes } from "@/app/training/enquiry-options";
 
 // Charter styles for menu
 const charterStylesMenu = [
-  { id: "luxury", name: "Luxury Yachts", href: "/#charter-styles" },
-  { id: "crewed", name: "Crewed Charters", href: "/#charter-styles" },
-  { id: "sail-stay", name: "Sail & Stay Experiences", href: "/#charter-styles" },
-  { id: "bareboat", name: "Bareboat Charters", href: "/#charter-styles" },
+  ...charterStyles.map(({ slug, name }) => ({ id: slug, name, href: charterStyleHref(slug) })),
   { id: "bvi-cabin", name: "BVI Cabin Charters", href: "/bvi-cabin-charter" },
 ] as const;
 
@@ -107,21 +105,19 @@ export function Header({ compact = false }: { compact?: boolean } = {}) {
 
           <nav className={`hidden items-center lg:flex ${compact ? "gap-4 whitespace-nowrap xl:gap-6" : "gap-8"}`} role="navigation" aria-label="Main navigation">
             <div className="relative group">
-              <button
+              <Link
+                href="/#charter-styles"
                 className={`flex items-center gap-1 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EE9739] rounded-md px-2 py-1 ${isScrolled ? "text-[#061625] hover:text-[#EE9739]" : "text-white hover:text-white/80"}`}
-                aria-haspopup="true"
-                aria-expanded="false"
               >
                 Charter Styles <ChevronDown className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all">
-                <div className="bg-white rounded-lg shadow-lg p-4 min-w-[200px]" role="menu">
+              </Link>
+              <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity">
+                <div className="bg-white rounded-lg shadow-lg p-4 min-w-[200px]">
                   {charterStylesMenu.map((style) => (
                     <Link
                       key={style.id}
                       href={style.href}
                       className="block px-4 py-2 text-sm text-[#061625] hover:bg-gray-100 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE9739]"
-                      role="menuitem"
                     >
                       {style.name}
                     </Link>
@@ -205,7 +201,7 @@ export function Header({ compact = false }: { compact?: boolean } = {}) {
                   <div className="p-6 border-b">
                     <Logo variant="dark" />
                   </div>
-                  <nav className="flex-1 overflow-y-auto p-6 space-y-6" role="navigation" aria-label="Mobile navigation">
+                  <nav className="min-h-0 flex-1 overflow-y-auto p-6 space-y-6" role="navigation" aria-label="Mobile navigation">
                     <div>
                       <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Charter Styles</h3>
                       {charterStylesMenu.map((style) => (
