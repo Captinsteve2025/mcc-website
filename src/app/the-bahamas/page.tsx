@@ -122,6 +122,10 @@ export default function BahamasYachtCharterPage() {
             aria-hidden="true"
             className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061625] via-[#061625]/85 to-[#061625]/10"
           />
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-[#061625]/85 to-transparent"
+          />
           <div className="mx-auto w-full max-w-7xl px-4 pb-12 pt-36 sm:px-8 sm:pb-16 lg:px-12">
             <p className="mb-4 text-sm font-medium uppercase tracking-[0.24em] text-[#EE9739]">
               Private crewed charters
