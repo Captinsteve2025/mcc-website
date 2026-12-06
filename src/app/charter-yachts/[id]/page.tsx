@@ -248,7 +248,7 @@ export default async function YachtDetailPage({
                   {[builder, year !== null ? `Built ${year}` : null].filter(Boolean).join(" | ") || (yachtType ?? "Charter yacht")}
                 </p>
                 {chartersInTheBvi && (
-                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/90">
+                  <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/90 xl:max-w-xl">
                     Explore the British Virgin Islands at your own pace on a private yacht charter.
                   </p>
                 )}
