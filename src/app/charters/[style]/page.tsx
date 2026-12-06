@@ -10,6 +10,7 @@ import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
 import { charterContent } from "../charter-content";
+import { LuxuryYachtSelection } from "../LuxuryYachtSelection";
 
 type PageProps = { params: Promise<{ style: string }> };
 
@@ -117,6 +118,8 @@ export default async function CharterPage({ params }: PageProps) {
             </ul>
           </div>
         </section>
+
+        {charter.slug === "luxury" && <LuxuryYachtSelection />}
 
         <section className="py-14 md:py-20">
           <div className="container mx-auto grid gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">

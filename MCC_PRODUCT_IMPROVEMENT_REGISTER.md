@@ -219,3 +219,7 @@ When CYA responds successfully without booking records, the yacht page offers a 
 ### Charter-style landing pages (Implemented)
 
 The homepage cards and Charter Styles navigation link to guides for Luxury Yachts, Crewed Charters, Sail & Stay Experiences and Bareboat Charters. The guides reuse existing MCC homepage photography, link to destination and planning pages, and use the existing yacht proposal route with direct bookings contact options. The BVI Cabin and BVI Sail & Stay package routes remain available. Responsive route and enquiry-link checks are in `tests/migration/charter-styles.spec.ts`. Commercial and visual acceptance are tracked separately from technical deployment verification.
+
+### Luxury yacht samples and catalogue search (Implemented)
+
+The Luxury Yachts guide shows up to three Caribbean or Bahamas listings longer than 100 feet, with length checked in the unit supplied by Central Yacht Agent. Each uses its catalogue photo and links to its yacht details. Yacht Search opens the existing catalogue below the samples and stays accessible when samples are unavailable. The desktop, tablet and mobile charter-style suite covers the sample list, length boundaries and search link. Preview and commercial verification are tracked separately.
