@@ -103,7 +103,7 @@ export function Header({ compact = false }: { compact?: boolean } = {}) {
             <Logo variant={isScrolled ? "dark" : "light"} className={compact ? "!h-10 lg:!h-11" : ""} />
           </Link>
 
-          <nav className={`hidden items-center lg:flex ${compact ? "gap-4 whitespace-nowrap xl:gap-6" : "gap-8"}`} role="navigation" aria-label="Main navigation">
+          <nav className={`hidden items-center lg:flex ${compact ? "gap-4 whitespace-nowrap xl:gap-6" : "gap-4 xl:gap-8"}`} role="navigation" aria-label="Main navigation">
             <div className="relative group">
               <Link
                 href="/#charter-styles"
@@ -169,6 +169,14 @@ export function Header({ compact = false }: { compact?: boolean } = {}) {
               className={`text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EE9739] rounded-md px-2 py-1 ${isScrolled ? "text-[#061625] hover:text-[#EE9739]" : "text-white hover:text-white/80"}`}
             >
               Training
+            </Link>
+
+            <Link
+              href="/charter-yacht-blog"
+              prefetch={false}
+              className={`text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EE9739] rounded-md px-2 py-1 ${isScrolled ? "text-[#061625] hover:text-[#EE9739]" : "text-white hover:text-white/80"}`}
+            >
+              Blog
             </Link>
           </nav>
 
@@ -253,6 +261,16 @@ export function Header({ compact = false }: { compact?: boolean } = {}) {
                         className="block py-2 text-[#061625] hover:text-[#EE9739] transition-colors font-semibold focus:outline-none focus-visible:underline"
                       >
                         Sailing Training
+                      </Link>
+                    </div>
+                    <div>
+                      <Link
+                        href="/charter-yacht-blog"
+                        prefetch={false}
+                        onClick={() => setIsOpen(false)}
+                        className="block py-2 text-[#061625] hover:text-[#EE9739] transition-colors font-semibold focus:outline-none focus-visible:underline"
+                      >
+                        Blog
                       </Link>
                     </div>
                   </nav>

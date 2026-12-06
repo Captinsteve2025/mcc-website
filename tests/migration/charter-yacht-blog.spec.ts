@@ -13,6 +13,25 @@ checkMigrationPage({
   callsToAction: [{ name: "Next page", href: "/charter-yacht-blog/page/2" }],
 });
 
+test("opens the blog from the site navigation", async ({ page, isMobile }) => {
+  await page.setViewportSize({ width: isMobile ? 320 : 1024, height: 800 });
+  await page.goto("/");
+  if (isMobile) {
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+  }
+
+  const navigation = page.getByRole("navigation", { name: isMobile ? "Mobile navigation" : "Main navigation" });
+  const blogLink = navigation.getByRole("link", { name: "Blog", exact: true });
+  await expect(blogLink).toBeVisible();
+  await expect(blogLink).toHaveAttribute("href", "/charter-yacht-blog");
+  await blogLink.click();
+  await expect(page).toHaveURL(/\/charter-yacht-blog$/);
+  await expect(page.getByRole("heading", { name: "Charter Yacht Blog", level: 1 })).toBeVisible();
+  if (isMobile) {
+    await expect(navigation).toBeHidden();
+  }
+});
+
 test("navigates between archive pages and keeps the original article path", async ({ page }) => {
   await page.goto("/charter-yacht-blog");
   await page.getByRole("link", { name: "Next page" }).click();
