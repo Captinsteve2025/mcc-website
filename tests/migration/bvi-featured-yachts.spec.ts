@@ -27,6 +27,14 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(photo).toHaveAttribute("src", "https://fixture-images.invalid/yacht.png");
     await photo.scrollIntoViewIfNeeded();
     await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+
+    const catamarans = featured.getByRole("region", { name: "Featured BVI Charter Catamarans" });
+    const featuredCats = catamarans.getByRole("list", { name: "Featured BVI catamaran listings" });
+    await expect(featuredCats.getByRole("heading", { level: 4 })).toHaveText(["Power Cat", "Second Match", "Third Match"]);
+    await expect(featuredCats.getByRole("link", { name: /Power Cat/ })).toHaveAttribute("href", "/charter-yachts/333333333333333333333333?destination=british-virgin-islands");
+    const catPhoto = featuredCats.getByRole("img", { name: "Power Cat yacht" });
+    await catPhoto.scrollIntoViewIfNeeded();
+    await expect.poll(() => catPhoto.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
     const all = featured.getByRole("link", { name: "View All BVI Yachts" });
