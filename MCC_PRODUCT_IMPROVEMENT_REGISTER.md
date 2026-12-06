@@ -254,6 +254,10 @@ The BVI destination page replaces sample boats with up to three live Central Yac
 
 The Featured BVI Charter Catamarans row adds up to three live sailing or power catamarans with verified BVI cruising areas, catalogue photos and yacht detail links. Yachts featured in the general row are skipped in the catamaran row. Preview verification and production acceptance are pending.
 
+### Crewed catamaran samples and catalogue search (Implemented)
+
+The Crewed Charters guide uses the existing Luxury Yachts card layout to show up to three Caribbean or Bahamas catamarans longer than 50 feet with a captain and chef listed by Central Yacht Agent. Each card opens the existing yacht detail page. Yacht Search appears beneath the cards and stays available when the catalogue is unavailable. The charter-style suite covers the exact cutoff in feet and metres, crew and vessel eligibility, and the search handoff. Preview and commercial verification are tracked separately.
+
 ### Managed Yachts roster additions (Implemented)
 
 The Managed Yachts directory includes LYRA, MAIA, CYRUS, BIA and FOXY LADY. Each entry uses the existing CYA record and catalogue link. The CYA details confirm each yacht’s identity, builder, public visibility and MCC association. Preview and production verification are pending.
