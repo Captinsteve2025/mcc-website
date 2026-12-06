@@ -49,7 +49,7 @@ export async function ManagedFleetSection() {
 
         <div className="mt-6 px-4 text-center">
           <Button asChild variant="outline" size="lg" className="rounded-full">
-            <a href="/managed-yachts">View All Managed Yachts <ArrowRight aria-hidden="true" /></a>
+            <Link href="/managed-yachts">View All Managed Yachts <ArrowRight aria-hidden="true" /></Link>
           </Button>
         </div>
       </div>

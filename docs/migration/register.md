@@ -28,6 +28,10 @@ Audited against [`collaborate` at `97c1026`](https://github.com/Captinsteve2025/
 | Outstanding | Public [Request a Yacht Proposal](https://www.mycaribbeancharters.com/request-my-yacht-proposal/), [FAQ](https://www.mycaribbeancharters.com/faq/) and [booking process](https://www.mycaribbeancharters.com/booking-process/) | No matching standalone Next.js route in this snapshot. The existing public proposal page is a candidate for an approved CTA. Existing yacht-specific and Sail + Stay forms have separate scope. |
 | Inventory pending | Home, [catalogue and yacht details](../../src/app/charter-yachts/), [managed fleet and detail routes](../../src/app/managed-yachts/) | Existing Next.js implementations. Use the product improvement register for component and production evidence. Review public URL parity and conversion separately. CYA, schemas and enquiry infrastructure stay outside content assignments. |
 
+## Charter Yacht Blog
+
+The Next.js archive uses the public `/charter-yacht-blog/` path. The WordPress export supplied 118 published MCC articles. The archive links to four existing dedicated routes and 114 imported articles at the original slugs. Read [the import and release notes](charter-blog.md) and [the media inventory](charter-blog-media.json). The shared menu and production cutover need separate coordination.
+
 ## Shared audit findings
 
 - The Next.js build has routes for both destination pilots, the catalogue and the existing BVI cost guide. The build has no `/search` or `/yacht/[slug]` route matching the destination catalogue buttons and [static yacht cards](../../src/components/YachtCard.tsx). Confirm the existing catalogue's `destination` filters and their live results before linking. Shared footer links still reference `/search`.

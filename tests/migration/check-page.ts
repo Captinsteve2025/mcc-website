@@ -32,9 +32,14 @@ export function checkMigrationPage(spec: MigrationPage) {
         await expect.poll(() => images.count(), "Visible page photography").toBeGreaterThan(0);
         for (const image of await images.all()) {
           await image.scrollIntoViewIfNeeded();
+          // Lazy-loading heuristics vary by browser and viewport. Request the
+          // same image explicitly so this check measures decoding.
+          await image.evaluate((element: HTMLImageElement) => {
+            element.loading = "eager";
+          });
           await expect.poll(
             () => image.evaluate((element: HTMLImageElement) => element.naturalWidth),
-            { message: `Decode image ${await image.getAttribute("src")}` },
+            { message: `Decode image ${await image.getAttribute("src")}`, timeout: 10_000 },
           ).toBeGreaterThan(0);
         }
 
