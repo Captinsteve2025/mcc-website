@@ -4,12 +4,50 @@ import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MapPin, Facebook, Instagram, Youtube } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
 import { destinations } from "@/lib/data";
 
 const accentColor = "#337891";
+
+const connectLinks = [
+  {
+    icon: "whatsapp",
+    label: "Contact My Caribbean Charters on WhatsApp",
+    href: "https://wa.me/message/432OVZHEU7HAJ1",
+  },
+  {
+    icon: "email",
+    label: "Email My Caribbean Charters",
+    href: "mailto:info@mycaribbeancharters.com",
+  },
+  {
+    icon: "instagram",
+    label: "My Caribbean Charters on Instagram",
+    href: "https://www.instagram.com/mycaribbeancharters/",
+  },
+  {
+    icon: "facebook",
+    label: "My Caribbean Charters on Facebook",
+    href: "https://facebook.com/mycaribbeancharters",
+  },
+  {
+    icon: "youtube",
+    label: "My Caribbean Charters on YouTube",
+    href: "https://www.youtube.com/channel/UCeJnv0OcnQ8cFG_lv2ew0Lg",
+  },
+  {
+    icon: "linkedin",
+    label: "Andrea Gonzalez on LinkedIn",
+    href: "https://www.linkedin.com/in/andrea-gonzalez-489a5814a/",
+  },
+  {
+    icon: "pinterest",
+    label: "My Caribbean Charters on Pinterest",
+    href: "https://www.pinterest.com/5f9d1dacf9868632bade82d3df0445/_created/",
+  },
+];
 
 // Authority badges - local images
 const authorityBadges = [
@@ -45,11 +83,28 @@ export function Footer() {
               <Logo variant="light" />
             </Link>
             <p className="text-white/70 text-sm leading-relaxed mb-6">Expert yacht charter services in the Caribbean. Your trusted partner for unforgettable sailing experiences.</p>
-            <div className="flex items-center gap-4">
-              <a href="https://facebook.com/mycaribbeancharters" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"><Facebook className="w-5 h-5" /></a>
-              <a href="https://www.instagram.com/mycaribbeancharters/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"><Instagram className="w-5 h-5" /></a>
-              <a href="https://www.youtube.com/channel/UCeJnv0OcnQ8cFG_lv2ew0Lg" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"><Youtube className="w-5 h-5" /></a>
-            </div>
+            <h4 className="font-semibold text-lg mb-4">Connect With Us</h4>
+            <ul className="flex flex-wrap gap-3">
+              {connectLinks.map(({ icon, label, href }) => (
+                <li key={icon}>
+                  <a
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+                  >
+                    <Image
+                      src={`/images/social/${icon}.svg`}
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="object-contain"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div>
             <h4 className="font-semibold text-lg mb-4">Charter Styles</h4>
