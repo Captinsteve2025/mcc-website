@@ -1,19 +1,13 @@
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { ArrowRight, Tag } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
 import { getCrewedSpecialOffers } from "./crewed-special-offers";
 
-async function OfferCards() {
-  const yachts = await getCrewedSpecialOffers().catch(() => null);
-  if (!yachts?.length) {
-    return (
-      <p className="text-center text-[#061625]/75">
-        {yachts ? "There are no current offers listed for the BVI or USVI." : "Special offers are temporarily unavailable."}
-      </p>
-    );
-  }
+const offersHeadingId = "crewed-special-offers";
 
+function OfferCards({ yachts }: { yachts: Awaited<ReturnType<typeof getCrewedSpecialOffers>> }) {
   return (
     <ul aria-label="Crewed yacht special offers" className="grid gap-5 md:grid-cols-3">
       {yachts.map((yacht) => (
@@ -45,17 +39,52 @@ async function OfferCards() {
   );
 }
 
-export function CrewedSpecialOffers() {
+function OffersSection({ children }: { children: ReactNode }) {
   return (
-    <section aria-labelledby="crewed-special-offers" className="bg-[#f8f7f4] py-14 md:py-20">
+    <section aria-labelledby={offersHeadingId} className="bg-[#F8F7F4] py-14 md:py-20">
       <div className="container mx-auto px-5 md:px-8">
-        <h2 id="crewed-special-offers" className="mb-8 text-center font-display text-3xl font-normal italic md:text-4xl">
+        <h2 id={offersHeadingId} className="mb-8 scroll-mt-24 text-center font-display text-3xl font-normal italic md:text-4xl">
           BVI &amp; USVI Special Offers
         </h2>
-        <Suspense fallback={<p className="text-center text-[#061625]/75">Loading special offers…</p>}>
-          <OfferCards />
-        </Suspense>
+        {children}
       </div>
     </section>
+  );
+}
+
+async function Offers({ homepage }: { homepage: boolean }) {
+  const yachts = await getCrewedSpecialOffers(homepage ? 3 : 6).catch(() => null);
+  if (homepage && !yachts?.length) return null;
+
+  return (
+    <OffersSection>
+      {yachts?.length ? <OfferCards yachts={yachts} /> : (
+        <p className="text-center text-[#061625]/75">
+          {yachts ? "There are no current offers listed for the BVI or USVI." : "Special offers are temporarily unavailable."}
+        </p>
+      )}
+      {homepage && (
+        <div className="mt-8 text-center">
+          <Button asChild variant="outline" className="min-h-12 rounded-full">
+            <Link href={`/charters/crewed#${offersHeadingId}`}>
+              View all special offers <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
+      )}
+    </OffersSection>
+  );
+}
+
+export function CrewedSpecialOffers({ homepage = false }: { homepage?: boolean }) {
+  const fallback = homepage ? null : (
+    <OffersSection>
+      <p className="text-center text-[#061625]/75">Loading special offers…</p>
+    </OffersSection>
+  );
+  return (
+    <Suspense fallback={fallback}>
+      <Offers homepage={homepage} />
+    </Suspense>
   );
 }

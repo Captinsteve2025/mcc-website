@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { AuthoritySection } from "@/components/AuthoritySection";
 import { CharterStyles } from "@/components/CharterStyles";
 import { Suspense } from "react";
+import { CrewedSpecialOffers } from "./charters/CrewedSpecialOffers";
 import { ManagedFleetSection } from "./_managed-fleet/ManagedFleetSection";
 import { Destinations } from "@/components/Destinations";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -60,6 +61,7 @@ export default function Home() {
       <Header />
       <Hero />
       <CharterStyles />
+      <CrewedSpecialOffers homepage />
       <AuthoritySection />
       <Suspense>
         <ManagedFleetSection />

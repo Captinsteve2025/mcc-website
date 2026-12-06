@@ -278,6 +278,10 @@ The Crewed Charters guide uses the existing Luxury Yachts card layout to show up
 
 The Crewed Charters guide displays up to six distinct crewed yachts with current Central Yacht Agent specials and published cruising areas in the BVI or USVI. Each card shows a Special Offer tag and links to the yacht and its existing enquiry form. The public cards omit CYA's free-text broker terms and unstructured pricing. Production and commercial verification are pending.
 
+### BVI and USVI special offers on the homepage (Implemented)
+
+The homepage shows up to three active Virgin Islands offers immediately after Choose Your Style. It uses the Crewed Charters offer feed and cards. View all special offers opens the full list on Crewed Charters. The homepage omits the section when the feed has no eligible offers or is unavailable. Production verification is pending.
+
 ### Managed Yachts roster additions (Implemented)
 
 The Managed Yachts directory includes LYRA, MAIA, CYRUS, BIA and FOXY LADY. Each entry uses the existing CYA record and catalogue link. The CYA details confirm each yacht’s identity, builder, public visibility and MCC association. Preview and production verification are pending.
