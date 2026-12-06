@@ -12,6 +12,8 @@ checkMigrationPage({
   title: "Captain-Only Yacht Charter BVI | Private Catamarans",
   description: "Explore captain-only yacht charters in the British Virgin Islands. See how meals, provisioning and extra costs work, then request a private yacht proposal.",
   canonical: "https://www.mycaribbeancharters.com/captain-only-yacht-charters-bvi/",
+  // The Crewed Charters link streams live catalogue sections under the shared rate limit.
+  linkCheckTimeout: 120_000,
   callsToAction: [
     { name: "Request a Captain-Only Yacht Proposal", href: proposalHref },
     { name: "Browse BVI yachts", href: catalogueHref },

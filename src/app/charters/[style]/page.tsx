@@ -11,6 +11,7 @@ import { proposalPath } from "@/lib/charter-enquiry-fields";
 import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
 import { charterContent } from "../charter-content";
 import { FeaturedYachtSelection } from "../FeaturedYachtSelection";
+import { CrewedSpecialOffers } from "../CrewedSpecialOffers";
 
 type PageProps = { params: Promise<{ style: string }> };
 
@@ -122,6 +123,7 @@ export default async function CharterPage({ params }: PageProps) {
         {(charter.slug === "luxury" || charter.slug === "crewed") && (
           <FeaturedYachtSelection style={charter.slug} />
         )}
+        {charter.slug === "crewed" && <CrewedSpecialOffers />}
 
         <section className="py-14 md:py-20">
           <div className="container mx-auto grid gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">

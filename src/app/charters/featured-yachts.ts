@@ -12,6 +12,19 @@ export type FeaturedCharterStyle = keyof typeof featuredYachtSections;
 const caribbeanArea = /\b(?:caribbean|bahamas|virgin islands|antigua|grenadines|st\.? (?:martin|maarten))\b/i;
 const nonCrewedTerms = /\b(?:bare[\s_-]*boat|(?:captain|skipper)[\s_-]*only)\b/i;
 
+export function excludesCrewedCharter(record: Yacht) {
+  return [record.charter_type, record.pricing_basis].some(
+    (value) => typeof value === "string" && nonCrewedTerms.test(value),
+  );
+}
+
+function hasPublishedCharterCrew(detail: Yacht) {
+  const crew = parseCrew(detail);
+  return detail.viewyacht_show !== false && crew.length >= 2 &&
+    crew.some(({ role }) => /\bcaptain\b/i.test(role)) &&
+    crew.some(({ role }) => /\bchef\b/i.test(role));
+}
+
 export function selectFeaturedCandidates(catalogue: Yacht[], style: FeaturedCharterStyle) {
   const { minimumFeet } = featuredYachtSections[style];
 
@@ -19,10 +32,7 @@ export function selectFeaturedCandidates(catalogue: Yacht[], style: FeaturedChar
     const yacht = candidateFromCatalogue(record);
     if (!yacht || yacht.lengthFt === null) return [];
     if (style === "crewed" && (
-      !yacht.class?.endsWith("catamaran") ||
-      [record.charter_type, record.pricing_basis].some(
-        (value) => typeof value === "string" && nonCrewedTerms.test(value),
-      )
+      !yacht.class?.endsWith("catamaran") || excludesCrewedCharter(record)
     )) return [];
 
     // Compare in the source unit to keep exact metre equivalents at the boundary
@@ -48,21 +58,20 @@ export async function getFeaturedYachts(style: FeaturedCharterStyle) {
   const { count } = featuredYachtSections[style];
   const candidates = selectFeaturedCandidates(await fetchFullCatalogue(), style);
   if (style === "luxury") return candidates.slice(0, count);
+  return verifyPublishedCrews(candidates, count);
+}
 
+export async function verifyPublishedCrews<T extends { id: string }>(candidates: T[], count: number) {
   // Bound catalogue detail requests. The catalogue summaries can specify
   // pricing terms, but the detail record supplies the actual crew profiles.
   const shortlisted = candidates.slice(0, 12);
   const batchSize = 3;
-  const confirmed: typeof candidates = [];
+  const confirmed: T[] = [];
   let crewCheckFailed = false;
   for (let i = 0; i < shortlisted.length && confirmed.length < count; i += batchSize) {
     const results = await Promise.allSettled(shortlisted.slice(i, i + batchSize).map(async (yacht) => {
       const detail = await getYachtDetail(yacht.id);
-      const crew = parseCrew(detail);
-      return detail.viewyacht_show !== false &&
-        crew.some(({ role }) => /\bcaptain\b/i.test(role)) &&
-        crew.some(({ role }) => /\bchef\b/i.test(role)) &&
-        crew.length >= 2 ? yacht : null;
+      return hasPublishedCharterCrew(detail) ? yacht : null;
     }));
     for (const result of results) {
       if (result.status === "rejected") crewCheckFailed = true;
@@ -70,6 +79,6 @@ export async function getFeaturedYachts(style: FeaturedCharterStyle) {
     }
   }
 
-  if (confirmed.length === 0 && crewCheckFailed) throw new Error("Could not verify featured yacht crews.");
+  if (confirmed.length === 0 && crewCheckFailed) throw new Error("Could not verify yacht crews.");
   return confirmed.slice(0, count);
 }
