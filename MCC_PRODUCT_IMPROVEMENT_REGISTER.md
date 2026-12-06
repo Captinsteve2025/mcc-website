@@ -251,3 +251,7 @@ The BVI destination page removes the three static yacht cards and fixed fleet co
 ### BVI destination featured yachts (Implemented)
 
 The BVI destination page replaces sample boats with up to three live Central Yacht Agent listings whose published cruising areas cover the BVI. The cards use catalogue photography and yacht detail links. The featured, hero and closing fleet buttons open the existing catalogue with the British Virgin Islands filter selected. The featured section distinguishes listings from confirmed availability and keeps its catalogue link available if the feed is empty or unavailable. Preview verification and production acceptance are tracked separately.
+
+### Charter Yacht Blog (Implemented)
+
+The archive and paginated article list serve 118 published MCC posts from the December 6 WordPress export. Four entries link to existing dedicated routes. The others use the shared article template at their original slugs. The import copies featured and inline photography and carries over live metadata. The [blog migration notes](docs/migration/charter-blog.md) record the source, 14 unavailable inline images, route verification, and release dependencies. Preview and production acceptance are pending.

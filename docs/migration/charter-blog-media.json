@@ -1,0 +1,3563 @@
+{
+  "source": "https://www.mycaribbeancharters.com",
+  "assets": [
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/dietmar-lichota-hL0kaDzaZH0-unsplash-1-1-scaled.jpg",
+      "file": "/images/charter-blog/0ac9b34bc36402f3a6df.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/dietmar-lichota-hL0kaDzaZH0-unsplash-1-1-1024x767.jpg",
+      "file": "/images/charter-blog/3e3fc3fc422c49bc625e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/dietmar-lichota-hL0kaDzaZH0-unsplash-1-scaled.jpg",
+      "file": "/images/charter-blog/ad5c7ab59753a8bdf40e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/Tortola.jpg",
+      "file": "/images/charter-blog/48ee7d2656d1744098d8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/Turtle-Bay.webp",
+      "file": "/images/charter-blog/6385143ff6ec28c299d9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/unnamed.jpg",
+      "file": "/images/charter-blog/8b79877f956b35c26e91.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/1792756778_6adb4c2a08d12_6ad1205f98bf0985e90c6763_main_image.jpg",
+      "file": "/images/charter-blog/fd49d82b298408dbb0ff.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/1788116640_6a947ea0ac65f_6a947ca05e5fe48061ee4ea5_main_image.jpg",
+      "file": "/images/charter-blog/0301651a716c347a401a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/1787249793_6a874481520ea_6a873c1014a03f6e63589afd_main_image.jpg",
+      "file": "/images/charter-blog/2ca2131cf77beee9d8ec.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/pexels-nikos-pentarakis-846201298-32509689-1-scaled.jpg",
+      "file": "/images/charter-blog/daed8da03416e64867e9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/pexels-nikos-pentarakis-846201298-32509689-1-1024x576.jpg",
+      "file": "/images/charter-blog/32f9f7d9677469fea074.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/nate-johnston-j3O3GwZripo-unsplash-1-scaled.jpg",
+      "file": "/images/charter-blog/cb82333c797b010939c1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/Virgin-Gorda-scaled.jpeg",
+      "file": "/images/charter-blog/02436215fd0330896c2b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/2-1.jpg",
+      "file": "/images/charter-blog/2fbe03a1f5c7a7aca595.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/1794332317_6af3569d79519_6af35196bf0715879cfe009e_main_image-1.jpg",
+      "file": "/images/charter-blog/1f5051000abc18ae2c46.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/1792756778_6adb4c2a08d12_6ad1205f98bf0985e90c6763_main_image-1.jpg",
+      "file": "/images/charter-blog/fd49d82b298408dbb0ff.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/1788116640_6a947ea0ac65f_6a947ca05e5fe48061ee4ea5_main_image-1.jpg",
+      "file": "/images/charter-blog/0301651a716c347a401a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/1787249793_6a874481520ea_6a873c1014a03f6e63589afd_main_image-2.jpg",
+      "file": "/images/charter-blog/2ca2131cf77beee9d8ec.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/pexels-jess-vide-4600762-scaled.jpg",
+      "file": "/images/charter-blog/dc3de5958742580cf5f0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/wmremove-transformed-2.jpeg",
+      "file": "/images/charter-blog/6a89a835cf524c082321.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/klzekt7svtcy3albmhumlziiapvq.jpeg",
+      "file": "/images/charter-blog/3bfdc99cb56404a0c00e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/15876853_1214488995333771_3638782450215157760_n_w-1900.png.webp",
+      "file": "/images/charter-blog/29b53eaa4573a383babc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/gg.jpg",
+      "file": "/images/charter-blog/34f5f6f3f2a6a721b7c3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/little-harbor-peter-island-gary-felton.jpg",
+      "file": "/images/charter-blog/30de3b892dcf91fff287.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/key-cay.jpg",
+      "file": "/images/charter-blog/a9af13d05a48c44cefba.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/shutterstock_3283671.2048x1024.jpg",
+      "file": "/images/charter-blog/76ca677c7d6cbb6fc42a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/Eustatia_Island_20.jpg",
+      "file": "/images/charter-blog/24e39848803352780c8c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/pexels-william-finn-1447383610-38822826-1-scaled.jpg",
+      "file": "/images/charter-blog/8b76f4cc53e6c2b40301.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/pexels-william-finn-1447383610-38822826-1-1024x683.jpg",
+      "file": "/images/charter-blog/6edbb18b5e6c18431cef.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/pexels-william-finn-1447383610-38822827-scaled.jpg",
+      "file": "/images/charter-blog/29658381a820a0d5140e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/takashi-miyazaki-r02-xT0Pl-c-unsplash-scaled.jpg",
+      "file": "/images/charter-blog/65230bd9091cb723cf58.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/pexels-tonynojmansk-186688133-13214267-scaled.jpg",
+      "file": "/images/charter-blog/31acf66747b5246cc070.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/TAL-lead-image-JOSTVANDYKEBVI0424-bcd0047a17f74aa0b215b00161e1d90d.jpg",
+      "file": "/images/charter-blog/ccf8478e690ae71f9649.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/11/StThomasHarbor1.webp",
+      "file": "/images/charter-blog/38cffe7b8bfbd4c8b542.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/pexels-theadventuretravelers-6267984-1-scaled.jpg",
+      "file": "/images/charter-blog/0e58b48177110bb88da0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/pexels-theadventuretravelers-6267984-1-1024x536.jpg",
+      "file": "/images/charter-blog/b981c35c01c1c49d0d74.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/pexels-theadventuretravelers-6267984-scaled.jpg",
+      "file": "/images/charter-blog/ff4222524bbf78788fb0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/istockphoto-537060007-612x612-1.jpg",
+      "file": "/images/charter-blog/43509877bb0459cebb6d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/955b0a77-5dd8-4d48-96af-bc9bba515d60.avif",
+      "file": "/images/charter-blog/b707fb6edebe1aa0d7e6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/nick-rickert-GTRqO_0oD3o-unsplash-2-1-scaled.jpg",
+      "file": "/images/charter-blog/1e0b438a1773db633617.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/nick-rickert-GTRqO_0oD3o-unsplash-2-1-1024x683.jpg",
+      "file": "/images/charter-blog/7b22cab761f5739d5709.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/nick-rickert-GTRqO_0oD3o-unsplash-2-scaled.jpg",
+      "file": "/images/charter-blog/cfe88ba4e35fd946c79e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/virgin-gorda-yachting.jpg",
+      "file": "/images/charter-blog/3a064cbd56677bd1f7a7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/patteybleecker-bvi-2834378-scaled.jpg",
+      "file": "/images/charter-blog/a3d59289a321ade36995.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/bob-commander-toB2qdSCi5g-unsplash-scaled.jpg",
+      "file": "/images/charter-blog/7def2efabccb0f2690d2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/ATHENAA.jpg",
+      "file": "/images/charter-blog/2ca2131cf77beee9d8ec.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/andi2013-virgin-islands-202345-1.jpg",
+      "file": "/images/charter-blog/1aa4684ef10a5f1659d1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/andi2013-virgin-islands-202345.jpg",
+      "file": "/images/charter-blog/856c79ff0ea5c85ee76e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/TAL-header-exterior-bitter-end-yacht-club-bvi-BITTENENDYACHTCLUB0525-ef3ed9cf16994cf0ab9802f7609f2d98.jpg",
+      "file": "/images/charter-blog/2cab2f36c3f7a888e9d4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/Saba-Rockc.jpg",
+      "file": "/images/charter-blog/187d5b388c7242a12053.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/oil-nut-bay-s-beach-club.jpg",
+      "file": "/images/charter-blog/52dafe46363b433c8a02.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/Anegada-16_09-1.jpeg",
+      "file": "/images/charter-blog/5b80301a5bfc7061e2c1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/pexels-iwashere-15062075-scaled.jpg",
+      "file": "/images/charter-blog/6f3bdd86b3ef553f2341.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/pexels-hellojoshwithers-16079137-1-scaled.jpg",
+      "file": "/images/charter-blog/c6ea761eae1e0175cbce.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/pexels-hellojoshwithers-16079137-1-1024x819.jpg",
+      "file": "/images/charter-blog/35dab18b2366cfd3b092.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/pexels-hellojoshwithers-16079137-scaled.jpg",
+      "file": "/images/charter-blog/eedb4a6685e045c32bcc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/pexels-jess-vide-4784477.jpg",
+      "file": "/images/charter-blog/b41e868541bf693f8b77.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/brochure14_20260520145009_69cc39fb-1.jpg",
+      "file": "/images/charter-blog/4f6c26a90cc60d79c861.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/Oyster-Yachts-ARC__FillMaxWzE5MjAsODEwXQ.jpg",
+      "file": "/images/charter-blog/6980ebf7e49988ec4edc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/10/brochure16_20260520145010_79f0f410.jpg",
+      "file": "/images/charter-blog/f85487feff6bcea23af7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/Annapolis_Sailboat_Show-1-scaled.jpg",
+      "file": "/images/charter-blog/062334dffa78d03ca264.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/Annapolis_Sailboat_Show-1-1024x683.jpg",
+      "file": "/images/charter-blog/a6efdabf670e861be9b5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/Annapolis_Sailboat_Show-scaled.jpg",
+      "file": "/images/charter-blog/6b105fe27abc23251815.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/brochure1_20260615183502_7da41f77.jpg",
+      "file": "/images/charter-blog/bbcc82d485f0480f1b16.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/Marina-Cay.avif",
+      "file": "/images/charter-blog/35ead421090e1b6ab56a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/Tortola-BVI.jpg",
+      "file": "/images/charter-blog/0bceece97332a46d3ed5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/Snork-p.m.png",
+      "file": "/images/charter-blog/245d218cdf3321aefeff.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/ChatGPT-Image-21-sept-2026-09_58_59-p.m-1.png",
+      "file": "/images/charter-blog/d69ed8611cebb1ce0ed6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/ChatGPT-Image-21-sept-2026-09_58_59-p.m.png",
+      "file": "/images/charter-blog/8015ae83568b805383ba.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/karl-muscat-tbO2-ZvOVEQ-unsplash-1-scaled.jpg",
+      "file": "/images/charter-blog/7098f6f839a3203a5b61.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Ad-Astra-pic.jpg",
+      "file": "/images/charter-blog/bbcc82d485f0480f1b16.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/menu_general_20260615183515_b2224403.jpg",
+      "file": "/images/charter-blog/d054f82fad99a2660058.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/ATHENA-FOOD.jpg",
+      "file": "/images/charter-blog/e76dab14cf7ffc6b98b2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/nick-rickert-GTRqO_0oD3o-unsplash-1-1-scaled.jpg",
+      "file": "/images/charter-blog/cfe88ba4e35fd946c79e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/nick-rickert-GTRqO_0oD3o-unsplash-1-1-1024x683.jpg",
+      "file": "/images/charter-blog/7b22cab761f5739d5709.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/nick-rickert-GTRqO_0oD3o-unsplash-1-scaled.jpg",
+      "file": "/images/charter-blog/cfe88ba4e35fd946c79e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/SEA-MONKEYS-FLEET.jpg",
+      "file": "/images/charter-blog/0301651a716c347a401a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/karl-muscat-tbO2-ZvOVEQ-unsplash-scaled.jpg",
+      "file": "/images/charter-blog/7098f6f839a3203a5b61.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/Captura-de-pantalla-2026-09-10-a-las-10.32.28-a.m-1.png",
+      "file": "/images/charter-blog/d10456750f63877dc1dc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/Captura-de-pantalla-2026-09-10-a-las-10.32.28-a.m.png",
+      "file": "/images/charter-blog/d10456750f63877dc1dc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/Biscayne_Credit-NPS-by-Shaun-Wolfe.jpg",
+      "file": "/images/charter-blog/edad7667cfb528adf8c0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/VG201043.jpg",
+      "file": "/images/charter-blog/957d59bb297e5ae3bbf1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/Flamingos-iStock-scaled-1.jpg",
+      "file": "/images/charter-blog/ae9d294ea2d12cdd4d99.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/images.jpeg",
+      "file": "/images/charter-blog/48d8abdc28f5d7ab1649.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/1787670861_6a8db14dd0d42_6a885b2c7c04d5d8b0e5fe8c_deck-1.jpg",
+      "file": "/images/charter-blog/98ec42c2825434df6c3d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/1787670861_6a8db14dd0d42_6a885b2c7c04d5d8b0e5fe8c_deck.jpg",
+      "file": "/images/charter-blog/98ec42c2825434df6c3d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/Deadmans-Bay.jpeg",
+      "file": "/images/charter-blog/5cfa4307224677a8a21e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/breakfast-neptunes-treasure-anegada-bvi.jpg",
+      "file": "/images/charter-blog/31fa63707df1912d7ec0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/09/sandy-cay-scaled.jpg",
+      "file": "/images/charter-blog/2d8f7f4a4e2c8a2879e9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Sanctuary-Waters-1-1.png",
+      "file": "/images/charter-blog/9e39155a8d1cf5dcc8fa.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Sanctuary-Waters-1-1-1024x628.png",
+      "file": "/images/charter-blog/455bbcf6c84fe7280369.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Sanctuary-Waters-1.png",
+      "file": "/images/charter-blog/9e39155a8d1cf5dcc8fa.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Rhone-Marine.jpg",
+      "file": "/images/charter-blog/6d8377f454f8c721bef4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/The-Indians-Snorkeling-Virgin-Islands.jpg",
+      "file": "/images/charter-blog/3c91d65a869e81006623.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Snork-p.m.png",
+      "file": "/images/charter-blog/245d218cdf3321aefeff.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Culinary-Summer-1-scaled.png",
+      "file": "/images/charter-blog/889539046d6b4be23fa6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Culinary-Summer-1-1024x719.png",
+      "file": "/images/charter-blog/86f98d970947e2c4f984.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Culinary-Summer-scaled.png",
+      "file": "/images/charter-blog/889539046d6b4be23fa6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/BVI-sailing-Cooper-Island-conch-fritters.jpg",
+      "file": "/images/charter-blog/fb72de1b327644d8e545.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/foxys-jost-van-dyke-beach-bar-club-BVI-1024x635-1.jpg",
+      "file": "/images/charter-blog/286c21b48708c543a68c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/56700de435c12f170c16127eba270c4f_ceviche.jpg",
+      "file": "/images/charter-blog/9f19921dc521cf4a3944.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Ad-Astra-Menu.png",
+      "file": "/images/charter-blog/e49d74e007f9dcfd3a27.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/BVIs-Secret-Cays-Season-1-scaled.png",
+      "file": "/images/charter-blog/3536d848c80555c8e2c6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/BVIs-Secret-Cays-Season-1-1024x683.png",
+      "file": "/images/charter-blog/f46c9ecacfeed3279b34.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/BVIs-Secret-Cays-Season-scaled.png",
+      "file": "/images/charter-blog/3536d848c80555c8e2c6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Sandy-Spit.jpeg",
+      "file": "/images/charter-blog/1e670699874f903b90b7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Sandy-Spit.webp",
+      "file": "/images/charter-blog/5aff6d69e146493300da.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Green-Cay.jpeg",
+      "file": "/images/charter-blog/1ed4eaec4588a40df918.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Manchioneel-Bay-Cooper-Island.avif",
+      "file": "/images/charter-blog/54ff7f956527b009a838.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/subtle-cinematics-O5Fr1BZ-aR4-unsplash-scaled.jpg",
+      "file": "/images/charter-blog/4b8a4bf0f5eaf6ae118d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/The-Baths-1.png",
+      "file": "/images/charter-blog/363b8ae62b4d0dc31a7e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/The-Baths.png",
+      "file": "/images/charter-blog/363b8ae62b4d0dc31a7e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/The-Cathedral-Room.png",
+      "file": "/images/charter-blog/5f6366c70178a269b58e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/DEVILS-BAY-THE-BATHS-VIRGIN-GORDA-BVI-1.png",
+      "file": "/images/charter-blog/8067ee6a86f68b486ec7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/08/Spanish-Town.jpg",
+      "file": "/images/charter-blog/f55f842f9b440ed47887.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Virgin-Gorda-Edit-1.png",
+      "file": "/images/charter-blog/1b37ab8caaff1fc9d836.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Virgin-Gorda-Edit.png",
+      "file": "/images/charter-blog/1b37ab8caaff1fc9d836.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/THE-BIGHT-NORMAN-ISLAND-BVI.png",
+      "file": "/images/charter-blog/5347af00e3d4f14fb107.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/frenchmancayvilla-207-web2-892x892_orig-1.webp",
+      "file": "/images/charter-blog/a01f24d142879d5df7f5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Turtles.webp",
+      "file": "/images/charter-blog/781a277ef72c5ec802dc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/XMAS-IN-JULY-2026-1.png",
+      "file": "/images/charter-blog/4ec0c41fe72b32629d6a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/XMAS-IN-JULY-2026.png",
+      "file": "/images/charter-blog/4ec0c41fe72b32629d6a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/TORTOLA-1.webp",
+      "file": "/images/charter-blog/1e548064408f59932a04.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Trellis-Bay-Beef-Island-B.-V.-I.jpg",
+      "file": "/images/charter-blog/1d8970029ac31428605b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/White-Bay-Jost-Van-Dyke-scaled.jpg",
+      "file": "/images/charter-blog/7201c258ee2f1f41dd65.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/SAILING-VIRGIN-GORDA-scaled-e1784141351675.png",
+      "file": "/images/charter-blog/b3a00771e1e1067e58ac.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/SAILING-VIRGIN-GORDA-scaled-e1784141351675-1024x541.png",
+      "file": "/images/charter-blog/a1698899a22fbe64b3c7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/SAILING-VIRGIN-GORDA-scaled.png",
+      "file": "/images/charter-blog/1a5b20735c782646f297.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Nova.jpg",
+      "file": "/images/charter-blog/d1b2ac89f1be8d272b75.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/The-Clubhouse-at-Bitter-End-Yacht-Club.jpg",
+      "file": "/images/charter-blog/aed2036fc67f41021259.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Saba-Rock.jpg",
+      "file": "/images/charter-blog/187d5b388c7242a12053.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/Anegada-2-scaled.jpg",
+      "file": "/images/charter-blog/b13a7ac281c9c43ddc61.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Potterss.jpg",
+      "file": "/images/charter-blog/e161a80660818a052af1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/The-Wonky.jpg",
+      "file": "/images/charter-blog/3f049e7c47ecb0b80c28.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Grenadines-1-scaled.png",
+      "file": "/images/charter-blog/9a79a7832b57e5f3a379.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Grenadines-1-1024x768.png",
+      "file": "/images/charter-blog/9a2b2611231b8352ccfb.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Grenadines-scaled.png",
+      "file": "/images/charter-blog/9a79a7832b57e5f3a379.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/ChatGPT-Image-6-jul-2026-05_17_14-p.m.png",
+      "file": "/images/charter-blog/022898a10b1a087156cb.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Carriacau-scaled.jpg",
+      "file": "/images/charter-blog/3850686084298260570d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Captura-de-pantalla-2026-07-06-a-las-5.21.40-p.m.png",
+      "file": "/images/charter-blog/32014fbfa8727b5564d3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Captura-de-pantalla-2026-07-06-a-las-5.29.51-p.m.png",
+      "file": "/images/charter-blog/bae7bbe576d2ce9107ea.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Mayreau.jpg",
+      "file": "/images/charter-blog/0421a091fd6ac75e2617.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Petit-St.-Vincent.jpg",
+      "file": "/images/charter-blog/24b83935c20854d4f0c8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Grenada.webp",
+      "file": "/images/charter-blog/2998cc763cb4023c2d52.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/9748brochure1.jpg",
+      "file": "/images/charter-blog/11ed5b196c2dbce76eb1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/9818brochure18.jpg",
+      "file": "/images/charter-blog/c2515f8857304b10c6c4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/The-Anatomy-of-Residual-Warmth-1.png",
+      "file": "/images/charter-blog/ab733328459c15e07b90.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/The-Anatomy-of-Residual-Warmth.png",
+      "file": "/images/charter-blog/ab733328459c15e07b90.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Savannah-Bay.jpg",
+      "file": "/images/charter-blog/584411ebd82c1f98bade.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/Little-Harbour.webp",
+      "file": "/images/charter-blog/170497a9ac128a54963f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/07/pomato-point.jpg",
+      "file": "/images/charter-blog/71902421c8f952d56fa4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/The-Lifesavers-of-the-archipelago-1-1.png",
+      "file": "/images/charter-blog/d1ce07534971f7686e34.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/Lifesaver-1.png",
+      "file": "/images/charter-blog/b79f193c52f57a817a81.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/The-Lifesavers-of-the-Archipelago-2.png",
+      "file": "/images/charter-blog/3c88f202b062bf73f890.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/VISAR-1.jpg",
+      "file": "/images/charter-blog/9d48122cf126da5fd3e3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/VISAR-2-1.jpg",
+      "file": "/images/charter-blog/85a07f2c41a872e50924.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/Art-Reefs-Maritime-History-and-Conscious-Luxury-in-the-BVI.png",
+      "file": "/images/charter-blog/096da3385438a95db7f4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/Willy-T-S-Virgin-Islands-01.avif",
+      "file": "/images/charter-blog/621216c0c6ab18c911be.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/ChatGPT-Image-16-jun-2026-04_10_23-p.m.png",
+      "file": "/images/charter-blog/f3ddca56b7bcbbcd9bd8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/RMSRhoneNight_9-1.jpg",
+      "file": "/images/charter-blog/0cac3c3f77db2201c10f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/BVI-WRECK-WEEK-2019-118-1.jpg",
+      "file": "/images/charter-blog/46dffcbae26d8ed6cf3f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/chasing-the-trade-winds-1-scaled.png",
+      "file": "/images/charter-blog/535a773f105d81c15835.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/chasing-the-trade-winds-1-1024x683.png",
+      "file": "/images/charter-blog/17ab5446be625eab31d1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/chasing-the-trade-winds-scaled.png",
+      "file": "/images/charter-blog/535a773f105d81c15835.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/The-Pirates-Bight-Norman-Island.jpg",
+      "file": "/images/charter-blog/5b603f28081761c51e52.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/HISTORY-MOUNT-HEALTHY-Custom.jpg",
+      "file": "/images/charter-blog/ceea6c0f46d4f451776f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/photo5jpg.jpg",
+      "file": "/images/charter-blog/49b40b7ad23c69ce8f8e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/USVI-PHOTO1.jpg",
+      "file": "/images/charter-blog/71aa769ef846cd5cd7b5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/peter_island001.jpg",
+      "file": "/images/charter-blog/56906347bc409d19921d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/lovango-is-only-a-ten.jpg",
+      "file": "/images/charter-blog/a8c80db05c5baab69f79.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/PERFECT-DAYS-scaled.png",
+      "file": "/images/charter-blog/626fca01b3efbf46068b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/PERFECT-DAYS-1024x768.png",
+      "file": "/images/charter-blog/48b5606f35d63029d967.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/Virgin-Gorda-2-scaled.jpeg",
+      "file": "/images/charter-blog/02436215fd0330896c2b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/DEVILS-BAY-THE-BATHS-VIRGIN-GORDA-BVI.png",
+      "file": "/images/charter-blog/8067ee6a86f68b486ec7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/oil-nut-bay.jpg",
+      "file": "/images/charter-blog/1b9acbf7abf46e40373e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/Image_20260603_184410_031-scaled.jpeg",
+      "file": "/images/charter-blog/69a2d6a876296eac3dab.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/Image_20260603_184518_701-scaled.jpeg",
+      "file": "/images/charter-blog/224d1ae660e3fd6a8ede.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/06/Maho-Bay.jpg",
+      "file": "/images/charter-blog/a8e7f5e0f9de88f69eb8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/7-Night-Journey-1.png",
+      "file": "/images/charter-blog/98fce1883d45e7f1a084.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/7-Night-Journey.png",
+      "file": "/images/charter-blog/98fce1883d45e7f1a084.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Captura-de-pantalla-2026-05-26-a-las-1.45.15-p.m.png",
+      "file": "/images/charter-blog/7ef2acb3749965f85cd0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Captura-de-pantalla-2026-05-26-a-las-1.46.13-p.m.png",
+      "file": "/images/charter-blog/2ac3225207b6354f2079.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Captura-de-pantalla-2026-05-26-a-las-1.47.10-p.m.png",
+      "file": "/images/charter-blog/59c39c11648a33b73bbd.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Captura-de-pantalla-2026-05-26-a-las-1.47.51-p.m.png",
+      "file": "/images/charter-blog/f80dd4f552e893b14512.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Captura-de-pantalla-2026-05-26-a-las-1.48.34-p.m.png",
+      "file": "/images/charter-blog/349121cefc1de9ab4082.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Captura-de-pantalla-2026-05-26-a-las-1.49.28-p.m.png",
+      "file": "/images/charter-blog/3e76820033b9c7b8c817.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Captura-de-pantalla-2026-05-26-a-las-1.50.18-p.m.png",
+      "file": "/images/charter-blog/1801e4f932f0572a51d2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/8962brochure4.jpg",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/10-Night-Luxury-Grenadines-Yacht-Charter-Itinerary.png",
+      "file": "/images/charter-blog/9185fed210375b01bd34.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/RBM-Main-scaled-1.jpg",
+      "file": "/images/charter-blog/8ed0c916b327a908ee6c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Captura-de-pantalla-2026-05-18-a-las-5.59.13-p.m.png",
+      "file": "/images/charter-blog/7db84786cf4be0b22549.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/16028800-admiralty-bay-bequia.jpg",
+      "file": "/images/charter-blog/a260f9ae220c3ebcb2d8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/basils-bar-MUSTIQUETG0422-078bcb1950114c72a4ae1f3514df32b4.jpg",
+      "file": "/images/charter-blog/660f3c12e9b58304f50a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/16985001614788.webp",
+      "file": "/images/charter-blog/2b47954af287c62c037b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/tobago-keys-2.webp",
+      "file": "/images/charter-blog/adb8a09f3372669ed59e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Mayreau-scaled.jpg",
+      "file": "/images/charter-blog/41b707b64ad32d716206.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Unionisland.jpg",
+      "file": "/images/charter-blog/4945156473e74fd441b7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Carriacou.jpg",
+      "file": "/images/charter-blog/0df6a8cf0f46505408a8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Grand-Anse-Beach_2-1-.jpg",
+      "file": "/images/charter-blog/be3fb892853b72006372.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/DJI_20250727114619_0251_D-scaled.png",
+      "file": "/images/charter-blog/ff07d7f7e1f3b3e0e6b1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/DJI_20250727114619_0251_D-1024x576.png",
+      "file": "/images/charter-blog/74879a028ade4afae764.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/9818brochure1.jpg",
+      "file": "/images/charter-blog/7307c84b66618f2ab41a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/6385brochure3.jpg",
+      "file": "/images/charter-blog/092215c26214432b2a0e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Pandora.png",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/9792brochure1.jpg",
+      "file": "/images/charter-blog/7e38df8c33e80f7389e7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Mothers-Day.png",
+      "file": "/images/charter-blog/6c3ccf66084f302bd328.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/Copia-de-Virgin-Gorda-scaled.jpeg",
+      "file": "/images/charter-blog/1192446ef613b78c8b9d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Jost-Van-Dyke-BVI-Withe-Bay-scaled.jpg",
+      "file": "/images/charter-blog/4135a3d6d886a5c8d9da.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/Salt-Island-scaled.jpeg",
+      "file": "/images/charter-blog/ef6e7e7d6b92ef4df6e0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/05/upscalemedia-transformed.webp",
+      "file": "/images/charter-blog/e2b999364c6a929aff00.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/TRADE-WINDS-IN-THE-BVI-scaled.png",
+      "file": "/images/charter-blog/a8c7a717fbadd21b4bc7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/TRADE-WINDS-IN-THE-BVI-1024x576.png",
+      "file": "/images/charter-blog/dfc2a4e100ade6a91369.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/IMG_4330-1-scaled.jpg",
+      "file": "/images/charter-blog/0fe8cfb241a2bfb64d4a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/IMG_4270-1-scaled.jpg",
+      "file": "/images/charter-blog/7286dd04b228f4fde28b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/IMG_4260-1-scaled.jpg",
+      "file": "/images/charter-blog/3ba89e98c7bbe31abfa8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/IMG_4279-1-scaled.jpg",
+      "file": "/images/charter-blog/61d12f7917ce73966149.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/ANTIGUA-MCC-1.png",
+      "file": "/images/charter-blog/aa7b3f99f5095ac60fbc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/ANTIGUA-MCC.png",
+      "file": "/images/charter-blog/aa7b3f99f5095ac60fbc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/Antigua-English-Harbour-MCC_Nero_AI_Image_Upscaler_Photo_Face.jpg",
+      "file": "/images/charter-blog/a35449bd6b4ae247811b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/Captura-de-pantalla-2026-04-22-a-las-3.jpg",
+      "file": "/images/charter-blog/448e5068eac8f2df5140.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/ANTIGUA-PHOTO-1_Nero_AI_Image_Upscaler_Photo_Face.jpg",
+      "file": "/images/charter-blog/6c41a4bbd24c185fa691.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/English-Harbour-Antigua-MCC-2-scaled.jpg",
+      "file": "/images/charter-blog/b3da083d433b223b4062.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/SAIL-STAY--e1776293107287.png",
+      "file": "/images/charter-blog/cf250fc7e50cdaf375d7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/42a606d5-4225-4883-a337-f2ba5645e82e.jpg",
+      "file": "/images/charter-blog/5fc38c0406db65652855.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/frenchmancayvilla-207-web2-892x892_orig-1.webp",
+      "file": "/images/charter-blog/a01f24d142879d5df7f5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/almost-heaven-villa-jost-van-dyke-bvi-08082023-110343.webp",
+      "file": "/images/charter-blog/0fb82bfe8f280e0210b7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/ff93f865-7b78-41fc-b7a1-f4d4bb15f692.jpg",
+      "file": "/images/charter-blog/bc9d69cbea146a96f943.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/c43e7376-bd58-4cc1-b69e-4983497f4455.jpg",
+      "file": "/images/charter-blog/97ec7d9f55c2c59ab814.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/3aafcfc4-84f7-4678-b186-75e24a3d5fe1-1.jpg",
+      "file": "/images/charter-blog/4881bd96b50dab271d05.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Smugglers-Cove-Tortola-BVI-MCC.jpg",
+      "file": "/images/charter-blog/bb47ff274d70b3fdeac7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/THE-BIGHT-NORMAN-ISLAND-BVI-MCC.jpg",
+      "file": "/images/charter-blog/d28a9d5e939ef4858712.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Virgin-Gorda-scaled.jpeg",
+      "file": "/images/charter-blog/02436215fd0330896c2b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Anegada-scaled.jpg",
+      "file": "/images/charter-blog/b13a7ac281c9c43ddc61.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Sandy-Spit-Jost-Van-Dyke-BVI-MCC.jpg",
+      "file": "/images/charter-blog/439e695b9904f88285b7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/White-Bay-Jost-Van-Dyke-1-scaled.jpg",
+      "file": "/images/charter-blog/4c322288041183bf6626.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Airbrush-IMAGE-ENHANCER-1770223668122-1770223668122-scaled.jpg",
+      "file": "/images/charter-blog/3726794e6ab875976148.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/Heritage-Sailing-Passages-in-the-British-Virgin-IslandsHeritage-Sailing-Passages-in-the-British-Virgin-Islands-scaled.png",
+      "file": "/images/charter-blog/da2850a81b39df4af174.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/Heritage-Sailing-Passages-in-the-British-Virgin-IslandsHeritage-Sailing-Passages-in-the-British-Virgin-Islands-1024x576.png",
+      "file": "/images/charter-blog/75bb3999f01ab6711ad9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/The-Baths-scaled.jpg",
+      "file": "/images/charter-blog/e46e4217c0aef3ba578e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/Smugglers-Bay-Tortola-scaled.jpg",
+      "file": "/images/charter-blog/4c7784f03f75a1d0680c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/Sandy-Cay-scaled.jpg",
+      "file": "/images/charter-blog/a60560b245ff4926c702.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/EARTH-MONTH-VOYAGES-scaled.png",
+      "file": "/images/charter-blog/566f50506e25b9567cb5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/EARTH-MONTH-VOYAGES-1024x768.png",
+      "file": "/images/charter-blog/cb5a142f5fcf6868a13a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/IMG_3439-scaled.jpg",
+      "file": "/images/charter-blog/5ad01d90407bc5827b47.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/COOPER-ISLAND-SUNSET-BVI-.png",
+      "file": "/images/charter-blog/e2de2502e2187f0b8c46.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/ANEGADA-ANCHORAGE-MCC.jpg",
+      "file": "/images/charter-blog/251da2c565468605e97d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/04/IMG_1878-scaled.jpg",
+      "file": "/images/charter-blog/abc27126b2ebbee76e40.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/dietmar-lichota-6TCBPruGDW8-unsplash-1-scaled.png",
+      "file": "/images/charter-blog/bcadcf7a7e2366b80bfc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/dietmar-lichota-6TCBPruGDW8-unsplash-1-1024x665.png",
+      "file": "/images/charter-blog/f1b7d0510138df84962e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/dietmar-lichota-6TCBPruGDW8-unsplash-scaled.png",
+      "file": "/images/charter-blog/bcadcf7a7e2366b80bfc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/phil-hauser-AgwEGiHIEaE-unsplash-scaled.jpg",
+      "file": "/images/charter-blog/467fb76af55b4245bba8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/The-Baths-scaled.jpg",
+      "file": "/images/charter-blog/e46e4217c0aef3ba578e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/Copia-de-Virgin-Gorda-scaled.jpeg",
+      "file": "/images/charter-blog/1192446ef613b78c8b9d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/Nanny-Cay-Tortola-bvi-MCC-1.png",
+      "file": "/images/charter-blog/4ba6a0206971eeea2433.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/Nanny-Cay-Tortola-bvi-MCC.png",
+      "file": "/images/charter-blog/4ba6a0206971eeea2433.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/wmremove-transformed-1.jpeg",
+      "file": "/images/charter-blog/9e6cab933313365c36d0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/nanny-1.jpg",
+      "file": "/images/charter-blog/b5cce6497e980fe47144.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/istockphoto-1443357785-1024x1024-1.jpg",
+      "file": "/images/charter-blog/f790f983d1478cc840d2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/Megans-Bay-St-Thomas-USVI.jpg",
+      "file": "/images/charter-blog/971d5b9b27f773a8acb9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/ilse-orsel-2mBIyVCDbQg-unsplash-scaled.jpg",
+      "file": "/images/charter-blog/5025ca5f54d50680f9f1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/spring-break-scaled.png",
+      "file": "/images/charter-blog/c418a64ec3c0ee605dd3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/spring-break-1024x574.png",
+      "file": "/images/charter-blog/e5a1f4f8f75ff66e88f9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/IMG_0545-scaled.jpg",
+      "file": "/images/charter-blog/7cc2c25061e9c3e81a77.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/upscalemedia-transformed.webp",
+      "file": "/images/charter-blog/e2b999364c6a929aff00.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/8962brochure3.jpg",
+      "file": "/images/charter-blog/e7c9c9c5ac6a68a6c5df.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/Captura-de-pantalla-2026-03-12-a-las-12.47.05-p.m.png",
+      "file": "/images/charter-blog/f5854580fdc3855f41ff.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/Captura-de-pantalla-2026-03-12-a-las-12.47.15-p.m.png",
+      "file": "/images/charter-blog/1fe8f37398e99c884afc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/CONCH-ISLAND-BVI-1-1.jpeg",
+      "file": "/images/charter-blog/9ff9f2122af0875c0579.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/CONCH-ISLAND-BVI-.jpeg",
+      "file": "/images/charter-blog/9ff9f2122af0875c0579.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/IMG_0260-1-scaled.jpg",
+      "file": "/images/charter-blog/d8d5ab3594aca52acd5f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/Anegada-16_09.jpg",
+      "file": "/images/charter-blog/e605af0609f91edf0071.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/upscalemedia-transformed.jpeg",
+      "file": "/images/charter-blog/280e81051abd1088b3f4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/Captura-de-pantalla-2026-03-03-a-las-10.34.27-p.m.png",
+      "file": "/images/charter-blog/e6db9a9887d54d8304ef.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/ANEGADA-BVI-MCC.png",
+      "file": "/images/charter-blog/431ec5e02f966b8d517f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/03/SUNSET-AT-ANEGADA-BVI-1-1.png",
+      "file": "/images/charter-blog/0c3271fa4f70b99649ba.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Airbrush-IMAGE-ENHANCER-1772039675722-1772039675723-scaled.png",
+      "file": "/images/charter-blog/43e1d474922325ff9693.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Airbrush-IMAGE-ENHANCER-1772039675722-1772039675723-1024x576.png",
+      "file": "/images/charter-blog/746167b043d2b7977159.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/PHOTO-2026-02-24-16-21-05.jpg",
+      "file": "/images/charter-blog/42b481c0933917909f7b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Anegada-scaled.jpg",
+      "file": "/images/charter-blog/ff2e07de4264c6113b27.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/ilse-orsel-2mBIyVCDbQg-unsplash-2-scaled.jpg",
+      "file": "/images/charter-blog/0417fcc89df9d482c9af.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/9826brochure1-e1771515121516.jpg",
+      "file": "/images/charter-blog/d180fbdd22baf39624ca.webp",
+      "recoveredFrom": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/9826brochure1.jpg"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/PERFORMANCE-RACE-WEEK-scaled.png",
+      "file": "/images/charter-blog/daabf761d20abe120092.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/PERFORMANCE-RACE-WEEK-1024x683.png",
+      "file": "/images/charter-blog/6cb7451faf382b95a2ac.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/WATER-ISLAND-ST-THOMAS-USVI-MCC.jpg",
+      "file": "/images/charter-blog/1a513b7f9727d1ecb6d4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Captura-de-pantalla-2026-02-12-a-las-6.17.37-p.m.png",
+      "file": "/images/charter-blog/1ff6f817f311c1651156.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Captura-de-pantalla-2026-02-12-a-las-6.17.37-p.m-1024x565.png",
+      "file": "/images/charter-blog/5570c30007f651e3f37b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/YACHT-MCC-1-3.png",
+      "file": "/images/charter-blog/97342289ba919ef5d838.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/6385brochure5.jpg",
+      "file": "/images/charter-blog/213aa18d4bb4e85ad180.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Captura-de-pantalla-2026-02-12-a-las-6.16.09-p.m.png",
+      "file": "/images/charter-blog/8ad6bb5c7c0946bdbf71.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Captura-de-pantalla-2026-02-12-a-las-6.19.03-p.m.png",
+      "file": "/images/charter-blog/c5b5f8e9042d35067eb9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Yacht-Charter-Itineraries-for-Families-scaled.png",
+      "file": "/images/charter-blog/ba8f713224ffc75491d6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/02/Yacht-Charter-Itineraries-for-Families-1024x768.png",
+      "file": "/images/charter-blog/393f69f888ca58dd113b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Crewed-1.png",
+      "file": "/images/charter-blog/71793c3832618cf052be.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Crewed-1-1024x682.png",
+      "file": "/images/charter-blog/0ef1f9789a39d796b6f5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/IMG_7023-scaled.jpg",
+      "file": "/images/charter-blog/f2c49b8f906744439f0c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Kids-paddle-boarding-scaled.jpg",
+      "file": "/images/charter-blog/579be3d699d6602e6140.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/IMG_1322-1-scaled.jpg",
+      "file": "/images/charter-blog/7307a3c9c0e306cd9c4d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Peter-Island-BVI-MCC.jpg",
+      "file": "/images/charter-blog/c55ce1ea3c4a192108ee.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/5856brochure5.png",
+      "file": "/images/charter-blog/b7d0dca56fe6407d2878.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/5856brochure5-1024x704.png",
+      "file": "/images/charter-blog/2882ea09290d4afaba22.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/8087brochure14.jpg",
+      "file": "/images/charter-blog/e5dc413d087cd668e2a2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/The-Baths-Virgin-Gorda-1-scaled.jpg",
+      "file": "/images/charter-blog/ee19ef813ae39bc74cd9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/CRUZ-BAY-ST-JOHN-USVI-MCC.jpg",
+      "file": "/images/charter-blog/6873db313a713b6b1ebc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Underwater-photo-The-Tobago-Cays-The-grenadines-MCC.jpg",
+      "file": "/images/charter-blog/88824d2c23804b9efa1a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Anchoring-scaled.png",
+      "file": "/images/charter-blog/2080e50d8d1dc13cb338.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Anchoring-1024x768.png",
+      "file": "/images/charter-blog/228b071ee57b6df8a1dc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/MCC.-BVI-scaled.png",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Guana-Island.jpg",
+      "file": "/images/charter-blog/6272cfb24bb56efc7ea8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/e44e2780d31982ace6f46e94862a7cbf.jpg",
+      "file": "/images/charter-blog/caef897dcaa6db12b31b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Norman-Island-1.jpg",
+      "file": "/images/charter-blog/1056456f7d5f23faab2c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Airbrush-IMAGE-ENHANCER-1768496694099-1768496694100.jpg",
+      "file": "/images/charter-blog/884e20f03388510145b9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/MCC-BLOGS-1-scaled.png",
+      "file": "/images/charter-blog/0f6737b838ebd25e310f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/MCC-BLOGS-1-1024x576.png",
+      "file": "/images/charter-blog/3d15fb63184804273a96.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/MCC-BLOGS-scaled.png",
+      "file": "/images/charter-blog/0f6737b838ebd25e310f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Sin-titulo-5.png",
+      "file": "/images/charter-blog/683fa870fc625b99ac3b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/9818brochure1.jpg",
+      "file": "/images/charter-blog/7307c84b66618f2ab41a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Norman-Island-1-1.jpg",
+      "file": "/images/charter-blog/15e0ad11c2a2982a4edf.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/The-Baths-1-scaled.jpg",
+      "file": "/images/charter-blog/221a42759e3909386a19.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/454967AE-532C-4710-BF94-8D9F91F9828B_1_105_c.jpg",
+      "file": "/images/charter-blog/76d1a32eba53eefe08d1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/IMG_5377-1-1.jpg",
+      "file": "/images/charter-blog/51d96f71a9c6dd08aa98.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2026/01/Family-beachcombing-1-scaled.jpg",
+      "file": "/images/charter-blog/0522124e7f7c76c3292a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Sandy-Cay-edit-scaled.png",
+      "file": "/images/charter-blog/9761b62ec09a67c9688b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Sandy-Cay-edit-1024x768.png",
+      "file": "/images/charter-blog/611450d9382399975ff7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/8962brochure1-1.jpg",
+      "file": "/images/charter-blog/18600cecab213c5258d5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/9818brochure1.jpg",
+      "file": "/images/charter-blog/7307c84b66618f2ab41a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/9826brochure1-1.jpg",
+      "file": "/images/charter-blog/d180fbdd22baf39624ca.webp",
+      "recoveredFrom": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/9826brochure1.jpg"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/pandora-main-image-uprayc-1698357250_resize-19001248-e1767132827691.jpg",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/9792brochure1.jpg",
+      "file": "/images/charter-blog/7e38df8c33e80f7389e7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/9748brochure1.jpg",
+      "file": "/images/charter-blog/11ed5b196c2dbce76eb1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/6385brochure3.jpg",
+      "file": "/images/charter-blog/092215c26214432b2a0e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Christmas-scaled.png",
+      "file": "/images/charter-blog/ace220535bd85e48da79.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Christmas-1024x770.png",
+      "file": "/images/charter-blog/c56fea071b9e83232790.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Airbrush-IMAGE-ENHANCER-1766661443319-1766661443319-scaled.jpg",
+      "file": "/images/charter-blog/52fb27f461c201bdd95e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/caroling.webp",
+      "file": "/images/charter-blog/9124ec35cd3da6645eb8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/IMG_0400.webp",
+      "file": "/images/charter-blog/7cdc977457ffe6cf2007.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Picture1-1.png",
+      "file": "/images/charter-blog/fb67b179127010b96591.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/IMG_1762.webp",
+      "file": "/images/charter-blog/463d4c9214b8c7db2dc6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/IMG_4116-scaled.jpg",
+      "file": "/images/charter-blog/b5b1586401ca1f7083b5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/main.png",
+      "file": "/images/charter-blog/f5ab51cedbdcd1efff81.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/6385brochure17-1.jpg",
+      "file": "/images/charter-blog/f766601e6f145499dc8c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/6385brochure17-1-1024x683.jpg",
+      "file": "/images/charter-blog/c020a0a8eff63baaa12f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/6385brochure16.jpg",
+      "file": "/images/charter-blog/bac5fd2706dce79929d6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/IMG_0700-scaled.jpg",
+      "file": "/images/charter-blog/34bfbcef3bf4c3b19ea0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/6385brochure5.jpg",
+      "file": "/images/charter-blog/213aa18d4bb4e85ad180.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/The-Pirates-Bight-Norman-Island-2.png",
+      "file": "/images/charter-blog/3e2810e76b205b66c3ff.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/The-Pirates-Bight-Norman-Island-2-1024x768.png",
+      "file": "/images/charter-blog/686540b94e8bda8f4801.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/The-Pirates-Bight-Norman-Island-1.png",
+      "file": "/images/charter-blog/3e2810e76b205b66c3ff.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Anegada-16_09-1.jpg",
+      "file": "/images/charter-blog/58e18e2c0739817185ed.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Edit.jpg",
+      "file": "/images/charter-blog/424628e1d8ae1123a959.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Captura-de-pantalla-2025-12-11-a-las-5.24.58-p.m.png",
+      "file": "/images/charter-blog/b1d8e0abf5f61b514c27.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/Captura-de-pantalla-2025-12-04-a-las-2.22.51-p.m.png",
+      "file": "/images/charter-blog/387e07017438ea277bca.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/eduardo-goody-r0oFKIFcFFw-unsplash-scaled.jpg",
+      "file": "/images/charter-blog/da26667196662e4f1f47.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/fluid-imagery-DFFyNYk9nNE-unsplash-1.jpg",
+      "file": "/images/charter-blog/010d6156eb281d323360.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/12/2822126_6d9a2586_26.jpg.jpeg",
+      "file": "/images/charter-blog/698c8bd17e1b21be316c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/Try-Before.png",
+      "file": "/images/charter-blog/cab46fed85bf2d62085f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/Try-Before-1024x640.png",
+      "file": "/images/charter-blog/3e63d053c6612b9cff6d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/10120brochure1.jpg",
+      "file": "/images/charter-blog/336625ef7d15c0d9518e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/10098brochure2.jpg",
+      "file": "/images/charter-blog/7aec427e8cf3025bf789.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/7625brochure1.jpg",
+      "file": "/images/charter-blog/8c4334f00343994773d1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/10095brochure1.jpg",
+      "file": "/images/charter-blog/7b5f7f3c9b535092b5b9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/Design-Trends-in-Modern-Yachting-scaled.png",
+      "file": "/images/charter-blog/e2f0aa47f1cb479d843e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/Design-Trends-in-Modern-Yachting-1024x576.png",
+      "file": "/images/charter-blog/0b7d5cc01bd6173242f5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/3-9539brochure14.jpg",
+      "file": "/images/charter-blog/91b9fcc41310abdab74b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/9539brochure16-1.jpg",
+      "file": "/images/charter-blog/9704a333623e90c47028.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/2-9539brochure1.jpg",
+      "file": "/images/charter-blog/4f1f3aa5738168316b69.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/9539brochure17.jpg",
+      "file": "/images/charter-blog/6a29bf59509b613694dc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/Caribbean-fruits-scaled-e1763053810633.png",
+      "file": "/images/charter-blog/edc7612188505a65100e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/Caribbean-fruits-scaled-e1763053810633-1024x628.png",
+      "file": "/images/charter-blog/91d231eda04794354212.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/Captura-de-pantalla-2025-11-13-a-las-11.50.53-a.m-e1763054058180.jpg",
+      "file": "/images/charter-blog/4d9c05af225de032f862.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/yasmine-duchesne-mFmI0dHyF7k-unsplash-scaled.jpg",
+      "file": "/images/charter-blog/5ab9b019d1dc90e3fc56.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/8962menu1.jpg",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/Editada-Bali-catamarans-for-sale-British-Virgin-Islands-png-1280x640-1.png",
+      "file": "/images/charter-blog/1ac1ccc622dc4279fe04.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/The-Indians-1-scaled.jpg",
+      "file": "/images/charter-blog/0b87c24b77e3f261daa7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/11/Virgin-Islands-Catamaran-sailing-1280x640-1.webp",
+      "file": "/images/charter-blog/0f7f29b57df733adb110.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/The-evolution-of-catamarans-scaled.png",
+      "file": "/images/charter-blog/36b9cc5bddae4464a735.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/The-evolution-of-catamarans-1024x576.png",
+      "file": "/images/charter-blog/014b016af80782525e1f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/1363362195_1-2.jpg",
+      "file": "/images/charter-blog/fe09b39a1599f5783ad3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Image_20251029_101501_885-scaled.jpeg",
+      "file": "/images/charter-blog/a6d0c745a2d521d4f51a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/8196brochure1-1.jpg",
+      "file": "/images/charter-blog/35adcc647254c2391ada.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/8962brochure1-1-2.jpg",
+      "file": "/images/charter-blog/61059a5ca83c48be6dc7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Child-swimming-STJ_.png",
+      "file": "/images/charter-blog/d779b43e201769d078e3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Anegada-16_09.jpg",
+      "file": "/images/charter-blog/8d5493b02105b134a1bf.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Long-Bay-Beach-Resort-Tortola-scaled.jpg",
+      "file": "/images/charter-blog/83d54d3dd5a56fc50129.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/8962brochure1-1-1.jpg",
+      "file": "/images/charter-blog/bc7cd39c92e123354dbf.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/9818brochure1-1.jpg",
+      "file": "/images/charter-blog/02d7509b1613fd444e32.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/9826brochure1-1.jpg",
+      "file": "/images/charter-blog/8885ecd00ef337e24145.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/9748brochure1.jpg",
+      "file": "/images/charter-blog/d4b5266164c9399d4ae2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/pandora-main-image-uprayc-1698357250_resize-19001248-2.jpg",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/9792brochure1.jpg",
+      "file": "/images/charter-blog/1fd22bd6abdb3d8bbd96.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/ibrahim-mushan-nzPzTkwl5VI-unsplash-1-scaled.jpg",
+      "file": "/images/charter-blog/219b694f5e1adba03c7f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/ibrahim-mushan-nzPzTkwl5VI-unsplash-1-1024x575.jpg",
+      "file": "/images/charter-blog/da3e1cb49317ecd9a999.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/ibrahim-mushan-nzPzTkwl5VI-unsplash-scaled.jpg",
+      "file": "/images/charter-blog/219b694f5e1adba03c7f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/ibrahim-mushan-nzPzTkwl5VI-unsplash-1.png",
+      "file": "/images/charter-blog/8fda169af46c5c8d12d5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/TOP5_WEB-3-1-300x169.jpg",
+      "file": "/images/charter-blog/81d20b8be7dc8f735020.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/DJI_0412-300x168.jpg",
+      "file": "/images/charter-blog/b36f8379033d63511dbf.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Photo-Mar-2-20-12-30-43-PM-300x225.jpg",
+      "file": "/images/charter-blog/7772971d5c341f53d089.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Yacht-Accidental-Success_Drone-Photos_Boosted_Hi-Res_047-300x225.jpg",
+      "file": "/images/charter-blog/9cf0aa0fbb616979f600.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/AMMONITE-Web-Res17-300x200.jpg",
+      "file": "/images/charter-blog/1b7eaec92cd696c3cfe7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Yacht-Playtime_Drone_Low-Res_33-300x225.jpg",
+      "file": "/images/charter-blog/b77dad351f9783072bf7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Portada-1-editada.png",
+      "file": "/images/charter-blog/4caa65cd732f17a9f0d3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Captura-de-pantalla-2025-10-08-a-las-12.48.15-a.m.jpg",
+      "file": "/images/charter-blog/8ef065a3844ec2a76427.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Annapolis-Booth30-1.jpg",
+      "file": "/images/charter-blog/87eef8e9561002119e54.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Captura-de-pantalla-2025-10-08-a-las-12.49.43-a.m.jpg",
+      "file": "/images/charter-blog/45c3aaa95d68f813c578.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/Captura-de-pantalla-2025-10-08-a-las-12.47.34-a.m.jpg",
+      "file": "/images/charter-blog/c897748c1aab172bd9ca.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/TITULO-SOL.png",
+      "file": "/images/charter-blog/821ce417b4670b60badd.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/TITULO-SOL-300x200.png",
+      "file": "/images/charter-blog/696c9a3c76d89100328e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/8196brochure3-300x200.jpg",
+      "file": "/images/charter-blog/e6f0d8f72ed815945428.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/8196brochure1-300x200.jpg",
+      "file": "/images/charter-blog/6582e9bd6f0cb7bba311.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/8196brochure10-300x200.jpg",
+      "file": "/images/charter-blog/3c1526d926467d336319.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/8196brochure18-300x200.jpg",
+      "file": "/images/charter-blog/93e917d450c68464a3a5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/10/8196brochure11-1-300x200.jpg",
+      "file": "/images/charter-blog/cc3bec6ce07511c10f83.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/Caribbean-Culinary-Edit.png",
+      "file": "/images/charter-blog/086ada24d25c6f1856d4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/Caribbean-Culinary-Edit-1024x683.png",
+      "file": "/images/charter-blog/442cdeeb53c4ed961a37.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/Relentless-food.jpg",
+      "file": "/images/charter-blog/bb6714b2ea00cc5f6ea6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/big-tiny-belly-bdwqrMfNG-U-unsplash-scaled.jpg",
+      "file": "/images/charter-blog/74eebf6b3934a3b8231a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/3673brochure1.jpg",
+      "file": "/images/charter-blog/2ea9ed6941dc06e00fdf.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/5893brochure1.jpg",
+      "file": "/images/charter-blog/7c980c96a62ea0dcfaf7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/Your-Floating-Office-in-Paradise-2-scaled.png",
+      "file": "/images/charter-blog/26d01f5a0d126705d48a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/Your-Floating-Office-in-Paradise-2-1024x576.png",
+      "file": "/images/charter-blog/9a3406a53d050116cf68.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/8962brochure14.jpg",
+      "file": "/images/charter-blog/e3d2566f1ff2695ec2f4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/8962brochure4.jpg",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/SWAN-4.jpg",
+      "file": "/images/charter-blog/b8e729a5eb5de8a07071.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/8671brochure18.jpg",
+      "file": "/images/charter-blog/02f8ba8d78cd21264761.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/frenchmancayvilla-207-web2-892x892_orig.jpg",
+      "file": "/images/charter-blog/419fe75b701b78aba684.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/almost-heaven-villa-jost-van-dyke-bvi-08082023-105617_orig.jpg",
+      "file": "/images/charter-blog/266a7bd8e533f040b316.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/islandspice-001_orig.jpg",
+      "file": "/images/charter-blog/454b4896b4a400eedee1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/Yacht-Holiday-title-scaled.png",
+      "file": "/images/charter-blog/3da6fbf48321ed14e45f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/Yacht-Holiday-title-1024x576.png",
+      "file": "/images/charter-blog/5e4ced0ae08f2d521039.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/8087brochure14.jpg",
+      "file": "/images/charter-blog/3360b52f8d18dde3c502.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/Virgin-Gorda-scaled.jpg",
+      "file": "/images/charter-blog/11a8db9af3466c6ae43b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/9818brochure1.jpg",
+      "file": "/images/charter-blog/02d7509b1613fd444e32.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/DJI_0061-scaled.jpg",
+      "file": "/images/charter-blog/76485a7b8e4e0122e8cf.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/8852brochure15.jpg",
+      "file": "/images/charter-blog/af31590d166c15719a09.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/9792brochure17.jpg",
+      "file": "/images/charter-blog/6bdcb63c9ff5efecde82.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/9748brochure1.jpg",
+      "file": "/images/charter-blog/d4b5266164c9399d4ae2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/CREWED.png",
+      "file": "/images/charter-blog/976d979923312098a8f8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/CREWED-1024x682.png",
+      "file": "/images/charter-blog/3d69e35c9f03107c31b7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/Crewed-Yacht-Charter-2.jpg",
+      "file": "/images/charter-blog/d33454903960d327dae7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/6826brochure1.jpg",
+      "file": "/images/charter-blog/ce8bc95d820048691b42.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/9104brochure14.jpg",
+      "file": "/images/charter-blog/d77d1e48b5c12d4a087a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/Luxury-Labor-Day-scaled.png",
+      "file": "/images/charter-blog/662461923c214ea4179d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/Luxury-Labor-Day-1024x768.png",
+      "file": "/images/charter-blog/b5d5b1cf2d8e50c0acc1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/8962brochure1.jpg",
+      "file": "/images/charter-blog/430e0f6644d3617e8b5b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/9818brochure1.jpg",
+      "file": "/images/charter-blog/02d7509b1613fd444e32.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/DJI_0056-scaled.jpg",
+      "file": "/images/charter-blog/d5c2daa14495ba85e718.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/pandora-main-image-uprayc-1698357250_resize-19001248-2.jpg",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/9792brochure16.jpg",
+      "file": "/images/charter-blog/9905ed3d91744babb817.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/9748brochure1.jpg",
+      "file": "/images/charter-blog/d4b5266164c9399d4ae2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/8951brochure10.jpg",
+      "file": "/images/charter-blog/d61eab5011081878fbce.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/wellness-yacht-charter-caribbean-yoga-gourmet-spa-scaled.png",
+      "file": "/images/charter-blog/f3bf5baf0be9bac4886c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/caribbean-yacht-spa-wellness-onboard-scaled.jpg",
+      "file": "/images/charter-blog/1fa673be25f9dc9f3878.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/semper-fidelis-wellness-yacht-caribbean.jpg",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/bodhisattva-yoga-sailing-yacht-caribbean.jpg",
+      "file": "/images/charter-blog/02d7509b1613fd444e32.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/my-marina-wellness-catamaran-caribbean-scaled.jpg",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/pandora-power-catamaran-wellness-caribbean.jpg",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/mahana-private-wellness-catamaran-caribbean.jpg",
+      "file": "/images/charter-blog/1fd22bd6abdb3d8bbd96.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/08/aquatic-odyssey-wellness-catamaran-caribbean.jpg",
+      "file": "/images/charter-blog/d4b5266164c9399d4ae2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/IMG_1889-1-scaled.png",
+      "file": "/images/charter-blog/85d9d28fdff81a0eeba0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/IMG_1889-1-1024x768.png",
+      "file": "/images/charter-blog/6f60790eb4bb1646b0b1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/8962brochure1-2.jpg",
+      "file": "/images/charter-blog/430e0f6644d3617e8b5b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/9818brochure1.jpg",
+      "file": "/images/charter-blog/02d7509b1613fd444e32.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/DJI_0061-scaled.jpg",
+      "file": "/images/charter-blog/76485a7b8e4e0122e8cf.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/pandora-main-image-uprayc-1698357250_resize-19001248-2.jpg",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/9792brochure1.jpg",
+      "file": "/images/charter-blog/1fd22bd6abdb3d8bbd96.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/9748brochure1.jpg",
+      "file": "/images/charter-blog/d4b5266164c9399d4ae2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/RemoteMediaFile_6553692_0_2022_03_26_13_31_46-1-scaled.png",
+      "file": "/images/charter-blog/3f1bfd79e918a9539739.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/RemoteMediaFile_6553692_0_2022_03_26_13_31_46-1-1024x576.png",
+      "file": "/images/charter-blog/d797e2ecb9e260144415.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/RemoteMediaFile_6553692_0_2022_03_26_13_31_46-scaled.png",
+      "file": "/images/charter-blog/3f1bfd79e918a9539739.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/8962brochure1-1.jpg",
+      "file": "/images/charter-blog/430e0f6644d3617e8b5b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/9503brochure10-2.jpg",
+      "file": "/images/charter-blog/52b6535884b38dec3c61.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/IMG_7096-scaled.jpg",
+      "file": "/images/charter-blog/289de2e8e349aa8e7a5a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/IMG_7096-1024x768.jpg",
+      "file": "/images/charter-blog/b0a30e3b1e3407af38b6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/IMG_7201-scaled.jpg",
+      "file": "/images/charter-blog/3281453713f562c5c476.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/shutterstock_1387638440.jpg",
+      "file": "/images/charter-blog/ff8f20cefd693e6f3273.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/07/d6f67784-ce7c-4313-bc31-9856e40f73fd.jpg.jpg",
+      "file": "/images/charter-blog/83acf1dd852061d5c04d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/IMG_1562-scaled.webp",
+      "file": "/images/charter-blog/5c4f9e21e77b96d038b4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/Captura-de-pantalla-2025-06-24-a-las-7.20.45%E2%80%AFp.m.webp",
+      "file": "/images/charter-blog/d86fd712cec55a000af6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/d938ed6c-112c-4e52-aa14-e2ed325493ed.webp.avif",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/094ac32c-83e0-496d-8062-4bde7f4eb671.webp.avif",
+      "file": null
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/IMG_3439-scaled.webp",
+      "file": "/images/charter-blog/996c1e9025baef1da99d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/IMG_2371-scaled.webp",
+      "file": "/images/charter-blog/de5fbfea74961e528a5b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/IMG_3848-scaled.webp",
+      "file": "/images/charter-blog/2f4ee203b65f3e025f61.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/9170brochure1.webp",
+      "file": "/images/charter-blog/c8cd7637c897fc6ef0a2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/3702brochure19.webp",
+      "file": "/images/charter-blog/0d2109ef2d6375c5901f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/cole-marshall-cKbKFQa32Q4-unsplash-1-scaled.webp",
+      "file": "/images/charter-blog/64f2ce9abec87841a40e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/cole-marshall-cKbKFQa32Q4-unsplash-scaled.webp",
+      "file": "/images/charter-blog/64f2ce9abec87841a40e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/jorgen-hendriksen-F9MPYiczh14-unsplash-scaled.webp",
+      "file": "/images/charter-blog/1085a231dd7f3a887ce2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/Charter-yacht-RIO--scaled.webp",
+      "file": "/images/charter-blog/2ca2c441f0800dc2f646.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/9503brochure17-e1748548263115.webp",
+      "file": "/images/charter-blog/d6d49ead888eef829598.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/EmtA1UNA-1024x768.webp",
+      "file": "/images/charter-blog/269c3507f79f6a870c82.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/9503brochure17.webp",
+      "file": "/images/charter-blog/8017318d5cb5913d3da8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/Anegada-scaled.webp",
+      "file": "/images/charter-blog/f1bfc67d6ed0b4ced95d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/IMG_1878-scaled.webp",
+      "file": "/images/charter-blog/7dbfd601ef5181f77c5f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/IMG_1889-scaled.webp",
+      "file": "/images/charter-blog/31f6d0b214e5a25098c4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/EmtA1UNA-scaled.webp",
+      "file": "/images/charter-blog/cf48614a18f3bda719ea.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/BEYC-01.webp",
+      "file": "/images/charter-blog/a266a6cbfb1863da5f59.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/9503brochure1-1.webp",
+      "file": "/images/charter-blog/4a27526a6ace0f438508.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/Captura-de-pantalla-2025-05-22-a-las-10.08.39%E2%80%AFa.m.webp",
+      "file": "/images/charter-blog/b9f99e6ae1656922ac88.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/Conch-Island-2-1-scaled.webp",
+      "file": "/images/charter-blog/f96082fd1e6e87e3ef68.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/GPTempDownload-10-2-1-scaled.webp",
+      "file": "/images/charter-blog/031fed58fda6a76fec1e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/05/IMG_0545-2-scaled.webp",
+      "file": "/images/charter-blog/8607cad0cee1fecb165e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/alexandra-smielova-w27xqm-ovq-unsplash-2_orig.webp",
+      "file": "/images/charter-blog/2111e32af6b76bd3aee4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/kyle-head-pw8k-w-kni0-unsplash-2_orig.webp",
+      "file": "/images/charter-blog/baa6a69199eabbbba5ba.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/nick-fewings-yyyrocerm2m-unsplash-2_orig.webp",
+      "file": "/images/charter-blog/f7df2dc9538fd7bc3f6f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/9374brochure2_orig.webp",
+      "file": "/images/charter-blog/fcc7cf5ae97971c1ca03.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/2332brochure1-4_orig.webp",
+      "file": "/images/charter-blog/c7c0784ebe5af764eee7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/6753brochure3_orig.webp",
+      "file": "/images/charter-blog/1d7c7e4ee26c4d709655.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/8881brochure1_orig.webp",
+      "file": "/images/charter-blog/3ca1a7bd0844e6ef92b5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/8679brochure1_orig.webp",
+      "file": "/images/charter-blog/6c1c55a7096156926625.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/9404brochure3-2_orig.webp",
+      "file": "/images/charter-blog/503e8686b18fc02da465.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/Captura-de-pantalla-2025-04-02-a-las-6.18.47%E2%80%AFp.m.webp",
+      "file": "/images/charter-blog/afcfe163b2f87c319826.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/conch-island_orig.webp",
+      "file": "/images/charter-blog/49a85df37ecc3a351bf8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/Captura-de-pantalla-2025-04-02-a-las-6.20.27%E2%80%AFp.m.webp",
+      "file": "/images/charter-blog/ff4a96f38f252bd2dd5a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/tranquil-depths-scuba-divers-reef-exploration_orig.webp",
+      "file": "/images/charter-blog/68b82dd3d87b63d64611.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/pi-deadmansbeach-dec2024_orig-1.webp",
+      "file": "/images/charter-blog/f1bab011fb0e2b3cdd30.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/pi-deadmansbeach-dec2024_orig.webp",
+      "file": "/images/charter-blog/f1bab011fb0e2b3cdd30.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/pi-falconsnest-pool.webp",
+      "file": "/images/charter-blog/ed122bd6932b68d12202.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/pi-deadmansbeach-dec2024-2.webp",
+      "file": "/images/charter-blog/e937b60c34e6d637ddb5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/pi-littledeadmansbeach-dec2024.webp",
+      "file": "/images/charter-blog/49bd47832b5f1ffce1aa.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/pi-whitebaybeach3_orig.webp",
+      "file": "/images/charter-blog/c9b4061466bc1f09bb60.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/pi-honeymoonbeach1_orig.webp",
+      "file": "/images/charter-blog/98630c4e35a6693c86e5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/pi-aerial-spa3-dec2024_orig.webp",
+      "file": "/images/charter-blog/b70e29bfd52fd5894b21.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/7164brochure1_orig.webp",
+      "file": "/images/charter-blog/55b92e8e1e178012424d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/a8a6d976-4940-4d81-bde9-28090972f2ec_orig.webp",
+      "file": "/images/charter-blog/e51ce74901d2aaa58374.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/img-0899_orig.webp",
+      "file": "/images/charter-blog/000a7786b1700e8ebe39.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/img-1885_orig.webp",
+      "file": "/images/charter-blog/6cc8a940ef5c4f4990e3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/img-1055_orig.webp",
+      "file": "/images/charter-blog/5524d14599cde77f346f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/boys-jost-van-dyke_orig.webp",
+      "file": "/images/charter-blog/13d1f3444a9145627d5f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/mark-jordan-4iteczxe3u-unsplash_orig.webp",
+      "file": "/images/charter-blog/4aa81824774842adb7fb.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/rick-jamison-9cjtrf-hnlu-unsplash_orig.webp",
+      "file": "/images/charter-blog/688ab22b3f9e06300149.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/chris-robert-pebaik7nac8-unsplash_orig.webp",
+      "file": "/images/charter-blog/222af1b8aac744330553.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/7782brochure1-2_orig.webp",
+      "file": "/images/charter-blog/b9313e34d9a3fd7b43d2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/7782brochure2_orig.webp",
+      "file": "/images/charter-blog/699168bd0c03cdd55080.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-3979_orig.webp",
+      "file": "/images/charter-blog/b18f8dcf9f3c9aacfb96.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-1118_orig.webp",
+      "file": "/images/charter-blog/a0601de2d19266489dec.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-2618_orig.webp",
+      "file": "/images/charter-blog/c5a4e13937276c035ccb.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/almost-heaven-villa-jost-van-dyke-bvi-08082023-110417_orig.webp",
+      "file": "/images/charter-blog/0b872695fb8b3d1b07e4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/almost-heaven-villa-jost-van-dyke-bvi-08082023-110359_orig.webp",
+      "file": "/images/charter-blog/8f9c421f5ccce00ba5cc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/almost-heaven-villa-jost-van-dyke-bvi-08082023-110343_orig.webp",
+      "file": "/images/charter-blog/a492bd5326bad8f9282f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/almost-heaven-villa-jost-van-dyke-bvi-08082023-110331_orig.webp",
+      "file": "/images/charter-blog/c7359e97c8ff732b72b2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/almost-heaven-villa-jost-van-dyke-bvi-08082023-110301_orig.webp",
+      "file": "/images/charter-blog/971e50e139b0964b194e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/almost-heaven-villa-jost-van-dyke-bvi-08082023-105617_orig.webp",
+      "file": "/images/charter-blog/59effd970e310ee20165.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/remotemediafile-6553689-0-2022-03-26-13-29-30_orig.webp",
+      "file": "/images/charter-blog/6dafdd3693262e86ed01.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-3979_orig-1.webp",
+      "file": "/images/charter-blog/b18f8dcf9f3c9aacfb96.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-4552-2.webp",
+      "file": "/images/charter-blog/7c2e6ff7d7811d4b59b7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/1_orig.webp",
+      "file": "/images/charter-blog/bd569be326998e7a2a66.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-7188_orig.webp",
+      "file": "/images/charter-blog/c9653f80e1d0ced75c20.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-4550-2_orig.webp",
+      "file": "/images/charter-blog/e13116e1f74e5c6a6ace.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-4551_orig.webp",
+      "file": "/images/charter-blog/4af74e5822a9509cabb2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-4552-2_orig.webp",
+      "file": "/images/charter-blog/fd665a6b86905c7c4d90.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-7155-2_orig.webp",
+      "file": "/images/charter-blog/e407f5c7102593867272.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-7156-2_orig.webp",
+      "file": "/images/charter-blog/945e796b35aeb0ddda61.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-7166-2_orig.webp",
+      "file": "/images/charter-blog/03aff2c3c2d1fbc70500.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-7172-2_orig.webp",
+      "file": "/images/charter-blog/7b2de8fe72c63b5fc80e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-7178-2_orig.webp",
+      "file": "/images/charter-blog/58448734c5f64f747a47.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/xxpnd8p60c_6016brochure1.webp",
+      "file": "/images/charter-blog/3babb2fd2c6b4be18f68.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/2916brochure2.webp",
+      "file": "/images/charter-blog/de11d10acd1ad04d9dfd.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6916brochure12.webp",
+      "file": "/images/charter-blog/394ebff19f0a93c3f776.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6916brochure12-3.webp",
+      "file": "/images/charter-blog/99ff7da4adaa8dd147b8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6016brochure1-1.webp",
+      "file": "/images/charter-blog/2df00f52d237b0ec9eed.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/5856brochure5-1.webp",
+      "file": "/images/charter-blog/de49a01ca87819e686fb.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/5115brochure11-1.webp",
+      "file": "/images/charter-blog/3e57dfbd863768ab9439.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/5115brochure1-1.webp",
+      "file": "/images/charter-blog/57760ae0b6355dbba356.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/2916brochure2-2.webp",
+      "file": "/images/charter-blog/46e1d42fcc11e504e0ce.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/serenitynowdfdorig.webp",
+      "file": "/images/charter-blog/3c1640db944fbd6880c4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-0699.webp",
+      "file": "/images/charter-blog/6f9f4e0370e0efe489ed.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-2777.webp",
+      "file": "/images/charter-blog/fa2397c60e7fffa10745.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-6401.webp",
+      "file": "/images/charter-blog/4dd536946cff2e4f9135.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/gptempdownload-10.webp",
+      "file": "/images/charter-blog/4b2db006be42945bfae2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-5636.webp",
+      "file": "/images/charter-blog/b0725444f33ac34f6d6e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-1578.webp",
+      "file": "/images/charter-blog/fe75a7b4fcb4c5b46cb2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-2746.webp",
+      "file": "/images/charter-blog/e958eec66622bff2b4d0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7550brochure11.webp",
+      "file": "/images/charter-blog/acfa795d372c17262dab.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/dgdg.webp",
+      "file": "/images/charter-blog/a13b359fac22f39aff49.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-1843_orig.webp",
+      "file": "/images/charter-blog/13bdf46b08d25be4cc10.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-1844_orig.webp",
+      "file": "/images/charter-blog/bc0e2ee8393df169ca53.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-1749-2_orig.webp",
+      "file": "/images/charter-blog/7ff5d609018f725d9b2b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/fb-my-caribbean-charters-mcc.webp",
+      "file": "/images/charter-blog/ef134e6710277071d706.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/sdfdfd-768x415.webp",
+      "file": "/images/charter-blog/9b6830f094a273eea355.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/fdsss.webp",
+      "file": "/images/charter-blog/600db4c18fc6dd0514f6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/yachting.webp",
+      "file": "/images/charter-blog/5eb1163fd8f06d1aef27.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-6134_orig.webp",
+      "file": "/images/charter-blog/6609851ebb114f9ce432.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-6161_orig.webp",
+      "file": "/images/charter-blog/a8c494f94acc3f42c5a3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-6194_orig.webp",
+      "file": "/images/charter-blog/505d026b2edbb0592f09.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-6702_orig.webp",
+      "file": "/images/charter-blog/3baf5397ea6e12518add.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-6705_orig.webp",
+      "file": "/images/charter-blog/e5c453853394818b5e84.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-6706_orig.webp",
+      "file": "/images/charter-blog/dd9f4ae76790c80db544.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-6707_orig.webp",
+      "file": "/images/charter-blog/bbabd0c8a1d72de08916.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-6708_orig.webp",
+      "file": "/images/charter-blog/de3e98a60b06772318f3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-6709-2_orig.webp",
+      "file": "/images/charter-blog/39d3b72a7de2cc76abe6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/the-bight_orig.webp",
+      "file": "/images/charter-blog/8493694171e319b9d3eb.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/2024-annapolis-sailboat-show-creative-assets-4-728x90-1_orig.webp",
+      "file": "/images/charter-blog/6c54ed30464b6bb962a2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/1.webp",
+      "file": "/images/charter-blog/98227073e7b39ec52544.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/2.webp",
+      "file": "/images/charter-blog/4cafaa93c2d5369acd3d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6385brochure16_orig.webp",
+      "file": "/images/charter-blog/16aa0611c7b60c873702.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6385brochure2_orig.webp",
+      "file": "/images/charter-blog/f587efd60916203d2afd.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6385brochure5_orig.webp",
+      "file": "/images/charter-blog/05e6d6d33c9b18bb1984.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6385brochure9_orig.webp",
+      "file": "/images/charter-blog/cf21dc8ffc14410439cd.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6385brochure12_orig.webp",
+      "file": "/images/charter-blog/309c0812d64d05271e95.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6385brochure16_orig-1.webp",
+      "file": "/images/charter-blog/16aa0611c7b60c873702.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6385brochure17_orig.webp",
+      "file": "/images/charter-blog/14b9c62125fde1e28cb7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-7092_orig.webp",
+      "file": "/images/charter-blog/f2050b95a0a200c98b88.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8697brochure7_orig.webp",
+      "file": "/images/charter-blog/ef3cd11f6f0a7fe860e7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8697brochure11_orig.webp",
+      "file": "/images/charter-blog/4cbfc87d20c670ea2f23.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8697brochure19_orig.webp",
+      "file": "/images/charter-blog/faaa2a98c4542be8dd29.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-7092_orig-1.webp",
+      "file": "/images/charter-blog/f2050b95a0a200c98b88.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-7117_orig.webp",
+      "file": "/images/charter-blog/ddff03e1877fa90ecf0a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-7198_orig.webp",
+      "file": "/images/charter-blog/af00e5fc9f83224ab50c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/449729655-897742052369488-7607094720957896469-n_orig.webp",
+      "file": "/images/charter-blog/96cb4a68b829d2560214.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/screenshot-2024-06-28-at-1-03-18-pm_orig.webp",
+      "file": "/images/charter-blog/f66b2d87702cb537be6c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/jovenes-en-velero-mycaribbeancharter-orig_orig.webp",
+      "file": "/images/charter-blog/47bbfd72758232f1bc73.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/indulge-2_orig.webp",
+      "file": "/images/charter-blog/73e2d2249b307d8579dc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure1_orig.webp",
+      "file": "/images/charter-blog/1a93e981e3fc74c027ed.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure1_orig.webp",
+      "file": "/images/charter-blog/e4266058eee56297b9f2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure1_orig.webp",
+      "file": "/images/charter-blog/76762057803af13fd92c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9471brochure1-2_orig.webp",
+      "file": "/images/charter-blog/7ea4ad5bff24aab67d15.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/memento-1_orig.webp",
+      "file": "/images/charter-blog/c5c704c0406f7f002716.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure2.webp",
+      "file": "/images/charter-blog/3b38f26d122b4363b661.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure3_orig.webp",
+      "file": "/images/charter-blog/9637f18e55d8d7951780.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure5_orig.webp",
+      "file": "/images/charter-blog/3bd02a538036be6a4f93.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure6_orig.webp",
+      "file": "/images/charter-blog/5dadb5721aa69bc962f5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure7_orig.webp",
+      "file": "/images/charter-blog/a2c67cc479f0c6f8ee15.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure8_orig.webp",
+      "file": "/images/charter-blog/6a2110b47e74425916f5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure9_orig.webp",
+      "file": "/images/charter-blog/d5f74752132dfcb7ad45.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure10_orig.webp",
+      "file": "/images/charter-blog/2fc45e94c57546f1ef85.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure11_orig.webp",
+      "file": "/images/charter-blog/e5c5fee00a90bd662b64.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure12_orig.webp",
+      "file": "/images/charter-blog/17c5f59df3d35e6e629d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure13_orig.webp",
+      "file": "/images/charter-blog/ec086ddfa21e077de809.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8098brochure15_orig.webp",
+      "file": "/images/charter-blog/2408a751a6110abdc27d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure9_orig.webp",
+      "file": "/images/charter-blog/8c1ba6c867bf58e5de9e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure10_orig.webp",
+      "file": "/images/charter-blog/a759dc2cdee362becc65.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure13_orig.webp",
+      "file": "/images/charter-blog/60f7328b6db37e15ff87.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure2_orig.webp",
+      "file": "/images/charter-blog/551d906662eed3f8b07f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure3_orig.webp",
+      "file": "/images/charter-blog/aa1599c1858974c9cf2d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure4_orig.webp",
+      "file": "/images/charter-blog/3d53e4fbd841f68ed78d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure5_orig.webp",
+      "file": "/images/charter-blog/bf3566a0e6782343db3a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure6_orig.webp",
+      "file": "/images/charter-blog/8c75de8900d31392966a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure7_orig.webp",
+      "file": "/images/charter-blog/4ada25e8692f0c77c388.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure8_orig.webp",
+      "file": "/images/charter-blog/2b3ad877bfb651786533.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure11_orig.webp",
+      "file": "/images/charter-blog/d0270af1456d986eea5a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6995brochure12_orig.webp",
+      "file": "/images/charter-blog/79bca000c0ac3959705d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure2_orig.webp",
+      "file": "/images/charter-blog/22ed64d8b568dd5c9e75.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure4_orig.webp",
+      "file": "/images/charter-blog/132fce63fa7c691c17a2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure6_orig.webp",
+      "file": "/images/charter-blog/874840a213d56176d15f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure8_orig.webp",
+      "file": "/images/charter-blog/ff7f5347c4b4124bd811.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure9_orig.webp",
+      "file": "/images/charter-blog/131c3effabf98e3b018a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure10_orig.webp",
+      "file": "/images/charter-blog/24e19afe0d92f35cf114.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure11_orig.webp",
+      "file": "/images/charter-blog/5e866e4c9d05c391b74d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure12_orig.webp",
+      "file": "/images/charter-blog/c0aabe5b735c9d84130d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure13_orig.webp",
+      "file": "/images/charter-blog/8c94a64646ee0bfffcb0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure14_orig.webp",
+      "file": "/images/charter-blog/de7080320187dff832aa.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure16_orig.webp",
+      "file": "/images/charter-blog/ebac21d39d5aea297f4c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8535brochure19_orig.webp",
+      "file": "/images/charter-blog/63e8ca60a90459779c87.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure3_orig.webp",
+      "file": "/images/charter-blog/ca44655aed876fb70f2f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure4_orig.webp",
+      "file": "/images/charter-blog/26a4d26e6dcf62d14dd6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure6_orig.webp",
+      "file": "/images/charter-blog/94070cac64b673627a32.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure8_orig.webp",
+      "file": "/images/charter-blog/b11f7e848c1b15c5f273.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure9_orig.webp",
+      "file": "/images/charter-blog/6126c367bb05fea5b54a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure10_orig.webp",
+      "file": "/images/charter-blog/3e95f7c0d6675ac3bd7b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure11_orig.webp",
+      "file": "/images/charter-blog/e928b9555f2c83708de2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure12_orig.webp",
+      "file": "/images/charter-blog/1ce40e7702d848800858.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure13_orig.webp",
+      "file": "/images/charter-blog/938f506f3b3d532f547a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure14.webp",
+      "file": "/images/charter-blog/28a44ec5b99852e9de07.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure17_orig.webp",
+      "file": "/images/charter-blog/f21d5401217ad292d6c9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure18_orig.webp",
+      "file": "/images/charter-blog/61c90445b63a3a508e27.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9471brochure4_orig.webp",
+      "file": "/images/charter-blog/46eaec2ebfa9c3ecf7c2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9471brochure6_orig.webp",
+      "file": "/images/charter-blog/0688e972223fc638c033.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9471brochure7_orig.webp",
+      "file": "/images/charter-blog/f6210264e97976724908.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9471brochure8_orig.webp",
+      "file": "/images/charter-blog/6ffd75671df060ff260b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9471brochure9_orig.webp",
+      "file": "/images/charter-blog/e318bb64bfed3ce08b25.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9471brochure10_orig.webp",
+      "file": "/images/charter-blog/49466d827dfb8a2acff3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9471brochure11_orig.webp",
+      "file": "/images/charter-blog/a43f044e5dbeed6f4080.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9471brochure2_orig.webp",
+      "file": "/images/charter-blog/0dd2d119f67b912d7f0d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9471brochure3_orig.webp",
+      "file": "/images/charter-blog/aa97ac2b8730bb46fb11.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure3.webp",
+      "file": "/images/charter-blog/eabb7e22adf91ba4650b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure5_orig.webp",
+      "file": "/images/charter-blog/2d4c291edcf85e4bba44.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure6_orig.webp",
+      "file": "/images/charter-blog/085e376eb57da4933d9f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure7_orig.webp",
+      "file": "/images/charter-blog/ae27c67763d041e27bdf.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure9_orig.webp",
+      "file": "/images/charter-blog/f1e2e0e2f2f873132178.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure10_orig.webp",
+      "file": "/images/charter-blog/c0b8db729012037b8f08.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure19.webp",
+      "file": "/images/charter-blog/87938b6be25adf28cdef.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure18.webp",
+      "file": "/images/charter-blog/227cfb2379e998c4ff5e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure15.webp",
+      "file": "/images/charter-blog/32697ec472eefde8e724.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure14.webp",
+      "file": "/images/charter-blog/be66bb8393b7491c588f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure12.webp",
+      "file": "/images/charter-blog/cc5417bfacb7dbc91de7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8421brochure11_orig.webp",
+      "file": "/images/charter-blog/fa3f353e4563e7cc32f4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/xmas-in-july-website-5_orig.webp",
+      "file": "/images/charter-blog/890fb45843c1e46fe816.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/gil-5891.webp",
+      "file": "/images/charter-blog/03aa44167bb9e1c95ea9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/mar-javierto_orig.webp",
+      "file": "/images/charter-blog/7131d22231b95c354334.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/max-0037-2_orig.webp",
+      "file": "/images/charter-blog/3140ae7572bb5ae1148f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9086brochure18_orig.webp",
+      "file": "/images/charter-blog/58ce27df24af8ad23096.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/bvi.webp",
+      "file": "/images/charter-blog/c347907ac9c51460bfaa.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/62503631-10157436178621972-2934205297373216768-n-2_orig.webp",
+      "file": "/images/charter-blog/059cdbee4426e1b9e375.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9086brochure1-2_orig.webp",
+      "file": "/images/charter-blog/3566f4f72d17df336ee4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9086brochure2_orig.webp",
+      "file": "/images/charter-blog/8002c69232bf77c53430.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/savvas-kalimeris-o114vbzekba-unsplash_orig.webp",
+      "file": "/images/charter-blog/3dbcb073d36165d71114.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/captura-de-pantalla-2024-11-06-a-la-s-2-25-53-p-m.webp",
+      "file": "/images/charter-blog/5d81087bf52258175251.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/captura-de-pantalla-2024-11-06-a-la-s-2-29-02-p-m.webp",
+      "file": "/images/charter-blog/45c65e0c88ed03dfc68c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/captura-de-pantalla-2024-11-06-a-la-s-4-45-27-p-m.webp",
+      "file": "/images/charter-blog/b3cab105d5d357a2b131.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/fish-2.webp",
+      "file": "/images/charter-blog/3393a1ca22b3275233c5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/captura-de-pantalla-2024-11-06-a-la-s-2-42-52-p-m.webp",
+      "file": "/images/charter-blog/b84c5f813b4e5a391c92.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/savvas-kalimeris-o114vbzekba-unsplash.webp",
+      "file": "/images/charter-blog/0b9502b703506f1e7399.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8852brochure1-2_orig.webp",
+      "file": "/images/charter-blog/86b40d73611f22acc68c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/img-1880.webp",
+      "file": "/images/charter-blog/30d79990825cec13c741.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8036brochure12.webp",
+      "file": "/images/charter-blog/b458bc3cd33df4e9d0a4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8036brochure16.webp",
+      "file": "/images/charter-blog/2111545d8c5a048546e7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/ariana-001-compress-compress.webp",
+      "file": "/images/charter-blog/c3b5c96c7ec57f9b95cd.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/ariana-7.webp",
+      "file": "/images/charter-blog/6c4dd8edc6388bc1dada.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/ariana-026-compress-compress.webp",
+      "file": "/images/charter-blog/c119d7f65b1b7474400f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8036brochure15.webp",
+      "file": "/images/charter-blog/7c9ce5697e74a643531d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/575x360-02052014195322-orig-2.webp",
+      "file": "/images/charter-blog/92326a8e76c860de312b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/cata-1.webp",
+      "file": "/images/charter-blog/0d600b7476a49f8d0e74.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/cata-2.webp",
+      "file": "/images/charter-blog/fe15a602ecd8254d04df.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/cata5.webp",
+      "file": "/images/charter-blog/57c3c45756bf87577054.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/cata4.webp",
+      "file": "/images/charter-blog/4d42bba2055093f48bd9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/cata6.webp",
+      "file": "/images/charter-blog/cc711cd6f439f8a99c5d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/cata7.webp",
+      "file": "/images/charter-blog/25c67917f1a79dcea71e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/cata-8.webp",
+      "file": "/images/charter-blog/49583c0b6453b4b07a98.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9423brochure14-2_orig.webp",
+      "file": "/images/charter-blog/7a581b16151c94053e23.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/328b237a-3c00-454c-abc3-a03b98676c8b-3.webp",
+      "file": "/images/charter-blog/c4d0f0aed8ae8a5b1a45.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9423brochure1.webp",
+      "file": "/images/charter-blog/07192138f32fb99258a9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9423brochure15_orig.webp",
+      "file": "/images/charter-blog/79491173d2a18e479fb1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9423brochure14_orig.webp",
+      "file": "/images/charter-blog/7a581b16151c94053e23.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9423brochure13_orig.webp",
+      "file": "/images/charter-blog/781190ca094117884b90.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9423brochure6_orig.webp",
+      "file": "/images/charter-blog/375968064f28300c998e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9423brochure5_orig.webp",
+      "file": "/images/charter-blog/f18689c2174e138e51bd.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9423brochure3_orig.webp",
+      "file": "/images/charter-blog/8e7f2562274af0dea595.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9423brochure2.webp",
+      "file": "/images/charter-blog/673b9f46ef88894b2d7e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6096brochure1.webp",
+      "file": "/images/charter-blog/a30a3742b4802a61bf97.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6096brochure15.webp",
+      "file": "/images/charter-blog/ec309b90c827ec90eb6f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6096brochure3_orig.webp",
+      "file": "/images/charter-blog/b3ee861d98901c00eba4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6096brochure2.webp",
+      "file": "/images/charter-blog/a5d33677ebdfb7e17905.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6096brochure4_orig.webp",
+      "file": "/images/charter-blog/3ca8706b899a756ef5e1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6096brochure5_orig.webp",
+      "file": "/images/charter-blog/d3a975c96ec9db7fdd6f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/captura-de-pantalla-2024-11-20-a-la-s-2-51-05-p-m_orig.webp",
+      "file": "/images/charter-blog/308a4e66ccbffd4313ba.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9528brochure4-2176afa105.webp",
+      "file": "/images/charter-blog/2a68e3ddb624983f4acc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9528brochure2.webp",
+      "file": "/images/charter-blog/be84859f4bff02bd5627.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9528brochure1.webp",
+      "file": "/images/charter-blog/9f015730aa9d1f4fd4c2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8858brochure5-59bd456b37.webp",
+      "file": "/images/charter-blog/b0b3e2f093b67b50be4c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8858brochure3-dd9bbdb48d-2.webp",
+      "file": "/images/charter-blog/d481c95976ca9e3a3570.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8858brochure1-c91a4c89f4.webp",
+      "file": "/images/charter-blog/9cca2439200bf8fad014.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9213brochure7-bbeceb0a92.webp",
+      "file": "/images/charter-blog/2d35113bdbf1bd40f1c6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9213brochure4-051628b2fd.webp",
+      "file": "/images/charter-blog/20e71cbbf8170b8550b8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9213brochure1-5430f85eca-1.webp",
+      "file": "/images/charter-blog/340251afe902272b1042.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9528brochure13-f179d547e6.webp",
+      "file": "/images/charter-blog/2adb3ee4b18f610559c5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9528brochure6-3f78805ddd.webp",
+      "file": "/images/charter-blog/3004ae13c179fba3ef22.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9528brochure2-21d3b808c3.webp",
+      "file": "/images/charter-blog/be84859f4bff02bd5627.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7395brochure3-2d98142509.webp",
+      "file": "/images/charter-blog/965cbd6bb1cfb5a77f7d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7395brochure4-989cb5dcf1.webp",
+      "file": "/images/charter-blog/d495f1e7a32775e48920.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7395brochure11-cde67cd65c.webp",
+      "file": "/images/charter-blog/f1caafff675f7da0913d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure9-13cf2c27ff.webp",
+      "file": "/images/charter-blog/33c1eeb12dfe14308123.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure2-72b507ec69.webp",
+      "file": "/images/charter-blog/6f9f77d9d2dfa8ac469f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8536brochure1-587fb2a307.webp",
+      "file": "/images/charter-blog/e71b7fec6b6294076b1e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/5975brochure3-ea2d95f978.webp",
+      "file": "/images/charter-blog/7fad777ae0caa687de68.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/5975brochure2-36e988d856.webp",
+      "file": "/images/charter-blog/caa161a7b6d6ae659cdd.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/5975brochure1-5032a8dba5.webp",
+      "file": "/images/charter-blog/d369d843defb891a6c21.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7154brochure6-a98cff9cbf.webp",
+      "file": "/images/charter-blog/2165991baee2ab7faa99.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7154brochure2-9fbaf7e952.webp",
+      "file": "/images/charter-blog/df858aab903c24e7883a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7154brochure1-0a1a5a205a.webp",
+      "file": "/images/charter-blog/72437e3019aeed6f4cfb.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8091brochure4-4dbaff5bee.webp",
+      "file": "/images/charter-blog/ddebb75e449f3cf1bbc9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8091brochure17-286ffa9e09.webp",
+      "file": "/images/charter-blog/6d1986a316522baf949a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8091brochure1-45d988a0e0.webp",
+      "file": "/images/charter-blog/a31fbb53dc07f53ddedc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7174brochure1-6936dfa024.webp",
+      "file": "/images/charter-blog/bab310182b3d80e6519f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7174brochure2-34d5f7dc3b.webp",
+      "file": "/images/charter-blog/f325234ab47ddbddf7b1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7174brochure4-ff0c69cfe6.webp",
+      "file": "/images/charter-blog/a536cdb674f7a166fe51.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/4975brochure4-c56cddbf13.webp",
+      "file": "/images/charter-blog/1b5d81b117e9b40b0b37.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/4975brochure2-a65fdf4522.webp",
+      "file": "/images/charter-blog/1c09124425054d808446.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/4975brochure1-31868d5d71.webp",
+      "file": "/images/charter-blog/ca50a9aeb91a55a59461.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9193brochure4-eb5b0c67a7.webp",
+      "file": "/images/charter-blog/e2942ba2546166f063f9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9193brochure3-7774e10853.webp",
+      "file": "/images/charter-blog/2a08441425e9eea91561.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9193brochure2-7442a9531d.webp",
+      "file": "/images/charter-blog/fb1c2555e47a2c8ba90c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8198brochure17-4fcfedb940.webp",
+      "file": "/images/charter-blog/a8c0871112deaa273a5f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8198brochure5-57e9ee584a.webp",
+      "file": "/images/charter-blog/63f93aa443cbf25311d1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8198brochure2-1ee588ffcc.webp",
+      "file": "/images/charter-blog/7672cedf0be70c64f962.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8623brochure7-b6925e14a3.webp",
+      "file": "/images/charter-blog/97f859d840d609ff61db.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8623brochure4-dbc0fdee23.webp",
+      "file": "/images/charter-blog/cee3ae6829694a4a87d6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8623brochure1-b0e4276ee8.webp",
+      "file": "/images/charter-blog/a9561ae8b0f5d63b8bbb.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7787brochure3-dc79c25a83.webp",
+      "file": "/images/charter-blog/5f81df8326cee990456a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7787brochure2-3b139fd4e1.webp",
+      "file": "/images/charter-blog/6f87cd5d142dcd5c7873.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7787brochure1-205d67358f.webp",
+      "file": "/images/charter-blog/1e138693e54fb9bf2ef6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7441brochure6-02843d02d9.webp",
+      "file": "/images/charter-blog/a0c64deb40b03da69d73.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7441brochure4-4297f5adfa.webp",
+      "file": "/images/charter-blog/9c6daff0f239d647a636.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7441brochure2-5b9f1a72ec.webp",
+      "file": "/images/charter-blog/6cb3d9658adbe43ca6c8.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8843brochure14-889b31a817.webp",
+      "file": "/images/charter-blog/32878f9a38d194f8d869.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8843brochure2-f41c887e80.webp",
+      "file": "/images/charter-blog/ce5846a69d665981ae4d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8843brochure1-76f69f4151.webp",
+      "file": "/images/charter-blog/b1563141dbee0ec0def5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/omar-eagle-bg-xvudgiqw-unsplash-2_orig.webp",
+      "file": "/images/charter-blog/b1d5cb652468e4c7aa10.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8196brochure1_orig-1024x682.webp",
+      "file": "/images/charter-blog/368be597b1413c2f069e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/sol-yacht-charter-dsc04349_orig-1024x512.webp",
+      "file": "/images/charter-blog/65b23066683ec1688bb9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/sol-yacht-charters-dji-0239-edit1_orig-1024x512.webp",
+      "file": "/images/charter-blog/8545188656c6da2d0369.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/8196brochure19_orig-1024x682.webp",
+      "file": "/images/charter-blog/bae48967fe668abc8b11.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9792brochure14_orig.webp",
+      "file": "/images/charter-blog/1e4f789289101d9647d3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/daniel-oberg-eaa8xasfq8i-unsplash-2_orig-1024x682.webp",
+      "file": "/images/charter-blog/fbad48c887044b5cdc3f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/jeremy-stewardson-ylci534sbnq-unsplash-2_orig-1024x734.webp",
+      "file": "/images/charter-blog/7ba40a01b095989159d1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9792brochure1_orig-1024x576.webp",
+      "file": "/images/charter-blog/e30023e00f4ca326a2c3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9792brochure16.webp",
+      "file": "/images/charter-blog/bea850f6a01f4d35f34f.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9792brochure11.webp",
+      "file": "/images/charter-blog/4579a4bc56e22507add7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/9792brochure10.webp",
+      "file": "/images/charter-blog/b949b8ce8d2111af5afc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/christian-lendl-p41tkn3uzhw-unsplash-2_orig.webp",
+      "file": "/images/charter-blog/a9f57b6663b2f6a16269.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/konstantin-kopachinsky-wvnrhf9kun0-unsplash-2_orig-1024x682.webp",
+      "file": "/images/charter-blog/69b7680670957a6c5659.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/photo-1554291316-14f5bf066cac_orig-1024x768.webp",
+      "file": "/images/charter-blog/fb374a290b1191970f38.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/dietmar-lichota-2h-rrhbzfhs-unsplash-2.webp",
+      "file": "/images/charter-blog/7e664ceac181177a116d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290menu1-2.webp",
+      "file": "/images/charter-blog/605bceaa19998ab85559.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290menu5-2.webp",
+      "file": "/images/charter-blog/c70b30bb16e0a84e0fe7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290menu8-2.webp",
+      "file": "/images/charter-blog/369647190dc698a2eee7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290menu6-2.webp",
+      "file": "/images/charter-blog/b4529e57883587bb1307.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290menu7-2.webp",
+      "file": "/images/charter-blog/48c204a40f537f17e0ca.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290menu9-2.webp",
+      "file": "/images/charter-blog/dcc78ba3b7f35b83b750.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290brochure1.webp",
+      "file": "/images/charter-blog/d62540806d00a1289cbe.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290brochure2.webp",
+      "file": "/images/charter-blog/8f29267f3fb76a8f90d4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290brochure4.webp",
+      "file": "/images/charter-blog/7a752f8d6f99f5c5f5cf.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290brochure5.webp",
+      "file": "/images/charter-blog/c7232892e5fb767c2005.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290brochure6.webp",
+      "file": "/images/charter-blog/81b0d880ba4b51a0f0d3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290brochure10.webp",
+      "file": "/images/charter-blog/ce7687ea2364e2a62122.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290brochure11.webp",
+      "file": "/images/charter-blog/21003554791c54e02a8d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290brochure12.webp",
+      "file": "/images/charter-blog/6a94c9c396d324f73ad6.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290brochure15.webp",
+      "file": "/images/charter-blog/7811cbcc109999700868.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/7290brochure16.webp",
+      "file": "/images/charter-blog/fee3e4d23f123fa6c129.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6359brochure19.webp",
+      "file": "/images/charter-blog/b799d6d3318e91b9a00a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6359brochure2.webp",
+      "file": "/images/charter-blog/caa0f7dbc07e335d266c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6359brochure3.webp",
+      "file": "/images/charter-blog/322a927e3a3ac3566461.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6359brochure4.webp",
+      "file": "/images/charter-blog/f07788ea64d544969c6a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6359brochure5.webp",
+      "file": "/images/charter-blog/807aa4fdb0b8e2b964d4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6359brochure8.webp",
+      "file": "/images/charter-blog/9cfd863f759002f7fc55.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6359brochure11.webp",
+      "file": "/images/charter-blog/a32cf45225cbe70b3607.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6359brochure12.webp",
+      "file": "/images/charter-blog/d057482d8b3a2709354d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6359brochure13.webp",
+      "file": "/images/charter-blog/3f90e5bf49818a0a6b42.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/6359brochure18.webp",
+      "file": "/images/charter-blog/74a438c7a6a0924ec7f0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-6-14-34-pm_orig.webp",
+      "file": "/images/charter-blog/f47d7ebbffc456fec682.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-51-44-pm-9_orig-1024x574.webp",
+      "file": "/images/charter-blog/83678f7c6b5a8deb3503.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-51-44-pm.webp",
+      "file": "/images/charter-blog/8131efd3aa5970518bd1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-51-44-pm-3.webp",
+      "file": "/images/charter-blog/150d55b1a585156154a7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-51-44-pm-8-1024x575.webp",
+      "file": "/images/charter-blog/5cf29a200a2254faa6a4.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-51-44-pm-6.webp",
+      "file": "/images/charter-blog/17443b1e4fbf03b5e926.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-51-44-pm-4.webp",
+      "file": "/images/charter-blog/6e41baf45b83314e8868.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-51-44-pm-7.webp",
+      "file": "/images/charter-blog/edaaf0c9b466c5dd1c85.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-51-44-pm-2.webp",
+      "file": "/images/charter-blog/5142e6f41dd92d868925.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-51-44-pm-10.webp",
+      "file": "/images/charter-blog/afbda127f80e5cac1b4b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-51-44-pm-5.webp",
+      "file": "/images/charter-blog/1578b0ee8b3c7b9fc099.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-59-39-pm.webp",
+      "file": "/images/charter-blog/aeca953b7ce85f7c98fe.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-59-38-pm-1.webp",
+      "file": "/images/charter-blog/36d9d83bfb3668ad97f0.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-59-39-pm-7.webp",
+      "file": "/images/charter-blog/025c25a2d590c038649e.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-59-39-pm-2.webp",
+      "file": "/images/charter-blog/b09f13806c226553b690.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-59-39-pm-3.webp",
+      "file": "/images/charter-blog/7383830b0aab36de9e97.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-59-39-pm-4.webp",
+      "file": "/images/charter-blog/ae1d5ba7bd5923e146b3.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-59-39-pm-6.webp",
+      "file": "/images/charter-blog/ca953f58b8537338831c.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/02/whatsapp-image-2025-01-07-at-5-51-44-pm-8.webp",
+      "file": "/images/charter-blog/5d9e087412fc45a5fb0b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7637brochure15.webp",
+      "file": "/images/charter-blog/8e6bcf92b82b79daecaa.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7637brochure2.webp",
+      "file": "/images/charter-blog/a750df81f1f517859daa.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7637brochure3.webp",
+      "file": "/images/charter-blog/5e9f6f06851681f71f45.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7637brochure11.webp",
+      "file": "/images/charter-blog/09e334ee5c7bfcaa9346.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/0-21-2.webp",
+      "file": "/images/charter-blog/03186bbc819c1b24ff22.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7396brochure1-2.webp",
+      "file": "/images/charter-blog/d2f8bd3426ca51602ad9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/2332brochure1-3.webp",
+      "file": "/images/charter-blog/9358d57ea9ee8a38f918.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/8910brochure1-2_orig.webp",
+      "file": "/images/charter-blog/0866e85bae353908df82.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/8843brochure12_orig.webp",
+      "file": "/images/charter-blog/51e2f19281b3f6798dfa.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7223brochure1_orig.webp",
+      "file": "/images/charter-blog/5498f3e81f41bb7302bc.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/dise-o-sin-t-tulo-14-page-0001.webp",
+      "file": "/images/charter-blog/82871f03bf955457ab11.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/dise-o-sin-t-tulo-15-page-0001.webp",
+      "file": "/images/charter-blog/450ee9d8a0051f413c1b.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/102712571.webp",
+      "file": "/images/charter-blog/75f2eea276e17062fd0a.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/431028841.webp",
+      "file": "/images/charter-blog/a211deefbe06b8ed7158.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/1334523076.webp",
+      "file": "/images/charter-blog/37d64028bfe3be8d4f60.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/1846596864.webp",
+      "file": "/images/charter-blog/85821cfcf5da102241a7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/1817863582.webp",
+      "file": "/images/charter-blog/fa3fb897cb45a68a0dc5.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/313321809.webp",
+      "file": "/images/charter-blog/acc23144525433e70f90.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/325503692.webp",
+      "file": "/images/charter-blog/90fe0ec7c6a2e2fa2f73.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/959011606.webp",
+      "file": "/images/charter-blog/9bda8ab52a4a8b8ceb08.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/361790635.webp",
+      "file": "/images/charter-blog/67eeae66bfea95192fc7.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/kemp-fuller-rmotxygc-re-unsplash-2.webp",
+      "file": "/images/charter-blog/a2f534ef3747e4fd14e2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/0-20-2.webp",
+      "file": "/images/charter-blog/e9329e0a2066bed4f025.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/0-17-2.webp",
+      "file": "/images/charter-blog/938ba547947ec09d1c73.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/0-18-2_orig.webp",
+      "file": "/images/charter-blog/aea4ba78030b28223a02.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7164brochure14_orig.webp",
+      "file": "/images/charter-blog/82ac5b5c0fb6061934aa.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/kemp-fuller-rmotxygc-re-unsplash-2-1024x517.webp",
+      "file": "/images/charter-blog/1a3f15f1e6c6f5d5f27d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7223brochure2_orig.webp",
+      "file": "/images/charter-blog/94a51c63c1a8200eada9.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7223brochure3_orig.webp",
+      "file": "/images/charter-blog/2d9cfff50e1ac592b111.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7223brochure4_orig.webp",
+      "file": "/images/charter-blog/c927e7b950d767885428.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7223brochure6_orig.webp",
+      "file": "/images/charter-blog/73a7a1343609b8d87a98.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7223brochure19_orig.webp",
+      "file": "/images/charter-blog/b3ed8afd70b91474cc07.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/8843brochure1_orig.webp",
+      "file": "/images/charter-blog/43afeae3984b28320930.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/8843brochure2_orig.webp",
+      "file": "/images/charter-blog/83e1beac1e750b6a7eec.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/8843brochure5_orig.webp",
+      "file": "/images/charter-blog/cdd9dc3c6c2dcf4f454d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/8843brochure6_orig.webp",
+      "file": "/images/charter-blog/0fb08e4a7eeaee119268.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/8843brochure10_orig.webp",
+      "file": "/images/charter-blog/b9a91c341b2e6c3b8114.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7164brochure1_orig.webp",
+      "file": "/images/charter-blog/6676580287085122400d.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7164brochure2_orig.webp",
+      "file": "/images/charter-blog/6c8dcf9cc3af1e1217b2.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7164brochure3_orig.webp",
+      "file": "/images/charter-blog/42bc1003429216568238.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7164brochure12_orig.webp",
+      "file": "/images/charter-blog/b3151a999851943c4ef1.webp"
+    },
+    {
+      "source": "https://www.mycaribbeancharters.com/wp-content/uploads/2025/01/7164brochure17_orig.webp",
+      "file": "/images/charter-blog/b6ddc00cbcb1b3fa216d.webp"
+    }
+  ]
+}
