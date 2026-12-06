@@ -67,6 +67,10 @@ const catalogueYacht = {
   seasonAreas: ["British Virgin Islands"],
   image: "https://fixture-images.invalid/yacht.png",
 };
+const featuredCrew = [
+  { crewName: "Fixture Captain", crewPosition: "Captain" },
+  { crewName: "Fixture Chef", crewPosition: "Chef" },
+];
 const catalogue = [
   { ...catalogueYacht, ...yacht },
   { ...catalogueYacht, id: "c".repeat(24), yachtName: "Wrong Region", seasonAreas: ["Caribbean Virgin Islands (US)"] },
@@ -87,6 +91,10 @@ const catalogue = [
   { ...catalogueYacht, id: "710000000000000000000005", yachtName: "Fixture Exactly 30.48 Metres", length: 30.48, units: "m" },
   { ...catalogueYacht, id: "710000000000000000000006", yachtName: "Fixture Unknown Units", length: 160, units: "" },
   { ...catalogueYacht, id: "710000000000000000000007", yachtName: "Fixture Mediterranean Yacht", length: 182, seasonAreas: ["Western Mediterranean"] },
+  { ...catalogueYacht, id: "720000000000000000000001", yachtName: "Fixture Crewed Power Cat", yachtType: "powercat", length: 86, crewDetails: featuredCrew },
+  { ...catalogueYacht, id: "720000000000000000000002", yachtName: "Fixture Crewed Sailing Cat", yachtType: "sailing catamaran", length: 26, units: "m", crewDetails: featuredCrew },
+  { ...catalogueYacht, id: "720000000000000000000003", yachtName: "Fixture Crewed Catamaran", length: 82, crewDetails: featuredCrew },
+  { ...catalogueYacht, id: "720000000000000000000004", yachtName: "Fixture Captain Only", length: 98, crewDetails: featuredCrew.slice(0, 1) },
 ];
 
 // Synthetic charter data for the managed fleet browser suites. IDs match the register
@@ -99,6 +107,11 @@ const managedFleetListings = [
   ["6a082e23ce6b8709506e0234", "AD ASTRA", "Bali Catamarans"],
   ["69f83c328ae166becdd09e57", "AQUATIC ODYSSEY", "Bali Catamarans"],
   ["6a947ca05e5fe48061ee4ea5", "SEA MONKEYS", "Fountaine Pajot"],
+  ["6adbaed870f70e55ebea68cc", "LYRA", "Bali Catamarans"],
+  ["6adbb8a5d6082c218ce06a71", "MAIA", "Bali Catamarans"],
+  ["6adbba11d6082c218ce06a77", "CYRUS", "Bali Catamarans"],
+  ["6adbb8d57ba3c3e2b41959c5", "BIA", "Bali Catamarans"],
+  ["6afc825285fdcc1d477acaa9", "FOXY LADY", "Lagoon"],
   ["6ab6870ed2f6223ab118f2ff", "SONGBIRD", "Royal Cape"],
 ];
 
@@ -146,7 +159,21 @@ globalThis.fetch = (input, init) => {
   if (url.pathname === "/yachts_search") {
     // Exercise pagination without spending most of the shared rate limit
     // walking two-record pages for each full-catalogue request.
-    const { page, limit } = JSON.parse(init?.body ?? "{}");
+    const { page, limit, filters } = JSON.parse(init?.body ?? "{}");
+    if (filters?.location_areas?.length && filters?.yachtTypes?.includes("catamaran") && limit === 20) {
+      // Include records the featured row should reject even if upstream returns them.
+      const yachts = [
+        catalogue[0],
+        catalogue[1],
+        catalogue.find(({ yachtName }) => yachtName === "Misclassified Trimaran"),
+        catalogue.find(({ yachtName }) => yachtName === "Fixture Motor Yacht"),
+        catalogue.find(({ yachtName }) => yachtName === "Power Cat"),
+        { ...catalogue[3], yachtType: "sailing catamaran" },
+        catalogue[4],
+        catalogue[5],
+      ];
+      return Promise.resolve(Response.json({ yachts, totalYachts: yachts.length }));
+    }
     const pageSize = limit === 200 ? 8 : 2;
     const offset = (page - 1) * pageSize;
     return Promise.resolve(Response.json({ yachts: catalogue.slice(offset, offset + pageSize), totalYachts: catalogue.length }));

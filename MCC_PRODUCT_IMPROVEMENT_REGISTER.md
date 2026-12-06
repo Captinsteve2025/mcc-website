@@ -252,6 +252,16 @@ The BVI destination page removes the three static yacht cards and fixed fleet co
 
 The BVI destination page replaces sample boats with up to three live Central Yacht Agent listings whose published cruising areas cover the BVI. The cards use catalogue photography and yacht detail links. The featured, hero and closing fleet buttons open the existing catalogue with the British Virgin Islands filter selected. The featured section distinguishes listings from confirmed availability and keeps its catalogue link available if the feed is empty or unavailable. Preview verification and production acceptance are tracked separately.
 
+The Featured BVI Charter Catamarans row adds up to three live sailing or power catamarans with verified BVI cruising areas, catalogue photos and yacht detail links. Yachts featured in the general row are skipped in the catamaran row. Preview verification and production acceptance are pending.
+
+### Crewed catamaran samples and catalogue search (Implemented)
+
+The Crewed Charters guide uses the existing Luxury Yachts card layout to show up to three Caribbean or Bahamas catamarans longer than 50 feet with a captain and chef listed by Central Yacht Agent. Each card opens the existing yacht detail page. Yacht Search appears beneath the cards and stays available when the catalogue is unavailable. The charter-style suite covers the exact cutoff in feet and metres, crew and vessel eligibility, and the search handoff. Preview and commercial verification are tracked separately.
+
+### Managed Yachts roster additions (Implemented)
+
+The Managed Yachts directory includes LYRA, MAIA, CYRUS, BIA and FOXY LADY. Each entry uses the existing CYA record and catalogue link. The CYA details confirm each yacht’s identity, builder, public visibility and MCC association. Preview and production verification are pending.
+
 ### Charter Yacht Blog (Implemented)
 
 The archive and paginated article list serve 118 published MCC posts from the December 6 WordPress export. Four entries link to existing dedicated routes. The others use the shared article template at their original slugs. The import copies featured and inline photography and carries over live metadata. The [blog migration notes](docs/migration/charter-blog.md) record the source, 14 unavailable inline images, route verification, and release dependencies. Preview and production acceptance are pending.

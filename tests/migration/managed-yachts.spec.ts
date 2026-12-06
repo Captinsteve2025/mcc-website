@@ -8,11 +8,18 @@ const yachts = [
   { name: "AD ASTRA", id: "6a082e23ce6b8709506e0234", href: "/charter-yachts/6a082e23ce6b8709506e0234" },
   { name: "AQUATIC ODYSSEY", id: "69f83c328ae166becdd09e57", href: "/charter-yachts/69f83c328ae166becdd09e57" },
   { name: "SEA MONKEYS", id: "6a947ca05e5fe48061ee4ea5", href: "/charter-yachts/6a947ca05e5fe48061ee4ea5" },
+  { name: "LYRA", id: "6adbaed870f70e55ebea68cc", href: "/charter-yachts/6adbaed870f70e55ebea68cc" },
+  { name: "MAIA", id: "6adbb8a5d6082c218ce06a71", href: "/charter-yachts/6adbb8a5d6082c218ce06a71" },
+  { name: "CYRUS", id: "6adbba11d6082c218ce06a77", href: "/charter-yachts/6adbba11d6082c218ce06a77" },
+  { name: "BIA", id: "6adbb8d57ba3c3e2b41959c5", href: "/charter-yachts/6adbb8d57ba3c3e2b41959c5" },
+  { name: "FOXY LADY", id: "6afc825285fdcc1d477acaa9", href: "/charter-yachts/6afc825285fdcc1d477acaa9" },
 ];
 
 for (const width of [1440, 768, 390, 320]) {
   test(`shows the verified full-management fleet at ${width}px`, async ({ page, request, isMobile }, testInfo) => {
     test.skip(Boolean(isMobile) !== (width <= 390), "Run at the matching desktop or mobile device profile");
+    // The desktop check opens every detail route under the shared CYA request limit.
+    test.slow(width === 1440);
     await page.setViewportSize({ width, height: 900 });
     await page.route("https://fixture-images.invalid/**", route => route.fulfill({
       contentType: "image/svg+xml",
@@ -33,7 +40,7 @@ for (const width of [1440, 768, 390, 320]) {
       await photo.scrollIntoViewIfNeeded();
       await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
       if (width === 1440) {
-        const details = await request.get(href);
+        const details = await request.get(href, { timeout: 65_000 });
         expect(details.status(), href).toBe(200);
         await details.dispose();
       }
