@@ -140,6 +140,10 @@ The Phase 2 draft fixes a desktop wrap in the yacht identity text while retainin
 
 Detailed specifications are open when the catalogue yacht page loads. Visitors can collapse and reopen the section. The build and all 18 desktop and mobile Chromium fixture checks passed. Production verification is pending.
 
+### Yacht Charter FAQ (Implemented)
+
+The FAQ restores the public `/faq/` page and its canonical. Its keyboard-accessible questions cover charter formats, inclusions, advance provisioning allowance, gratuities, family travel, bareboat requirements and booking. It reuses the Crewed Charters hero photograph and the existing catalogue and proposal links. Vessel-specific timing, prices and commercial terms follow the written agreement. Protected preview and commercial review are pending.
+
 ### BVI cabin charter landing page (Implemented)
 
 The British Virgin Islands destination page and Charter Styles menu link to the shared-cabin landing page. It describes scheduled departures and typical inclusions, features the Lagoon 620 and Ipanema 58, and uses the existing proposal form for availability requests. The page uses the mandatory MCC styling packet, including the approved palette, Playfair Display and Inter, and shared buttons and cards. Compared with the live homepage and the BVI and Bahamas destination pages. Local Chromium checks passed at 1440, 768, 390 and 320 px, including button states and mobile navigation. The production build, type check and lint passed. Vercel preview review and commercial acceptance are pending.
@@ -220,9 +224,17 @@ The shared catalogue template shows the published CYA accommodation description 
 
 When CYA responds successfully without booking records, the yacht page offers a calendar for selecting dates. Every date requires confirmation by MCC. A failed request with no calendar records still shows the direct enquiry fallback. ESCAPADE’s CYA response contained zero records, while OHANA returned records through the same connection. The production build and 20 desktop and mobile Chromium fixture checks passed. Separate 1280 px and 320 px Chromium checks confirmed that choosing dates opens the hold form. Production verification is pending.
 
+### Caribbean Yacht Charters hub (Implemented)
+
+The [Caribbean Yacht Charters hub](src/app/caribbean-yacht-charters/page.tsx) preserves the public source path and compares private crewed, captain-only, bareboat and cabin charters. It links to existing island guides, BVI Sail & Stay, the managed fleet, catalogue and proposal form. Existing MCC photos are reused. Preview, production verification and commercial approval are pending.
+
 ### Charter-style landing pages (Implemented)
 
 The homepage cards and Charter Styles navigation link to guides for Luxury Yachts, Crewed Charters, Sail & Stay Experiences and Bareboat Charters. The guides reuse existing MCC homepage photography, link to destination and planning pages, and use the existing yacht proposal route with direct bookings contact options. The BVI Cabin and BVI Sail & Stay package routes remain available. Responsive route and enquiry-link checks are in `tests/migration/charter-styles.spec.ts`. Commercial and visual acceptance are tracked separately from technical deployment verification.
+
+### Captain-only BVI yacht charter landing (Implemented)
+
+The existing captain-only path now has a dedicated proposal-led page covering meals, provisioning, typical extra expenses and related charter styles. The BVI-filtered catalogue and proposal links use the existing website flows. Sea Monkeys is the example confirmed by the MCC fleet register, and the page reuses the existing BVI Baths hero. Preview verification and commercial approval remain pending.
 
 ### Luxury yacht samples and catalogue search (Implemented)
 
