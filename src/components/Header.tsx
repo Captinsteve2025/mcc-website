@@ -1,12 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect, useCallback } from "react";
 import { Menu, Phone, ChevronDown } from "lucide-react";
+import { Title as SheetTitle } from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/Logo";
 import { destinations } from "@/lib/data";
+import { charterAttribution, proposalHref } from "@/lib/charter-attribution";
+import { enquiryPage, isCruisingArea, proposalPath } from "@/lib/charter-enquiry-fields";
+import { trainingProgrammes } from "@/app/training/enquiry-options";
 
 // Charter styles for menu
 const charterStylesMenu = [
@@ -31,7 +36,55 @@ function getDestinationLink(slug: string): string {
   return destinationPages[slug] || `/destinations/${slug}`;
 }
 
+function dedicatedEnquiryHref(path: string): string | undefined {
+  if (path === "/training" || path === trainingProgrammes["day-skipper-st-martin"].path) return "#contact";
+  if (Object.values(trainingProgrammes).some(programme => programme.path === path)) return "#enquire";
+  if (path.startsWith("/training/")) return "/training#contact";
+
+  if (path === "/ipanema-58-cabin-charter") return "/bvi-cabin-charter?yacht=ipanema-58#enquire";
+  if (path === "/lagoon-620-cabin-charter") return "/bvi-cabin-charter?yacht=lagoon-620#enquire";
+  if (path === "/sail-stay-bvi") return "#lets-start-planning";
+  if (path.startsWith("/sail-stay-bvi/")) {
+    const interest = encodeURIComponent(path.slice("/sail-stay-bvi/".length));
+    return `/sail-stay-bvi?interest=${interest}#lets-start-planning`;
+  }
+
+  if (
+    path === "/" || path === proposalPath.replace(/\/$/, "") || path === "/bvi-cabin-charter"
+    || /^\/(?:charter-yachts|managed-yachts)\/[^/]+$/.test(path)
+  ) return "#enquire";
+}
+
+function destinationForEnquiry(path: string) {
+  if (path === "/the-bahamas") return "bahamas";
+  if (path === "/us-virgin-islands") return "us-virgin-islands";
+  if (path === "/destinations/british-virgin-islands" || path === "/top-5-hidden-gem-destinations-in-the-british-virgin-islands-for-your-next-yacht-charter"
+    || path === "/history-of-the-british-virgin-islands-a-legacy-of-exploration-colonization-and-culture") return "british-virgin-islands";
+  const destination = path.startsWith("/destinations/") ? path.slice("/destinations/".length) : undefined;
+  if (isCruisingArea(destination)) return destination;
+}
+
 export function Header({ compact = false }: { compact?: boolean } = {}) {
+  const path = usePathname().replace(/\/$/, "") || "/";
+  const dedicatedHref = dedicatedEnquiryHref(path);
+  const destination = destinationForEnquiry(path);
+  const [attributedProposal, setAttributedProposal] = useState<{ path: string; href: string }>();
+  const initialParams = new URLSearchParams({ origin: enquiryPage(path) ?? "/" });
+  if (destination) initialParams.set("destination", destination);
+  const enquiryHref = dedicatedHref ?? (attributedProposal?.path === path
+    ? attributedProposal.href
+    : `${proposalPath}?${initialParams}#enquire`);
+
+  useEffect(() => {
+    if (dedicatedHref) return;
+    const context = charterAttribution();
+    setAttributedProposal({ path, href: proposalHref({
+      ...context,
+      cruising_area: destination ?? context.cruising_area,
+      marketing_destination: context.marketing_destination ?? destination,
+    }) + "#enquire" });
+  }, [path, dedicatedHref, destination]);
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -135,8 +188,8 @@ export function Header({ compact = false }: { compact?: boolean } = {}) {
               <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className={compact ? "hidden whitespace-nowrap xl:inline" : undefined}>+1 (786) 520-1558</span>
             </a>
-            <Button asChild className="hidden sm:inline-flex">
-              <Link href="#enquire">Enquire Now</Link>
+            <Button asChild className="hidden text-[#061625] sm:inline-flex">
+              <Link href={enquiryHref}>Enquire Now</Link>
             </Button>
 
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -149,7 +202,8 @@ export function Header({ compact = false }: { compact?: boolean } = {}) {
                   <Menu className="w-6 h-6" aria-hidden="true" />
                 </button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] p-0">
+              <SheetContent side="right" aria-describedby={undefined} className="w-[300px] p-0">
+                <SheetTitle className="sr-only">Site navigation</SheetTitle>
                 <div className="flex flex-col h-full">
                   <div className="p-6 border-b">
                     <Logo variant="dark" />
@@ -217,8 +271,8 @@ export function Header({ compact = false }: { compact?: boolean } = {}) {
                     >
                       <Phone className="w-4 h-4" aria-hidden="true" /> +1 (786) 520-1558
                     </a>
-                    <Button asChild className="w-full">
-                      <Link href="#enquire" onClick={() => setIsOpen(false)}>Enquire Now</Link>
+                    <Button asChild className="w-full text-[#061625]">
+                      <Link href={enquiryHref} onClick={() => setIsOpen(false)}>Enquire Now</Link>
                     </Button>
                   </div>
                 </div>
