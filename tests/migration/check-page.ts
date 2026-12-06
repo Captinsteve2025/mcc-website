@@ -8,6 +8,7 @@ type MigrationPage = {
   description: string;
   canonical: string;
   callsToAction: { name: string; href: string }[];
+  linkCheckTimeout?: number;
 };
 
 export function checkMigrationPage(spec: MigrationPage) {
@@ -52,6 +53,7 @@ export function checkMigrationPage(spec: MigrationPage) {
 
     test("metadata, canonical and in-scope internal links", async ({ page, request, isMobile }) => {
       test.skip(Boolean(isMobile), "Run HTTP and metadata checks once on desktop");
+      if (spec.linkCheckTimeout) test.setTimeout(spec.linkCheckTimeout);
 
       const response = await page.goto(spec.path);
       expect(response?.status(), spec.path).toBe(200);
