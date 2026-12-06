@@ -18,14 +18,13 @@ test("navigates between archive pages and keeps the original article path", asyn
   await page.getByRole("link", { name: "Next page" }).click();
   await expect(page).toHaveURL(/\/charter-yacht-blog\/page\/2$/);
   await expect(page.locator('[aria-current="page"]')).toHaveText("2");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.mycaribbeancharters.com/charter-yacht-blog/page/2/");
   await page.getByRole("link", { name: "Previous page" }).click();
   await expect(page).toHaveURL(/\/charter-yacht-blog$/);
   await page.locator("[data-blog-archive] article").first().getByRole("link").click();
   await expect(page).toHaveURL(new RegExp(`/${latest.slug}$`));
   await expect(page.locator("[data-blog-article] h1")).toHaveText(latest.title);
   await expect(page).toHaveTitle(latest.seo.title);
-  // Next streams route metadata during client navigation. Verify that the
-  // previous route's tags have been removed before checking their values.
   const canonical = page.locator('link[rel="canonical"]');
   await expect(canonical).toHaveCount(1);
   await expect(canonical).toHaveAttribute("href", latest.seo.canonical);

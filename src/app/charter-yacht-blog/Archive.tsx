@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -12,10 +11,12 @@ function ArticleDate({ article }: { article: ArticleSummary }) {
   return <time className="text-sm font-medium text-[#061625]/75" dateTime={article.date}>{displayDate(article.date)}</time>;
 }
 
+// Use document navigation for the archive and posts so each URL receives
+// its own metadata instead of reusing streamed tags from the previous page.
 function ArticleCard({ article }: { article: ArticleSummary }) {
   return (
     <article className="group overflow-hidden rounded-2xl border border-[#061625]/10 bg-white shadow-sm">
-      <Link href={articleHref(article)} className="block h-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#EE9739]">
+      <a href={articleHref(article)} className="block h-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#EE9739]">
         <div className="relative aspect-[16/10] bg-[#061625]">
           <Image src={article.image.src} alt={article.image.alt} fill className="object-cover"
             sizes="(min-width: 1152px) 365px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
@@ -27,7 +28,7 @@ function ArticleCard({ article }: { article: ArticleSummary }) {
           </h2>
           <p className="text-sm leading-relaxed text-[#061625]/80">{article.summary}</p>
         </div>
-      </Link>
+      </a>
     </article>
   );
 }
@@ -53,7 +54,7 @@ export function BlogArchive({ page }: { page: number }) {
         <div className="container mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-12">
           {featured && (
             <article className="mb-8 overflow-hidden rounded-2xl border border-[#061625]/10 bg-white shadow-sm md:mb-10">
-              <Link href={articleHref(featured)} className="group grid focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#EE9739] md:grid-cols-[1.35fr_1fr]">
+              <a href={articleHref(featured)} className="group grid focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#EE9739] md:grid-cols-[1.35fr_1fr]">
                 <div className="relative aspect-[16/10] min-h-full bg-[#061625]">
                   <Image src={featured.image.src} alt={featured.image.alt} fill priority className="object-cover"
                     sizes="(min-width: 1152px) 645px, (min-width: 768px) 58vw, 100vw" />
@@ -68,18 +69,18 @@ export function BlogArchive({ page }: { page: number }) {
                     Read the article <ArrowRight className="size-4" />
                   </span>
                 </div>
-              </Link>
+              </a>
             </article>
           )}
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {(featured ? entries.slice(1) : entries).map((article) => <ArticleCard key={article.slug} article={article} />)}
           </div>
           <nav aria-label="Blog pages" className="mx-auto mt-10 flex w-full flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {page > 1 && <Link href={archiveHref(page - 1)} aria-label="Previous page" rel="prev" className="inline-grid size-11 place-items-center rounded-full border border-[#061625]/20 bg-white hover:border-[#061625] focus-visible:outline-[#EE9739]"><ArrowLeft className="size-4" aria-hidden="true" /></Link>}
+            {page > 1 && <a href={archiveHref(page - 1)} aria-label="Previous page" rel="prev" className="inline-grid size-11 place-items-center rounded-full border border-[#061625]/20 bg-white hover:border-[#061625] focus-visible:outline-[#EE9739]"><ArrowLeft className="size-4" aria-hidden="true" /></a>}
             {numberedPages.map((number) => number === page
               ? <span key={number} aria-current="page" aria-label={`Page ${number}`} className="inline-grid size-11 place-items-center rounded-full bg-[#EE9739] font-semibold">{number}</span>
-              : <Link key={number} href={archiveHref(number)} aria-label={`Page ${number}`} className="inline-grid size-11 place-items-center rounded-full border border-[#061625]/20 bg-white font-semibold hover:border-[#061625] focus-visible:outline-[#EE9739]">{number}</Link>)}
-            {page < archivePageCount && <Link href={archiveHref(page + 1)} aria-label="Next page" rel="next" className="inline-grid size-11 place-items-center rounded-full border border-[#061625]/20 bg-white hover:border-[#061625] focus-visible:outline-[#EE9739]"><ArrowRight className="size-4" aria-hidden="true" /></Link>}
+              : <a key={number} href={archiveHref(number)} aria-label={`Page ${number}`} className="inline-grid size-11 place-items-center rounded-full border border-[#061625]/20 bg-white font-semibold hover:border-[#061625] focus-visible:outline-[#EE9739]">{number}</a>)}
+            {page < archivePageCount && <a href={archiveHref(page + 1)} aria-label="Next page" rel="next" className="inline-grid size-11 place-items-center rounded-full border border-[#061625]/20 bg-white hover:border-[#061625] focus-visible:outline-[#EE9739]"><ArrowRight className="size-4" aria-hidden="true" /></a>}
           </nav>
         </div>
       </div>

@@ -68,9 +68,9 @@ export default async function CharterBlogArticle(props: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
         <header className="bg-[#061625] text-white">
           <div className="container mx-auto max-w-5xl px-4 pb-8 pt-24 sm:px-6 md:pb-10 md:pt-28">
-            <Link href={archiveHref()} className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-[#EE9739] underline-offset-4 focus-visible:outline-[#EE9739]">
+            <a href={archiveHref()} className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-[#EE9739] underline-offset-4 focus-visible:outline-[#EE9739]">
               <ArrowLeft className="size-4" aria-hidden="true" /> Charter Yacht Blog
-            </Link>
+            </a>
             <h1 className="font-display text-4xl font-normal italic leading-tight sm:text-5xl lg:text-6xl">{article.title}</h1>
             <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/85">
               <time dateTime={article.published}>{displayDate(article.date)}</time>
