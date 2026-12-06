@@ -16,7 +16,7 @@ for (const charter of charterStyles) {
       { name: "Plan my charter", href: "#enquire" },
       {
         name: "Request a yacht proposal",
-        href: `/request-my-yacht-proposal/?origin=${encodeURIComponent(path + "/")}#enquire`,
+        href: `/request-my-yacht-proposal?origin=${encodeURIComponent(path + "/")}#enquire`,
       },
     ],
   });
