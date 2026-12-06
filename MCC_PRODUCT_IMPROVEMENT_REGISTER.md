@@ -198,6 +198,10 @@ The six featured cards open redesigned full listings with MCC typography, compac
 
 The embedded drone-video button was removed from the full listing pages. AD ASTRA 5.4 displays the corrected portraits for Captain Julle Gylling and Chef Anna Komninou. Both Aquanimity listings show Captain Alfie Whelan and Chef Chanel Botha from the supplied brochure.
 
+### British Virgin Islands yacht charter destination (Implemented)
+
+The BVI destination refresh builds on the existing live-catalogue handoff and adds direct links to the yacht proposal form with British Virgin Islands selected. It removes unsupported seasonal savings claims and keeps the catalogue as the source for current listings. Boarding guidance, anchorages, a seven-day sample and links to the family itinerary, planning guides and cabin charter page support trip planning. It reuses existing MCC photography and identifies the established public BVI guide as canonical. Vercel Preview verification and commercial review are tracked separately from implementation.
+
 ### BVI history article (Implemented)
 
 The original history route now has a Norman Island cave hero with scroll reveal and reduced-motion support, sticky era navigation, an early history split, a piracy callout, an emancipation timeline, and a modern culture grid. The closing charter banner links to the destination, fleet and contact page. The original canonical URL, article title and social image are retained.
