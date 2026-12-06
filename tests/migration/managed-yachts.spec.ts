@@ -1,0 +1,45 @@
+import { expect, test } from "@playwright/test";
+
+const yachts = [
+  { name: "AQUANIMITY", id: "6a02975bce6b8709506dffee", href: "/managed-yachts/aquanimity" },
+  { name: "ATLAS", id: "6ad1205f98bf0985e90c6763", href: "/managed-yachts/atlas" },
+  { name: "ATHENA", id: "6a873c1014a03f6e63589afd", href: "/charter-yachts/6a873c1014a03f6e63589afd" },
+  { name: "ESCAPADE", id: "6af35196bf0715879cfe009e", href: "/charter-yachts/6af35196bf0715879cfe009e" },
+];
+
+for (const width of [1440, 768, 390, 320]) {
+  test(`shows the verified full-management fleet at ${width}px`, async ({ page, request, isMobile }, testInfo) => {
+    test.skip(Boolean(isMobile) !== (width <= 390), "Run at the matching desktop or mobile device profile");
+    await page.setViewportSize({ width, height: 900 });
+    await page.route("https://fixture-images.invalid/**", route => route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#061625"/></svg>',
+    }));
+
+    expect((await page.goto("/managed-yachts"))?.status()).toBe(200);
+    await expect(page).toHaveTitle("Managed Yachts | My Caribbean Charters");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Managed Yachts");
+    const fleet = page.getByRole("list", { name: "MCC full-management fleet" });
+    await expect(fleet.getByRole("heading", { level: 2 })).toHaveText(yachts.map(yacht => yacht.name));
+
+    for (const { name, id, href } of yachts) {
+      const card = fleet.getByRole("listitem").filter({ has: page.getByRole("heading", { name, exact: true }) });
+      await expect(card.getByRole("link")).toHaveAttribute("href", href);
+      const photo = card.getByRole("img", { name: `${name} yacht` });
+      await expect(photo).toHaveAttribute("src", `https://fixture-images.invalid/${id}.png`);
+      await photo.scrollIntoViewIfNeeded();
+      await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+      if (width === 1440) {
+        const details = await request.get(href);
+        expect(details.status(), href).toBe(200);
+        await details.dispose();
+      }
+    }
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await testInfo.attach(`managed-yachts-${width}px`, {
+      body: await page.screenshot({ fullPage: true }),
+      contentType: "image/png",
+    });
+  });
+}
