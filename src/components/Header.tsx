@@ -10,7 +10,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/Logo";
 import { destinations } from "@/lib/data";
 import { charterAttribution, proposalHref } from "@/lib/charter-attribution";
-import { enquiryPage, isCruisingArea, proposalPath } from "@/lib/charter-enquiry-fields";
+import { cruisingAreaForDestinationPath, enquiryPage, proposalPath } from "@/lib/charter-enquiry-fields";
 import { trainingProgrammes } from "@/app/training/enquiry-options";
 
 // Charter styles for menu
@@ -56,12 +56,9 @@ function dedicatedEnquiryHref(path: string): string | undefined {
 }
 
 function destinationForEnquiry(path: string) {
-  if (path === "/the-bahamas") return "bahamas";
-  if (path === "/us-virgin-islands") return "us-virgin-islands";
-  if (path === "/destinations/british-virgin-islands" || path === "/top-5-hidden-gem-destinations-in-the-british-virgin-islands-for-your-next-yacht-charter"
+  if (path === "/top-5-hidden-gem-destinations-in-the-british-virgin-islands-for-your-next-yacht-charter"
     || path === "/history-of-the-british-virgin-islands-a-legacy-of-exploration-colonization-and-culture") return "british-virgin-islands";
-  const destination = path.startsWith("/destinations/") ? path.slice("/destinations/".length) : undefined;
-  if (isCruisingArea(destination)) return destination;
+  return cruisingAreaForDestinationPath(path);
 }
 
 export function Header({ compact = false }: { compact?: boolean } = {}) {

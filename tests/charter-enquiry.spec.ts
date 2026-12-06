@@ -316,15 +316,15 @@ test.describe("browser", () => {
     await page.route("**/api/yacht-enquiries", route => route.continue({ headers: { ...route.request().headers(), "x-vercel-forwarded-for": "192.0.2.72" } }));
   });
 
-  test("carries destination attribution from the existing CTA to the proposal and confirms a real save", async ({ page }) => {
+  test("carries Bahamas attribution from the landing proposal link and confirms a real save", async ({ page }) => {
     const browserMessages: string[] = [];
     page.on("console", message => browserMessages.push(message.text()));
     await page.addInitScript(() => {
       (window as Window & { gtag?: (...args: unknown[]) => void }).gtag = (...args) => console.info(JSON.stringify(args));
     });
     await page.goto("/destinations/bahamas?utm_source=brochure&utm_campaign=winter");
-    await page.getByRole("link", { name: "Contact Our Experts" }).click();
-    await page.getByRole("link", { name: "Open the full proposal page" }).click();
+    await expect(page).toHaveURL(/\/the-bahamas\?utm_source=brochure&utm_campaign=winter$/);
+    await page.getByRole("link", { name: "Request a yacht proposal", exact: true }).click();
     await expect(page).toHaveURL(/\/request-my-yacht-proposal/);
     await expect(page.getByLabel("Cruising area")).toHaveValue("bahamas");
     await page.reload();
@@ -338,7 +338,7 @@ test.describe("browser", () => {
     await expect(receipt).toBeFocused();
     await expect(page.getByRole("status").filter({ hasText: reference })).toBeVisible();
     expect(sql(`select originating_page, submission_page, utm_params->>'utm_campaign', marketing_destination, cruising_area
-      from public.yacht_enquiries where client_request_id = '${reference}'`)).toBe("/destinations/bahamas/|/request-my-yacht-proposal/|winter|bahamas|us-virgin-islands");
+      from public.yacht_enquiries where client_request_id = '${reference}'`)).toBe("/the-bahamas/|/request-my-yacht-proposal/|winter|bahamas|us-virgin-islands");
     expect(browserMessages.join("\n")).not.toContain(email);
   });
 
@@ -415,7 +415,7 @@ test.describe("browser", () => {
     await expect(page).toHaveURL(/\/request-my-yacht-proposal/);
     await expect(page.getByLabel("Cruising area")).toHaveValue("bahamas");
     await expect(page.getByLabel("Preferred yacht")).toHaveValue("Fixture Catamaran");
-    expect(new URL(page.url()).searchParams.get("origin")).toBe("/destinations/bahamas/");
+    expect(new URL(page.url()).searchParams.get("origin")).toBe("/the-bahamas/");
   });
 
   test("form controls support keyboard navigation and focus a guest validation error", async ({ page }) => {

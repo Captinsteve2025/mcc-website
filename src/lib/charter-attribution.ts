@@ -1,4 +1,4 @@
-import { campaignAttribution, enquiryPage, isCruisingArea, proposalPath, type CruisingArea } from "./charter-enquiry-fields";
+import { campaignAttribution, cruisingAreaForDestinationPath, enquiryPage, isCruisingArea, proposalPath, type CruisingArea } from "./charter-enquiry-fields";
 
 const sessionKey = "mcc-charter-context";
 const lifetime = 30 * 60 * 1000;
@@ -44,7 +44,7 @@ export function charterAttribution() {
   const [, section, slug] = page.split("/");
   const destination = params.get("destination");
   const marketingDestination = params.get("marketing_destination");
-  const area = isCruisingArea(destination) ? destination : section === "destinations" && isCruisingArea(slug) ? slug : undefined;
+  const area = isCruisingArea(destination) ? destination : cruisingAreaForDestinationPath(page);
   const origin = enquiryPage(params.get("origin"));
   const explicitMarketingArea = isCruisingArea(marketingDestination) ? marketingDestination : undefined;
   const current = journey && Date.now() - journey.startedAt < lifetime ? journey : restoreJourney();
