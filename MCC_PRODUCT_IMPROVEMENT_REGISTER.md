@@ -251,3 +251,7 @@ The BVI destination page removes the three static yacht cards and fixed fleet co
 ### BVI destination featured yachts (Implemented)
 
 The BVI destination page replaces sample boats with up to three live Central Yacht Agent listings whose published cruising areas cover the BVI. The cards use catalogue photography and yacht detail links. The featured, hero and closing fleet buttons open the existing catalogue with the British Virgin Islands filter selected. The featured section distinguishes listings from confirmed availability and keeps its catalogue link available if the feed is empty or unavailable. Preview verification and production acceptance are tracked separately.
+
+### Crewed catamaran samples and catalogue search (Implemented)
+
+The Crewed Charters guide uses the existing Luxury Yachts card layout to show up to three Caribbean or Bahamas catamarans longer than 50 feet with a captain and chef listed by Central Yacht Agent. Each card opens the existing yacht detail page. Yacht Search appears beneath the cards and stays available when the catalogue is unavailable. The charter-style suite covers the exact cutoff in feet and metres, crew and vessel eligibility, and the search handoff. Preview and commercial verification are tracked separately.
