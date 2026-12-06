@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Vercel Speed Insights (Implemented)
+
+The root layout loads Vercel Speed Insights to collect real-user Web Vitals across the site. Preview deployment and production reporting are pending.
+
 ### M1 — CYA availability calendar (Shipped · Verified in production)
 Public per-yacht availability from the CYA bookings feed: confirmed bookings → Booked, active holds → Hold (expired holds dropped), transit → Transit, other → Unavailable. Empty bookings are never shown as "available". Hydration fix: the calendar always renders three months, with the second and third hidden on mobile via CSS.
 
