@@ -2,45 +2,18 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, Ruler, Search, Users } from "lucide-react";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
-import { candidateFromCatalogue, fetchFullCatalogue, lengthToFeet } from "@/lib/similar-yachts";
+import { featuredYachtSections, getFeaturedYachts, type FeaturedCharterStyle } from "./featured-yachts";
 
-const caribbeanArea = /\b(?:caribbean|bahamas|virgin islands|antigua|grenadines|st\.? (?:martin|maarten))\b/i;
-
-async function getSampleYachts() {
-  const catalogue = await fetchFullCatalogue();
-  return catalogue.flatMap((record) => {
-    const yacht = candidateFromCatalogue(record);
-    if (!yacht || yacht.lengthFt === null) return [];
-
-    // Compare in the source unit so a yacht measuring exactly 30.48 m
-    // remains at the 100-foot boundary despite rounded conversion factors.
-    const inFeet = lengthToFeet(1, record.units) === 1;
-    const length = Number(record.length);
-    const area = yacht.regions.find((region) => caribbeanArea.test(region));
-    if (!area || length <= (inFeet ? 100 : 30.48)) return [];
-
-    return [{
-      id: yacht.id,
-      name: yacht.name,
-      image: yacht.image,
-      guests: yacht.guests,
-      area,
-      lengthLabel: `${length} ${inFeet ? "ft" : "m"}`,
-      lengthFt: yacht.lengthFt,
-    }];
-  }).sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)) || b.lengthFt - a.lengthFt)
-    .slice(0, 3);
-}
-
-async function LuxuryYachtListings() {
-  const yachts = await getSampleYachts().catch(() => null);
+async function FeaturedYachtListings({ style }: { style: FeaturedCharterStyle }) {
+  const yachts = await getFeaturedYachts(style).catch(() => null);
+  const { vessel, minimumFeet } = featuredYachtSections[style];
 
   if (yachts === null) {
     return <p className="text-center text-[#061625]/75">Featured listings are temporarily unavailable. You can still open Yacht Search below.</p>;
   }
 
   if (yachts.length === 0) {
-    return <p className="text-center text-[#061625]/75">No yachts over 100 feet are listed here right now. Use Yacht Search to browse the current fleet.</p>;
+    return <p className="text-center text-[#061625]/75">No {vessel} over {minimumFeet} feet are listed here right now. Use Yacht Search to browse the current fleet.</p>;
   }
 
   return (
@@ -75,15 +48,18 @@ async function LuxuryYachtListings() {
   );
 }
 
-export function LuxuryYachtSelection() {
+export function FeaturedYachtSelection({ style }: { style: FeaturedCharterStyle }) {
+  const { vessel, minimumFeet } = featuredYachtSections[style];
+  const headingId = `featured-${style}-yachts`;
+
   return (
-    <section aria-labelledby="featured-luxury-yachts" className="py-14 md:py-20">
+    <section aria-labelledby={headingId} className="py-14 md:py-20">
       <div className="container mx-auto px-5 md:px-8">
-        <h2 id="featured-luxury-yachts" className="mb-8 text-center font-display text-3xl font-normal italic md:text-4xl">
-          Featured yachts over 100 feet
+        <h2 id={headingId} className="mb-8 text-center font-display text-3xl font-normal italic md:text-4xl">
+          Featured {vessel} over {minimumFeet} feet
         </h2>
         <Suspense fallback={<p className="text-center text-[#061625]/75">Loading featured yachts…</p>}>
-          <LuxuryYachtListings />
+          <FeaturedYachtListings style={style} />
         </Suspense>
         <div className="text-center">
           <Link

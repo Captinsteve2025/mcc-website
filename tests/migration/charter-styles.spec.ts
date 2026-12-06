@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { charterStyleHref, charterStyles } from "../../src/lib/charter-styles";
 import { checkMigrationPage } from "./check-page";
+import { selectFeaturedCandidates } from "../../src/app/charters/featured-yachts";
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://fixture-images.invalid/**", (route) => route.fulfill({
@@ -21,7 +22,8 @@ for (const charter of charterStyles) {
     canonical: `https://www.mycaribbeancharters.com${path}/`,
     callsToAction: [
       { name: "Plan my charter", href: "#enquire" },
-      ...(charter.slug === "luxury" ? [{ name: "Yacht Search", href: "/charter-yachts" }] : []),
+      ...(charter.slug === "luxury" || charter.slug === "crewed"
+        ? [{ name: "Yacht Search", href: "/charter-yachts" }] : []),
       {
         name: "Request a yacht proposal",
         href: `/request-my-yacht-proposal?origin=${encodeURIComponent(path + "/")}#enquire`,
@@ -62,7 +64,49 @@ test("Luxury Yachts features Caribbean listings strictly over 100 feet", async (
   await expect(page).toHaveURL(/\/charter-yachts$/);
 });
 
-test("other charter guides omit the luxury yacht selection", async ({ page }) => {
+test("Crewed Charters features catamarans with a published captain and chef", async ({ page }) => {
   await page.goto("/charters/crewed");
-  await expect(page.getByRole("heading", { name: "Featured yachts over 100 feet" })).toHaveCount(0);
+  const selection = page.getByRole("region", { name: "Featured catamarans over 50 feet" });
+  const listings = selection.getByRole("list", { name: "Featured yacht listings" });
+  await expect(listings.getByRole("heading")).toHaveText([
+    "Fixture Crewed Power Cat",
+    "Fixture Crewed Sailing Cat",
+    "Fixture Crewed Catamaran",
+  ]);
+  await expect(listings.getByText("26 m", { exact: true })).toBeVisible();
+  await expect(listings.getByRole("link", { name: /Fixture Crewed Power Cat/ })).toHaveAttribute(
+    "href", "/charter-yachts/720000000000000000000001",
+  );
+  const search = selection.getByRole("link", { name: "Yacht Search" });
+  await expect(search.locator("xpath=../preceding-sibling::ul")).toHaveAttribute("aria-label", "Featured yacht listings");
+  await search.click();
+  await expect(page).toHaveURL(/\/charter-yachts$/);
+});
+
+test("crewed samples enforce the length cutoff and exclude incompatible catalogue records", async ({ isMobile }) => {
+  test.skip(Boolean(isMobile), "Run catalogue filter checks once on desktop");
+  const base = { yachtType: "catamaran", length: 55, units: "ft", seasonAreas: ["Bahamas"] };
+  const entries = [
+    { yachtName: "Fifty feet", length: 50 },
+    { yachtName: "Exact metre equivalent", length: 15.24, units: "m" },
+    { yachtName: "Unknown unit", units: "" },
+    { yachtName: "Motor yacht", yachtType: "power" },
+    { yachtName: "Trimaran", yachtType: "trimaran" },
+    { yachtName: "Bareboat", charter_type: "Bareboat", pricing_basis: "Inclusive" },
+    { yachtName: "Captain-only", pricing_basis: "Captain-only" },
+    { yachtName: "Mediterranean catamaran", seasonAreas: ["Western Mediterranean"] },
+    { yachtName: "Just over 50 feet", length: 50.01 },
+    { yachtName: "Just over 15.24 metres", length: 15.25, units: "m" },
+  ].map((entry, index) => ({ ...base, id: (index + 1).toString(16).padStart(24, "0"), ...entry }));
+
+  expect(selectFeaturedCandidates(entries, "crewed").map(({ name }) => name)).toEqual([
+    "Just over 15.24 metres",
+    "Just over 50 feet",
+  ]);
+});
+
+test("Bareboat Charters leaves out the featured listings and search button", async ({ page }) => {
+  await page.goto("/charters/bareboat");
+  await expect(page.getByRole("list", { name: "Featured yacht listings" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Yacht Search", exact: true })).toHaveCount(0);
 });
