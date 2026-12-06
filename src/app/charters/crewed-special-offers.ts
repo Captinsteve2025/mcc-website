@@ -29,7 +29,7 @@ function currentOfferYachtIds(specials: unknown[], today: string) {
   return latestOffers;
 }
 
-export async function getCrewedSpecialOffers() {
+export async function getCrewedSpecialOffers(limit = 6) {
   const response = await cyaFetch<{ specials?: unknown[] }>("/specials", { revalidate: 300 });
   if (!Array.isArray(response?.specials)) throw new Error("CYA did not return a specials list.");
   const offers = currentOfferYachtIds(response.specials, islandDate.format(new Date()));
@@ -50,5 +50,5 @@ export async function getCrewedSpecialOffers() {
     return [{ id: yacht.id, name: yacht.name, image: yacht.image, area, start }];
   }).sort((a, b) => b.start.localeCompare(a.start) || a.name.localeCompare(b.name));
 
-  return verifyPublishedCrews(candidates, 6);
+  return verifyPublishedCrews(candidates, limit);
 }
