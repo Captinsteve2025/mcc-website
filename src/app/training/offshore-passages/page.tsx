@@ -298,7 +298,7 @@ export default function OffshorePassagesPage() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <p className="text-muted-foreground">Don't see dates that work for you? <button onClick={() => setDialogOpen(true)} className="font-medium text-[#EE9739] hover:underline">Contact us</button> to discuss custom training options.</p>
+            <p className="text-muted-foreground">Don't see dates that work for you? <button onClick={() => openDialog("", "")} className="font-medium text-[#EE9739] hover:underline">Contact us</button> to discuss custom training options.</p>
           </div>
         </div>
       </section>
@@ -479,14 +479,14 @@ export default function OffshorePassagesPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[#061625] py-16">
+      <section id="enquire" className="scroll-mt-20 bg-[#061625] py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">Ready for Your Offshore Adventure?</h2>
           <p className="mx-auto mb-8 max-w-2xl text-lg text-white/80">
             Reserve your spot on an upcoming passage or enquire about both legs
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button variant="secondary" size="lg" onClick={() => setDialogOpen(true)}>Enquire Now</Button>
+            <Button variant="secondary" size="lg" onClick={() => openDialog("", "")}>Enquire Now</Button>
             <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-[#061625]" asChild>
               <Link href="/training">View All Programs</Link>
             </Button>
@@ -496,6 +496,7 @@ export default function OffshorePassagesPage() {
 
       {/* Enquiry Dialog */}
       <EnquiryDialog
+        programme="offshore-passages"
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
         preset={{ passage: selectedPassage.passage || "Offshore Passages", date: selectedPassage.date }}
