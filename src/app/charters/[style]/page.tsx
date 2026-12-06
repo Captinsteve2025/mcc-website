@@ -10,12 +10,13 @@ import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
 import { charterContent } from "../charter-content";
-import { LuxuryYachtSelection } from "../LuxuryYachtSelection";
+import { FeaturedYachtSelection } from "../FeaturedYachtSelection";
 
 type PageProps = { params: Promise<{ style: string }> };
 
 function findCharterStyle(slug: string) {
-  return charterStyles.find((style) => style.slug === slug);
+  const charter = charterStyles.find((style) => style.slug === slug);
+  return charter?.slug === "sail-stay" ? undefined : charter;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -119,7 +120,9 @@ export default async function CharterPage({ params }: PageProps) {
           </div>
         </section>
 
-        {charter.slug === "luxury" && <LuxuryYachtSelection />}
+        {(charter.slug === "luxury" || charter.slug === "crewed") && (
+          <FeaturedYachtSelection style={charter.slug} />
+        )}
 
         <section className="py-14 md:py-20">
           <div className="container mx-auto grid gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">

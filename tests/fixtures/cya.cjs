@@ -67,6 +67,10 @@ const catalogueYacht = {
   seasonAreas: ["British Virgin Islands"],
   image: "https://fixture-images.invalid/yacht.png",
 };
+const featuredCrew = [
+  { crewName: "Fixture Captain", crewPosition: "Captain" },
+  { crewName: "Fixture Chef", crewPosition: "Chef" },
+];
 const catalogue = [
   { ...catalogueYacht, ...yacht },
   { ...catalogueYacht, id: "c".repeat(24), yachtName: "Wrong Region", seasonAreas: ["Caribbean Virgin Islands (US)"] },
@@ -87,6 +91,10 @@ const catalogue = [
   { ...catalogueYacht, id: "710000000000000000000005", yachtName: "Fixture Exactly 30.48 Metres", length: 30.48, units: "m" },
   { ...catalogueYacht, id: "710000000000000000000006", yachtName: "Fixture Unknown Units", length: 160, units: "" },
   { ...catalogueYacht, id: "710000000000000000000007", yachtName: "Fixture Mediterranean Yacht", length: 182, seasonAreas: ["Western Mediterranean"] },
+  { ...catalogueYacht, id: "720000000000000000000001", yachtName: "Fixture Crewed Power Cat", yachtType: "powercat", length: 86, crewDetails: featuredCrew },
+  { ...catalogueYacht, id: "720000000000000000000002", yachtName: "Fixture Crewed Sailing Cat", yachtType: "sailing catamaran", length: 26, units: "m", crewDetails: featuredCrew },
+  { ...catalogueYacht, id: "720000000000000000000003", yachtName: "Fixture Crewed Catamaran", length: 82, crewDetails: featuredCrew },
+  { ...catalogueYacht, id: "720000000000000000000004", yachtName: "Fixture Captain Only", length: 98, crewDetails: featuredCrew.slice(0, 1) },
 ];
 
 // Synthetic charter data for the homepage browser suite. IDs match the register
@@ -142,9 +150,10 @@ globalThis.fetch = (input, init) => {
 
   if (url.pathname === "/yachts_search") {
     // Simulate an upstream cap below the requested page size.
-    const { page } = JSON.parse(init?.body ?? "{}");
-    const offset = (page - 1) * 2;
-    return Promise.resolve(Response.json({ yachts: catalogue.slice(offset, offset + 2), totalYachts: catalogue.length }));
+    const { page, limit } = JSON.parse(init?.body ?? "{}");
+    const pageSize = limit === 200 ? 8 : 2;
+    const offset = (page - 1) * pageSize;
+    return Promise.resolve(Response.json({ yachts: catalogue.slice(offset, offset + pageSize), totalYachts: catalogue.length }));
   }
   if (url.pathname === `/yachts_get/${yacht.id}`) {
     return Promise.resolve(Response.json(yacht));

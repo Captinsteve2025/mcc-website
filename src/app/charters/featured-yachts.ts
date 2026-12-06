@@ -1,0 +1,74 @@
+import { getYachtDetail, type Yacht } from "../../lib/cya";
+import { candidateFromCatalogue, fetchFullCatalogue, lengthToFeet } from "../../lib/similar-yachts";
+import { parseCrew } from "../../lib/yacht-detail";
+
+export const featuredYachtSections = {
+  luxury: { vessel: "yachts", minimumFeet: 100 },
+  crewed: { vessel: "catamarans", minimumFeet: 50 },
+} as const;
+
+export type FeaturedCharterStyle = keyof typeof featuredYachtSections;
+
+const caribbeanArea = /\b(?:caribbean|bahamas|virgin islands|antigua|grenadines|st\.? (?:martin|maarten))\b/i;
+const nonCrewedTerms = /\b(?:bare[\s_-]*boat|(?:captain|skipper)[\s_-]*only)\b/i;
+const sampleCount = 3;
+
+export function selectFeaturedCandidates(catalogue: Yacht[], style: FeaturedCharterStyle) {
+  const { minimumFeet } = featuredYachtSections[style];
+
+  return catalogue.flatMap((record) => {
+    const yacht = candidateFromCatalogue(record);
+    if (!yacht || yacht.lengthFt === null) return [];
+    if (style === "crewed" && (
+      !yacht.class?.endsWith("catamaran") ||
+      [record.charter_type, record.pricing_basis].some(
+        (value) => typeof value === "string" && nonCrewedTerms.test(value),
+      )
+    )) return [];
+
+    // Compare in the source unit to keep exact metre equivalents at the boundary
+    // despite the rounded conversion factor used to sort lengths.
+    const inFeet = lengthToFeet(1, record.units) === 1;
+    const length = Number(record.length);
+    const area = yacht.regions.find((region) => caribbeanArea.test(region));
+    if (!area || length <= (inFeet ? minimumFeet : minimumFeet * 0.3048)) return [];
+
+    return [{
+      id: yacht.id,
+      name: yacht.name,
+      image: yacht.image,
+      guests: yacht.guests,
+      area,
+      lengthLabel: `${length} ${inFeet ? "ft" : "m"}`,
+      lengthFt: yacht.lengthFt,
+    }];
+  }).sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)) || b.lengthFt - a.lengthFt);
+}
+
+export async function getFeaturedYachts(style: FeaturedCharterStyle) {
+  const candidates = selectFeaturedCandidates(await fetchFullCatalogue(), style);
+  if (style === "luxury") return candidates.slice(0, sampleCount);
+
+  // Bound catalogue detail requests. The catalogue summaries can specify
+  // pricing terms, but the detail record supplies the actual crew profiles.
+  const shortlisted = candidates.slice(0, 9);
+  const confirmed: typeof candidates = [];
+  let crewCheckFailed = false;
+  for (let i = 0; i < shortlisted.length && confirmed.length < sampleCount; i += sampleCount) {
+    const results = await Promise.allSettled(shortlisted.slice(i, i + sampleCount).map(async (yacht) => {
+      const detail = await getYachtDetail(yacht.id);
+      const crew = parseCrew(detail);
+      return detail.viewyacht_show !== false &&
+        crew.some(({ role }) => /\bcaptain\b/i.test(role)) &&
+        crew.some(({ role }) => /\bchef\b/i.test(role)) &&
+        crew.length >= 2 ? yacht : null;
+    }));
+    for (const result of results) {
+      if (result.status === "rejected") crewCheckFailed = true;
+      else if (result.value) confirmed.push(result.value);
+    }
+  }
+
+  if (confirmed.length === 0 && crewCheckFailed) throw new Error("Could not verify featured yacht crews.");
+  return confirmed.slice(0, sampleCount);
+}
