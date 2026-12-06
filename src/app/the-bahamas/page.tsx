@@ -139,9 +139,9 @@ export default function BahamasYachtCharterPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className={`rounded-full px-6 text-[#061625] ${darkFocus}`}>
-                <Link href={fleetHref} prefetch={false}>
+                <a href={fleetHref}>
                   Browse Bahamas yachts <ArrowRight aria-hidden="true" />
-                </Link>
+                </a>
               </Button>
               <Button asChild size="lg" variant="outline" className={`px-6 ${heroSecondary} ${darkFocus}`}>
                 <a href={proposalHref}>Request a yacht proposal</a>
