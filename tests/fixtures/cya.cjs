@@ -80,6 +80,13 @@ const catalogue = [
   { ...catalogueYacht, id: "5".repeat(24), yachtName: "Different Terms", charter_type: "plus expenses" },
   { ...catalogueYacht, id: "6".repeat(24), yachtName: "Expired Rate", min_price: 11900 },
   { ...catalogueYacht, id: "6a023831ce6b8709506dfeed", yachtName: "Misclassified Trimaran" },
+  { ...catalogueYacht, id: "710000000000000000000001", yachtName: "Fixture Motor Yacht", yachtType: "motor", length: 145 },
+  { ...catalogueYacht, id: "710000000000000000000002", yachtName: "Fixture Sailing Yacht", yachtType: "sail", length: 39, units: "m" },
+  { ...catalogueYacht, id: "710000000000000000000003", yachtName: "Fixture Superyacht", yachtType: "motor", length: 115 },
+  { ...catalogueYacht, id: "710000000000000000000004", yachtName: "Fixture Exactly 100 Feet", length: 100 },
+  { ...catalogueYacht, id: "710000000000000000000005", yachtName: "Fixture Exactly 30.48 Metres", length: 30.48, units: "m" },
+  { ...catalogueYacht, id: "710000000000000000000006", yachtName: "Fixture Unknown Units", length: 160, units: "" },
+  { ...catalogueYacht, id: "710000000000000000000007", yachtName: "Fixture Mediterranean Yacht", length: 182, seasonAreas: ["Western Mediterranean"] },
 ];
 
 // Synthetic charter data for the managed fleet browser suites. IDs match the register
