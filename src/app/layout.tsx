@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { CharterAttribution } from "@/components/CharterAttribution";
 import { OrganizationSchema, WebSiteSchema, LocalBusinessSchema } from "@/components/StructuredData";
@@ -58,6 +59,7 @@ export default function RootLayout({
         <main id="main-content">
           {children}
         </main>
+        <SpeedInsights />
       </body>
     </html>
   );
