@@ -1,5 +1,7 @@
 # Charter enquiry release runbook
 
+Use the [frozen-release operator handoff](ops/charter-enquiry/README.md) for the verified migration-history comparison, exact SQL checks, live routing blocker, and administrator sequence.
+
 The [API and recovery contract](unified-charter-enquiries.md), [migration](../supabase/migrations/20261205170000_unified_charter_enquiries.sql), [screenshots and test evidence](../qa-evidence/unified-charter-enquiries/README.md), and [product register](../MCC_PRODUCT_IMPROVEMENT_REGISTER.md) are part of draft PR #3.
 
 ## Production database comparison
