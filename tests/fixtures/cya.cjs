@@ -104,6 +104,7 @@ const catalogue = [
     id: `73000000000000000000000${index + 1}`,
     yachtName: `Fixture Offer ${name}`,
     length: 42,
+    min_price: null,
     seasonAreas: ["Caribbean Virgin Islands (US)"],
     crewDetails: featuredCrew,
   })),
@@ -205,7 +206,7 @@ globalThis.fetch = (input, init) => {
       ];
       return Promise.resolve(Response.json({ yachts, totalYachts: yachts.length }));
     }
-    const pageSize = limit === 200 ? 8 : 2;
+    const pageSize = limit === 200 ? 12 : 2;
     const offset = (page - 1) * pageSize;
     return Promise.resolve(Response.json({ yachts: catalogue.slice(offset, offset + pageSize), totalYachts: catalogue.length }));
   }
