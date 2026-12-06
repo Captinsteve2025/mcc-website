@@ -15,7 +15,8 @@ import { FeaturedYachtSelection } from "../FeaturedYachtSelection";
 type PageProps = { params: Promise<{ style: string }> };
 
 function findCharterStyle(slug: string) {
-  return charterStyles.find((style) => style.slug === slug);
+  const charter = charterStyles.find((style) => style.slug === slug);
+  return charter?.slug === "sail-stay" ? undefined : charter;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

@@ -11,7 +11,7 @@ interface CharterContent {
   related?: { label: string; href: string }[];
 }
 
-export const charterContent: Record<CharterStyleSlug, CharterContent> = {
+export const charterContent: Record<Exclude<CharterStyleSlug, "sail-stay">, CharterContent> = {
   luxury: {
     imagePosition: "50% 46%",
     headline: "A private yacht, arranged around you",
@@ -55,27 +55,6 @@ export const charterContent: Record<CharterStyleSlug, CharterContent> = {
       { label: "Explore Aquanimity", href: "/managed-yachts/aquanimity" },
       { label: "Explore ATLAS", href: "/managed-yachts/atlas" },
     ],
-  },
-  "sail-stay": {
-    imagePosition: "50% 52%",
-    headline: "Island-hop by yacht, then settle in ashore",
-    introduction:
-      "Pair several days on the water with a villa or resort stay. Spend the sailing leg visiting bays and beaches, then stay in one place long enough to explore local restaurants, walk the coast and enjoy a slower pace.",
-    highlights: [
-      { title: "Choose your time afloat", description: "Decide how many nights you’d like on board and whether a crewed or bareboat charter suits your group." },
-      { title: "Pick a base ashore", description: "Choose a villa for more shared space or a resort for on-site services and easy days by the pool." },
-      { title: "Plan the handover", description: "Coordinate marina, accommodation and flight dates so transfers and check-in fit the sailing schedule." },
-    ],
-    destinations: [
-      { name: "Antigua & Barbuda", slug: "antigua", description: "Combine time in English Harbour with a few nights near one of Antigua’s beaches." },
-      { name: "St Martin", slug: "st-martin", description: "Pair island-hopping with a stay close to Grand Case restaurants and beaches." },
-    ],
-    faqs: [
-      { question: "Can we stay ashore before we sail?", answer: "Yes. Putting the land stay first can give you time to settle in after your flight. Sailing first leaves time to unwind ashore at the end. The order depends on yacht availability and your travel dates." },
-      { question: "How are the yacht and accommodation priced?", answer: "Pricing depends on the yacht, length of each stay, property and transfers. Ask for an itemized quote that shows what is included in each part of the trip." },
-    ],
-    enquiry: "Tell us how you’d like to split your time, your preferred islands and the kind of place you want to stay ashore.",
-    related: [{ label: "Explore BVI Sail & Stay", href: "/sail-stay-bvi" }],
   },
   bareboat: {
     imagePosition: "50% 48%",

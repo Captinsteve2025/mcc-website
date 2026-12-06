@@ -40,5 +40,5 @@ export const charterStyles = [
 export type CharterStyleSlug = (typeof charterStyles)[number]["slug"];
 
 export function charterStyleHref(slug: CharterStyleSlug) {
-  return `/charters/${slug}`;
+  return slug === "sail-stay" ? "/sail-stay-bvi" : `/charters/${slug}`;
 }

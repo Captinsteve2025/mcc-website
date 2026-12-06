@@ -227,3 +227,7 @@ The Luxury Yachts guide shows up to three Caribbean or Bahamas listings longer t
 ### Crewed catamaran samples and catalogue search (Implemented)
 
 The Crewed Charters guide uses the existing Luxury Yachts card layout to show up to three Caribbean or Bahamas catamarans longer than 50 feet with a captain and chef listed by Central Yacht Agent. Each card opens the existing yacht detail page. Yacht Search appears beneath the cards and stays available when the catalogue is unavailable. The charter-style suite covers the exact cutoff in feet and metres, crew and vessel eligibility, and the search handoff. Preview and commercial verification are tracked separately.
+
+### Sail & Stay card routing (Implemented)
+
+The Sail & Stay card and associated navigation links open the existing BVI Sail & Stay page at `/sail-stay-bvi`. The former `/charters/sail-stay` URL permanently redirects there and carries query parameters forward. The BVI page retains its existing content and enquiry flow.

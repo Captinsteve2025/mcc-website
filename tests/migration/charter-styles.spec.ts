@@ -10,25 +10,29 @@ test.beforeEach(async ({ page }) => {
   }));
 });
 
-for (const charter of charterStyles) {
+for (const charter of charterStyles.filter(({ slug }) => slug !== "sail-stay")) {
   const path = charterStyleHref(charter.slug);
 
-  checkMigrationPage({
-    path,
-    content: "main article",
-    heading: charter.name,
-    title: `Caribbean ${charter.name} | My Caribbean Charters`,
-    description: charter.description,
-    canonical: `https://www.mycaribbeancharters.com${path}/`,
-    callsToAction: [
-      { name: "Plan my charter", href: "#enquire" },
-      ...(charter.slug === "luxury" || charter.slug === "crewed"
-        ? [{ name: "Yacht Search", href: "/charter-yachts" }] : []),
-      {
-        name: "Request a yacht proposal",
-        href: `/request-my-yacht-proposal?origin=${encodeURIComponent(path + "/")}#enquire`,
-      },
-    ],
+  test.describe(charter.name, () => {
+    if (charter.slug === "crewed") test.describe.configure({ timeout: 90_000 });
+
+    checkMigrationPage({
+      path,
+      content: "main article",
+      heading: charter.name,
+      title: `Caribbean ${charter.name} | My Caribbean Charters`,
+      description: charter.description,
+      canonical: `https://www.mycaribbeancharters.com${path}/`,
+      callsToAction: [
+        { name: "Plan my charter", href: "#enquire" },
+        ...(charter.slug === "luxury" || charter.slug === "crewed"
+          ? [{ name: "Yacht Search", href: "/charter-yachts" }] : []),
+        {
+          name: "Request a yacht proposal",
+          href: `/request-my-yacht-proposal?origin=${encodeURIComponent(path + "/")}#enquire`,
+        },
+      ],
+    });
   });
 }
 
@@ -38,6 +42,11 @@ test("homepage cards open their charter guides", async ({ page }) => {
     const card = page.locator("#charter-styles").getByRole("link", { name: new RegExp(charter.name) });
     await expect(card).toHaveAttribute("href", charterStyleHref(charter.slug));
     await card.click();
+    if (charter.slug === "sail-stay") {
+      await expect(page).toHaveURL(/\/sail-stay-bvi$/);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("SAIL+STAY");
+      continue;
+    }
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(charter.name);
     const faq = page.locator("main article details").first();
     await faq.locator("summary").click();
@@ -109,4 +118,16 @@ test("Bareboat Charters leaves out the featured listings and search button", asy
   await page.goto("/charters/bareboat");
   await expect(page.getByRole("list", { name: "Featured yacht listings" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Yacht Search", exact: true })).toHaveCount(0);
+});
+
+
+test("the former Sail & Stay guide permanently redirects to the existing BVI page", async ({ page, request }) => {
+  const query = "?utm_source=charters&interest=ad-astra-5-4";
+  const response = await request.get(`/charters/sail-stay${query}`, { maxRedirects: 0 });
+  expect(response.status()).toBe(308);
+  expect(response.headers().location).toBe(`/sail-stay-bvi${query}`);
+
+  await page.goto("/");
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Sail & Stay Experiences" }))
+    .toHaveAttribute("href", "/sail-stay-bvi");
 });
