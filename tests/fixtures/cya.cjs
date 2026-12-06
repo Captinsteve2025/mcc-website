@@ -95,6 +95,10 @@ const catalogue = [
   { ...catalogueYacht, id: "720000000000000000000002", yachtName: "Fixture Crewed Sailing Cat", yachtType: "sailing catamaran", length: 26, units: "m", crewDetails: featuredCrew },
   { ...catalogueYacht, id: "720000000000000000000003", yachtName: "Fixture Crewed Catamaran", length: 82, crewDetails: featuredCrew },
   { ...catalogueYacht, id: "720000000000000000000004", yachtName: "Fixture Captain Only", length: 98, crewDetails: featuredCrew.slice(0, 1) },
+  { ...catalogueYacht, id: "720000000000000000000005", yachtName: "Fixture Crewed Catamaran Five", length: 81, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
+  { ...catalogueYacht, id: "720000000000000000000006", yachtName: "Fixture Crewed Catamaran Six", length: 79, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
+  { ...catalogueYacht, id: "720000000000000000000007", yachtName: "Fixture Crewed Catamaran Seven", length: 78, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
+  { ...catalogueYacht, id: "720000000000000000000008", yachtName: "Fixture Crewed Catamaran Eight", length: 77, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
 ];
 
 // Synthetic charter data for the managed fleet browser suites. IDs match the register

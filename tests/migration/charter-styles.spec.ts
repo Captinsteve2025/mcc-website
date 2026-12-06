@@ -64,7 +64,7 @@ test("Luxury Yachts features Caribbean listings strictly over 100 feet", async (
   await expect(page).toHaveURL(/\/charter-yachts$/);
 });
 
-test("Crewed Charters features catamarans with a published captain and chef", async ({ page }) => {
+test("Crewed Charters features six catamarans with a published captain and chef", async ({ page }) => {
   await page.goto("/charters/crewed");
   const selection = page.getByRole("region", { name: "Featured catamarans over 50 feet" });
   const listings = selection.getByRole("list", { name: "Featured yacht listings" });
@@ -72,6 +72,9 @@ test("Crewed Charters features catamarans with a published captain and chef", as
     "Fixture Crewed Power Cat",
     "Fixture Crewed Sailing Cat",
     "Fixture Crewed Catamaran",
+    "Fixture Crewed Catamaran Five",
+    "Fixture Crewed Catamaran Six",
+    "Fixture Crewed Catamaran Seven",
   ]);
   await expect(listings.getByText("26 m", { exact: true })).toBeVisible();
   await expect(listings.getByRole("link", { name: /Fixture Crewed Power Cat/ })).toHaveAttribute(

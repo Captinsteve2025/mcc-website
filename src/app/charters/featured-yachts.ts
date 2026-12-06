@@ -3,15 +3,14 @@ import { candidateFromCatalogue, fetchFullCatalogue, lengthToFeet } from "../../
 import { parseCrew } from "../../lib/yacht-detail";
 
 export const featuredYachtSections = {
-  luxury: { vessel: "yachts", minimumFeet: 100 },
-  crewed: { vessel: "catamarans", minimumFeet: 50 },
+  luxury: { vessel: "yachts", minimumFeet: 100, count: 3 },
+  crewed: { vessel: "catamarans", minimumFeet: 50, count: 6 },
 } as const;
 
 export type FeaturedCharterStyle = keyof typeof featuredYachtSections;
 
 const caribbeanArea = /\b(?:caribbean|bahamas|virgin islands|antigua|grenadines|st\.? (?:martin|maarten))\b/i;
 const nonCrewedTerms = /\b(?:bare[\s_-]*boat|(?:captain|skipper)[\s_-]*only)\b/i;
-const sampleCount = 3;
 
 export function selectFeaturedCandidates(catalogue: Yacht[], style: FeaturedCharterStyle) {
   const { minimumFeet } = featuredYachtSections[style];
@@ -46,16 +45,18 @@ export function selectFeaturedCandidates(catalogue: Yacht[], style: FeaturedChar
 }
 
 export async function getFeaturedYachts(style: FeaturedCharterStyle) {
+  const { count } = featuredYachtSections[style];
   const candidates = selectFeaturedCandidates(await fetchFullCatalogue(), style);
-  if (style === "luxury") return candidates.slice(0, sampleCount);
+  if (style === "luxury") return candidates.slice(0, count);
 
   // Bound catalogue detail requests. The catalogue summaries can specify
   // pricing terms, but the detail record supplies the actual crew profiles.
-  const shortlisted = candidates.slice(0, 9);
+  const shortlisted = candidates.slice(0, 12);
+  const batchSize = 3;
   const confirmed: typeof candidates = [];
   let crewCheckFailed = false;
-  for (let i = 0; i < shortlisted.length && confirmed.length < sampleCount; i += sampleCount) {
-    const results = await Promise.allSettled(shortlisted.slice(i, i + sampleCount).map(async (yacht) => {
+  for (let i = 0; i < shortlisted.length && confirmed.length < count; i += batchSize) {
+    const results = await Promise.allSettled(shortlisted.slice(i, i + batchSize).map(async (yacht) => {
       const detail = await getYachtDetail(yacht.id);
       const crew = parseCrew(detail);
       return detail.viewyacht_show !== false &&
@@ -70,5 +71,5 @@ export async function getFeaturedYachts(style: FeaturedCharterStyle) {
   }
 
   if (confirmed.length === 0 && crewCheckFailed) throw new Error("Could not verify featured yacht crews.");
-  return confirmed.slice(0, sampleCount);
+  return confirmed.slice(0, count);
 }
