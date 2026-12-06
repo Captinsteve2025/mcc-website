@@ -34,9 +34,9 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(section.getByText("SONGBIRD")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Featured Yacht Collections" })).toHaveCount(0);
 
-    const all = section.getByRole("link", { name: "View All Yachts" });
-    await expect(all).toHaveAttribute("href", "/charter-yachts");
-    await expect(list.getByRole("link", { name: "View All Yachts" })).toHaveCount(0);
+    const all = section.getByRole("link", { name: "View All Managed Yachts" });
+    await expect(all).toHaveAttribute("href", "/managed-yachts");
+    await expect(list.getByRole("link", { name: "View All Managed Yachts" })).toHaveCount(0);
 
     for (const [index, { id, name }] of yachts.entries()) {
       await expect(links.nth(index)).toHaveAttribute("href", `/charter-yachts/${id}`);
@@ -96,7 +96,10 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("AQUANIMITY");
 
     await page.goBack();
-    await page.getByRole("region", { name: title }).getByRole("link", { name: "View All Yachts" }).click();
-    await expect(page).toHaveURL("/charter-yachts");
+    await page.getByRole("region", { name: title }).getByRole("link", { name: "View All Managed Yachts" }).click();
+    await expect(page).toHaveURL("/managed-yachts");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Managed Yachts");
+    await expect(page.getByRole("list", { name: "MCC full-management fleet" }).getByRole("heading", { level: 2 }))
+      .toHaveText(yachts.map(({ name }) => name));
   });
 }

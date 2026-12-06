@@ -101,7 +101,7 @@ export default function USVirginIslandsPage() {
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button asChild size="lg" className={primaryButton}>
-                  <Link href={fleetHref}>Browse USVI yachts <ArrowRight aria-hidden="true" /></Link>
+                  <a href={fleetHref}>Browse USVI yachts <ArrowRight aria-hidden="true" /></a>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="min-h-12 rounded-full border border-white/50 bg-white/10 px-5 text-white backdrop-blur-sm hover:bg-white/25 focus-visible:ring-offset-[#061625] sm:px-7">
                   <Link href={proposalHref}>Request a USVI proposal</Link>
