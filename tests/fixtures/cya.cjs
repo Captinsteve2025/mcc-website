@@ -99,7 +99,30 @@ const catalogue = [
   { ...catalogueYacht, id: "720000000000000000000006", yachtName: "Fixture Crewed Catamaran Six", length: 79, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
   { ...catalogueYacht, id: "720000000000000000000007", yachtName: "Fixture Crewed Catamaran Seven", length: 78, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
   { ...catalogueYacht, id: "720000000000000000000008", yachtName: "Fixture Crewed Catamaran Eight", length: 77, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
+  ...["Alpha", "Bravo", "Charlie", "Delta", "Broker", "Expired", "Upcoming"].map((name, index) => ({
+    ...catalogueYacht,
+    id: `73000000000000000000000${index + 1}`,
+    yachtName: `Fixture Offer ${name}`,
+    length: 42,
+    seasonAreas: ["Caribbean Virgin Islands (US)"],
+    crewDetails: featuredCrew,
+  })),
 ];
+
+const yachtSpecials = [
+  "730000000000000000000005", "730000000000000000000006", "730000000000000000000007",
+  "720000000000000000000004", "720000000000000000000005",
+  "720000000000000000000001", "720000000000000000000001", "720000000000000000000002", "720000000000000000000003",
+  "730000000000000000000001", "730000000000000000000002", "730000000000000000000003",
+  "730000000000000000000004",
+].map((yachtId, index) => ({
+  yachtId,
+  specialId: `fixture-special-${index}`,
+  specialTitle: "Fixture charter special",
+  specialDetails: index === 0 ? "Broker commission only" : "Fixture offer details",
+  start_date: index === 2 ? "2098-01-01" : `2000-01-${String(20 - index).padStart(2, "0")}`,
+  end_date: index === 1 ? "2001-01-01" : "2099-01-01",
+}));
 
 // Synthetic charter data for the managed fleet browser suites. IDs match the register
 // so the tests exercise the same lookup path used against live CYA.
@@ -159,6 +182,10 @@ const escapadeId = "6af35196bf0715879cfe009e";
 globalThis.fetch = (input, init) => {
   const url = new URL(input instanceof Request ? input.url : input, "http://localhost");
   if (!upstreamHost.test(url.hostname)) return originalFetch(input, init);
+
+  if (url.pathname === "/specials") {
+    return Promise.resolve(Response.json({ specials: yachtSpecials }));
+  }
 
   if (url.pathname === "/yachts_search") {
     // Exercise pagination without spending most of the shared rate limit
