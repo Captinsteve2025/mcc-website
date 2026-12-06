@@ -85,6 +85,8 @@ Catalogue and managed-yacht proposals use the same server endpoint. It saves the
 
 The homepage enquiry form previously displayed a thank-you and logged guest details without saving or sending the enquiry. The homepage and the first-party proposal page now use the same server-backed form. The API confirms durable receipt and returns a reference, keeps the yacht, BVI Cabin and Sail & Stay request contracts, and queues broker and guest notifications independently. Release preparation centralises broker and reply-to routing at the approved bookings inbox, adds captain-only charter and yacht prefill, and holds retired-address snapshots for staff review. A read-only production audit identified one potentially affected historical Cabin enquiry. Approved campaign attribution and once-per-enquiry conversions are recorded first-party. See the [review brief, recovery guide and release checklist](docs/unified-charter-enquiries.md). Independent technical and production acceptance remain pending.
 
+PR #3 integrates the approved migration-framework baseline at `3a4320d`. The frozen intake and SQL remain under technical review. The Vercel website is the acceptance environment, and controlled database-backed checks follow the separately authorised migration and deployment. [Release handoff](docs/ops/charter-enquiry/README.md)
+
 ### Other enquiry actions (Audited)
 
 The **Enquire Now** header link points to an absent target on the yacht catalogue, managed-yacht index, and training landing page. The training landing form and five NauticEd course forms have no submit handler. Day Skipper, Day Skipper St Martin, Offshore Passages, and Owner Program dialogs post to `/api/enquiry`, which returned 404 on production. Destination **Contact Our Experts** links route to the home page form. Footer email and telephone links have valid destinations. Repairs to these separate flows are pending.
@@ -127,6 +129,8 @@ The description spans the full gallery width, with the cruising area and pickup 
 ### Yacht photo gallery alignment
 
 Desktop thumbnail rows fill the height of the hero image, with consistent gutters. A single photo in the last row spans both thumbnail columns. Mobile keeps the stacked hero and thumbnail grid. All 18 desktop and mobile fixture checks passed, including gallery opening and keyboard dismissal. A C’est La Vie feed replay confirmed equal desktop gutters and aligned edges across 768–1920 px, plus the stacked layout at 390 px. Production verification is pending.
+
+The Phase 2 draft fixes a desktop wrap in the yacht identity text while retaining the existing high-gallery assertion. See the [baseline diagnosis and screenshot comparison](docs/migration/phase-2-preparation.md#ci-baseline). Approval and production release are pending.
 
 ### Yacht specifications default state
 

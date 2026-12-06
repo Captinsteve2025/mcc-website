@@ -59,12 +59,9 @@ The repository writes the operational lead and conversion data in Supabase. Exis
 
 For every confirmed external reader, check that a general lead accepts null yacht fields, preserves the unique reference, reads `charter_type`, `cruising_area`, `budget_usd`, `originating_page`, `submission_page`, `marketing_destination` and approved UTMs, and treats broker and guest IDs independently. Keep the legacy URL field during transition. Mask contact details in operational alerts. Validate a fixture against any automation before switching it. The [staff dashboard brief](charter-enquiry-staff-dashboard.md) defines ownership boundaries with the CRM.
 
-## Configure the Vercel review environment
+## Vercel review and acceptance environments
 
-1. Use an existing non-production Supabase project where possible. In its dashboard verify the project reference differs from the live website and Crew App projects. Apply the reviewed migration only to that isolated project and use synthetic records.
-2. In Vercel project **mcc-website → Settings → Environment Variables**, create `PREVIEW_ENQUIRY_SUPABASE_URL` with the canonical `https://<non-production-reference>.supabase.co` URL. Save `PREVIEW_ENQUIRY_SUPABASE_SERVICE_ROLE_KEY` as a sensitive Preview-only value scoped to `fix/unified-charter-enquiries`. Verify automatic Vercel system variables are available. Keep the production secret scope separate.
-3. Store the dedicated `CHARTER_ENQUIRY_RECOVERY_TOKEN` in the approved staff secret manager. Scope its production value to Production and use a different Preview-only `PREVIEW_ENQUIRY_RECOVERY_TOKEN` if staff inspection is needed there. Use a random secret of at least 32 bytes and rotate on staff access changes. Keep the Resend key send-scoped and use its dashboard for history if the key lacks read permission.
-4. Redeploy only the branch preview and confirm the expected Git SHA. Use a synthetic form request and verify the isolated row and pending jobs. Preview suppresses Resend, ignores inherited intake credentials, rejects the canonical production Supabase project URL, and disables separate yacht-hold writes. With missing preview setup the intake fails closed.
+Use the exact-head PR Preview for read-only review and CI fixtures for write tests. Keep the retained website project (`namxtdeusrcwrwffqxte)) available for the controlled test of the new Vercel website after its separately authorised database migration and deployment. Correct any environment configuration only when explicitly authorised. The [current operator handoff](ops/charter-enquiry/README.md#3-verify-the-preview-and-prepare-controlled-functional-acceptance) records the required environment boundaries and verification steps.
 
 ## Controlled mailbox acceptance
 
@@ -83,13 +80,13 @@ Run only after explicit authorisation on the reviewed release, with a named test
 | Broker failure | Synthetic failure, durable receipt, broker pending. Recovery sends only broker. |
 | Guest acknowledgement failure | Synthetic failure, durable receipt, guest pending. Recovery sends only guest. |
 
-Induce failures in the isolated environment with fixture controls unless MCC explicitly approves a restricted failure test setup. A live production mailbox test checks both real deliveries without intentionally interrupting live enquiries.
+Induce failures in the local or CI fixtures unless MCC explicitly approves a separate restricted failure test. On the authorised Vercel acceptance host, use only controlled test addresses and verify actual delivery without interrupting the existing public site.
 
 ## Release order and rollback
 
-1. Confirm that PR #2 has independent approval, is merged and verified. Integrate that baseline into PR #3, preserving the migration framework, agent instructions and both register entries. Rerun typecheck, lint, build and the full browser and isolated enquiry suites. Verify the gallery fix in CI and review a preview for the exact new head.
+1. Review the integrated PR #3 head against PR #2's merged `collaborate` baseline at `3a4320d`. Confirm the gallery and enquiry checks and exact-head Preview in the PR evidence.
 2. Finish PR #3’s independent technical review and visual approval. Confirm production project identity and a restore point, schema and migration-history reconciliation, legacy reader/writer and CRM compatibility, privacy and retention, a queue owner, the approved inbox and sender identity, and emergency intake controls.
 3. Obtain explicit SQL approval. Apply the reviewed DDL to the website project in the agreed release window. Verify the function ACLs, RLS, notification queue and legacy compatibility. Existing legacy traffic can continue until the new build takes over. Keep any interim historical Cabin traffic in the reconciliation scope.
-4. Obtain separate approval to integrate PR #3. Release only the reviewed commit to `collaborate` and verify Vercel serves the exact revision. Authorise and run the mailbox acceptance plan and record evidence.
+4. Obtain separate approval to integrate PR #3. Release only the reviewed commit to `collaborate` and verify the Vercel acceptance hostname serves that exact revision. The public domain remains on the existing site. Authorise and run the mailbox acceptance plan and record evidence.
 5. If intake must pause, set `CHARTER_ENQUIRY_INTAKE_PAUSED=true` and redeploy the reviewed application with the approved deployment controls. The public intake returns a retryable HTTP 503. Keep the staff read/recovery route on the reviewed build. Maintain the homepage’s truthful guidance and approved mailbox fallback.
 6. Roll back the application only to a build with approved routing, or keep the public intake blocked during rollback. Keep all schema, references, enquiries, message IDs and queued work. Preserve ambiguous jobs while the queue owner reconciles provider history. Resume intake and recovery after verifying the safe build and reconciling open attempts. Physical schema removal and destructive rollback are outside this plan.
