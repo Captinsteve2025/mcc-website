@@ -10,6 +10,8 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(offers.getByRole("listitem").getByRole("heading")).toHaveText([
       "Fixture Crewed Power Cat", "Fixture Crewed Sailing Cat", "Fixture Crewed Catamaran",
     ]);
+    await expect(offers.getByText("10% off", { exact: true })).toBeVisible();
+    await expect(offers.getByText("Special Offer", { exact: true })).toHaveCount(2);
     const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
     const index = headings.indexOf("BVI & USVI Special Offers");
     expect(headings.slice(index - 1, index + 2)).toEqual([

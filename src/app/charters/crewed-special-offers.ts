@@ -1,6 +1,7 @@
 import { cyaFetch } from "@/lib/cya";
 import { candidateFromCatalogue, fetchFullCatalogue, regionsOverlap } from "@/lib/similar-yachts";
 import { excludesCrewedCharter, verifyPublishedCrews } from "./featured-yachts";
+import { getPublicOfferDiscounts, publicDiscountBadge } from "./public-offer-discounts";
 
 const virginIslands = ["British Virgin Islands", "US Virgin Islands"];
 const islandDate = new Intl.DateTimeFormat("en-CA", {
@@ -15,16 +16,21 @@ function isDate(value: unknown): value is string {
 }
 
 function currentOfferYachtIds(specials: unknown[], today: string) {
-  const latestOffers = new Map<string, string>();
+  const latestOffers = new Map<string, { start: string; specialId: string }>();
   for (const value of specials) {
     if (!value || typeof value !== "object") continue;
-    const { yachtId, specialTitle, specialDetails, start_date, end_date } = value as Record<string, unknown>;
+    const { yachtId, specialId, specialTitle, specialDetails, start_date, end_date } = value as Record<string, unknown>;
     if (typeof yachtId !== "string" || !/^[a-f0-9]{24}$/i.test(yachtId)) continue;
     if (!isDate(start_date) || !isDate(end_date) || start_date > today || end_date < today) continue;
     const text = [specialTitle, specialDetails].filter(value => typeof value === "string").join(" ");
     if (!text.trim() || brokerTerms.test(text)) continue;
     const id = yachtId.toLowerCase();
-    if (start_date > (latestOffers.get(id) ?? "")) latestOffers.set(id, start_date);
+    if (start_date > (latestOffers.get(id)?.start ?? "")) {
+      latestOffers.set(id, {
+        start: start_date,
+        specialId: typeof specialId === "string" || typeof specialId === "number" ? String(specialId) : "",
+      });
+    }
   }
   return latestOffers;
 }
@@ -32,14 +38,15 @@ function currentOfferYachtIds(specials: unknown[], today: string) {
 export async function getCrewedSpecialOffers(limit = 6) {
   const response = await cyaFetch<{ specials?: unknown[] }>("/specials", { revalidate: 300 });
   if (!Array.isArray(response?.specials)) throw new Error("CYA did not return a specials list.");
-  const offers = currentOfferYachtIds(response.specials, islandDate.format(new Date()));
+  const today = islandDate.format(new Date());
+  const offers = currentOfferYachtIds(response.specials, today);
   if (offers.size === 0) return [];
 
   const candidates = (await fetchFullCatalogue()).flatMap((record) => {
     const yacht = candidateFromCatalogue(record);
     if (!yacht || excludesCrewedCharter(record)) return [];
-    const start = offers.get(yacht.id.toLowerCase());
-    if (!start) return [];
+    const offer = offers.get(yacht.id.toLowerCase());
+    if (!offer) return [];
 
     // The specials feed has no structured location. Restrict cards to yachts
     // whose published cruising areas are all in the BVI or USVI.
@@ -47,8 +54,15 @@ export async function getCrewedSpecialOffers(limit = 6) {
     if (areas.length === 0 || areas.length !== yacht.regions.length) return [];
     const islands = regionsOverlap(areas, virginIslands);
     const area = islands.length === 2 ? "British & US Virgin Islands" : islands[0];
-    return [{ id: yacht.id, name: yacht.name, image: yacht.image, area, start }];
+    return [{ id: yacht.id, name: yacht.name, image: yacht.image, area, ...offer }];
   }).sort((a, b) => b.start.localeCompare(a.start) || a.name.localeCompare(b.name));
 
-  return verifyPublishedCrews(candidates, limit);
+  const [yachts, discounts] = await Promise.all([
+    verifyPublishedCrews(candidates, limit),
+    getPublicOfferDiscounts(),
+  ]);
+  return yachts.map(({ specialId, id, name, image, area }) => ({
+    id, name, image, area,
+    discountBadge: specialId ? publicDiscountBadge(discounts[`${id.toLowerCase()}:${specialId}`], today) : undefined,
+  }));
 }

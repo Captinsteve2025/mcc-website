@@ -17,7 +17,7 @@ function OfferCards({ yachts }: { yachts: Awaited<ReturnType<typeof getCrewedSpe
               <div className="flex h-full items-center justify-center text-sm text-[#061625]/70">Photo not available</div>
             )}
             <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#EE9739] px-3 py-1.5 text-sm font-semibold text-[#061625]">
-              <Tag aria-hidden="true" className="size-4" /> Special Offer
+              <Tag aria-hidden="true" className="size-4" /> {yacht.discountBadge ?? "Special Offer"}
             </span>
           </div>
           <div className="p-5">

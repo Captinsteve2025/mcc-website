@@ -282,6 +282,10 @@ The Crewed Charters guide displays up to six distinct crewed yachts with current
 
 The homepage shows up to three active Virgin Islands offers immediately after Choose Your Style. It uses the Crewed Charters offer feed and cards. View all special offers opens the full list on Crewed Charters. The homepage omits the section when the feed has no eligible offers or is unavailable. Production verification is pending.
 
+### Approved public discount badges (Implemented)
+
+The homepage and Crewed Charters show a numeric discount only when the active CYA yacht and offer IDs match an unexpired MCC approval in Vercel Edge Config. The `publicYachtDiscounts` item is a JSON object keyed by `<yachtId>:<specialId>`. Each value contains a guest-facing `label` such as `10% off` and an inclusive `through` date in `YYYY-MM-DD` format. Use only verified guest savings. Remove or update approvals when their terms change. Changes to this item are picked up within the five-minute refresh interval without a deployment. Production verification is pending.
+
 ### Managed Yachts roster additions (Implemented)
 
 The Managed Yachts directory includes LYRA, MAIA, CYRUS, BIA and FOXY LADY. Each entry uses the existing CYA record and catalogue link. The CYA details confirm each yacht’s identity, builder, public visibility and MCC association. Preview and production verification are pending.

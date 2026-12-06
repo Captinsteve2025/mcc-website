@@ -22,6 +22,7 @@ export default defineConfig({
       // Next can retain fetch responses between runs of the same build.
       CYA_API_BASE: `https://cya-fixture-${randomUUID()}.invalid`,
       CYA_API_KEY: "fixture",
+      MCC_PUBLIC_DISCOUNTS_EDGE_CONFIG: "https://edge-config.vercel.com/ecfg_fixture?token=fixture",
       CYA_ALLOWED_ORIGIN: baseURL,
       NEXT_PUBLIC_SUPABASE_URL: "",
       NEXT_PUBLIC_SUPABASE_ANON_KEY: "",
