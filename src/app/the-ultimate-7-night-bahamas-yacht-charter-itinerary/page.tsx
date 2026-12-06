@@ -83,7 +83,9 @@ export default function ExumasItineraryPage() {
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061625] via-[#061625]/65 to-[#061625]/55" />
           <div className={`${container} w-full pb-12 pt-28 sm:pb-16 lg:pb-20`}>
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[#EE9739]">Nassau to the Exuma Cays</p>
-            <h1 id="itinerary-title" className="max-w-4xl text-balance font-display text-4xl font-normal italic leading-tight md:text-5xl lg:text-6xl">{title}</h1>
+            <h1 id="itinerary-title" className="max-w-4xl text-balance font-display text-4xl font-normal italic leading-tight md:text-5xl lg:text-6xl">
+              The Ultimate <span className="whitespace-nowrap">7-Night</span> Bahamas Yacht Charter Itinerary
+            </h1>
             <p className="mt-5 max-w-xl leading-relaxed text-white/95 sm:text-lg">
               Eight days and seven nights aboard a private crewed yacht, with island stops from Highbourne Cay to Staniel Cay and a final night back in Nassau.
             </p>
