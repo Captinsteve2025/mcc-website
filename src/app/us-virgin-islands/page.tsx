@@ -90,9 +90,9 @@ export default function USVirginIslandsPage() {
         <section aria-labelledby="usvi-heading" className="relative isolate flex min-h-[33rem] items-end overflow-hidden bg-[#061625] px-4 pb-12 pt-36 text-white sm:min-h-[37rem] sm:px-6 sm:pb-16 lg:min-h-[39rem]">
           <Image src={heroImage} alt={heroAlt} fill sizes="100vw" priority className="-z-20 object-cover object-[62%_center] sm:object-center" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061625] via-[#061625]/65 to-[#061625]/10" />
+          <div className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-[#061625]/90 to-transparent" />
           <div className="mx-auto w-full max-w-6xl">
             <div className="max-w-3xl">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-[#EE9739]">Caribbean destination</p>
               <h1 id="usvi-heading" className="font-display text-4xl font-normal italic leading-tight md:text-5xl lg:text-6xl">
                 US Virgin Islands Yacht Charter
               </h1>
