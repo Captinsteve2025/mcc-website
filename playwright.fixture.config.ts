@@ -7,6 +7,8 @@ const chromiumPath = process.env.PLAYWRIGHT_LOCAL_CHROMIUM;
 const chromiumOptions = chromiumPath ? { launchOptions: { executablePath: chromiumPath } } : {};
 
 export default defineConfig({
+  // All projects share one fixture server and its CYA request budget.
+  workers: process.env.CI ? 1 : undefined,
   testDir: "./tests",
   testMatch: ["fixture-smoke.spec.ts", "**/migration/*.spec.ts"],
   outputDir: ".playwright/fixture-results",

@@ -104,6 +104,10 @@ The calendar explains check-in, check-out, and month navigation. The orange bloc
 
 Catalogue and managed-yacht detail pages offer broker-reviewed hold requests. The orange form carries dates from the calendar when records are available and provides check-in and check-out inputs otherwise. The server verifies the yacht, uses its published capacity when supplied, and includes its name and identifier in the request and emails. The migration preserves existing OHANA requests and keeps the original endpoint functional during rollout. Desktop and 320 px mobile fixture submissions passed for OHANA, another catalogue yacht, a catalogue yacht without calendar records, ATLAS, and Aquanimity. PostgreSQL checks verified the migration, duplicate handling, and service-role permissions. The owner reported applying the production migration. Deployment and verification are pending.
 
+### How to book a yacht charter (Implemented)
+
+The booking guide uses the existing public `/booking-process/` canonical, the unified yacht proposal flow and the charter catalogue. The page covers shortlist and quote review, optional operator holds, agreement-specific deposit terms, written confirmation and boarding preparations. The hero reuses existing MCC charter-card photography. Technical preview, visual and commercial acceptance are tracked separately.
+
 ### Branded guest receipts (Implemented locally)
 
 Guest hold and proposal receipts use the MCC logo, navy header, and orange accent in a mobile-friendly layout with a plain-text version. The receipt summarises the yacht, dates, and guest count and keeps the same bookings reply address. The owner confirmed receipt of a live Shades of Grey hold email under the earlier template. The build and both mock delivery paths passed, including replay of a previously accepted plain-text receipt with the same Resend idempotency key. Local rendering passed with images blocked. Production deployment, domain tracking settings, authentication, and inbox placement for the new receipts remain unverified.
@@ -135,6 +139,10 @@ The Phase 2 draft fixes a desktop wrap in the yacht identity text while retainin
 ### Yacht specifications default state
 
 Detailed specifications are open when the catalogue yacht page loads. Visitors can collapse and reopen the section. The build and all 18 desktop and mobile Chromium fixture checks passed. Production verification is pending.
+
+### Yacht Charter FAQ (Implemented)
+
+The FAQ restores the public `/faq/` page and its canonical. Its keyboard-accessible questions cover charter formats, inclusions, advance provisioning allowance, gratuities, family travel, bareboat requirements and booking. It reuses the Crewed Charters hero photograph and the existing catalogue and proposal links. Vessel-specific timing, prices and commercial terms follow the written agreement. Protected preview and commercial review are pending.
 
 ### BVI cabin charter landing page (Implemented)
 
@@ -198,6 +206,10 @@ The six featured cards open redesigned full listings with MCC typography, compac
 
 The embedded drone-video button was removed from the full listing pages. AD ASTRA 5.4 displays the corrected portraits for Captain Julle Gylling and Chef Anna Komninou. Both Aquanimity listings show Captain Alfie Whelan and Chef Chanel Botha from the supplied brochure.
 
+### British Virgin Islands yacht charter destination (Implemented)
+
+The BVI destination refresh builds on the existing live-catalogue handoff and adds direct links to the yacht proposal form with British Virgin Islands selected. It removes unsupported seasonal savings claims and keeps the catalogue as the source for current listings. Boarding guidance, anchorages, a seven-day sample and links to the family itinerary, planning guides and cabin charter page support trip planning. It reuses existing MCC photography and identifies the established public BVI guide as canonical. Vercel Preview verification and commercial review are tracked separately from implementation.
+
 ### BVI history article (Implemented)
 
 The original history route now has a Norman Island cave hero with scroll reveal and reduced-motion support, sticky era navigation, an early history split, a piracy callout, an emancipation timeline, and a modern culture grid. The closing charter banner links to the destination, fleet and contact page. The original canonical URL, article title and social image are retained.
@@ -216,13 +228,25 @@ The shared catalogue template shows the published CYA accommodation description 
 
 When CYA responds successfully without booking records, the yacht page offers a calendar for selecting dates. Every date requires confirmation by MCC. A failed request with no calendar records still shows the direct enquiry fallback. ESCAPADE’s CYA response contained zero records, while OHANA returned records through the same connection. The production build and 20 desktop and mobile Chromium fixture checks passed. Separate 1280 px and 320 px Chromium checks confirmed that choosing dates opens the hold form. Production verification is pending.
 
+### Caribbean Yacht Charters hub (Implemented)
+
+The [Caribbean Yacht Charters hub](src/app/caribbean-yacht-charters/page.tsx) preserves the public source path and compares private crewed, captain-only, bareboat and cabin charters. It links to existing island guides, BVI Sail & Stay, the managed fleet, catalogue and proposal form. Existing MCC photos are reused. Preview, production verification and commercial approval are pending.
+
 ### Charter-style landing pages (Implemented)
 
 The homepage cards and Charter Styles navigation link to guides for Luxury Yachts, Crewed Charters, Sail & Stay Experiences and Bareboat Charters. The guides reuse existing MCC homepage photography, link to destination and planning pages, and use the existing yacht proposal route with direct bookings contact options. The BVI Cabin and BVI Sail & Stay package routes remain available. Responsive route and enquiry-link checks are in `tests/migration/charter-styles.spec.ts`. Commercial and visual acceptance are tracked separately from technical deployment verification.
 
+### Captain-only BVI yacht charter landing (Implemented)
+
+The existing captain-only path now has a dedicated proposal-led page covering meals, provisioning, typical extra expenses and related charter styles. The BVI-filtered catalogue and proposal links use the existing website flows. Sea Monkeys is the example confirmed by the MCC fleet register, and the page reuses the existing BVI Baths hero. Preview verification and commercial approval remain pending.
+
 ### Luxury yacht samples and catalogue search (Implemented)
 
 The Luxury Yachts guide shows up to three Caribbean or Bahamas listings longer than 100 feet, with length checked in the unit supplied by Central Yacht Agent. Each uses its catalogue photo and links to its yacht details. Yacht Search opens the existing catalogue below the samples and stays accessible when samples are unavailable. The desktop, tablet and mobile charter-style suite covers the sample list, length boundaries and search link. Preview and commercial verification are tracked separately.
+
+### British Virgin Islands destination fleet links (Implemented)
+
+The BVI destination page removes the three static yacht cards and fixed fleet count. Both fleet buttons open the existing catalogue with the British Virgin Islands filter selected. Featured inventory requires verified BVI listings and matching photography. Preview and production verification are pending.
 
 ### BVI destination featured yachts (Implemented)
 
