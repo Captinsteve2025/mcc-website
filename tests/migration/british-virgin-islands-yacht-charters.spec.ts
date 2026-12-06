@@ -6,19 +6,27 @@ const fleet = "/charter-yachts?destination=british-virgin-islands";
 const proposal = "/request-my-yacht-proposal?destination=british-virgin-islands#enquire";
 const canonical = "https://www.mycaribbeancharters.com/the-british-virgin-islands/";
 
+test.beforeEach(async ({ page }) => {
+  await page.route("https://fixture-images.invalid/**", (route) => route.fulfill({
+    contentType: "image/svg+xml",
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#061625"/></svg>',
+  }));
+});
+
 checkMigrationPage({
   path: landing,
   content: "#bvi-content",
-  heading: "British Virgin Islands Yacht Charter",
+  heading: "British Virgin Islands",
   title: "BVI Yacht Charter | British Virgin Islands Luxury Yachts",
   description: "Plan a British Virgin Islands yacht charter from Tortola. Explore Virgin Gorda, Norman Island and Jost Van Dyke, browse BVI yachts and request a tailored proposal.",
   canonical,
   callsToAction: [
-    { name: "Browse BVI yachts", href: fleet },
+    { name: "View BVI Charter Yachts", href: fleet },
     { name: "Request a BVI proposal", href: proposal },
-    { name: "View the live BVI fleet", href: fleet },
+    { name: "View All BVI Yachts", href: fleet },
     { name: "Explore BVI cabin charters", href: "/bvi-cabin-charter" },
     { name: "Get a tailored BVI proposal", href: proposal },
+    { name: "Browse BVI Yachts", href: fleet },
   ],
 });
 
@@ -29,7 +37,7 @@ for (const width of [1440, 768, 390, 320]) {
     await page.goto(landing);
 
     const content = page.locator("#bvi-content");
-    const browse = content.getByRole("link", { name: "Browse BVI yachts" });
+    const browse = content.getByRole("link", { name: "View BVI Charter Yachts" });
     await expect(content.locator('a[href^="/search"], a[href^="/yacht/"]')).toHaveCount(0);
     if (browserName === "chromium") {
       for (const image of await content.locator("img").all()) {

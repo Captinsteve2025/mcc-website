@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Anchor, ArrowRight, MapPin } from "lucide-react";
@@ -6,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
+import { BviFeaturedYachtCards } from "./BviFeaturedYachtCards";
 
 export const dynamic = "force-dynamic";
 
@@ -109,14 +111,14 @@ export default function BVIDestinationPage() {
           <div className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-[#061625]/90 to-transparent" />
           <div className={`${container} w-full pb-12 pt-36 sm:pb-16`}>
             <h1 id="bvi-title" className="max-w-3xl font-display text-4xl font-normal italic leading-tight md:text-5xl lg:text-6xl">
-              British Virgin Islands Yacht Charter
+              British Virgin Islands
             </h1>
             <p className="mt-4 max-w-xl leading-relaxed text-white/90 sm:text-lg">
               Sail from Tortola to the boulders at The Baths, the caves off Norman Island and the beaches of Jost Van Dyke. We’ll help you choose a yacht and plan the route around your group.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild size="lg" className={primaryButton}>
-                <Link href={fleetHref}>Browse BVI yachts <ArrowRight aria-hidden="true" /></Link>
+                <a href={fleetHref}>View BVI Charter Yachts <ArrowRight aria-hidden="true" /></a>
               </Button>
               <Button asChild size="lg" variant="outline" className={secondaryButton}>
                 <Link href={proposalHref}>Request a BVI proposal</Link>
@@ -169,19 +171,22 @@ export default function BVIDestinationPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="bvi-fleet" className="bg-[#061625] py-12 text-white md:py-16">
-          <div className={`${container} flex flex-col gap-6 md:flex-row md:items-center md:justify-between`}>
-            <div className="max-w-xl">
-              <h2 id="bvi-fleet" className={sectionHeading}>Find your BVI charter yacht</h2>
-              <p className="mt-4 leading-relaxed text-white/80">
-                Browse the current listings for yachts that cruise the BVI and ask us to confirm availability for your dates. If you’d prefer to book a cabin, explore the scheduled BVI departures.
+        <section aria-labelledby="featured-bvi-yachts" className="bg-[#F8F7F4] py-12 md:py-16">
+          <div className={container}>
+            <div className="mb-8 text-center">
+              <h2 id="featured-bvi-yachts" className={sectionHeading}>Featured BVI Charter Yachts</h2>
+              <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-[#061625]/80">
+                Explore yachts listed for the British Virgin Islands. Our team can confirm availability for your dates.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <Suspense fallback={<p className="mb-10 text-center text-[#061625]/75">Loading BVI yacht listings…</p>}>
+              <BviFeaturedYachtCards />
+            </Suspense>
+            <div className="flex flex-wrap justify-center gap-3">
               <Button asChild size="lg" className={primaryButton}>
-                <Link href={fleetHref}>View the live BVI fleet <ArrowRight aria-hidden="true" /></Link>
+                <a href={fleetHref}>View All BVI Yachts <ArrowRight aria-hidden="true" /></a>
               </Button>
-              <Button asChild size="lg" variant="outline" className={secondaryButton}>
+              <Button asChild size="lg" variant="outline" className="min-h-12 rounded-full px-5 sm:px-7">
                 <Link href="/bvi-cabin-charter">Explore BVI cabin charters</Link>
               </Button>
             </div>
@@ -240,9 +245,14 @@ export default function BVIDestinationPage() {
             <p className="mt-4 max-w-xl leading-relaxed text-white/80">
               Share your travel dates, party size and the islands you want to visit. Our team can suggest yachts and help you plan where to board.
             </p>
-            <Button asChild size="lg" className={`${primaryButton} mt-6`}>
-              <Link href={proposalHref}>Get a tailored BVI proposal <ArrowRight aria-hidden="true" /></Link>
-            </Button>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild size="lg" className={primaryButton}>
+                <Link href={proposalHref}>Get a tailored BVI proposal <ArrowRight aria-hidden="true" /></Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className={secondaryButton}>
+                <a href={fleetHref}>Browse BVI Yachts</a>
+              </Button>
+            </div>
           </div>
         </section>
       </article>
