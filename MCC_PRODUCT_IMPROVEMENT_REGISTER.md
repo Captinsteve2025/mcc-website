@@ -81,9 +81,15 @@ The catalogue yacht template removes the standalone booking conditions card and 
 
 Catalogue and managed-yacht proposals use the same server endpoint. It saves the proposal first, then sends a bookings notification and a guest receipt through Resend. The database tracks each accepted email, and the guest can retry pending email with the existing proposal reference. The Next.js build, desktop and 320 px mobile Chromium flows with mocked Resend, PostgreSQL role checks, and the 12 browser fixture checks passed. The owner reported applying the production migration. Deployment and live delivery verification are pending.
 
+### P0 unified charter enquiry intake (Implemented for review)
+
+The homepage enquiry form previously displayed a thank-you and logged guest details without saving or sending the enquiry. The homepage and the first-party proposal page now use the same server-backed form. The API confirms durable receipt and returns a reference, keeps the yacht, BVI Cabin and Sail & Stay request contracts, and queues broker and guest notifications independently. Release preparation centralises broker and reply-to routing at the approved bookings inbox, adds captain-only charter and yacht prefill, and holds retired-address snapshots for staff review. A read-only production audit identified one potentially affected historical Cabin enquiry. Approved campaign attribution and once-per-enquiry conversions are recorded first-party. See the [review brief, recovery guide and release checklist](docs/unified-charter-enquiries.md). Independent technical and production acceptance remain pending.
+
+PR #3 integrates the approved migration-framework baseline at `3a4320d`. The frozen intake and SQL remain under technical review. The Vercel website is the acceptance environment, and controlled database-backed checks follow the separately authorised migration and deployment. [Release handoff](docs/ops/charter-enquiry/README.md)
+
 ### Other enquiry actions (Audited)
 
-The home page **Send Enquiry** button shows a thank-you alert without saving or sending the data. The **Enquire Now** header link points to an absent target on the yacht catalogue, managed-yacht index, and training landing page. The training landing form and five NauticEd course forms have no submit handler. Day Skipper, Day Skipper St Martin, Offshore Passages, and Owner Program dialogs post to `/api/enquiry`, which returned 404 on production. Destination **Contact Our Experts** links route to the home page form. Footer email and telephone links have valid destinations. Repairs to these separate flows are pending.
+The **Enquire Now** header link points to an absent target on the yacht catalogue, managed-yacht index, and training landing page. The training landing form and five NauticEd course forms have no submit handler. Day Skipper, Day Skipper St Martin, Offshore Passages, and Owner Program dialogs post to `/api/enquiry`, which returned 404 on production. Destination **Contact Our Experts** links route to the home page form. Footer email and telephone links have valid destinations. Repairs to these separate flows are pending.
 
 ### OHANA broker-reviewed hold pilot (Deployed)
 

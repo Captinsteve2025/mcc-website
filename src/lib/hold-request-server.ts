@@ -1,15 +1,18 @@
 import "server-only";
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { MCC_BOOKINGS_EMAIL } from "./bookings-contact";
+import { MCC_BOOKINGS_ENVELOPE } from "./bookings-email";
+import { isNonProductionVercel } from "./enquiry-environment";
 import { CyaApiError, getYachtDetail } from "@/lib/cya";
 import { formatHoldEmailDates, guestRequestReceipt } from "@/lib/guest-request-email";
-import { CYA_YACHT_ID_PATTERN, HOLD_BOOKINGS_EMAIL, holdGuestLimit, MANAGED_YACHT_HOLD_PREFIX } from "@/lib/hold-request";
+import { CYA_YACHT_ID_PATTERN, holdGuestLimit, MANAGED_YACHT_HOLD_PREFIX } from "@/lib/hold-request";
 import { managedYachts } from "@/lib/managed-yachts";
 import { parseAccommodation, str } from "@/lib/yacht-detail";
 import { sendResendEmail } from "@/lib/resend-email";
 
 export function holdRequestsEnabled(): boolean {
-  return process.env.HOLD_REQUESTS_ENABLED === "true" && Boolean(
+  return !isNonProductionVercel() && process.env.HOLD_REQUESTS_ENABLED === "true" && Boolean(
     (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL) &&
     process.env.SUPABASE_SERVICE_ROLE_KEY &&
     process.env.RESEND_API_KEY
@@ -62,16 +65,13 @@ function emailFor(request: HoldDelivery, kind: typeof emailKinds[number]) {
   const dates = `${request.start_date} to ${request.end_date}`;
   const reference = `Reference ${request.id}`;
   const name = request.yacht_name ?? "OHANA"; // Legacy requests came from the OHANA-only form.
-  const base = {
-    from: `My Caribbean Charters <${HOLD_BOOKINGS_EMAIL}>`,
-    reply_to: HOLD_BOOKINGS_EMAIL,
-  };
+  const base = MCC_BOOKINGS_ENVELOPE;
 
   if (kind === "broker") {
     const managed = request.yacht_id.startsWith(MANAGED_YACHT_HOLD_PREFIX);
     return {
       ...base,
-      to: [HOLD_BOOKINGS_EMAIL],
+      to: [MCC_BOOKINGS_EMAIL],
       subject: `${name} hold request for review`,
       text: [
         reference,

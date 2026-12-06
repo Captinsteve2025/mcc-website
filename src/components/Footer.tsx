@@ -1,5 +1,7 @@
 "use client";
 
+import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, Mail, MapPin, Facebook, Instagram, Youtube } from "lucide-react";
@@ -60,9 +62,9 @@ export function Footer() {
             <h4 className="font-semibold text-lg mb-4">Contact Us</h4>
             <ul className="space-y-4">
               <li>
-                <a href="mailto:bookings@mycaribbeancharters.com" className="flex items-center gap-3 text-white/70 hover:text-white text-sm transition-colors">
+                <a href={`mailto:${MCC_BOOKINGS_EMAIL}`} className="flex items-center gap-3 text-white/70 hover:text-white text-sm transition-colors">
                   <Mail className="w-5 h-5 flex-shrink-0" style={{ color: accentColor }} />
-                  <span>bookings@mycaribbeancharters.com</span>
+                  <span>{MCC_BOOKINGS_EMAIL}</span>
                 </a>
               </li>
               <li className="flex items-start gap-3 text-white/70 text-sm">

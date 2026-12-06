@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Minus, Plus } from "lucide-react";
+import { charterSubmissionContext } from "@/lib/charter-attribution";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import styles from "./sail-stay.module.css";
@@ -68,6 +69,8 @@ export function SailStayEnquiry({ year, month, interest }: { year: number; month
         ...(interest ? ["Interested in: " + interest] : []),
       ].join("\n");
       const body = JSON.stringify({
+        ...charterSubmissionContext(),
+        cruising_area: "british-virgin-islands",
         yacht_slug: "sail-stay-bvi",
         yacht_name: "BVI Sail & Stay (yacht and villa to be matched)",
         full_name: name.trim(),
@@ -79,7 +82,6 @@ export function SailStayEnquiry({ year, month, interest }: { year: number; month
         additional_requests: details,
         privacy_consent: true,
         lead_source: "BVI Sail & Stay",
-        landing_page_url: window.location.origin + window.location.pathname,
       });
       if (attempt.current?.body !== body) attempt.current = { body, id: crypto.randomUUID() };
     }
@@ -112,12 +114,13 @@ export function SailStayEnquiry({ year, month, interest }: { year: number; month
       <div className="rounded-2xl bg-white p-6 text-[#061625] sm:p-8" role="status">
         <h3 className="font-display text-2xl font-normal italic">Your request is in</h3>
         <p className="mt-2">Our charter team will review your trip and follow up with yacht and villa options.</p>
+        <p className="mt-3 break-words text-sm">Reference {attempt.current?.id}</p>
       </div>
     );
   }
 
   return (
-    <form aria-label="Sail and Stay enquiry" aria-busy={status === "sending"} className="rounded-2xl bg-white p-5 text-[#061625] shadow-sm sm:p-8" onSubmit={submit}>
+    <form method="post" action="/api/yacht-enquiries" aria-label="Sail and Stay enquiry" aria-busy={status === "sending"} className="rounded-2xl bg-white p-5 text-[#061625] shadow-sm sm:p-8" onSubmit={submit}>
       <p className={styles.eyebrow}>Step {step} of 2</p>
       <h3 ref={panel} tabIndex={-1} className="mt-2 rounded font-display text-2xl font-normal italic focus-visible:outline-[#D85F2D] sm:text-3xl">
         {step === 1 ? "Your Trip Shape" : "Where Should We Send Your Options?"}

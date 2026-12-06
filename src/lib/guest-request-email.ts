@@ -16,16 +16,18 @@ function escapeHtml(value: string): string {
 type GuestReceipt = {
   kind: "hold" | "proposal";
   fullName: string;
-  yachtName: string;
+  yachtName?: string;
+  cruisingArea?: string;
+  charterType?: string;
   dates: string;
   guests: number;
   reference: string;
 };
 
-export function guestRequestReceipt({ kind, fullName, yachtName, dates, guests, reference }: GuestReceipt) {
+export function guestRequestReceipt({ kind, fullName, yachtName, cruisingArea, charterType, dates, guests, reference }: GuestReceipt) {
   const title = kind === "hold" ? "We’ve received your hold request" : "We’ve received your proposal request";
-  const subjectName = yachtName.replace(/\s+/g, " ").trim();
-  const subject = kind === "hold" ? `Hold request received for ${subjectName}` : `Charter proposal request received for ${subjectName}`;
+  const subjectName = yachtName?.replace(/\s+/g, " ").trim();
+  const subject = subjectName ? `${kind === "hold" ? "Hold request" : "Charter proposal request"} received for ${subjectName}` : "Charter proposal request received";
   const firstName = fullName.trim().split(/\s+/)[0];
   const displayName = firstName === firstName.toLowerCase() ? firstName.charAt(0).toUpperCase() + firstName.slice(1) : firstName;
   const greeting = `Hi ${displayName},`;
@@ -34,7 +36,9 @@ export function guestRequestReceipt({ kind, fullName, yachtName, dates, guests, 
     : "Thanks for getting in touch with My Caribbean Charters. Our charter team will check availability and follow up by email about your personalised proposal. Your dates are subject to confirmation.";
   const followUp = "If your plans change or you’d like to add a detail, just reply to this email.";
   const details = [
-    ["Yacht", yachtName],
+    ...(yachtName ? [["Yacht", yachtName]] : []),
+    ...(cruisingArea ? [["Cruising area", cruisingArea]] : []),
+    ...(charterType ? [["Charter type", charterType]] : []),
     ["Requested dates", dates],
     ["Guests", String(guests)],
   ];
