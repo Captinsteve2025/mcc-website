@@ -157,8 +157,8 @@ globalThis.fetch = (input, init) => {
   if (!upstreamHost.test(url.hostname)) return originalFetch(input, init);
 
   if (url.pathname === "/yachts_search") {
-    // Exercise pagination without spending most of the shared rate limit
-    // walking two-record pages for each full-catalogue request.
+    // Keep both catalogue paths paginated without exhausting the shared
+    // fixture server's request budget as the sample catalogue grows.
     const { page, limit, filters } = JSON.parse(init?.body ?? "{}");
     if (filters?.location_areas?.length && filters?.yachtTypes?.includes("catamaran") && limit === 20) {
       // Include records the featured row should reject even if upstream returns them.
@@ -174,7 +174,7 @@ globalThis.fetch = (input, init) => {
       ];
       return Promise.resolve(Response.json({ yachts, totalYachts: yachts.length }));
     }
-    const pageSize = limit === 200 ? 8 : 2;
+    const pageSize = limit === 200 ? 12 : 4;
     const offset = (page - 1) * pageSize;
     return Promise.resolve(Response.json({ yachts: catalogue.slice(offset, offset + pageSize), totalYachts: catalogue.length }));
   }
