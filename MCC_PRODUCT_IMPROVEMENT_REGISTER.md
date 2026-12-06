@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Vercel Web Analytics (Implemented)
+
+The root layout includes Vercel Web Analytics for page views across the Next.js site. Production verification includes checking that Vercel serves the analytics script and receives page views.
+
 ### Vercel Speed Insights (Implemented)
 
 The root layout loads Vercel Speed Insights to collect real-user Web Vitals across the site. Preview deployment and production reporting are pending.
