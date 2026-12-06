@@ -1,10 +1,12 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Award, CheckCircle2, Mail, Phone, Ship, ArrowRight, Anchor, Users, Star } from "lucide-react";
+import { Award, CheckCircle2, Mail, Phone, Ship, Anchor, Users, Star } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { Header } from "@/components/Header";
+import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
+import { TrainingEnquiryForm } from "../../TrainingEnquiryForm";
 import { Footer } from "@/components/Footer";
 // MCC Brand Colors
 export default function CatamaranSailingConfidencePage() {
@@ -299,7 +301,7 @@ export default function CatamaranSailingConfidencePage() {
         </div>
       </section>
       {/* Enquiry Form */}
-      <section id="enquire" className="py-20">
+      <section id="enquire" className="scroll-mt-20 py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-2xl">
             <div className="mb-12 text-center">
@@ -310,49 +312,14 @@ export default function CatamaranSailingConfidencePage() {
               </p>
             </div>
             <Card className="border-2 border-[#061625]/10 shadow-xl">
-              <CardContent className="p-8">
-                <form className="space-y-6">
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <div>
-                      <label className="mb-2 block text-sm font-medium text-[#061625]">First Name *</label>
-                      <input type="text" required placeholder="John" className="flex h-11 w-full rounded-[10px] border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                    <div>
-                      <label className="mb-2 block text-sm font-medium text-[#061625]">Last Name *</label>
-                      <input type="text" required placeholder="Smith" className="flex h-11 w-full rounded-[10px] border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                  </div>
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <div>
-                      <label className="mb-2 block text-sm font-medium text-[#061625]">Email *</label>
-                      <input type="email" required placeholder="john@example.com" className="flex h-11 w-full rounded-[10px] border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                    <div>
-                      <label className="mb-2 block text-sm font-medium text-[#061625]">Phone</label>
-                      <input type="tel" placeholder="+1 (555) 123-4567" className="flex h-11 w-full rounded-[10px] border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="mb-2 block text-sm font-medium text-[#061625]">Your Interest</label>
-                    <select className="flex h-11 w-full rounded-[10px] border border-input bg-background px-4 py-2 text-sm">
-                      <option value="">What are you planning?</option>
-                      <option value="charter">Planning a catamaran charter</option>
-                      <option value="crossover">Transitioning from monohull</option>
-                      <option value="buying">Considering buying a catamaran</option>
-                      <option value="certification">Building towards full certification</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="mb-2 block text-sm font-medium text-[#061625]">Message</label>
-                    <textarea rows={4} placeholder="Tell us about your sailing experience and goals..." className="flex w-full rounded-[10px] border border-input bg-background px-4 py-3 text-sm" />
-                  </div>
-                  <input type="hidden" name="course" value="catamaran-sailing-confidence" />
-                  <Button variant="gold" size="lg" className="w-full">
-                    Request Course Info
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </form>
+              <CardContent className="p-4 sm:p-8">
+                <TrainingEnquiryForm
+                  programme="catamaran-sailing-confidence"
+                  submitLabel="Request Course Info"
+                  fields={[
+                    { name: "interest", label: "Your interest", options: ["Planning a catamaran charter", "Transitioning from monohull", "Considering buying a catamaran", "Building towards full certification", "Other"] },
+                  ]}
+                />
               </CardContent>
             </Card>
             <div className="mt-8 text-center">
@@ -361,8 +328,8 @@ export default function CatamaranSailingConfidencePage() {
                 <a href="tel:+17865201558" className="flex items-center gap-2 text-[#061625] hover:text-[#EE9739]">
                   <Phone className="h-5 w-5" />+1 (786) 520-1558
                 </a>
-                <a href="mailto:info@mycaribbeancharters.com" className="flex items-center gap-2 text-[#061625] hover:text-[#EE9739]">
-                  <Mail className="h-5 w-5" />info@mycaribbeancharters.com
+                <a href={`mailto:${MCC_BOOKINGS_EMAIL}`} className="flex min-w-0 items-center gap-2 text-[#061625] hover:text-[#EE9739]">
+                  <Mail className="h-5 w-5 shrink-0" /><span className="break-all">{MCC_BOOKINGS_EMAIL}</span>
                 </a>
               </div>
             </div>

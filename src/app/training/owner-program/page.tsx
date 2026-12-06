@@ -591,7 +591,7 @@ export default function OwnerProgramPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[#061625] py-16">
+      <section id="enquire" className="scroll-mt-20 bg-[#061625] py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">Ready to Transition into Ownership?</h2>
           <p className="mx-auto mb-8 max-w-2xl text-lg text-white/80">
@@ -608,6 +608,7 @@ export default function OwnerProgramPage() {
 
       {/* Enquiry Dialog */}
       <EnquiryDialog
+        programme="owner-program"
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
         preset={{ passage: "Owner Transition Program" }}

@@ -10,6 +10,8 @@ import { Footer } from "@/components/Footer";
 import { useScrollDepthTracking } from "@/hooks/useScrollDepthTracking";
 import { BreadcrumbSchema } from "@/components/StructuredData";
 import { JsonLd } from "@/components/JsonLd";
+import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
+import { TrainingEnquiryForm } from "./TrainingEnquiryForm";
 
 // MCC Brand Colors
 const coral = "#EE9739";
@@ -558,7 +560,7 @@ export default function TrainingPage() {
       </section>
 
       {/* Contact Form */}
-      <section id="contact" className="py-20">
+      <section id="contact" className="scroll-mt-20 py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl">
             <div className="mb-12 text-center">
@@ -566,46 +568,8 @@ export default function TrainingPage() {
               <p className="text-lg text-muted-foreground">Request more information about our training programs</p>
             </div>
             <Card className="border-2 border-[#061625]/10">
-              <CardContent className="p-8">
-                <form className="space-y-6">
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <div>
-                      <label className="mb-2 block text-sm font-medium" style={{ color: navy }}>First Name</label>
-                      <input type="text" placeholder="John" className="flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                    <div>
-                      <label className="mb-2 block text-sm font-medium" style={{ color: navy }}>Last Name</label>
-                      <input type="text" placeholder="Smith" className="flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                  </div>
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <div>
-                      <label className="mb-2 block text-sm font-medium" style={{ color: navy }}>Email</label>
-                      <input type="email" placeholder="john@example.com" className="flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                    <div>
-                      <label className="mb-2 block text-sm font-medium" style={{ color: navy }}>Phone</label>
-                      <input type="tel" placeholder="+1 (555) 123-4567" className="flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="mb-2 block text-sm font-medium" style={{ color: navy }}>Program Interest</label>
-                    <select className="flex h-11 w-full rounded-lg border border-input bg-background px-4 py-2 text-sm">
-                      <option value="">Select a program</option>
-                      <option value="day-skipper-bvi">7-Day Bareboat Charter Master (BVI)</option>
-                      <option value="day-skipper-st-martin">6-Day Charter Master (St. Martin)</option>
-                      <option value="offshore">10-Day Offshore Passages</option>
-                      <option value="owner">Owner Transition Program</option>
-                      <option value="nauticed-slc">SLC International License</option>
-                      <option value="custom">Custom Training / Other</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="mb-2 block text-sm font-medium" style={{ color: navy }}>Message</label>
-                    <textarea rows={4} placeholder="Tell us about your sailing experience and goals..." className="flex w-full rounded-lg border border-input bg-background px-4 py-3 text-sm" />
-                  </div>
-                  <Button variant="gold" size="lg" className="w-full">Submit Enquiry</Button>
-                </form>
+              <CardContent className="p-4 sm:p-8">
+                <TrainingEnquiryForm />
               </CardContent>
             </Card>
             <div className="mt-8 text-center">
@@ -614,8 +578,8 @@ export default function TrainingPage() {
                 <a href="tel:+17865201558" className="flex items-center gap-2 hover:opacity-80" style={{ color: navy }}>
                   <Phone className="h-5 w-5" style={{ color: coral }} />+1 (786) 520-1558
                 </a>
-                <a href="mailto:training@mycaribbeancharters.com" className="flex items-center gap-2 hover:opacity-80" style={{ color: navy }}>
-                  <Mail className="h-5 w-5" style={{ color: coral }} />training@mycaribbeancharters.com
+                <a href={`mailto:${MCC_BOOKINGS_EMAIL}`} className="flex min-w-0 items-center gap-2 hover:opacity-80" style={{ color: navy }}>
+                  <Mail className="h-5 w-5 shrink-0" style={{ color: coral }} /><span className="break-all">{MCC_BOOKINGS_EMAIL}</span>
                 </a>
               </div>
             </div>
