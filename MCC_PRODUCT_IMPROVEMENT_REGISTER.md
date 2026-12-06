@@ -265,3 +265,7 @@ The Crewed Charters guide uses the existing Luxury Yachts card layout to show up
 ### Managed Yachts roster additions (Implemented)
 
 The Managed Yachts directory includes LYRA, MAIA, CYRUS, BIA and FOXY LADY. Each entry uses the existing CYA record and catalogue link. The CYA details confirm each yacht’s identity, builder, public visibility and MCC association. Preview and production verification are pending.
+
+### Yacht charter guest reviews (Implemented)
+
+The [reviews page](src/app/reviews/page.tsx) preserves the [MCC public reviews canonical](https://www.mycaribbeancharters.com/reviews/) with all 16 published testimonials, their Facebook links and locally optimized thumbnails from the source page. The hero uses the existing MCC Caribbean water image. The homepage and footer link to the reviews, and the page uses the site's existing proposal flow. The legacy Google widget has an empty Place ID. Preview verification and production verification are tracked separately.

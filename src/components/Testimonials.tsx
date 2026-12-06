@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { testimonials } from "@/lib/data";
 
@@ -126,6 +127,12 @@ export function Testimonials() {
               aria-label={`Go to page ${i + 1}`}
             />
           ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <Link href="/reviews" className="rounded-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+            Read more guest reviews
+          </Link>
         </div>
 
         {/* Trust Badges */}

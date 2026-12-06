@@ -83,6 +83,9 @@ export function Footer() {
               <Logo variant="light" />
             </Link>
             <p className="text-white/70 text-sm leading-relaxed mb-6">Expert yacht charter services in the Caribbean. Your trusted partner for unforgettable sailing experiences.</p>
+            <Link href="/reviews" className="mb-6 inline-block rounded-sm text-sm text-white/80 underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+              Guest Reviews
+            </Link>
             <h4 className="font-semibold text-lg mb-4">Connect With Us</h4>
             <ul className="flex flex-wrap gap-3">
               {connectLinks.map(({ icon, label, href }) => (
@@ -125,7 +128,7 @@ export function Footer() {
               <li>
                 <a href={`mailto:${MCC_BOOKINGS_EMAIL}`} className="flex items-center gap-3 text-white/70 hover:text-white text-sm transition-colors">
                   <Mail className="w-5 h-5 flex-shrink-0" style={{ color: accentColor }} />
-                  <span>{MCC_BOOKINGS_EMAIL}</span>
+                  <span className="min-w-0 break-words">{MCC_BOOKINGS_EMAIL}</span>
                 </a>
               </li>
               <li className="flex items-start gap-3 text-white/70 text-sm">
