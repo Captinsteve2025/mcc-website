@@ -1,426 +1,262 @@
-export const dynamic = 'force-dynamic';
-
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { YachtCard } from "@/components/YachtCard";
-import { yachts } from "@/lib/data";
-import { ChevronRight, Anchor, Wind, Sun, Calendar, MapPin, Clock, Ship } from "lucide-react";
-import Link from "next/link";
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { Anchor, ArrowRight, MapPin } from "lucide-react";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { Button } from "@/components/ui/button";
+import { proposalPath } from "@/lib/charter-enquiry-fields";
+import { BviFeaturedYachtCards } from "./BviFeaturedYachtCards";
 
-// Filter yachts available in BVI
-const bviYachts = yachts.filter(yacht => yacht.destinationSlug === "british-virgin-islands").slice(0, 3);
+export const dynamic = "force-dynamic";
 
-const highlights = [
-  {
-    icon: Anchor,
-    title: "60+ Islands",
-    description: "Explore secluded cays, pristine anchorages, and world-famous beach bars"
+const canonical = "https://www.mycaribbeancharters.com/the-british-virgin-islands/";
+const title = "BVI Yacht Charter | British Virgin Islands Luxury Yachts";
+const description = "Plan a British Virgin Islands yacht charter from Tortola. Explore Virgin Gorda, Norman Island and Jost Van Dyke, browse BVI yachts and request a tailored proposal.";
+const heroImage = "/images/bvi-the-baths.webp";
+const heroAlt = "Granite boulders at The Baths on Virgin Gorda in the British Virgin Islands";
+const fleetHref = "/charter-yachts?destination=british-virgin-islands";
+const proposalHref = `${proposalPath}?destination=british-virgin-islands#enquire`;
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    url: canonical,
+    siteName: "My Caribbean Charters",
+    images: [{ url: new URL(heroImage, canonical).href, width: 1568, height: 882, alt: heroAlt }],
   },
-  {
-    icon: Wind,
-    title: "Perfect Trade Winds",
-    description: "Consistent 15-20 knot easterly winds for ideal sailing conditions"
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [new URL(heroImage, canonical).href],
   },
-  {
-    icon: Sun,
-    title: "Year-Round Sunshine",
-    description: "Average 85°F temperatures with warm, crystal-clear waters"
-  },
-];
+};
 
 const anchorages = [
   {
-    name: "The Baths, Virgin Gorda",
-    image: "/images/bvi-the-baths.jpg",
-    description: "Iconic boulder formations and hidden grottoes create a magical snorkeling experience"
-  },
-  {
-    name: "Jost Van Dyke",
-    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80",
-    description: "Home to the famous Soggy Dollar Bar and pristine White Bay beach"
-  },
-  {
     name: "Norman Island",
-    image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=80",
-    description: "The inspiration for Treasure Island, featuring caves perfect for snorkeling"
-  },
-  {
-    name: "Anegada",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80",
-    description: "A flat coral island with miles of deserted beaches and famous lobster"
+    image: "/images/bvi-hidden-gems/norman-caves.webp",
+    alt: "Rocky cave entrances above the water at Norman Island",
+    description: "Start in The Bight and snorkel near the mouths of the caves, or ask your captain about a stop at The Indians.",
   },
   {
     name: "Cooper Island",
-    image: "https://images.unsplash.com/photo-1580541631950-7282082b53ce?w=600&q=80",
-    description: "Eco-resort with craft brewery, pristine reef, and sustainable dining"
+    image: "/images/bvi-hidden-gems/cooper-island.webp",
+    alt: "Boats moored off Cooper Island in Manchioneel Bay",
+    description: "Stop in Manchioneel Bay for time ashore or snorkel around Cistern Point when conditions allow.",
   },
   {
-    name: "Peter Island",
-    image: "https://images.unsplash.com/photo-1548574505-5e239809ee19?w=600&q=80",
-    description: "Private island paradise with beautiful Deadman's Bay beach"
+    name: "Anegada",
+    image: "/images/sail-stay/anegada.webp",
+    alt: "White sand and turquoise water off Anegada",
+    description: "Leave a day for the low-lying coral island’s quiet beaches and local lobster. Your captain will confirm whether the passage suits your route and the weather.",
+  },
+  {
+    name: "Jost Van Dyke",
+    image: "/images/sail-stay/itinerary/white-bay.webp",
+    alt: "Boats anchored in White Bay on Jost Van Dyke",
+    description: "Spend an afternoon swimming or visiting the beach bars at White Bay, or go ashore in Great Harbour.",
   },
 ];
 
 const itinerary = [
-  { day: 1, location: "Tortola to Norman Island", distance: "10 nm", description: "Depart Road Town, sail to The Bight for lunch, snorkel The Caves" },
-  { day: 2, location: "Norman Island to Peter Island", distance: "5 nm", description: "Morning sail to Deadman's Bay, afternoon relaxation on pristine beach" },
-  { day: 3, location: "Peter Island to Cooper Island", distance: "4 nm", description: "Short sail to Cooper Island Beach Club, enjoy craft beer and reef snorkeling" },
-  { day: 4, location: "Cooper Island to Virgin Gorda", distance: "8 nm", description: "Sail to The Baths, explore boulder formations, dinner at Spanish Town" },
-  { day: 5, location: "Virgin Gorda to Anegada", distance: "15 nm", description: "Adventure sail to the flat coral island, famous lobster dinner" },
-  { day: 6, location: "Anegada to Jost Van Dyke", distance: "20 nm", description: "Longest sail, arrive at White Bay, Soggy Dollar Bar painkillers" },
-  { day: 7, location: "Jost Van Dyke to Tortola", distance: "12 nm", description: "Final morning swim, leisurely sail back to Road Town" },
+  { days: "Days 1–2", stop: "Tortola, Norman Island & Peter Island", description: "Board at your confirmed Tortola marina. Sail to Norman Island to snorkel and leave time for a swim off Peter Island." },
+  { days: "Days 3–4", stop: "Cooper Island & Virgin Gorda", description: "Stop in Manchioneel Bay, then head to Virgin Gorda to explore the granite boulders and grottoes at The Baths." },
+  { days: "Days 5–6", stop: "Anegada & Jost Van Dyke", description: "If conditions allow, sail to Anegada for its beaches, then head west for time ashore on Jost Van Dyke." },
+  { days: "Day 7", stop: "Return to Tortola", description: "Plan a last swim if time allows, then return to your confirmed Tortola marina for disembarkation." },
 ];
 
-const seasons = [
-  {
-    name: "High Season",
-    months: "December - April",
-    weather: "75-85°F, low humidity, steady trade winds",
-    pricing: "Peak rates",
-    recommendation: "Book 6-12 months ahead"
-  },
-  {
-    name: "Shoulder Season",
-    months: "May - June, November",
-    weather: "80-88°F, occasional showers, good winds",
-    pricing: "15-25% savings",
-    recommendation: "Excellent value with great weather"
-  },
-  {
-    name: "Summer Season",
-    months: "July - October",
-    weather: "85-90°F, higher humidity, variable winds",
-    pricing: "30-40% savings",
-    recommendation: "Budget-friendly, watch weather forecasts"
-  },
+const planningLinks = [
+  { href: "/best-time-bvi-yacht-charter", label: "Best time to charter in the BVI", detail: "Compare sailing conditions and quieter weeks." },
+  { href: "/bvi-yacht-charter-cost", label: "BVI yacht charter cost guide", detail: "See what can affect your budget and what to ask about your quote." },
+  { href: "/sail-stay-bvi", label: "BVI Sail & Stay", detail: "Combine sailing with time at a private villa." },
 ];
 
 const faqs = [
   {
-    question: "Do I need a passport to visit the BVI?",
-    answer: "Yes, a valid passport is required for all visitors. US citizens do not need a visa for stays under 30 days."
+    question: "Can I charter a yacht without sailing experience?",
+    answer: "Yes. On a crewed charter, your captain handles the yacht and helps plan the route. For a bareboat charter, the operator will assess the skipper’s experience and qualifications before confirming the booking.",
   },
   {
-    question: "What is the best yacht type for the BVI?",
-    answer: "Catamarans are extremely popular due to their stability, space, and shallow draft for accessing secluded anchorages. However, monohulls offer a more traditional sailing experience."
+    question: "What is included on a crewed charter?",
+    answer: "Your proposal sets out the yacht, crew and any meals, beverages or equipment included for your dates. Ask your broker to confirm what is included and which expenses are separate.",
   },
   {
-    question: "Can I bareboat charter in the BVI?",
-    answer: "Yes, if you have sailing certifications (ASA 104+ or equivalent) and experience. Otherwise, crewed charters are available with professional captain and chef."
-  },
-  {
-    question: "What should I pack for a BVI charter?",
-    answer: "Light, casual clothing, swimwear, reef-safe sunscreen, hat, sunglasses, and a light jacket for evening. Dress code is very relaxed throughout the islands."
-  },
-  {
-    question: "Are provisions included on a crewed charter?",
-    answer: "Yes, crewed charters are all-inclusive with gourmet meals, premium beverages, and water toys. Bareboat charterers can arrange provisioning services."
+    question: "What travel documents should I check before departure?",
+    answer: "Check the current entry requirements for your nationality and each territory on your route before booking flights or ferries. Your broker can confirm your boarding point and discuss any planned border crossings with your operator.",
   },
 ];
 
+const container = "mx-auto max-w-6xl px-4 sm:px-6 lg:px-8";
+const sectionHeading = "font-display text-3xl font-normal italic leading-tight md:text-4xl";
+const primaryButton = "min-h-12 rounded-full px-5 text-[#061625] focus-visible:ring-offset-[#061625] sm:px-7";
+const secondaryButton = "min-h-12 rounded-full border border-white/50 bg-white/10 px-5 text-white hover:bg-white/25 focus-visible:ring-offset-[#061625] sm:px-7";
+const contentLink = "font-semibold underline decoration-[#D85F2D] underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#061625]";
+
 export default function BVIDestinationPage() {
   return (
-    <main className="min-h-screen">
+    <>
       <Header />
-
-      {/* Hero Section */}
-      <section className="relative h-[70vh] min-h-[500px] flex items-end">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/bvi-the-baths.jpg"
-            alt="The Baths, British Virgin Islands"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#061625] via-[#061625]/40 to-transparent" />
-        </div>
-
-        <div className="container mx-auto px-4 pb-16 relative z-10">
-          <div className="max-w-4xl">
-            <p className="text-[#EE9739] uppercase tracking-[0.3em] text-sm font-medium mb-4">Caribbean Destination</p>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-normal italic text-white mb-4">
+      <article id="bvi-content" aria-labelledby="bvi-title" className="bg-white text-[#061625]">
+        <header className="relative isolate flex min-h-[33rem] items-end overflow-hidden bg-[#061625] text-white sm:min-h-[37rem] lg:min-h-[39rem]">
+          <Image src={heroImage} alt={heroAlt} fill sizes="100vw" priority className="-z-20 object-cover object-[62%_center] sm:object-center" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061625] via-[#061625]/65 to-[#061625]/25" />
+          <div className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-[#061625]/90 to-transparent" />
+          <div className={`${container} w-full pb-12 pt-36 sm:pb-16`}>
+            <h1 id="bvi-title" className="max-w-3xl font-display text-4xl font-normal italic leading-tight md:text-5xl lg:text-6xl">
               British Virgin Islands
             </h1>
-            <p className="text-xl md:text-2xl text-white/90 font-display italic mb-8">
-              The Sailing Capital of the Caribbean
+            <p className="mt-4 max-w-xl leading-relaxed text-white/90 sm:text-lg">
+              Sail from Tortola to the boulders at The Baths, the caves off Norman Island and the beaches of Jost Van Dyke. We’ll help you choose a yacht and plan the route around your group.
             </p>
-
-            {/* Stats bar */}
-            <div className="flex flex-wrap gap-6 md:gap-10 mb-8">
-              <div className="flex items-center gap-2 text-white/80">
-                <MapPin className="w-5 h-5 text-[#EE9739]" />
-                <span>60+ Islands & Cays</span>
-              </div>
-              <div className="flex items-center gap-2 text-white/80">
-                <Calendar className="w-5 h-5 text-[#EE9739]" />
-                <span>Year-Round Sailing</span>
-              </div>
-              <div className="flex items-center gap-2 text-white/80">
-                <Ship className="w-5 h-5 text-[#EE9739]" />
-                <span>48 Yachts Available</span>
-              </div>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/search?destination=british-virgin-islands"
-                className="inline-flex items-center gap-2 bg-[#EE9739] hover:bg-[#EA6F33] text-white px-6 py-3 rounded-full font-medium transition-all duration-300"
-              >
-                View Available Yachts
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="#enquire"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium transition-all duration-300 border border-white/30"
-              >
-                Get Expert Advice
-              </Link>
-              <Link
-                href="/bvi-cabin-charter"
-                className="inline-flex items-center bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white px-6 py-3 rounded-full font-medium transition-all duration-300 border border-white/30"
-              >
-                Explore BVI Cabin Charters
-              </Link>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button asChild size="lg" className={primaryButton}>
+                <a href={fleetHref}>View BVI Charter Yachts <ArrowRight aria-hidden="true" /></a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className={secondaryButton}>
+                <Link href={proposalHref}>Request a BVI proposal</Link>
+              </Button>
             </div>
           </div>
-        </div>
-      </section>
+        </header>
 
-      {/* Introduction Section */}
-      <section className="py-16 md:py-24 bg-[#f8f7f4]">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <h2 className="font-display text-3xl md:text-4xl font-normal italic text-[#061625] mb-6">
-              Why Charter in the British Virgin Islands?
-            </h2>
-            <p className="text-lg text-[#061625]/70 leading-relaxed">
-              The British Virgin Islands offer the perfect blend of world-class sailing conditions,
-              stunning natural beauty, and laid-back Caribbean charm. With over 60 islands scattered
-              across calm, protected waters, short sailing distances between anchorages, and reliable
-              trade winds, the BVI is consistently rated as one of the best sailing destinations on Earth.
-            </p>
-          </div>
-
-          {/* Highlights Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {highlights.map((highlight, index) => (
-              <div key={index} className="text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-16 h-16 rounded-full bg-[#061625] flex items-center justify-center mx-auto mb-5">
-                  <highlight.icon className="w-8 h-8 text-[#EE9739]" />
+        <section aria-labelledby="bvi-boarding" className="bg-[#F8F7F4] py-12 md:py-16">
+          <div className={`${container} grid gap-6 md:grid-cols-2 md:gap-12`}>
+            <div>
+              <h2 id="bvi-boarding" className={sectionHeading}>Where to board in the BVI</h2>
+              <p className="mt-4 leading-relaxed text-[#061625]/80">
+                Short passages between islands give you time to swim and go ashore. Many charters board on Tortola. Ask us to confirm your marina and transfer before booking travel.
+              </p>
+            </div>
+            <ul className="divide-y divide-[#061625]/15 border-y border-[#061625]/15">
+              <li className="flex gap-3 py-4">
+                <MapPin aria-hidden="true" className="mt-1 size-5 shrink-0" />
+                <div>
+                  <h3 className="font-display text-xl italic">Fly into Beef Island</h3>
+                  <p className="mt-1 leading-relaxed text-[#061625]/80">Terrance B. Lettsome International Airport (EIS) is on Beef Island, which is connected to Tortola by road.</p>
                 </div>
-                <h3 className="font-display text-xl font-normal italic text-[#061625] mb-3">
-                  {highlight.title}
-                </h3>
-                <p className="text-[#061625]/60 text-sm leading-relaxed">
-                  {highlight.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Top Anchorages Section */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <p className="text-sm uppercase tracking-[0.3em] text-[#EE9739] mb-4 font-medium">Must-Visit Destinations</p>
-            <h2 className="font-display text-3xl md:text-4xl font-normal italic text-[#061625] mb-4">
-              Top Anchorages & Experiences
-            </h2>
-            <p className="text-[#061625]/70 max-w-2xl mx-auto">
-              From iconic landmarks to hidden gems, discover the best the BVI has to offer
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {anchorages.map((spot, index) => (
-              <div key={index} className="group relative aspect-[4/3] rounded-xl overflow-hidden">
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                  style={{ backgroundImage: `url('${spot.image}')` }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#061625]/90 via-[#061625]/30 to-transparent" />
-                <div className="absolute inset-0 flex flex-col justify-end p-6">
-                  <h3 className="font-display text-xl font-normal italic text-white mb-2">
-                    {spot.name}
-                  </h3>
-                  <p className="text-white/80 text-sm leading-relaxed">
-                    {spot.description}
-                  </p>
+              </li>
+              <li className="flex gap-3 py-4">
+                <Anchor aria-hidden="true" className="mt-1 size-5 shrink-0" />
+                <div>
+                  <h3 className="font-display text-xl italic">Arrive via St. Thomas</h3>
+                  <p className="mt-1 leading-relaxed text-[#061625]/80">Some guests fly to St. Thomas and continue to Tortola by ferry or private transfer. Confirm the sailing schedule, entry requirements and arrival dock for your dates.</p>
                 </div>
-              </div>
-            ))}
+              </li>
+            </ul>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Best Boats Section */}
-      <section className="py-16 md:py-24 bg-[#f8f7f4]">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <p className="text-sm uppercase tracking-[0.3em] text-[#EE9739] mb-4 font-medium">Featured Yachts</p>
-            <h2 className="font-display text-3xl md:text-4xl font-normal italic text-[#061625] mb-4">
-              Best Boats Available in the BVI
-            </h2>
-            <p className="text-[#061625]/70 max-w-2xl mx-auto">
-              Hand-picked yachts from our fleet, perfect for exploring the British Virgin Islands
+        <section aria-labelledby="bvi-islands" className={`${container} py-12 md:py-16`}>
+          <h2 id="bvi-islands" className={sectionHeading}>Islands and anchorages to explore</h2>
+          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {anchorages.map(({ name, image, alt, description: detail }) => (
+              <li key={name} className="overflow-hidden rounded-xl border border-[#061625]/10 bg-white">
+                <div className="relative aspect-[4/3] bg-[#F8F7F4]">
+                  <Image src={image} alt={alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </div>
+                <div className="p-5">
+                  <h3 className="font-display text-xl italic">{name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#061625]/80">{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="featured-bvi-yachts" className="bg-[#F8F7F4] py-12 md:py-16">
+          <div className={container}>
+            <div className="mb-8 text-center">
+              <h2 id="featured-bvi-yachts" className={sectionHeading}>Featured BVI Charter Yachts</h2>
+              <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-[#061625]/80">
+                Explore yachts listed for the British Virgin Islands. Our team can confirm availability for your dates.
+              </p>
+            </div>
+            <Suspense fallback={<p className="mb-10 text-center text-[#061625]/75">Loading BVI yacht listings…</p>}>
+              <BviFeaturedYachtCards />
+            </Suspense>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button asChild size="lg" className={primaryButton}>
+                <a href={fleetHref}>View All BVI Yachts <ArrowRight aria-hidden="true" /></a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="min-h-12 rounded-full px-5 sm:px-7">
+                <Link href="/bvi-cabin-charter">Explore BVI cabin charters</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="bvi-itinerary" className="bg-[#F8F7F4] py-12 md:py-16">
+          <div className={container}>
+            <h2 id="bvi-itinerary" className={sectionHeading}>A sample seven-day BVI itinerary</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-[#061625]/80">
+              Start and finish in Tortola. Your captain can adjust this route for the weather, sailing distances and places your group wants to spend more time.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto mb-10">
-            {bviYachts.map((yacht) => (
-              <YachtCard key={yacht.id} yacht={yacht} variant="grid" />
-            ))}
-          </div>
-
-          <div className="text-center">
-            <Link
-              href="/search?destination=british-virgin-islands"
-              className="inline-flex items-center gap-2 bg-[#061625] hover:bg-[#0a2540] text-white px-8 py-4 rounded-full font-medium transition-all duration-300"
-            >
-              View All BVI Yachts
-              <ChevronRight className="w-5 h-5" />
+            <ol className="mt-6 grid gap-4 sm:grid-cols-2">
+              {itinerary.map(({ days, stop, description: detail }) => (
+                <li key={days} className="rounded-xl border border-[#061625]/10 bg-white p-5">
+                  <p className="text-sm font-semibold">{days}</p>
+                  <h3 className="mt-1 font-display text-xl italic">{stop}</h3>
+                  <p className="mt-2 leading-relaxed text-[#061625]/80">{detail}</p>
+                </li>
+              ))}
+            </ol>
+            <Link className={`${contentLink} mt-4 inline-flex items-center gap-2 py-2`} href="/the-best-caribbean-yacht-charter-itineraries-for-families">
+              Read the full BVI family itinerary <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Sample Itinerary Section */}
-      <section className="py-16 md:py-24 bg-[#061625]">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <p className="text-sm uppercase tracking-[0.3em] text-[#EE9739] mb-4 font-medium">Plan Your Journey</p>
-            <h2 className="font-display text-3xl md:text-4xl font-normal italic text-white mb-4">
-              7-Day Sample Itinerary
-            </h2>
-            <p className="text-white/70 max-w-2xl mx-auto">
-              A classic route through the British Virgin Islands, customizable to your preferences
+        <section aria-labelledby="bvi-planning" className={`${container} grid gap-10 py-12 md:grid-cols-2 md:py-16`}>
+          <div>
+            <h2 id="bvi-planning" className={sectionHeading}>Plan your BVI charter</h2>
+            <ul className="mt-5 space-y-4">
+              {planningLinks.map(({ href, label, detail }) => (
+                <li key={href}>
+                  <Link href={href} className={contentLink}>{label}</Link>
+                  <p className="mt-1 text-sm leading-relaxed text-[#061625]/80">{detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className={sectionHeading}>BVI charter FAQs</h2>
+            <div className="mt-5 divide-y divide-[#061625]/15 border-y border-[#061625]/15">
+              {faqs.map(({ question, answer }) => (
+                <details className="py-4" key={question}>
+                  <summary className="cursor-pointer font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#061625]">{question}</summary>
+                  <p className="mt-2 leading-relaxed text-[#061625]/80">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="enquire" aria-labelledby="bvi-proposal" className="scroll-mt-24 bg-[#061625] py-12 text-white md:py-16">
+          <div className={container}>
+            <h2 id="bvi-proposal" className={sectionHeading}>Get a tailored BVI yacht proposal</h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-white/80">
+              Share your travel dates, party size and the islands you want to visit. Our team can suggest yachts and help you plan where to board.
             </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild size="lg" className={primaryButton}>
+                <Link href={proposalHref}>Get a tailored BVI proposal <ArrowRight aria-hidden="true" /></Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className={secondaryButton}>
+                <a href={fleetHref}>Browse BVI Yachts</a>
+              </Button>
+            </div>
           </div>
-
-          <div className="max-w-4xl mx-auto">
-            {itinerary.map((day, index) => (
-              <div key={index} className="flex gap-6 mb-6 last:mb-0">
-                <div className="flex-shrink-0 w-16 h-16 rounded-full bg-[#EE9739] flex items-center justify-center">
-                  <span className="font-display text-xl italic text-white">Day {day.day}</span>
-                </div>
-                <div className="flex-1 bg-white/5 backdrop-blur-sm rounded-xl p-5 border border-white/10">
-                  <div className="flex flex-wrap items-center gap-4 mb-2">
-                    <h3 className="font-display text-lg font-normal italic text-white">
-                      {day.location}
-                    </h3>
-                    <span className="text-[#EE9739] text-sm flex items-center gap-1">
-                      <Clock className="w-4 h-4" />
-                      {day.distance}
-                    </span>
-                  </div>
-                  <p className="text-white/70 text-sm">{day.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Best Time to Visit Section */}
-      <section className="py-16 md:py-24 bg-[#f8f7f4]">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <p className="text-sm uppercase tracking-[0.3em] text-[#EE9739] mb-4 font-medium">When to Go</p>
-            <h2 className="font-display text-3xl md:text-4xl font-normal italic text-[#061625] mb-4">
-              Best Time to Visit
-            </h2>
-            <p className="text-[#061625]/70 max-w-2xl mx-auto">
-              The BVI offers great sailing year-round, with each season bringing its own advantages
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {seasons.map((season, index) => (
-              <div key={index} className="bg-white rounded-xl p-6 shadow-sm">
-                <h3 className="font-display text-xl font-normal italic text-[#061625] mb-2">
-                  {season.name}
-                </h3>
-                <p className="text-[#EE9739] font-medium text-sm mb-4">{season.months}</p>
-                <div className="space-y-3 text-sm">
-                  <div className="flex items-start gap-2">
-                    <Sun className="w-4 h-4 text-[#061625]/40 mt-0.5" />
-                    <span className="text-[#061625]/70">{season.weather}</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="text-[#061625]/40">$</span>
-                    <span className="text-[#061625]/70">{season.pricing}</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <Calendar className="w-4 h-4 text-[#061625]/40 mt-0.5" />
-                    <span className="text-[#061625]/70">{season.recommendation}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <p className="text-sm uppercase tracking-[0.3em] text-[#EE9739] mb-4 font-medium">Common Questions</p>
-            <h2 className="font-display text-3xl md:text-4xl font-normal italic text-[#061625] mb-4">
-              BVI Charter FAQs
-            </h2>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-4">
-            {faqs.map((faq, index) => (
-              <div key={index} className="bg-[#f8f7f4] rounded-xl p-6">
-                <h3 className="font-display text-lg font-normal italic text-[#061625] mb-3">
-                  {faq.question}
-                </h3>
-                <p className="text-[#061625]/70 text-sm leading-relaxed">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-[#061625]" id="enquire">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-sm uppercase tracking-[0.3em] text-[#EE9739] mb-4 font-medium">Ready to Explore?</p>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-normal italic text-white mb-6">
-            Plan Your BVI Adventure
-          </h2>
-          <p className="text-white/70 text-lg max-w-2xl mx-auto mb-8">
-            Our Caribbean experts have sailed every anchorage and know the BVI intimately.
-            Let us help you plan the perfect charter experience.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/search?destination=british-virgin-islands"
-              className="inline-flex items-center gap-2 bg-[#EE9739] hover:bg-[#EA6F33] text-white px-8 py-4 rounded-full font-medium text-lg transition-all duration-300"
-            >
-              Browse BVI Yachts
-              <ChevronRight className="w-5 h-5" />
-            </Link>
-            <Link
-              href="/#enquire"
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white px-8 py-4 rounded-full font-medium text-lg transition-all duration-300 border border-white/30"
-            >
-              Contact Our Experts
-            </Link>
-          </div>
-        </div>
-      </section>
-
+        </section>
+      </article>
       <Footer />
-    </main>
+    </>
   );
 }

@@ -206,6 +206,10 @@ The six featured cards open redesigned full listings with MCC typography, compac
 
 The embedded drone-video button was removed from the full listing pages. AD ASTRA 5.4 displays the corrected portraits for Captain Julle Gylling and Chef Anna Komninou. Both Aquanimity listings show Captain Alfie Whelan and Chef Chanel Botha from the supplied brochure.
 
+### British Virgin Islands yacht charter destination (Implemented)
+
+The BVI destination refresh builds on the existing live-catalogue handoff and adds direct links to the yacht proposal form with British Virgin Islands selected. It removes unsupported seasonal savings claims and keeps the catalogue as the source for current listings. Boarding guidance, anchorages, a seven-day sample and links to the family itinerary, planning guides and cabin charter page support trip planning. It reuses existing MCC photography and identifies the established public BVI guide as canonical. Vercel Preview verification and commercial review are tracked separately from implementation.
+
 ### BVI history article (Implemented)
 
 The original history route now has a Norman Island cave hero with scroll reveal and reduced-motion support, sticky era navigation, an early history split, a piracy callout, an emancipation timeline, and a modern culture grid. The closing charter banner links to the destination, fleet and contact page. The original canonical URL, article title and social image are retained.
@@ -239,3 +243,11 @@ The existing captain-only path now has a dedicated proposal-led page covering me
 ### Luxury yacht samples and catalogue search (Implemented)
 
 The Luxury Yachts guide shows up to three Caribbean or Bahamas listings longer than 100 feet, with length checked in the unit supplied by Central Yacht Agent. Each uses its catalogue photo and links to its yacht details. Yacht Search opens the existing catalogue below the samples and stays accessible when samples are unavailable. The desktop, tablet and mobile charter-style suite covers the sample list, length boundaries and search link. Preview and commercial verification are tracked separately.
+
+### British Virgin Islands destination fleet links (Implemented)
+
+The BVI destination page removes the three static yacht cards and fixed fleet count. Both fleet buttons open the existing catalogue with the British Virgin Islands filter selected. Featured inventory requires verified BVI listings and matching photography. Preview and production verification are pending.
+
+### BVI destination featured yachts (Implemented)
+
+The BVI destination page replaces sample boats with up to three live Central Yacht Agent listings whose published cruising areas cover the BVI. The cards use catalogue photography and yacht detail links. The featured, hero and closing fleet buttons open the existing catalogue with the British Virgin Islands filter selected. The featured section distinguishes listings from confirmed availability and keeps its catalogue link available if the feed is empty or unavailable. Preview verification and production acceptance are tracked separately.
