@@ -41,6 +41,10 @@ Two-stage replacement, separate milestone from M5:
 
 ---
 
+### Charter Yacht Blog (Implemented)
+
+The archive and paginated article list serve 118 published MCC posts from the December 6 WordPress export. Four entries link to existing dedicated routes. The others use the shared article template at their original slugs. The import copies featured and inline photography and carries over live metadata. The [blog migration notes](docs/migration/charter-blog.md) record the source, 14 unavailable inline images, route verification, and release dependencies. Preview and production acceptance are pending.
+
 ### Development stabilization (In progress)
 
 Node 22, the npm lockfile, and the validation workflow define the development baseline. Fixture-based Playwright coverage checks the catalogue-to-detail flow on desktop and mobile, including iPhone WebKit. Live-data verification and production acceptance are pending.
@@ -261,7 +265,3 @@ The Crewed Charters guide uses the existing Luxury Yachts card layout to show up
 ### Managed Yachts roster additions (Implemented)
 
 The Managed Yachts directory includes LYRA, MAIA, CYRUS, BIA and FOXY LADY. Each entry uses the existing CYA record and catalogue link. The CYA details confirm each yacht’s identity, builder, public visibility and MCC association. Preview and production verification are pending.
-
-### Charter Yacht Blog (Implemented)
-
-The archive and paginated article list serve 118 published MCC posts from the December 6 WordPress export. Four entries link to existing dedicated routes. The others use the shared article template at their original slugs. The import copies featured and inline photography and carries over live metadata. The [blog migration notes](docs/migration/charter-blog.md) record the source, 14 unavailable inline images, route verification, and release dependencies. Preview and production acceptance are pending.
