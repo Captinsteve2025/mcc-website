@@ -8,7 +8,7 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ### Privacy Policy, Contact Us and All-Inclusive Crewed Charters (Implemented)
 
-The three pages use their existing WordPress paths and public canonicals. The Privacy Policy describes the Next.js site's analytics, browser storage and enquiry handling and awaits MCC review of its wording and retention practices. Contact Us uses the published MCC numbers, the configured bookings address and the existing proposal form. The all-inclusive guide retains the source inclusions, exclusions and destination coverage and uses the live crewed charter search instead of the old yacht cards. The contact and charter photos reuse MCC site assets. Preview and production acceptance are pending.
+The three pages use their existing WordPress paths and public canonicals. The Privacy Policy describes the Next.js site's analytics, browser storage and enquiry handling and awaits MCC review of its wording and retention practices. Contact Us uses the published MCC numbers, the configured bookings address and the existing proposal form. The all-inclusive guide retains the source inclusions, exclusions and destination coverage and links to the live crewed yacht selection. The contact and charter photos reuse MCC site assets. All three preview routes returned HTTP 200 with their public canonicals. Production acceptance is pending.
 
 ### Vercel Web Analytics (Implemented)
 

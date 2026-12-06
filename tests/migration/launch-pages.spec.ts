@@ -9,7 +9,7 @@ checkMigrationPage({
   description: "Speak with My Caribbean Charters about your ideal private yacht holiday. Get expert help choosing the right yacht, destination and charter experience.",
   canonical: "https://www.mycaribbeancharters.com/contact-us/",
   callsToAction: [
-    { name: "Request a yacht proposal", href: "/request-my-yacht-proposal/?origin=%2Fcontact-us%2F#enquire" },
+    { name: "Request a yacht proposal", href: "/request-my-yacht-proposal?origin=%2Fcontact-us%2F#enquire" },
     { name: "bookings@mycaribbeancharters.com", href: "mailto:bookings@mycaribbeancharters.com" },
     { name: "+1 284 342 3268", href: "tel:+12843423268" },
   ],
@@ -23,7 +23,7 @@ checkMigrationPage({
   description: "Discover crewed Caribbean yacht charters with professional captains and crews. Explore all-inclusive catamarans, private yachts and personalized island itineraries.",
   canonical: "https://www.mycaribbeancharters.com/all-inclusive-crewed-yacht-charters-in-the-caribbean/",
   callsToAction: [
-    { name: "Request a crewed yacht proposal", href: "/request-my-yacht-proposal/?origin=%2Fall-inclusive-crewed-yacht-charters-in-the-caribbean%2F#enquire" },
+    { name: "Request a crewed yacht proposal", href: "/request-my-yacht-proposal?origin=%2Fall-inclusive-crewed-yacht-charters-in-the-caribbean%2F#enquire" },
     { name: "Explore crewed yachts", href: "/charters/crewed#featured-crewed-yachts" },
   ],
 });
