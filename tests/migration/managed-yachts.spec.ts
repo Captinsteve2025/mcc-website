@@ -18,6 +18,8 @@ const yachts = [
 for (const width of [1440, 768, 390, 320]) {
   test(`shows the verified full-management fleet at ${width}px`, async ({ page, request, isMobile }, testInfo) => {
     test.skip(Boolean(isMobile) !== (width <= 390), "Run at the matching desktop or mobile device profile");
+    // The desktop check opens every detail route under the shared CYA request limit.
+    test.slow(width === 1440);
     await page.setViewportSize({ width, height: 900 });
     await page.route("https://fixture-images.invalid/**", route => route.fulfill({
       contentType: "image/svg+xml",
@@ -38,7 +40,7 @@ for (const width of [1440, 768, 390, 320]) {
       await photo.scrollIntoViewIfNeeded();
       await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
       if (width === 1440) {
-        const details = await request.get(href);
+        const details = await request.get(href, { timeout: 65_000 });
         expect(details.status(), href).toBe(200);
         await details.dispose();
       }
