@@ -1,0 +1,102 @@
+import { expect, test } from "@playwright/test";
+
+const title = "Best Crewed Charter Yachts in the Virgin Islands";
+const yachts = [
+  { name: "AQUANIMITY", id: "6a02975bce6b8709506dffee" },
+  { name: "ATLAS", id: "6ad1205f98bf0985e90c6763" },
+  { name: "ATHENA", id: "6a873c1014a03f6e63589afd" },
+  { name: "ESCAPADE", id: "6af35196bf0715879cfe009e" },
+];
+
+for (const width of [1440, 768, 390, 320]) {
+  test(`managed fleet at ${width}px`, async ({ page, isMobile, browserName }, testInfo) => {
+    test.skip(Boolean(isMobile) !== (width <= 390), "Run at the matching desktop or mobile device profile");
+    await page.setViewportSize({ width, height: 900 });
+    await page.route("https://fixture-images.invalid/**", (route) => route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#061625"/><text x="200" y="150" fill="white" text-anchor="middle">CYA photo fixture</text></svg>',
+    }));
+
+    const response = await page.goto("/");
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle("My Caribbean Charters | Luxury Yacht Charters in the Caribbean");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sail Into Luxury");
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^Discover the Caribbean's finest yacht charters/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
+
+    const section = page.getByRole("region", { name: title });
+    const list = section.getByRole("list", { name: "Featured yachts" });
+    const links = list.getByRole("link");
+    await expect(list.getByRole("heading", { level: 3 })).toHaveText(yachts.map(({ name }) => name));
+    await expect(list.getByText("MCC Managed", { exact: true })).toHaveCount(4);
+    await expect(list.getByText("60 ft · 10 guests · 4 cabins", { exact: true })).toHaveCount(4);
+    await expect(list.getByText("From $24,000 / week", { exact: true })).toHaveCount(4);
+    await expect(section.getByText("SONGBIRD")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Featured Yacht Collections" })).toHaveCount(0);
+
+    const all = section.getByRole("link", { name: "View All Yachts" });
+    await expect(all).toHaveAttribute("href", "/charter-yachts");
+    await expect(list.getByRole("link", { name: "View All Yachts" })).toHaveCount(0);
+
+    for (const [index, { id, name }] of yachts.entries()) {
+      await expect(links.nth(index)).toHaveAttribute("href", `/charter-yachts/${id}`);
+      const image = list.getByRole("img", { name: `${name} yacht` });
+      if (index === 0 || width === 1440) {
+        await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+      }
+      await expect(image).toHaveAttribute("src", `https://fixture-images.invalid/${id}.png`);
+    }
+
+    await expect.poll(() => list.evaluate((element) => {
+      const viewport = element.getBoundingClientRect();
+      return [...element.children].filter((card) => {
+        const bounds = card.getBoundingClientRect();
+        return bounds.left >= viewport.left - 1 && bounds.right <= viewport.right + 1;
+      }).length;
+    })).toBe(width === 1440 ? 4 : width === 768 ? 2 : 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+
+    await testInfo.attach(`managed-fleet-${width}px`, {
+      body: await section.screenshot(),
+      contentType: "image/png",
+    });
+
+    if (width < 1440) {
+      const previous = section.getByRole("button", { name: "Previous yachts" });
+      const next = section.getByRole("button", { name: "Next yachts" });
+      await expect(previous).toBeDisabled();
+      await expect(next).toBeEnabled();
+      await next.focus();
+      await page.keyboard.press("Enter");
+      await expect.poll(() => list.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+      await previous.click();
+      await expect(previous).toBeDisabled();
+
+      if (isMobile && browserName === "chromium") {
+        await list.scrollIntoViewIfNeeded();
+        const box = await list.boundingBox();
+        expect(box).not.toBeNull();
+        const x = Math.round(box!.x + box!.width * 0.75);
+        const y = Math.round(box!.y + box!.height * 0.45);
+        const session = await page.context().newCDPSession(page);
+        await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+        for (const offset of [30, 65, 110, 160, 200]) {
+          await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x - offset, y }] });
+        }
+        await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+        await expect.poll(() => list.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+      }
+    } else {
+      await expect(section.getByRole("button", { name: "Next yachts" })).toBeHidden();
+    }
+
+    await links.first().click();
+    await expect(page).toHaveURL(`/charter-yachts/${yachts[0].id}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("AQUANIMITY");
+
+    await page.goBack();
+    await page.getByRole("region", { name: title }).getByRole("link", { name: "View All Yachts" }).click();
+    await expect(page).toHaveURL("/charter-yachts");
+  });
+}

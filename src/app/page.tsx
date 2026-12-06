@@ -4,7 +4,8 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { AuthoritySection } from "@/components/AuthoritySection";
 import { CharterStyles } from "@/components/CharterStyles";
-import { FeaturedCollections } from "@/components/FeaturedCollections";
+import { Suspense } from "react";
+import { ManagedFleetSection } from "./_managed-fleet/ManagedFleetSection";
 import { Destinations } from "@/components/Destinations";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Testimonials } from "@/components/Testimonials";
@@ -60,7 +61,9 @@ export default function Home() {
       <Hero />
       <CharterStyles />
       <AuthoritySection />
-      <FeaturedCollections />
+      <Suspense>
+        <ManagedFleetSection />
+      </Suspense>
       <Destinations />
       <HowItWorks />
       <Testimonials />
