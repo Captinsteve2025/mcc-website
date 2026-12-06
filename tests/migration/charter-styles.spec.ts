@@ -128,6 +128,6 @@ test("the former Sail & Stay guide permanently redirects to the existing BVI pag
   expect(response.headers().location).toBe(`/sail-stay-bvi${query}`);
 
   await page.goto("/");
-  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Sail & Stay Experiences" }))
+  await expect(page.locator("footer").getByRole("link", { name: "Sail & Stay Experiences", exact: true }))
     .toHaveAttribute("href", "/sail-stay-bvi");
 });

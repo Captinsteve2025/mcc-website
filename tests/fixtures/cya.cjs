@@ -150,9 +150,10 @@ globalThis.fetch = (input, init) => {
 
   if (url.pathname === "/yachts_search") {
     // Simulate an upstream cap below the requested page size.
-    const { page } = JSON.parse(init?.body ?? "{}");
-    const offset = (page - 1) * 2;
-    return Promise.resolve(Response.json({ yachts: catalogue.slice(offset, offset + 2), totalYachts: catalogue.length }));
+    const { page, limit } = JSON.parse(init?.body ?? "{}");
+    const pageSize = limit === 200 ? 8 : 2;
+    const offset = (page - 1) * pageSize;
+    return Promise.resolve(Response.json({ yachts: catalogue.slice(offset, offset + pageSize), totalYachts: catalogue.length }));
   }
   if (url.pathname === `/yachts_get/${yacht.id}`) {
     return Promise.resolve(Response.json(yacht));
