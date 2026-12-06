@@ -215,7 +215,3 @@ The shared catalogue template shows the published CYA accommodation description 
 ### Yacht calendar with zero booking records
 
 When CYA responds successfully without booking records, the yacht page offers a calendar for selecting dates. Every date requires confirmation by MCC. A failed request with no calendar records still shows the direct enquiry fallback. ESCAPADE’s CYA response contained zero records, while OHANA returned records through the same connection. The production build and 20 desktop and mobile Chromium fixture checks passed. Separate 1280 px and 320 px Chromium checks confirmed that choosing dates opens the hold form. Production verification is pending.
-
-### MCC managed fleet and homepage (Implemented for review)
-
-The homepage replaces its demo collections with four verified full-management crewed yachts. The server reads CYA photos, Virgin Islands seasonal rates, published specifications and catalogue detail IDs against the MCC fleet register. Desktop displays four cards where available, tablet shows two in the carousel, and mobile supports swipe and arrow controls. View All Yachts opens the existing catalogue. The [reconciliation and BVI Managed Yachts handoff](docs/migration/mcc-managed-fleet.md) record source checks, exclusions and pending commercial decisions. Preview verification and commercial approval are tracked on the draft PR.

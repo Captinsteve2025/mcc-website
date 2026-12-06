@@ -44,3 +44,9 @@ The ATLAS and ESCAPADE searches returned other yachts with the same name. AD AST
 - Node 22.23.5 with the npm lockfile. Typecheck, lint and production build passed. ESLint reported 11 pre-existing warnings.
 - The local desktop and mobile Chromium fixture suite passed 29 tests, with nine checks skipped for the other viewport profile. The homepage checks verified four cards at 1440 px, two visible at 768 px, and touch swipes at 390 and 320 px. They also checked keyboard controls, zero horizontal page overflow, the clearing-house exclusion, the published-season selection and both yacht and catalogue navigation. Fixture images demonstrate the layout independently of the CYA CDN. [1440 px](../../qa-evidence/homepage-managed-fleet/1440.png) · [768 px](../../qa-evidence/homepage-managed-fleet/768.png) · [390 px](../../qa-evidence/homepage-managed-fleet/390.png) · [320 px](../../qa-evidence/homepage-managed-fleet/320.png)
 - Three live CYA areas and the four selected detail records matched the rendered homepage data in a read-only production-build run. The Cloud network policy blocked the photo CDN and WebKit download locally. The exact Vercel Preview and the full GitHub check are recorded on the draft PR.
+
+## Product improvement register handoff
+
+**MCC managed fleet and homepage (Implemented for review).** The homepage uses the MCC fleet register and live CYA detail records for four eligible full-management crewed yachts. The browser suite verifies the four responsive layouts, managed-card selection, carousel and catalogue handoff. Commercial and live Preview acceptance are pending.
+
+PR #5 owns the active update to the shared product register. The technical lead can record this entry after coordinating that change. See [this draft's exact preview and verification evidence](https://github.com/Captinsteve2025/mcc-website/pull/11).
