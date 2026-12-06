@@ -87,6 +87,10 @@ The homepage enquiry form previously displayed a thank-you and logged guest deta
 
 PR #3 integrates the approved migration-framework baseline at `3a4320d`. The frozen intake and SQL remain under technical review. The Vercel website is the acceptance environment, and controlled database-backed checks follow the separately authorised migration and deployment. [Release handoff](docs/ops/charter-enquiry/README.md)
 
+### HubSpot enquiry intake verification (Planned)
+
+Confirm with the MCC HubSpot owner whether website charter enquiries should reach HubSpot and identify the inbox, form, or workflow that handles them. If HubSpot is part of the intake, verify that one general enquiry without a yacht and one BVI Cabin enquiry each reach the expected destination once with the correct enquiry reference. The website acceptance tests verified enquiry persistence and email delivery. [CRM verification checklist](docs/ops/charter-enquiry/README.md#2-finish-routing-and-crm-compatibility-sign-off)
+
 ### Other enquiry actions (Audited)
 
 The **Enquire Now** header link points to an absent target on the yacht catalogue, managed-yacht index, and training landing page. The training landing form and five NauticEd course forms have no submit handler. Day Skipper, Day Skipper St Martin, Offshore Passages, and Owner Program dialogs post to `/api/enquiry`, which returned 404 on production. Destination **Contact Our Experts** links route to the home page form. Footer email and telephone links have valid destinations. Repairs to these separate flows are pending.
