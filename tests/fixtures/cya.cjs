@@ -99,6 +99,11 @@ const managedFleetListings = [
   ["6a082e23ce6b8709506e0234", "AD ASTRA", "Bali Catamarans"],
   ["69f83c328ae166becdd09e57", "AQUATIC ODYSSEY", "Bali Catamarans"],
   ["6a947ca05e5fe48061ee4ea5", "SEA MONKEYS", "Fountaine Pajot"],
+  ["6adbaed870f70e55ebea68cc", "LYRA", "Bali Catamarans"],
+  ["6adbb8a5d6082c218ce06a71", "MAIA", "Bali Catamarans"],
+  ["6adbba11d6082c218ce06a77", "CYRUS", "Bali Catamarans"],
+  ["6adbb8d57ba3c3e2b41959c5", "BIA", "Bali Catamarans"],
+  ["6afc825285fdcc1d477acaa9", "FOXY LADY", "Lagoon"],
   ["6ab6870ed2f6223ab118f2ff", "SONGBIRD", "Royal Cape"],
 ];
 

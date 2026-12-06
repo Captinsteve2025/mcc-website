@@ -21,9 +21,14 @@ The [fleet register](../../src/lib/mcc-fleet-register.ts) gives MCC a single pla
 | AQUATIC ODYSSEY · Bali Catspace | `69f83c328ae166becdd09e57` | Full management confirmed by MCC. Include in the Managed Yachts directory. CYA publishes three guest cabins and a two-person crew profile. The BVI fleet page describes four cabins and one crew. |
 | SAINT SOPHIE · Fountaine Pajot 58 | `6a885b2c7c04d5d8b0e5fe8c` | Pending crew and tier confirmation. CYA has an all-inclusive season and supplies no crew profile. |
 | SEA MONKEYS · Fountaine Pajot Elba 45 | `6a947ca05e5fe48061ee4ea5` | Full management confirmed by MCC. Include in the Managed Yachts directory. CYA publishes a captain-only crew profile. |
+| LYRA · Bali Catamarans | `6adbaed870f70e55ebea68cc` | Full management confirmed by MCC. Include in the Managed Yachts directory. |
+| MAIA · Bali Catamarans | `6adbb8a5d6082c218ce06a71` | Full management confirmed by MCC. Include in the Managed Yachts directory. |
+| CYRUS · Bali Catamarans | `6adbba11d6082c218ce06a77` | Full management confirmed by MCC. Include in the Managed Yachts directory. |
+| BIA · Bali Catamarans | `6adbb8d57ba3c3e2b41959c5` | Full management confirmed by MCC. Include in the Managed Yachts directory. |
+| FOXY LADY · Lagoon | `6afc825285fdcc1d477acaa9` | Full management confirmed by MCC. Include in the Managed Yachts directory. |
 | SONGBIRD · Royal Cape 57 | `6ab6870ed2f6223ab118f2ff` | Clearing house only. MCC's public BVI fleet page currently groups SONGBIRD under management. Flag for the content assignment. |
 
-The ATLAS and ESCAPADE searches returned other yachts with the same name. AD ASTRA also returned two namesakes. The register uses the verified IDs for the Aquila 54, Lagoon 51 and Bali 5.4 respectively. New and onboarding vessels await review before public inclusion.
+The ATLAS and ESCAPADE searches returned other yachts with the same name. AD ASTRA also returned two namesakes. The register uses the verified IDs for the Aquila 54, Lagoon 51 and Bali 5.4 respectively. The LYRA and MAIA searches also returned namesakes. The register uses the public Bali Catamarans records whose CYA manager is My Caribbean Charters. New and onboarding vessels await review before public inclusion.
 
 ## Maintaining the register
 

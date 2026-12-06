@@ -253,3 +253,7 @@ The BVI destination page removes the three static yacht cards and fixed fleet co
 The BVI destination page replaces sample boats with up to three live Central Yacht Agent listings whose published cruising areas cover the BVI. The cards use catalogue photography and yacht detail links. The featured, hero and closing fleet buttons open the existing catalogue with the British Virgin Islands filter selected. The featured section distinguishes listings from confirmed availability and keeps its catalogue link available if the feed is empty or unavailable. Preview verification and production acceptance are tracked separately.
 
 The Featured BVI Charter Catamarans row adds up to three live sailing or power catamarans with verified BVI cruising areas, catalogue photos and yacht detail links. Yachts featured in the general row are skipped in the catamaran row. Preview verification and production acceptance are pending.
+
+### Managed Yachts roster additions (Implemented)
+
+The Managed Yachts directory includes LYRA, MAIA, CYRUS, BIA and FOXY LADY. Each entry uses the existing CYA record and catalogue link. The CYA details confirm each yacht’s identity, builder, public visibility and MCC association. Preview and production verification are pending.
