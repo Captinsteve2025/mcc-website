@@ -216,6 +216,10 @@ The shared catalogue template shows the published CYA accommodation description 
 
 When CYA responds successfully without booking records, the yacht page offers a calendar for selecting dates. Every date requires confirmation by MCC. A failed request with no calendar records still shows the direct enquiry fallback. ESCAPADE’s CYA response contained zero records, while OHANA returned records through the same connection. The production build and 20 desktop and mobile Chromium fixture checks passed. Separate 1280 px and 320 px Chromium checks confirmed that choosing dates opens the hold form. Production verification is pending.
 
+### Caribbean Yacht Charters hub (Implemented)
+
+The [Caribbean Yacht Charters hub](src/app/caribbean-yacht-charters/page.tsx) preserves the public source path and compares private crewed, captain-only, bareboat and cabin charters. It links to existing island guides, BVI Sail & Stay, the managed fleet, catalogue and proposal form. Existing MCC photos are reused. Preview, production verification and commercial approval are pending.
+
 ### Charter-style landing pages (Implemented)
 
 The homepage cards and Charter Styles navigation link to guides for Luxury Yachts, Crewed Charters, Sail & Stay Experiences and Bareboat Charters. The guides reuse existing MCC homepage photography, link to destination and planning pages, and use the existing yacht proposal route with direct bookings contact options. The BVI Cabin and BVI Sail & Stay package routes remain available. Responsive route and enquiry-link checks are in `tests/migration/charter-styles.spec.ts`. Commercial and visual acceptance are tracked separately from technical deployment verification.
