@@ -82,3 +82,27 @@ To resolve deployment issues:
 - Primary color: #061625 (navy)
 - NauticEd sub-pages and article pages still use old VIYB header/footer (can be updated later if needed)
 - NauticEdEmbed component created for proper iframe integration
+
+## Upcoming Website Production
+
+### Planned: Yacht Management Page
+**Status:** Scheduled for production; timing to be set.
+
+#### Phase 1: Structure and design
+- [ ] Make the MCC Crew App and owner portal the centerpiece of the page and the primary proof of transparent, effective yacht management.
+- [ ] Lead with a real owner dashboard image or short walkthrough, followed by a clear enquiry call to action.
+- [ ] Show the owner-facing views: charters, budgets, expenses, work orders, documents, approvals and recent activity.
+- [ ] Explain the app-backed workflow for expense records, work tracking, owner approvals and status visibility.
+
+#### Phase 2: Page build
+- [ ] Explain MCC's management services and the Full Management, Management Lite, and Charter Administration / Clearinghouse options.
+- [ ] Tailor pricing to each enquiry. Do not publish fee percentages or percentage ranges.
+- [ ] Cover crew support, charter bookings, turnarounds, maintenance coordination, compliance administration and owner reporting.
+- [ ] State owner responsibilities and approval arrangements clearly. Avoid promises of guaranteed bookings, income or returns.
+- [ ] Use current MCC branding and owner-approved fleet and destination media. Keep the experience mobile-first, accessible and performant.
+
+#### Phase 3: Review and release
+- [ ] Confirm screenshots and vessel imagery are approved for public use and contain no private owner or financial information.
+- [ ] Review service descriptions against current agreements and confirm the Management Lite scope.
+- [ ] Use candidate route `/yacht-management/`; preserve existing charter URLs and link from relevant ownership and managed-yacht content.
+- [ ] Review the page and enquiry flow with Steve before release.
