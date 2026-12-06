@@ -89,13 +89,16 @@ const catalogue = [
   { ...catalogueYacht, id: "710000000000000000000007", yachtName: "Fixture Mediterranean Yacht", length: 182, seasonAreas: ["Western Mediterranean"] },
 ];
 
-// Synthetic charter data for the homepage browser suite. IDs match the register
+// Synthetic charter data for the managed fleet browser suites. IDs match the register
 // so the tests exercise the same lookup path used against live CYA.
-const homepageListings = [
+const managedFleetListings = [
   ["6a02975bce6b8709506dffee", "AQUANIMITY", "Dufour"],
   ["6ad1205f98bf0985e90c6763", "ATLAS", "Aquila"],
   ["6a873c1014a03f6e63589afd", "ATHENA", "Lagoon"],
   ["6af35196bf0715879cfe009e", "ESCAPADE", "Lagoon"],
+  ["6a082e23ce6b8709506e0234", "AD ASTRA", "Bali Catamarans"],
+  ["69f83c328ae166becdd09e57", "AQUATIC ODYSSEY", "Bali Catamarans"],
+  ["6a947ca05e5fe48061ee4ea5", "SEA MONKEYS", "Fountaine Pajot"],
   ["6ab6870ed2f6223ab118f2ff", "SONGBIRD", "Royal Cape"],
 ];
 
@@ -109,8 +112,8 @@ const homepageSeason = {
   location_areas: virginIslands,
 };
 
-function homepageFleetDetail(id, yacht) {
-  const listing = homepageListings.find(([yachtId]) => yachtId === id);
+function managedFleetDetail(id, yacht) {
+  const listing = managedFleetListings.find(([yachtId]) => yachtId === id);
   if (!listing) return null;
 
   const [, yachtName, builder_name] = listing;
@@ -150,7 +153,7 @@ globalThis.fetch = (input, init) => {
     return Promise.resolve(Response.json(yacht));
   }
   if (url.pathname.startsWith("/yachts_get/")) {
-    const fleetDetail = homepageFleetDetail(url.pathname.split("/").at(-1), yacht);
+    const fleetDetail = managedFleetDetail(url.pathname.split("/").at(-1), yacht);
     if (fleetDetail) return Promise.resolve(Response.json(fleetDetail));
     const listing = catalogue.find((record) => url.pathname.endsWith(`/${record.id}`));
     if (listing) {
