@@ -100,6 +100,16 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(page).toHaveURL("/managed-yachts");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Managed Yachts");
     await expect(page.getByRole("list", { name: "MCC full-management fleet" }).getByRole("heading", { level: 2 }))
-      .toHaveText([...yachts.map(({ name }) => name), "AD ASTRA", "AQUATIC ODYSSEY", "SEA MONKEYS"]);
+      .toHaveText([
+        ...yachts.map(({ name }) => name),
+        "AD ASTRA",
+        "AQUATIC ODYSSEY",
+        "SEA MONKEYS",
+        "LYRA",
+        "MAIA",
+        "CYRUS",
+        "BIA",
+        "FOXY LADY",
+      ]);
   });
 }
