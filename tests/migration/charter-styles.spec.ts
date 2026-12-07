@@ -118,7 +118,11 @@ test("Crewed Charters tags six distinct Virgin Islands special offers", async ({
     "Fixture Crewed Power Cat", "Fixture Crewed Sailing Cat", "Fixture Crewed Catamaran",
     "Fixture Offer Alpha", "Fixture Offer Bravo", "Fixture Offer Charlie",
   ]);
-  await expect(cards.getByText("Special Offer", { exact: true })).toHaveCount(6);
+  await expect(cards.filter({ hasText: "Fixture Crewed Power Cat" }).getByText("10% off", { exact: true })).toBeVisible();
+  await expect(cards.filter({ hasText: "Fixture Offer Alpha" }).getByText("US$2,000 off", { exact: true })).toBeVisible();
+  await expect(cards.getByText("Special Offer", { exact: true })).toHaveCount(4);
+  await expect(cards.getByText("5% off", { exact: true })).toHaveCount(0);
+  await expect(cards.getByText("20% off", { exact: true })).toHaveCount(0);
   await expect(cards.getByText("US Virgin Islands", { exact: true })).toHaveCount(3);
   const enquiry = selection.getByRole("link", { name: "Ask about the special offer on Fixture Crewed Power Cat" });
   await expect(enquiry).toHaveAttribute("href", "/charter-yachts/720000000000000000000001#enquire");

@@ -182,6 +182,14 @@ const originalFetch = globalThis.fetch;
 const escapadeId = "6af35196bf0715879cfe009e";
 globalThis.fetch = (input, init) => {
   const url = new URL(input instanceof Request ? input.url : input, "http://localhost");
+  if (url.href === "https://edge-config.vercel.com/ecfg_fixture/item/publicYachtDiscounts?version=1") {
+    return Promise.resolve(Response.json({
+      "720000000000000000000001:fixture-special-5": { label: "10% off", through: "2099-01-01" },
+      "720000000000000000000002:fixture-special-7": { label: "5% off", through: "2000-01-01" },
+      "720000000000000000000003:different-offer": { label: "20% off", through: "2099-01-01" },
+      "730000000000000000000001:fixture-special-9": { label: "US$2,000 off", through: "2099-01-01" },
+    }));
+  }
   if (!upstreamHost.test(url.hostname)) return originalFetch(input, init);
 
   if (url.pathname === "/specials") {
