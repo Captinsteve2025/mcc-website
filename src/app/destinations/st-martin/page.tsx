@@ -2,14 +2,13 @@ export const dynamic = 'force-dynamic';
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { YachtCard } from "@/components/YachtCard";
-import { yachts } from "@/lib/data";
-import { ChevronRight, Anchor, Wind, Sun, Calendar, MapPin, Clock, Ship } from "lucide-react";
+import { ChevronRight, Anchor, Wind, Sun, Calendar, MapPin, Clock } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { Suspense } from "react";
+import { StMartinFeaturedYachts } from "./StMartinFeaturedYachts";
 
-// Filter yachts (use BVI yachts as placeholder since St. Martin may not have dedicated yachts)
-const stMartinYachts = yachts.slice(0, 3);
+const fleetHref = "/charter-yachts?destination=st-martin";
 
 const highlights = [
   {
@@ -158,19 +157,15 @@ export default function StMartinDestinationPage() {
                 <Calendar className="w-5 h-5 text-[#EE9739]" />
                 <span>300+ Restaurants</span>
               </div>
-              <div className="flex items-center gap-2 text-white/80">
-                <Ship className="w-5 h-5 text-[#EE9739]" />
-                <span>24 Yachts Available</span>
-              </div>
             </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4">
               <Link
-                href="/search?destination=st-martin"
+                href={fleetHref}
                 className="inline-flex items-center gap-2 bg-[#EE9739] hover:bg-[#EA6F33] text-white px-6 py-3 rounded-full font-medium transition-all duration-300"
               >
-                View Available Yachts
+                View Charter Yachts
                 <ChevronRight className="w-4 h-4" />
               </Link>
               <Link
@@ -258,28 +253,25 @@ export default function StMartinDestinationPage() {
         </div>
       </section>
 
-      {/* Best Boats Section */}
-      <section className="py-16 md:py-24 bg-[#f8f7f4]">
+      {/* Featured Yachts Section */}
+      <section aria-labelledby="st-martin-featured-yachts" className="py-16 md:py-24 bg-[#f8f7f4]">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <p className="text-sm uppercase tracking-[0.3em] text-[#EE9739] mb-4 font-medium">Featured Yachts</p>
-            <h2 className="font-display text-3xl md:text-4xl font-normal italic text-[#061625] mb-4">
-              Best Boats Available in St. Martin
+            <h2 id="st-martin-featured-yachts" className="font-display text-3xl md:text-4xl font-normal italic text-[#061625] mb-4">
+              Featured Yachts in the Caribbean Leewards
             </h2>
             <p className="text-[#061625]/70 max-w-2xl mx-auto">
-              Hand-picked yachts perfect for exploring St. Martin and beyond
+              Explore Central Yacht Agent listings for the region. Our team can confirm St. Martin itineraries and availability for your dates.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto mb-10">
-            {stMartinYachts.map((yacht) => (
-              <YachtCard key={yacht.id} yacht={yacht} variant="grid" />
-            ))}
-          </div>
+          <Suspense fallback={<p className="mb-10 text-center text-[#061625]/75">Loading yacht listings…</p>}>
+            <StMartinFeaturedYachts />
+          </Suspense>
 
           <div className="text-center">
             <Link
-              href="/search?destination=st-martin"
+              href={fleetHref}
               className="inline-flex items-center gap-2 bg-[#061625] hover:bg-[#0a2540] text-white px-8 py-4 rounded-full font-medium transition-all duration-300"
             >
               View All St. Martin Yachts
@@ -404,7 +396,7 @@ export default function StMartinDestinationPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
-              href="/search?destination=st-martin"
+              href={fleetHref}
               className="inline-flex items-center gap-2 bg-[#EE9739] hover:bg-[#EA6F33] text-white px-8 py-4 rounded-full font-medium text-lg transition-all duration-300"
             >
               Browse St. Martin Yachts
