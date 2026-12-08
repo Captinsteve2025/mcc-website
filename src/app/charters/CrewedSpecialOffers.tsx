@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 import { getCrewedSpecialOffers } from "./crewed-special-offers";
-import { OffersAnchorScroll } from "./OffersAnchorScroll";
 
 const offersHeadingId = "crewed-special-offers";
 
@@ -101,7 +100,6 @@ export function CrewedSpecialOffers({ homepage = false }: { homepage?: boolean }
 
   return (
     <OffersSection>
-      <OffersAnchorScroll headingId={offersHeadingId} />
       <Suspense fallback={<p role="status" className="text-center text-[#061625]/75">Loading special offers…</p>}>
         <CrewedOffers />
       </Suspense>
