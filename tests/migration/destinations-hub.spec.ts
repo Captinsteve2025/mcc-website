@@ -9,7 +9,7 @@ checkMigrationPage({
   description: "Compare yacht charter destinations in the British and US Virgin Islands, St Martin, the Grenadines, the Bahamas and Antigua.",
   canonical: "https://www.mycaribbeancharters.com/destinations",
   callsToAction: [
-    { name: "Get help choosing a destination", href: "/request-my-yacht-proposal/?origin=%2Fdestinations%2F#enquire" },
+    { name: "Get help choosing a destination", href: "/request-my-yacht-proposal?origin=%2Fdestinations%2F#enquire" },
   ],
   linkCheckTimeout: 60_000,
 });
