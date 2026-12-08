@@ -83,6 +83,10 @@ The seven-day Caribbean catamaran packing guide keeps its existing article URL a
 
 The [November BVI guide](https://www.mycaribbeancharters.com/november-in-the-bvi-golden-light-yacht) now leads with weather, typical sailing conditions and when to book. Its blog card and search metadata use the updated title. The autumn sailing article and the BVI charter planning section link to the guide. Release review is pending.
 
+### Family yacht charter booking guide (Implemented)
+
+The [family charter guide](https://www.mycaribbeancharters.com/family-friendly-luxury-how-to-plan-the-perfect-yacht-vacation-with-kids) compares four destinations, summarizes the existing seven-day BVI family itinerary, and gives parents questions to ask about yacht layouts, safety equipment and crew experience. It keeps the existing title and canonical and uses the existing proposal form. The original yacht examples remain available with the October 2025 article photography and brochures. Current terms and availability are confirmed by enquiry. Preview verification and commercial review are pending.
+
 ### About My Caribbean Charters (Implemented)
 
 The [existing About URL](https://www.mycaribbeancharters.com/about-andrea-expert-caribbean-yacht-broker/) retains its public canonical, title and description. The page introduces owners Steve Varrow and Andrea González, explains the charter broker's role and fee arrangement, and links to the existing proposal, booking and reviews pages. It uses only the [joint owners photograph from the MCC media library](https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/Image_20250428_135329_339-scaled-2.webp). Production verification and commercial approval are pending.
