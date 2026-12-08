@@ -76,6 +76,7 @@ const itinerary = [
 
 const planningLinks = [
   { href: "/best-time-bvi-yacht-charter", label: "Best time to charter in the BVI", detail: "Compare sailing conditions and quieter weeks." },
+  { href: "/november-in-the-bvi-golden-light-yacht", label: "Sailing the BVI in November", detail: "See what weather and sailing conditions to expect and when to book." },
   { href: "/bvi-yacht-charter-cost", label: "BVI yacht charter cost guide", detail: "See what can affect your budget and what to ask about your quote." },
   { href: "/sail-stay-bvi", label: "BVI Sail & Stay", detail: "Combine sailing with time at a private villa." },
 ];
