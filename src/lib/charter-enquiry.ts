@@ -210,7 +210,7 @@ function missingDelivery(status: unknown): Delivery {
   return "pending";
 }
 
-async function deliver(services: Services, reference: string, audience: Audience): Promise<Delivery> {
+export async function deliverCharterNotification(services: Services, reference: string, audience: Audience): Promise<Delivery> {
   const { db, apiKey } = services;
   if (!apiKey) {
     const { data } = await db.from("charter_enquiry_notifications").select("outcome")
@@ -245,7 +245,7 @@ async function deliver(services: Services, reference: string, audience: Audience
 }
 
 export async function deliverEnquiry(services: Services, reference: string): Promise<DeliveryPair> {
-  const [broker, guest] = await Promise.all(audiences.map(audience => deliver(services, reference, audience)));
+  const [broker, guest] = await Promise.all(audiences.map(audience => deliverCharterNotification(services, reference, audience)));
   return { broker, guest };
 }
 

@@ -5,8 +5,8 @@ import { cleanText, guestAgeRestriction, lengthWithUnit, parseAccommodation, par
 export const SOCIAL_IMAGE_WIDTH = 1200;
 export const SOCIAL_IMAGE_HEIGHT = 630;
 export const CYA_YACHT_ID = /^[a-f0-9]{8,32}$/i;
+export const YACHT_SITE_ORIGIN = process.env.MCC_PUBLIC_SITE_URL || "https://mcc-website-one.vercel.app";
 
-const siteOrigin = process.env.MCC_PUBLIC_SITE_URL || "https://mcc-website-one.vercel.app";
 const siteName = "My Caribbean Charters";
 const countWords = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
@@ -38,9 +38,9 @@ export function buildYachtSocialMetadata(
   imageId: string,
   imageAlt: string,
 ): Metadata {
-  const url = new URL(listingPath, siteOrigin).href;
+  const url = new URL(listingPath, YACHT_SITE_ORIGIN).href;
   const image = {
-    url: new URL(`/api/yacht-social-image/${encodeURIComponent(imageId)}`, siteOrigin).href,
+    url: new URL(`/api/yacht-social-image/${encodeURIComponent(imageId)}`, YACHT_SITE_ORIGIN).href,
     width: SOCIAL_IMAGE_WIDTH,
     height: SOCIAL_IMAGE_HEIGHT,
     type: "image/jpeg",

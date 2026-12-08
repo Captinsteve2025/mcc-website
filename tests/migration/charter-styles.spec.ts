@@ -47,6 +47,29 @@ test("homepage cards open their charter guides", async ({ page }) => {
   }
 });
 
+test("homepage advice buttons share the Start Planning conversation and restore focus", async ({ page }) => {
+  await page.goto("/");
+  const expertAdvice = page.getByRole("button", { name: "Get Expert Advice", exact: true });
+  const expertsGuide = page.getByRole("button", { name: "Let our experts guide you", exact: true });
+  const startPlanning = page.getByRole("button", { name: "Start Planning", exact: true });
+  const concierge = page.getByRole("dialog", { name: "MCC AI Charter Concierge" });
+
+  await expertAdvice.click();
+  await expect(concierge.getByRole("heading", { name: "Where would you like to sail?" })).toBeVisible();
+  await concierge.getByRole("button", { name: "Bahamas", exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(expertAdvice).toBeFocused();
+
+  for (const launcher of [expertsGuide, startPlanning]) {
+    await launcher.click();
+    await expect(concierge.getByRole("heading", { name: "How many guests are coming?" })).toBeVisible();
+    await expect(concierge.getByRole("button", { name: "Bahamas · Change", exact: true })).toBeVisible();
+    await concierge.getByRole("button", { name: "Close concierge" }).click();
+    await expect(launcher).toBeFocused();
+  }
+  await expect(page).toHaveURL(/\/$/);
+});
+
 test("Luxury Yachts features Caribbean listings strictly over 100 feet", async ({ page }) => {
   await page.goto("/charters/luxury");
   const selection = page.getByRole("region", { name: "Featured yachts over 100 feet" });
