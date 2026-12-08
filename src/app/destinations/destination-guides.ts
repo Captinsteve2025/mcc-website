@@ -5,7 +5,7 @@ export const destinationGuides = [
     name: "British Virgin Islands",
     href: "/the-british-virgin-islands",
     description: "Explore the granite pools at The Baths and plan short sails between Virgin Gorda, Norman Island and Jost Van Dyke.",
-    image: "/images/charter-blog/e46e4217c0aef3ba578e.webp",
+    image: "/images/destinations/bvi-card.jpg",
   },
   {
     id: "usvi",
@@ -13,7 +13,7 @@ export const destinationGuides = [
     name: "US Virgin Islands",
     href: "/us-virgin-islands",
     description: "Start in St. Thomas and spend time in the bays and waters around St. John.",
-    image: "/images/charter-blog/6873db313a713b6b1ebc.webp",
+    image: "/images/destinations/usvi-card.jpg",
   },
   {
     id: "stmartin",
@@ -21,7 +21,7 @@ export const destinationGuides = [
     name: "St Martin, Anguilla & St Barths",
     href: "/st-martin-aguilla-st-barths",
     description: "Combine Marigot and Simpson Bay with time ashore in Anguilla and Gustavia when the route allows.",
-    image: "/images/st-martin-selector.jpg",
+    image: "/images/destinations/st-martin-card.jpg",
   },
   {
     id: "grenadines",
@@ -37,7 +37,7 @@ export const destinationGuides = [
     name: "Bahamas",
     href: "/the-bahamas",
     description: "Use Nassau as a starting point for a charter through the shallow banks and anchorages of the Exumas.",
-    image: "/images/bahamas-selector.jpg",
+    image: "/images/destinations/bahamas-card.jpg",
   },
   {
     id: "antigua",
@@ -45,6 +45,6 @@ export const destinationGuides = [
     name: "Antigua",
     href: "/antigua",
     description: "Begin around English Harbour and plan a longer passage to Barbuda when conditions suit.",
-    image: "/images/charter-blog/a35449bd6b4ae247811b.webp",
+    image: "/images/destinations/antigua-card.jpg",
   },
 ] as const;

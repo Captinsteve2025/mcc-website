@@ -316,7 +316,7 @@ The [reviews page](src/app/reviews/page.tsx) preserves the [MCC public reviews c
 
 The destination hub, homepage destination cards, and navigation point directly to six destination guides. Four guides use their established WordPress route, with page-specific permanent aliases for the previous Next.js route. Three regional guides preserve multi-island search intent. The package replaces unverified destination imagery where the MCC WordPress inventory supplies a location-matched image and uses text treatments where replacement imagery is outstanding. See the [destination audit](docs/migration/destinations-hub.md) for sources and review items. Preview and commercial approval are tracked separately.
 
-The destination hub serves the Grenadines card photo as a pre-sized JPEG after the mobile WebKit check timed out on its generated image. It uses the same MCC charter blog photograph.
+The destination hub serves pre-sized, lazy-loaded JPEG copies of its six existing photographs. This removes the request-time image conversion from the hub after mobile WebKit timed out on generated versions of the Grenadines and Antigua photos.
 
 ### MCC AI Charter Concierge (Implemented for review)
 
