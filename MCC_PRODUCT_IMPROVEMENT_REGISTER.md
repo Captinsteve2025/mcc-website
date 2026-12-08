@@ -312,6 +312,10 @@ The main and blog sitemaps list the exact URLs served by Next.js. Page canonical
 
 The [legacy yacht URL audit](docs/migration/legacy-yacht-redirects.md) identifies and tests precise redirects for nine yacht listings, three fleet paths, the Songbird query link and the old bareboat landing. The remaining product URLs need confirmed vessel identities or a retirement decision before the public-domain cutover.
 
+### Homepage to Managed Yachts navigation (Implemented for review)
+
+The Managed Yachts link opens a page that shows its heading and an accessible loading message while the directory checks the fleet feed.
+
 ### Managed Yachts roster additions (Implemented)
 
 The Managed Yachts directory includes LYRA, MAIA, CYRUS, BIA and FOXY LADY. Each entry uses the existing CYA record and catalogue link. The CYA details confirm each yacht’s identity, builder, public visibility and MCC association. Preview and production verification are pending.
