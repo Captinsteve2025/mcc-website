@@ -293,3 +293,7 @@ The Managed Yachts directory includes LYRA, MAIA, CYRUS, BIA and FOXY LADY. Each
 ### Yacht charter guest reviews (Implemented)
 
 The [reviews page](src/app/reviews/page.tsx) preserves the [MCC public reviews canonical](https://www.mycaribbeancharters.com/reviews/) with all 16 published testimonials, their Facebook links and locally optimized thumbnails from the source page. The hero uses the existing MCC Caribbean water image. The homepage and footer link to the reviews, and the page uses the site's existing proposal flow. The legacy Google widget has an empty Place ID. Preview verification and production verification are tracked separately.
+
+### Destinations hub and legacy destination guides (Implemented for review)
+
+The destination hub, homepage destination cards, and navigation point directly to six destination guides. Four guides use their established WordPress route, with page-specific permanent aliases for the previous Next.js route. Three regional guides preserve multi-island search intent. The package replaces unverified destination imagery where the MCC WordPress inventory supplies a location-matched image and uses text treatments where replacement imagery is outstanding. See the [destination audit](docs/migration/destinations-hub.md) for sources and review items. Preview and commercial approval are tracked separately.

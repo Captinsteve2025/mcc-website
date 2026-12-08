@@ -7,7 +7,7 @@ import Image from "next/image";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
-import { destinations } from "@/lib/data";
+import { destinationGuides } from "@/app/destinations/destination-guides";
 
 const accentColor = "#337891";
 
@@ -119,8 +119,8 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-lg mb-4">Destinations</h4>
-            <ul className="space-y-2">{destinations.map((dest) => <li key={dest.id}><Link href={`/search?destination=${dest.slug}`} className="text-white/70 hover:text-white text-sm transition-colors">{dest.name}</Link></li>)}</ul>
+            <h4 className="mb-4 text-lg font-semibold"><Link href="/destinations" className="hover:underline focus-visible:underline">Destinations</Link></h4>
+            <ul className="space-y-2">{destinationGuides.map((dest) => <li key={dest.id}><Link href={dest.href} className="text-white/70 hover:text-white text-sm transition-colors">{dest.name}</Link></li>)}</ul>
           </div>
           <div>
             <h4 className="font-semibold text-lg mb-4">Contact Us</h4>

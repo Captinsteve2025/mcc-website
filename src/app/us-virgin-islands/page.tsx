@@ -11,8 +11,8 @@ import { proposalPath } from "@/lib/charter-enquiry-fields";
 const canonical = "https://www.mycaribbeancharters.com/us-virgin-islands/";
 const title = "USVI Yacht Charter | St Thomas & St John Private Yachts";
 const description = "Plan a private US Virgin Islands yacht charter from St. Thomas, explore St. John and St. Croix, and compare crewed yachts, boarding options and itineraries.";
-const heroImage = "/images/usvi-snorkeling.webp";
-const heroAlt = "Snorkeler beneath clear water off a green US Virgin Islands coastline";
+const heroImage = "/images/charter-blog/6873db313a713b6b1ebc.webp";
+const heroAlt = "Boats near the beach at Cruz Bay, St John";
 const fleetHref = "/charter-yachts?destination=us-virgin-islands";
 const proposalHref = `${proposalPath}?destination=us-virgin-islands`;
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "My Caribbean Charters",
-    images: [{ url: new URL(heroImage, canonical).href, width: 1440, height: 810, alt: heroAlt }],
+    images: [{ url: new URL(heroImage, canonical).href, width: 1536, height: 1024, alt: heroAlt }],
   },
   twitter: {
     card: "summary_large_image",
