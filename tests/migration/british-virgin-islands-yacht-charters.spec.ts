@@ -4,7 +4,7 @@ import { checkMigrationPage } from "./check-page";
 const landing = "/destinations/british-virgin-islands";
 const fleet = "/charter-yachts?destination=british-virgin-islands";
 const proposal = "/request-my-yacht-proposal?destination=british-virgin-islands#enquire";
-const canonical = "https://www.mycaribbeancharters.com/the-british-virgin-islands/";
+const canonical = "https://www.mycaribbeancharters.com/the-british-virgin-islands";
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://fixture-images.invalid/**", (route) => route.fulfill({

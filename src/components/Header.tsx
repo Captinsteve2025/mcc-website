@@ -8,7 +8,7 @@ import { Title as SheetTitle } from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/Logo";
-import { destinations } from "@/lib/data";
+import { destinationGuides } from "@/app/destinations/destination-guides";
 import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
 import { charterAttribution, proposalHref } from "@/lib/charter-attribution";
 import { cruisingAreaForDestinationPath, enquiryPage, proposalPath } from "@/lib/charter-enquiry-fields";
@@ -19,20 +19,6 @@ const charterStylesMenu = [
   ...charterStyles.map(({ slug, name }) => ({ id: slug, name, href: charterStyleHref(slug) })),
   { id: "bvi-cabin", name: "BVI Cabin Charters", href: "/bvi-cabin-charter" },
 ] as const;
-
-// Map destination slugs to their dedicated page URLs
-const destinationPages: Record<string, string> = {
-  "british-virgin-islands": "/destinations/british-virgin-islands",
-  "us-virgin-islands": "/destinations/us-virgin-islands",
-  "st-martin": "/destinations/st-martin",
-  "bahamas": "/destinations/bahamas",
-  "antigua": "/destinations/antigua",
-  "grenadines": "/destinations/grenadines",
-};
-
-function getDestinationLink(slug: string): string {
-  return destinationPages[slug] || `/destinations/${slug}`;
-}
 
 function dedicatedEnquiryHref(path: string): string | undefined {
   if (path === "/training" || path === trainingProgrammes["day-skipper-st-martin"].path) return "#contact";
@@ -56,7 +42,7 @@ function dedicatedEnquiryHref(path: string): string | undefined {
 function destinationForEnquiry(path: string) {
   if (path === "/top-5-hidden-gem-destinations-in-the-british-virgin-islands-for-your-next-yacht-charter"
     || path === "/history-of-the-british-virgin-islands-a-legacy-of-exploration-colonization-and-culture") return "british-virgin-islands";
-  return cruisingAreaForDestinationPath(path);
+  return destinationGuides.find((guide) => guide.href === path)?.slug ?? cruisingAreaForDestinationPath(path);
 }
 
 export function Header({ compact = false }: { compact?: boolean } = {}) {
@@ -127,21 +113,19 @@ export function Header({ compact = false }: { compact?: boolean } = {}) {
             </div>
 
             <div className="relative group">
-              <button
+              <Link
+                href="/destinations"
                 className={`flex items-center gap-1 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#EE9739] rounded-md px-2 py-1 ${isScrolled ? "text-[#061625] hover:text-[#EE9739]" : "text-white hover:text-white/80"}`}
-                aria-haspopup="true"
-                aria-expanded="false"
               >
                 Destinations <ChevronDown className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </Link>
               <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
-                <div className="bg-white rounded-lg shadow-lg p-4 min-w-[220px]" role="menu">
-                  {destinations.map((dest) => (
+                <div className="bg-white rounded-lg shadow-lg p-4 min-w-[220px]">
+                  {destinationGuides.map((dest) => (
                     <Link
                       key={dest.id}
-                      href={getDestinationLink(dest.slug)}
+                      href={dest.href}
                       className="block px-4 py-2 text-sm text-[#061625] hover:bg-gray-100 rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE9739]"
-                      role="menuitem"
                     >
                       {dest.name}
                     </Link>
@@ -224,11 +208,17 @@ export function Header({ compact = false }: { compact?: boolean } = {}) {
                       ))}
                     </div>
                     <div>
-                      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Destinations</h3>
-                      {destinations.map((dest) => (
+                      <Link
+                        href="/destinations"
+                        onClick={() => setIsOpen(false)}
+                        className="mb-1 block min-h-11 py-2 font-semibold text-[#061625] focus-visible:underline"
+                      >
+                        Destinations
+                      </Link>
+                      {destinationGuides.map((dest) => (
                         <Link
                           key={dest.id}
-                          href={getDestinationLink(dest.slug)}
+                          href={dest.href}
                           onClick={() => setIsOpen(false)}
                           className="block py-2 text-[#061625] hover:text-[#EE9739] transition-colors focus:outline-none focus-visible:underline"
                         >

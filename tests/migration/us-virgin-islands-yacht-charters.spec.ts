@@ -64,6 +64,6 @@ test("preserves the public canonical and redirects the old route in one hop", as
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    "https://www.mycaribbeancharters.com/images/usvi-snorkeling.webp",
+    "https://www.mycaribbeancharters.com/images/charter-blog/6873db313a713b6b1ebc.webp",
   );
 });
