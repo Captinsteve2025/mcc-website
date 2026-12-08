@@ -8,9 +8,13 @@ import { Button } from "@/components/ui/button";
 const assetDirectory = "/images/ipanema-cabin/";
 const heroPoster = assetDirectory + "hero-poster.webp";
 
-export function CharterBackdrop() {
+export function CharterBackdrop({
+  poster = heroPoster,
+  videoSrc = assetDirectory + "tortola-hero.mp4",
+  mobileVideoSrc,
+}: { poster?: string; videoSrc?: string; mobileVideoSrc?: string } = {}) {
   const video = useRef<HTMLVideoElement>(null);
-  const [canLoad, setCanLoad] = useState(false);
+  const [selectedSource, setSelectedSource] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -18,12 +22,15 @@ export function CharterBackdrop() {
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     function update() {
-      setCanLoad(!preference.matches);
+      const source = mobileVideoSrc && !window.matchMedia("(min-width: 768px)").matches
+        ? mobileVideoSrc
+        : videoSrc;
+      setSelectedSource(preference.matches ? null : source);
     }
     update();
     preference.addEventListener("change", update);
     return () => preference.removeEventListener("change", update);
-  }, []);
+  }, [mobileVideoSrc, videoSrc]);
 
   function togglePlayback() {
     const element = video.current;
@@ -34,8 +41,8 @@ export function CharterBackdrop() {
 
   return (
     <>
-      <Image src={heroPoster} alt="" fill priority sizes="100vw" className="object-cover" />
-      {canLoad && !failed && (
+      <Image src={poster} alt="" fill priority sizes="100vw" className="object-cover" />
+      {selectedSource && !failed && (
         <video
           ref={video}
           autoPlay
@@ -43,8 +50,8 @@ export function CharterBackdrop() {
           loop
           playsInline
           preload="metadata"
-          poster={heroPoster}
-          src={assetDirectory + "tortola-hero.mp4"}
+          poster={poster}
+          src={selectedSource}
           aria-hidden="true"
           onPlaying={() => { setReady(true); setPlaying(true); }}
           onPause={() => setPlaying(false)}
@@ -53,7 +60,7 @@ export function CharterBackdrop() {
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-[#061625] via-[#061625]/55 to-[#061625]/40" />
-      {canLoad && !failed && (
+      {selectedSource && !failed && (
         <Button
           type="button"
           variant="outline"

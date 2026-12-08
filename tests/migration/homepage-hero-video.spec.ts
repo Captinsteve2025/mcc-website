@@ -1,18 +1,32 @@
 import { expect, test } from "@playwright/test";
 
-test("the homepage plays its local hero video and lets visitors pause it", async ({ page }) => {
-  await page.goto("/");
-  const video = page.locator("video");
-  await expect(video).toHaveAttribute("src", /^\/images\/[^/]+\/[^/]+\.mp4$/);
-  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
-  await page.getByRole("button", { name: "Pause background video" }).click();
-  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(true);
-});
+for (const width of [1440, 768, 390, 320]) {
+  test(`the homepage loads one sailboat video and lets visitors pause it at ${width}px`, async ({ page, isMobile }) => {
+    test.skip(Boolean(isMobile) !== (width < 768), "Run at the matching device profile");
+    await page.setViewportSize({ width, height: 900 });
+    const requestedVideos = new Set<string>();
+    page.on("request", (request) => {
+      const { pathname } = new URL(request.url());
+      if (pathname.endsWith(".mp4")) requestedVideos.add(pathname);
+    });
+
+    await page.goto("/");
+    const video = page.locator("video");
+    const resolution = width < 768 ? 480 : 720;
+    const source = `/images/homepage/sailboat-at-anchor-${resolution}p.mp4`;
+    await expect(video).toHaveAttribute("src", source);
+    await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
+    expect(await video.evaluate((element: HTMLVideoElement) => element.videoHeight)).toBe(resolution);
+    expect([...requestedVideos]).toEqual([source]);
+    await page.getByRole("button", { name: "Pause background video" }).click();
+    await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(true);
+  });
+}
 
 test("the homepage shows the hero poster when reduced motion is preferred", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const poster = page.locator('img[src*="hero-poster.webp"]');
+  const poster = page.locator('img[src*="sailboat-at-anchor-poster.webp"]');
   await expect.poll(() => poster.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator("video")).toHaveCount(0);
 });

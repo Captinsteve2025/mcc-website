@@ -8,7 +8,7 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ### Homepage hero video (Implemented for review)
 
-The homepage uses the site's locally hosted Tortola footage and matching poster from the cabin charter page. The shared video controls support pausing and show the poster for reduced motion or if playback fails. The original homepage clip was linked to a WordPress upload that became unavailable on the public domain after cutover.
+The homepage preview restores Steve’s original sailboat-at-anchor footage from `BP-clipped-1080.mp4`. It loads the compressed 720p MP4 at viewport widths of 768 px and above and the 480p MP4 on narrower screens. A still frame from the clip displays while the video loads, when playback fails, or when reduced motion is preferred. The pause control remains available during playback.
 
 ### St Martin featured yacht listings (Implemented)
 
