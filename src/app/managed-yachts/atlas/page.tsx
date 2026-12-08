@@ -17,13 +17,14 @@ import { atlas, atlasFaqs, MCC_SITE_URL } from "@/lib/managed-yachts";
 import { mccFleetRegister } from "@/lib/mcc-fleet-register";
 import { collectGallery } from "@/lib/yacht-detail";
 import { AtlasHero } from "./AtlasHero";
+import { atlasPublishedPhotos } from "./published-photos";
 
 const pageUrl = `${MCC_SITE_URL}/managed-yachts/atlas`;
 const cyaId = mccFleetRegister.find(({ name, builder }) => name === atlas.name && builder === atlas.builder)?.cyaId;
 
 export default async function AtlasPage() {
   const detail = cyaId ? await getYachtDetail(cyaId).catch(() => null) : null;
-  const photos = detail ? collectGallery(detail).filter(({ src }) => src.startsWith("https://")) : [];
+  const photos = detail ? collectGallery(detail).filter(({ src }) => src.startsWith("https://")) : atlasPublishedPhotos;
 
   return (
     <div className="flex min-h-screen flex-col bg-white pb-20 md:pb-0">

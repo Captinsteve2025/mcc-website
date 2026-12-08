@@ -182,7 +182,7 @@ The Phase 2 draft fixes a desktop wrap in the yacht identity text while retainin
 
 ### ATLAS managed yacht photography (Implemented)
 
-The ATLAS page uses the main photograph and gallery supplied by Central Yacht Agent for the Aquila 54 listed in the MCC fleet register. The gallery uses the existing yacht photo viewer and opens all 13 images currently supplied, including the hero. Production release and verification are pending. [ATLAS managed yacht page](https://www.mycaribbeancharters.com/managed-yachts/atlas)
+The ATLAS page uses the main photograph and gallery supplied by Central Yacht Agent for the Aquila 54 listed in the MCC fleet register. The existing yacht photo viewer opens all 13 images currently supplied, including the hero. The page uses the verified CYA photo URLs if the feed request fails. The local Chromium fixture checks passed at 1440, 768, 390 and 320 px. Production release and verification are pending. [ATLAS managed yacht page](https://www.mycaribbeancharters.com/managed-yachts/atlas)
 
 ### Yacht specifications default state
 
