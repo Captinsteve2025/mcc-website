@@ -7,11 +7,12 @@ import { YachtCrew } from "@/components/yacht/YachtCrew";
 import { YachtEnquirySection } from "@/components/yacht/YachtEnquirySection";
 import { YachtFAQ } from "@/components/yacht/YachtFAQ";
 import { YachtFinalCta } from "@/components/yacht/YachtFinalCta";
-import { YachtHero } from "@/components/yacht/YachtHero";
+import { YachtHeroGallery } from "@/components/yacht/YachtHeroGallery";
 import { YachtNotes } from "@/components/yacht/YachtNotes";
 import { YachtPageView } from "@/components/yacht/YachtPageView";
 import { YachtPricing } from "@/components/yacht/YachtPricing";
 import { YachtWhyMcc } from "@/components/yacht/YachtWhyMcc";
+import { getYachtDetail } from "@/lib/cya";
 import {
   aquanimity,
   aquanimityAbout,
@@ -20,10 +21,18 @@ import {
   aquanimityNotes,
   MCC_SITE_URL,
 } from "@/lib/managed-yachts";
+import { mccFleetRegister } from "@/lib/mcc-fleet-register";
+import { collectGallery } from "@/lib/yacht-detail";
+import { AquanimityHero } from "./AquanimityHero";
+import { aquanimityPublishedPhotos } from "./published-photos";
 
 const pageUrl = `${MCC_SITE_URL}/managed-yachts/aquanimity`;
+const cyaId = mccFleetRegister.find(({ name, builder }) => name === aquanimity.name.toUpperCase() && builder === aquanimity.builder)?.cyaId;
 
-export default function AquanimityPage() {
+export default async function AquanimityPage() {
+  const detail = cyaId ? await getYachtDetail(cyaId).catch(() => null) : null;
+  const photos = detail ? collectGallery(detail).filter(({ src }) => src.startsWith("https://")) : aquanimityPublishedPhotos;
+
   return (
     <div className="flex min-h-screen flex-col bg-white pb-20 md:pb-0">
       <Header />
@@ -38,12 +47,22 @@ export default function AquanimityPage() {
         name="Aquanimity Dufour 48 Professionally Crewed Charter"
         description="Professionally crewed charter aboard Aquanimity, a 2021 Dufour 48 for up to eight guests in four cabins, cruising the British Virgin Islands."
         url={pageUrl}
-        image={`${MCC_SITE_URL}${aquanimity.shareImage}`}
+        image={photos[0]?.src ?? `${MCC_SITE_URL}${aquanimity.shareImage}`}
       />
       <FAQSchema items={aquanimityFaqs} />
 
       <div className="flex-1">
-        <YachtHero yacht={aquanimity} />
+        <AquanimityHero yacht={aquanimity} photo={photos[0]?.src} />
+        {cyaId && photos.length > 0 && (
+          <section id="gallery" aria-labelledby="aquanimity-gallery-title" className="bg-white py-16 md:py-24">
+            <div className="container mx-auto px-4">
+              <h2 id="aquanimity-gallery-title" className="mb-8 text-center font-display text-3xl font-normal italic text-[#061625] md:text-4xl">
+                Aquanimity Photo Gallery
+              </h2>
+              <YachtHeroGallery yachtId={cyaId} yachtName={aquanimity.name} images={photos} />
+            </div>
+          </section>
+        )}
         <YachtAbout eyebrow={aquanimityAbout.eyebrow} title={aquanimityAbout.title} paragraphs={aquanimityAbout.paragraphs} />
         <YachtCrew members={aquanimityCrew} />
         <YachtNotes notes={aquanimityNotes} />
