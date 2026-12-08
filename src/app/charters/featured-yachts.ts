@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { getYachtDetail, type Yacht } from "../../lib/cya";
 import { candidateFromCatalogue, fetchFullCatalogue, lengthToFeet } from "../../lib/similar-yachts";
 import { parseCrew } from "../../lib/yacht-detail";
@@ -54,25 +55,42 @@ export function selectFeaturedCandidates(catalogue: Yacht[], style: FeaturedChar
   }).sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)) || b.lengthFt - a.lengthFt);
 }
 
+const getCachedCrewedYachts = unstable_cache(async () => {
+  const candidates = selectFeaturedCandidates(await fetchFullCatalogue(), "crewed");
+  return verifyPublishedCrews(candidates, featuredYachtSections.crewed.count);
+}, ["charters-featured-crewed-yachts"], { revalidate: 300 });
+
 export async function getFeaturedYachts(style: FeaturedCharterStyle) {
-  const { count } = featuredYachtSections[style];
+  if (style === "crewed") return getCachedCrewedYachts();
   const candidates = selectFeaturedCandidates(await fetchFullCatalogue(), style);
-  if (style === "luxury") return candidates.slice(0, count);
-  return verifyPublishedCrews(candidates, count);
+  return candidates.slice(0, featuredYachtSections[style].count);
+}
+
+const pendingCrewChecks = new Map<string, Promise<boolean>>();
+
+function checkPublishedCrew(id: string): Promise<boolean> {
+  const pending = pendingCrewChecks.get(id);
+  if (pending) return pending;
+
+  const result = getYachtDetail(id).then(hasPublishedCharterCrew).finally(() => {
+    pendingCrewChecks.delete(id);
+  });
+  pendingCrewChecks.set(id, result);
+  return result;
 }
 
 export async function verifyPublishedCrews<T extends { id: string }>(candidates: T[], count: number) {
   // Bound catalogue detail requests. The catalogue summaries can specify
   // pricing terms, but the detail record supplies the actual crew profiles.
+  if (count <= 0) return [];
   const shortlisted = candidates.slice(0, 12);
-  const batchSize = 3;
+  const batchSize = Math.min(count, 6);
   const confirmed: T[] = [];
   let crewCheckFailed = false;
   for (let i = 0; i < shortlisted.length && confirmed.length < count; i += batchSize) {
-    const results = await Promise.allSettled(shortlisted.slice(i, i + batchSize).map(async (yacht) => {
-      const detail = await getYachtDetail(yacht.id);
-      return hasPublishedCharterCrew(detail) ? yacht : null;
-    }));
+    const results = await Promise.allSettled(shortlisted.slice(i, i + batchSize).map(async (yacht) =>
+      await checkPublishedCrew(yacht.id) ? yacht : null,
+    ));
     for (const result of results) {
       if (result.status === "rejected") crewCheckFailed = true;
       else if (result.value) confirmed.push(result.value);

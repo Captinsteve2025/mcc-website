@@ -58,7 +58,7 @@ export function FeaturedYachtSelection({ style }: { style: FeaturedCharterStyle 
         <h2 id={headingId} className="mb-8 text-center font-display text-3xl font-normal italic md:text-4xl">
           Featured {vessel} over {minimumFeet} feet
         </h2>
-        <Suspense fallback={<p className="text-center text-[#061625]/75">Loading featured yachts…</p>}>
+        <Suspense fallback={<p role="status" className="text-center text-[#061625]/75">Loading featured yachts…</p>}>
           <FeaturedYachtListings style={style} />
         </Suspense>
         <div className="text-center">
