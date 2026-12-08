@@ -1,8 +1,8 @@
 "use client";
 
 import { ChevronDown, Search, MapPin, Calendar, Ship, Users } from "lucide-react";
-import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
+import { ConciergeTrigger } from "@/components/concierge/CharterConcierge";
 import { destinations } from "@/lib/data";
 import { YachtNameSearch } from "@/components/yacht/YachtNameSearch";
 
@@ -233,12 +233,11 @@ export function Hero() {
 
         {/* Secondary action only — the search button above is the primary CTA */}
         <div className="flex justify-center">
-          <Link
-            href="#enquire"
-            className="rounded-full border border-white/50 px-8 py-3 text-base text-white transition-colors hover:bg-white/10"
+          <ConciergeTrigger
+            className="rounded-full border border-white/50 px-8 py-3 text-base text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EE9739]"
           >
             Get Expert Advice
-          </Link>
+          </ConciergeTrigger>
         </div>
       </div>
 

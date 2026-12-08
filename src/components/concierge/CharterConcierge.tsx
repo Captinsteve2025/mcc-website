@@ -3,7 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, Ship } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type MutableRefObject, type ReactNode } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
 import { interpretLocally, nextQuestion, type Interpretation, type Question } from "@/lib/concierge/conversation";
@@ -22,8 +22,35 @@ const prompts: Record<Question, string> = {
   diving: "Do you need diving directly from the yacht?",
 };
 
-export function CharterConcierge({ destination }: { destination?: Destination }) {
+const ActiveTrigger = createContext<MutableRefObject<HTMLButtonElement | null> | null>(null);
+
+export function ConciergeTrigger({ className, children }: { className: string; children: ReactNode }) {
+  const activeTrigger = useContext(ActiveTrigger);
+  return (
+    <Dialog.Trigger asChild onClick={event => {
+      if (activeTrigger) activeTrigger.current = event.currentTarget;
+    }}>
+      <button type="button" className={className}>{children}</button>
+    </Dialog.Trigger>
+  );
+}
+
+export function StartPlanningTrigger() {
+  return (
+    <div className="inline-flex flex-wrap items-center justify-center gap-2">
+      <ConciergeTrigger className={action + " min-h-12 rounded-full px-6 text-base"}>
+        Start Planning <ArrowRight className="ml-2 size-4" aria-hidden="true" />
+      </ConciergeTrigger>
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-[#061625]/80 px-2.5 py-1 text-xs font-medium text-white">
+        <span className={styles.indicator} aria-hidden="true" />Need Help?
+      </span>
+    </div>
+  );
+}
+
+export function CharterConcierge({ destination, children }: { destination?: Destination; children?: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const activeTrigger = useRef<HTMLButtonElement | null>(null);
   const [trip, setTrip] = useState<Trip>(emptyTrip);
   const [question, setQuestion] = useState<Question>();
   const [editor, setEditor] = useState<Question>();
@@ -157,18 +184,20 @@ export function CharterConcierge({ destination }: { destination?: Destination })
 
   return (
     <Dialog.Root open={open} onOpenChange={changeOpen}>
-      <div className="inline-flex flex-wrap items-center justify-center gap-2">
-        <Dialog.Trigger asChild>
-          <button type="button" className={action + " min-h-12 rounded-full px-6 text-base"}>
-            Start Planning <ArrowRight className="ml-2 size-4" aria-hidden="true" />
-          </button>
-        </Dialog.Trigger>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-[#061625]/80 px-2.5 py-1 text-xs font-medium text-white">
-          <span className={styles.indicator} aria-hidden="true" />Need Help?
-        </span>
-      </div>
+      <ActiveTrigger.Provider value={activeTrigger}>
+        {children ?? <StartPlanningTrigger />}
+      </ActiveTrigger.Provider>
 
-      <Panel title="MCC AI Charter Concierge" description="Tell us a little about your trip and explore yachts that fit.">
+      <Panel
+        title="MCC AI Charter Concierge"
+        description="Tell us a little about your trip and explore yachts that fit."
+        onCloseAutoFocus={event => {
+          if (activeTrigger.current?.isConnected) {
+            event.preventDefault();
+            activeTrigger.current.focus();
+          }
+        }}
+      >
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           <div className="space-y-4">
             {target && (

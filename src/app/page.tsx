@@ -13,6 +13,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { EnquiryCTA } from "@/components/EnquiryCTA";
 import { Footer } from "@/components/Footer";
 import { ServiceSchema, FAQSchema } from "@/components/StructuredData";
+import { CharterConcierge } from "@/components/concierge/CharterConcierge";
 
 // Homepage FAQ for rich snippets
 const homepageFAQs = [
@@ -59,15 +60,17 @@ export default function Home() {
       <FAQSchema items={homepageFAQs} />
 
       <Header />
-      <Hero />
-      <CharterStyles />
-      <CrewedSpecialOffers homepage />
-      <AuthoritySection />
-      <Suspense>
-        <ManagedFleetSection />
-      </Suspense>
-      <Destinations />
-      <HowItWorks />
+      <CharterConcierge>
+        <Hero />
+        <CharterStyles />
+        <CrewedSpecialOffers homepage />
+        <AuthoritySection />
+        <Suspense>
+          <ManagedFleetSection />
+        </Suspense>
+        <Destinations />
+        <HowItWorks />
+      </CharterConcierge>
       <Testimonials />
       <EnquiryCTA />
       <Footer />

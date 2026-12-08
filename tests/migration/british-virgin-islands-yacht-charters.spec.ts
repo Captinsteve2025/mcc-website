@@ -20,6 +20,8 @@ checkMigrationPage({
   title: "BVI Yacht Charter | British Virgin Islands Luxury Yachts",
   description: "Plan a British Virgin Islands yacht charter from Tortola. Explore Virgin Gorda, Norman Island and Jost Van Dyke, browse BVI yachts and request a tailored proposal.",
   canonical,
+  // The linked fleet and yacht details share the fixture server's CYA request budget.
+  linkCheckTimeout: 120_000,
   callsToAction: [
     { name: "View BVI Charter Yachts", href: fleet },
     { name: "Request a BVI proposal", href: proposal },

@@ -308,4 +308,4 @@ The [reviews page](src/app/reviews/page.tsx) preserves the [MCC public reviews c
 
 ### MCC AI Charter Concierge (Implemented for review)
 
-Start Planning opens the concierge on the homepage and supported destination pages. Search uses the existing CYA catalogue and the MCC fleet register. Guests can refine matches before sharing an email and can request availability or a broker-reviewed courtesy hold. Shortlists use guest-only notifications through the existing private enquiry outbox. Preview acceptance, commercial review and the production release remain separate milestones.
+Get Expert Advice, Let our experts guide you, and Start Planning open the same concierge conversation on the homepage. Start Planning also opens the concierge on supported destination pages. Search uses the existing CYA catalogue and the MCC fleet register. Guests can refine matches before sharing an email and can request availability or a broker-reviewed courtesy hold. Shortlists use guest-only notifications through the existing private enquiry outbox. Preview acceptance, commercial review and the production release remain separate milestones.
