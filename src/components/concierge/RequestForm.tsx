@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
+import { useFormAnalytics } from "@/lib/form-analytics";
 import { holdRequestToday } from "@/lib/hold-request";
 import { displayDates, emailPattern, isDate, type Match, type Trip } from "@/lib/concierge/trip";
 import { action, chip, control, textLink } from "./Panel";
@@ -31,6 +32,7 @@ export function RequestForm({ target, initialTrip: trip, onClose, onTrip }: {
   const inFlight = useRef(false);
   const requestRef = useRef<{ fingerprint: string; reference: string } | null>(null);
   const { kind } = target;
+  const analytics = useFormAnalytics(`concierge_${kind}`);
   const requireStart = kind === "hold" ? !trip.start : kind === "availability" && !trip.start && !trip.timing && !trip.flexible;
   const requireEnd = kind !== "shortlist" && !!trip.start && !trip.end && !trip.flexible;
   const dates = trip.start && trip.end ? displayDates(trip.start, trip.end) : trip.timing ?? (trip.flexible ? "Dates flexible" : "");
@@ -64,6 +66,7 @@ export function RequestForm({ target, initialTrip: trip, onClose, onTrip }: {
     const selection = target.kind === "shortlist" ? target.matches.map(({ id, rate, reason }) => [id, rate, reason]) : undefined;
     const fingerprint = JSON.stringify({ ...details, selection });
     if (requestRef.current?.fingerprint !== fingerprint) requestRef.current = { fingerprint, reference: referenceFor(fingerprint) };
+    if (!success) analytics.record("submitted");
     try {
       const response = await fetch("/api/charter-concierge/requests", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -71,15 +74,20 @@ export function RequestForm({ target, initialTrip: trip, onClose, onTrip }: {
       });
       const body = await response.json();
       if (!response.ok || !body.saved) {
+        if (!success) analytics.record("failed");
         setError(body.error ?? "We couldn’t confirm receipt. Please try again.");
         return;
       }
-      if (!success) trackEvent(`concierge_${kind}_request`);
+      if (!success) {
+        trackEvent(`concierge_${kind}_request`);
+        analytics.record("accepted");
+      }
       if (target.kind === "hold") setSuccess(`Hold requested for ${target.name}, ${dates}. MCC will email you when the hold is confirmed.`);
       if (target.kind === "availability") setSuccess(`Availability request received for ${target.name}. MCC will email you after checking the dates.`);
       if (target.kind === "shortlist") setSuccess(body.emailPending ? "Shortlist request received. Email delivery is pending." : "Your shortlist is on its way.");
       setRetryDelivery(body.emailPending === true);
     } catch {
+      if (!success) analytics.record("failed");
       setError("We couldn’t confirm receipt. Your details are still here. Please try again.");
     } finally {
       inFlight.current = false;
@@ -127,7 +135,7 @@ export function RequestForm({ target, initialTrip: trip, onClose, onTrip }: {
           {error && <p role="alert" className="text-sm">{error}</p>}
         </div>
       ) : (
-        <form onSubmit={advance} className="space-y-3">
+        <form ref={analytics.formRef} onFocus={analytics.onFocus} onSubmit={advance} className="space-y-3">
           <p className="text-sm text-[#061625]/75">{yacht}{dates && kind !== "shortlist" ? ` · ${dates}` : ""}</p>
           <h4 ref={heading} tabIndex={-1} className="font-medium">{label}</h4>
           {requireStart || requireEnd ? (

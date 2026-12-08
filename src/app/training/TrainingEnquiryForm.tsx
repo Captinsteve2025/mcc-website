@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
+import { useFormAnalytics } from "@/lib/form-analytics";
 import { trainingDetails, trainingProgrammes, type TrainingProgramme, type TrainingSelection } from "./enquiry-options";
 
 type ExtraField = {
@@ -26,6 +27,7 @@ const labelClass = "block space-y-2 text-sm font-medium text-[#061625]";
 const selectClass = "h-11 w-full rounded-lg border border-input bg-background px-3 text-base md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE9739]";
 
 export function TrainingEnquiryForm({ programme, selection, fields = [], submitLabel = "Submit Enquiry" }: Props) {
+  const analytics = useFormAnalytics("training");
   const retry = useRef<{ draft: string; reference: string } | null>(null);
   const inFlight = useRef(false);
   const [sending, setSending] = useState(false);
@@ -57,6 +59,7 @@ export function TrainingEnquiryForm({ programme, selection, fields = [], submitL
     inFlight.current = true;
     setSending(true);
     setError(false);
+    analytics.record("submitted");
     try {
       const response = await fetch("/api/training-enquiries", {
         method: "POST",
@@ -65,8 +68,10 @@ export function TrainingEnquiryForm({ programme, selection, fields = [], submitL
       });
       const result = await response.json();
       if (!response.ok || result.reference !== request.reference) throw new Error("Training enquiry was not accepted");
+      analytics.record("accepted");
       setReference(result.reference);
     } catch {
+      analytics.record("failed");
       setError(true);
     } finally {
       inFlight.current = false;
@@ -85,7 +90,7 @@ export function TrainingEnquiryForm({ programme, selection, fields = [], submitL
   }
 
   return (
-    <form aria-label="Training enquiry" aria-busy={sending} method="post" action="/api/training-enquiries" onSubmit={submit}>
+    <form ref={analytics.formRef} onFocus={analytics.onFocus} aria-label="Training enquiry" aria-busy={sending} method="post" action="/api/training-enquiries" onSubmit={submit}>
       <fieldset disabled={sending} className="min-w-0 space-y-5">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={labelClass}>

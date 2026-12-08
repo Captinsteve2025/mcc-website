@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Minus, Plus } from "lucide-react";
 import { charterSubmissionContext } from "@/lib/charter-attribution";
+import { useFormAnalytics } from "@/lib/form-analytics";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import styles from "./sail-stay.module.css";
@@ -19,6 +20,7 @@ const dateLabel = new Intl.DateTimeFormat("en", { timeZone: "UTC", month: "long"
 const seasons = ["Winter", "Spring", "Summer", "Fall"];
 
 export function SailStayEnquiry({ year, month, interest }: { year: number; month: number; interest?: string }) {
+  const analytics = useFormAnalytics("sail_and_stay");
   const months = Array.from({ length: 18 }, (_, index) => dateLabel.format(new Date(Date.UTC(year, month + index, 1))));
   const firstSeason = Math.floor((month + 1) / 3);
   const seasonLabels = Array.from({ length: 6 }, (_, index) => {
@@ -55,6 +57,7 @@ export function SailStayEnquiry({ year, month, interest }: { year: number; month
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (step === 1) {
+      analytics.record("contact_step");
       goTo(2);
       return;
     }
@@ -90,6 +93,7 @@ export function SailStayEnquiry({ year, month, interest }: { year: number; month
     if (!submission) return;
     sending.current = true;
     setStatus("sending");
+    if (!retryingNotification) analytics.record("submitted");
     try {
       const res = await fetch("/api/yacht-enquiries", {
         method: "POST",
@@ -98,11 +102,14 @@ export function SailStayEnquiry({ year, month, interest }: { year: number; month
       });
       const data = await res.json();
       if (res.ok && data.saved === true) {
+        if (!retryingNotification) analytics.record("accepted");
         setStatus(data.emailPending === true ? "email-pending" : "saved");
       } else {
+        if (!retryingNotification) analytics.record("failed");
         setStatus(retryingNotification ? "email-pending" : "error");
       }
     } catch {
+      if (!retryingNotification) analytics.record("failed");
       setStatus(retryingNotification ? "email-pending" : "error");
     } finally {
       sending.current = false;
@@ -120,7 +127,7 @@ export function SailStayEnquiry({ year, month, interest }: { year: number; month
   }
 
   return (
-    <form method="post" action="/api/yacht-enquiries" aria-label="Sail and Stay enquiry" aria-busy={status === "sending"} className="rounded-2xl bg-white p-5 text-[#061625] shadow-sm sm:p-8" onSubmit={submit}>
+    <form ref={analytics.formRef} onFocus={analytics.onFocus} method="post" action="/api/yacht-enquiries" aria-label="Sail and Stay enquiry" aria-busy={status === "sending"} className="rounded-2xl bg-white p-5 text-[#061625] shadow-sm sm:p-8" onSubmit={submit}>
       <p className={styles.eyebrow}>Step {step} of 2</p>
       <h3 ref={panel} tabIndex={-1} className="mt-2 rounded font-display text-2xl font-normal italic focus-visible:outline-[#D85F2D] sm:text-3xl">
         {step === 1 ? "Your Trip Shape" : "Where Should We Send Your Options?"}

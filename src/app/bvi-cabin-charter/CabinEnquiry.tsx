@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { charterSubmissionContext } from "@/lib/charter-attribution";
+import { useFormAnalytics } from "@/lib/form-analytics";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,6 +20,7 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
   yachtId: string;
   onYachtChange: (yachtId: string) => void;
 }) {
+  const analytics = useFormAnalytics("cabin_charter");
   const [status, setStatus] = useState<"idle" | "sending" | "saved" | "email-pending" | "error">("idle");
   const [brokerPending, setBrokerPending] = useState(false);
   const attempt = useRef<{ data: string; id: string }>();
@@ -61,6 +63,7 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
     if (!submission) return;
     sending.current = true;
     setStatus("sending");
+    if (!retrying) analytics.record("submitted");
     try {
       const response = await fetch("/api/yacht-enquiries", {
         method: "POST",
@@ -69,12 +72,15 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
       });
       const result = await response.json();
       if (response.ok && result.saved === true) {
+        if (!retrying) analytics.record("accepted");
         setBrokerPending(result.brokerEmailPending === true);
         setStatus(result.emailPending === true || result.brokerEmailPending === true ? "email-pending" : "saved");
       } else {
+        if (!retrying) analytics.record("failed");
         setStatus(retrying ? "email-pending" : "error");
       }
     } catch {
+      if (!retrying) analytics.record("failed");
       setStatus(retrying ? "email-pending" : "error");
     } finally {
       sending.current = false;
@@ -93,7 +99,7 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
   }
 
   return (
-    <form method="post" action="/api/yacht-enquiries" aria-label="Cabin charter enquiry" aria-busy={status === "sending"} onSubmit={submit} className="space-y-4 rounded-xl bg-white p-5 text-[#061625] shadow-sm sm:p-8">
+    <form ref={analytics.formRef} onFocus={analytics.onFocus} method="post" action="/api/yacht-enquiries" aria-label="Cabin charter enquiry" aria-busy={status === "sending"} onSubmit={submit} className="space-y-4 rounded-xl bg-white p-5 text-[#061625] shadow-sm sm:p-8">
       <h3 className="font-display text-2xl font-normal italic">{callback ? "Request a callback" : mode === "hold" ? "Request a cabin hold" : "Quick enquiry"}</h3>
       {nights && <p className="rounded-md bg-[#F8F7F4] px-3 py-2 text-sm font-medium">{nights} nights</p>}
       {mode === "hold" && <p className="text-sm">Our team will confirm whether a hold is available and when it expires.</p>}

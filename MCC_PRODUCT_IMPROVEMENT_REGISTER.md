@@ -30,6 +30,8 @@ The three pages use their existing WordPress paths and public canonicals. The Pr
 
 The root layout includes Vercel Web Analytics for page views across the Next.js site. Production verification includes checking that Vercel serves the analytics script and receives page views.
 
+Enquiry forms and the charter concierge send custom events to Vercel Web Analytics. Form events record visibility, first interaction, submission attempts and outcomes. The concierge also records opens, search outcomes and yacht clicks. Accepted enquiries count once across email delivery retries. Event properties use fixed form types and outcomes, with no visitor-entered data. Review event counts in the project’s Analytics Events panel after release.
+
 ### Vercel Speed Insights (Implemented)
 
 The root layout loads Vercel Speed Insights to collect real-user Web Vitals across the site. Preview deployment and production reporting are pending.
