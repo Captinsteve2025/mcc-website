@@ -12,7 +12,7 @@ import { faqTopics } from "./content";
 const title = "Yacht Charter FAQ | My Caribbean Charters";
 const description =
   "Find answers to common Caribbean yacht charter questions about crewed, bareboat and cabin charters, costs, inclusions, family travel and booking.";
-const canonical = "https://www.mycaribbeancharters.com/faq/";
+const canonical = "https://www.mycaribbeancharters.com/faq";
 const heroImage = "/images/crewed-charter-catamaran.webp";
 const heroAlt = "Overhead view of a crewed sailing catamaran on turquoise Caribbean water";
 const socialImage = new URL(heroImage, canonical).href;

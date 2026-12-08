@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { proposalPath, type CruisingArea } from "@/lib/charter-enquiry-fields";
 import { days } from "./itinerary";
 
-const canonical = "https://www.mycaribbeancharters.com/the-best-caribbean-yacht-charter-itineraries-for-families/";
+const canonical = "https://www.mycaribbeancharters.com/the-best-caribbean-yacht-charter-itineraries-for-families";
 const heading = "7-Day BVI Yacht Charter Itinerary for Families";
 const title = `${heading} | MCC`;
 const description = "Plan a seven-day family yacht charter from Tortola to Norman Island, Cooper Island, Virgin Gorda, Anegada weather permitting, and Jost Van Dyke.";

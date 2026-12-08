@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 
-const canonical = "https://www.mycaribbeancharters.com/the-bahamas/";
+const canonical = "https://www.mycaribbeancharters.com/the-bahamas";
 const title = "Bahamas Yacht Charter | Luxury Crewed & Private Yachts";
 const description =
   "Plan a private Bahamas yacht charter with My Caribbean Charters. Discover Nassau, Palm Cay, the Exumas and the Abacos, and browse Bahamas charter yachts.";

@@ -21,7 +21,7 @@ export type Guide = {
 const mcc = "https://www.mycaribbeancharters.com";
 
 export function guideMetadata(guide: Guide): Metadata {
-  const url = `${mcc}/${guide.slug}/`;
+  const url = `${mcc}/${guide.slug}`;
   return {
     title: guide.title,
     description: guide.description,

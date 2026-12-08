@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { checkMigrationPage } from "./check-page";
 
-const path = "/the-best-caribbean-yacht-charter-itineraries-for-families/";
+const path = "/the-best-caribbean-yacht-charter-itineraries-for-families";
 const heading = "7-Day BVI Yacht Charter Itinerary for Families";
 const proposal = "/request-my-yacht-proposal?destination=british-virgin-islands#enquire";
 

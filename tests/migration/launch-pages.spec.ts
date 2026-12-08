@@ -7,7 +7,7 @@ checkMigrationPage({
   heading: "Contact Us",
   title: "Plan Your Caribbean Yacht Charter | My Caribbean Charters",
   description: "Speak with My Caribbean Charters about your ideal private yacht holiday. Get expert help choosing the right yacht, destination and charter experience.",
-  canonical: "https://www.mycaribbeancharters.com/contact-us/",
+  canonical: "https://www.mycaribbeancharters.com/contact-us",
   callsToAction: [
     { name: "Request a yacht proposal", href: "/request-my-yacht-proposal?origin=%2Fcontact-us%2F#enquire" },
     { name: "bookings@mycaribbeancharters.com", href: "mailto:bookings@mycaribbeancharters.com" },
@@ -21,7 +21,7 @@ checkMigrationPage({
   heading: "All-Inclusive Crewed Yacht Charters in the Caribbean",
   title: "Crewed Yacht Charter Caribbean | All-Inclusive Private Yachts",
   description: "Discover crewed Caribbean yacht charters with professional captains and crews. Explore all-inclusive catamarans, private yachts and personalized island itineraries.",
-  canonical: "https://www.mycaribbeancharters.com/all-inclusive-crewed-yacht-charters-in-the-caribbean/",
+  canonical: "https://www.mycaribbeancharters.com/all-inclusive-crewed-yacht-charters-in-the-caribbean",
   callsToAction: [
     { name: "Request a crewed yacht proposal", href: "/request-my-yacht-proposal?origin=%2Fall-inclusive-crewed-yacht-charters-in-the-caribbean%2F#enquire" },
     { name: "Explore crewed yachts", href: "/charters/crewed#featured-crewed-yachts" },
@@ -36,7 +36,7 @@ test.describe("Privacy Policy", () => {
       expect((await page.goto("/privacy-policy"))?.status()).toBe(200);
 
       await expect(page).toHaveTitle("Privacy Policy | My Caribbean Charters");
-      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.mycaribbeancharters.com/privacy-policy/");
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.mycaribbeancharters.com/privacy-policy");
       const policy = page.locator("main article");
       await expect(policy.getByRole("heading", { level: 1 })).toHaveText("Privacy Policy");
       await expect(policy.getByRole("heading", { name: "Charter enquiries" })).toBeVisible();

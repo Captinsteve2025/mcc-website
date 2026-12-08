@@ -1,4 +1,4 @@
-export const proposalPath = "/request-my-yacht-proposal/";
+export const proposalPath = "/request-my-yacht-proposal";
 
 export const cruisingAreas = {
   "british-virgin-islands": "British Virgin Islands",

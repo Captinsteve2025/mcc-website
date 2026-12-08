@@ -8,7 +8,7 @@ const description = "Explore a Lagoon 620 cabin charter in the British Virgin Is
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "https://www.mycaribbeancharters.com/lagoon-620-cabin-charter/" },
+  alternates: { canonical: "https://www.mycaribbeancharters.com/lagoon-620-cabin-charter" },
   openGraph: { title, description, type: "website", siteName: "My Caribbean Charters" },
 };
 

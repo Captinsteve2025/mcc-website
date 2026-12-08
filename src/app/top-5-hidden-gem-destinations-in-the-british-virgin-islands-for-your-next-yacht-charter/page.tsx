@@ -7,7 +7,7 @@ import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import styles from "./lookbook.module.css";
 
-const canonical = "https://www.mycaribbeancharters.com/top-5-hidden-gem-destinations-in-the-british-virgin-islands-for-your-next-yacht-charter/";
+const canonical = "https://www.mycaribbeancharters.com/top-5-hidden-gem-destinations-in-the-british-virgin-islands-for-your-next-yacht-charter";
 const title = "Top 5 Hidden Gem Destinations in the British Virgin Islands for Your Next Yacht Charter";
 const description = "Discover five hidden gems in the British Virgin Islands, from Great Camanoe’s quiet bays to the Norman Island Caves and Anegada’s white-sand beaches.";
 const socialImage = "https://www.mycaribbeancharters.com/wp-content/uploads/2025/04/tranquil-depths-scuba-divers-reef-exploration_orig.webp";

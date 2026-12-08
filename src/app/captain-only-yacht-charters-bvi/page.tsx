@@ -7,7 +7,7 @@ import { Header } from "@/components/Header";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 
 const canonicalPath = "/captain-only-yacht-charters-bvi/";
-const canonical = `https://www.mycaribbeancharters.com${canonicalPath}`;
+const canonical = `https://www.mycaribbeancharters.com${canonicalPath.slice(0, -1)}`;
 const heading = "Captain-Only Yacht Charters in the BVI";
 const title = "Captain-Only Yacht Charter BVI | Private Catamarans";
 const description = "Explore captain-only yacht charters in the British Virgin Islands. See how meals, provisioning and extra costs work, then request a private yacht proposal.";

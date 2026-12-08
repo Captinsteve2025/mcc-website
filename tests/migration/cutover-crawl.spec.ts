@@ -12,9 +12,9 @@ test("the public sitemap lists indexable destinations and the blog once", async 
     `${origin}/destinations`,
     `${origin}/the-british-virgin-islands`,
     `${origin}/st-martin-aguilla-st-barths`,
-    `${origin}/the-bahamas/`,
-    `${origin}/charter-yacht-blog/`,
-    `${origin}/secluded-anchorages-in-the-bvi/`,
+    `${origin}/the-bahamas`,
+    `${origin}/charter-yacht-blog`,
+    `${origin}/secluded-anchorages-in-the-bvi`,
   ]));
   expect(new Set(urls).size).toBe(urls.length);
   expect(urls.every((url) => url.startsWith(`${origin}/`))).toBe(true);

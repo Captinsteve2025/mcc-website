@@ -7,7 +7,7 @@ checkMigrationPage({
   heading: "Private Caribbean Yacht Charters for Families, Couples & Groups",
   title: "Caribbean Yacht Charters | Crewed, All-Inclusive & Bareboat",
   description: "Compare private crewed, all-inclusive, captain-only, bareboat and cabin yacht charters. Explore Caribbean destinations and request a tailored yacht proposal.",
-  canonical: "https://www.mycaribbeancharters.com/caribbean-yacht-charters/",
+  canonical: "https://www.mycaribbeancharters.com/caribbean-yacht-charters",
   callsToAction: [
     { name: "Browse charter yachts", href: "/charter-yachts" },
     { name: "Request a yacht proposal", href: "/request-my-yacht-proposal?origin=%2Fcaribbean-yacht-charters%2F#enquire" },

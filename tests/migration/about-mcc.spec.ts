@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { checkMigrationPage } from "./check-page";
 
-const path = "/about-andrea-expert-caribbean-yacht-broker/";
+const path = "/about-andrea-expert-caribbean-yacht-broker";
 const proposal = "/request-my-yacht-proposal?origin=%2Fabout-andrea-expert-caribbean-yacht-broker%2F#enquire";
 
 checkMigrationPage({

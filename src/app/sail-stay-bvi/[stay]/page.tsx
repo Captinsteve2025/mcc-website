@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const detail = getStayDetail(stay);
   if (!detail) return {};
   const { item } = detail;
-  const canonical = new URL(item.href, mcc);
+  const canonical = new URL(`/sail-stay-bvi/${item.id}`, mcc);
   const title = `${item.name} | BVI Sail & Stay`;
   return {
     title,
@@ -84,9 +84,11 @@ export default async function StayPage({ params }: Props) {
               <h3 className="text-sm font-semibold">{villa ? "Stay pricing" : "Charter pricing"}</h3>
               <p className="mt-2 font-display text-3xl italic">{info.rate} <span className="font-sans text-sm not-italic">{info.ratePeriod}</span></p>
               <p className="mt-3 leading-relaxed text-[#061625]/85">{info.rateNote}</p>
-              <a href={info.termsHref || item.href} className="mt-3 inline-flex items-center gap-1 rounded text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-[#D85F2D]">
-                Published rates and terms <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
+              {info.termsHref && (
+                <a href={info.termsHref} className="mt-3 inline-flex items-center gap-1 rounded text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-[#D85F2D]">
+                  Published rates and terms <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              )}
             </CardContent>
           </Card>
         </section>

@@ -43,7 +43,12 @@ export function archiveHref(page = 1) {
 export const getArticle = cache(async (slug: string): Promise<Article | null> => {
   const entry = articleBySlug.get(slug);
   if (!entry || entry.existingRoute) return null;
-  return (await import(`@/content/blog/${entry.slug}.json`)).default;
+  const article: Article = (await import(`@/content/blog/${entry.slug}.json`)).default;
+  const canonical = new URL(article.seo.canonical);
+  if (canonical.origin === site && canonical.pathname !== "/") {
+    canonical.pathname = canonical.pathname.replace(/\/+$/, "");
+  }
+  return { ...article, seo: { ...article.seo, canonical: canonical.href } };
 });
 
 const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
@@ -56,7 +61,7 @@ export function absoluteUrl(path: string) {
 }
 
 export function archiveMetadata(page = 1): Metadata {
-  const canonical = absoluteUrl(`${archiveHref(page)}/`);
+  const canonical = absoluteUrl(archiveHref(page));
   const title = page === 1 ? archiveTitle : `${archiveTitle} – Page ${page}`;
   const description = page === 1 ? archiveDescription : `${archiveDescription} Page ${page}.`;
   const image = articles[(page - 1) * pageSize].image;

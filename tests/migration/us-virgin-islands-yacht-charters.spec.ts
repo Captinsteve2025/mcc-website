@@ -4,7 +4,7 @@ import { checkMigrationPage } from "./check-page";
 const landing = "/us-virgin-islands";
 const fleet = "/charter-yachts?destination=us-virgin-islands";
 const proposal = "/request-my-yacht-proposal?destination=us-virgin-islands";
-const canonical = "https://www.mycaribbeancharters.com/us-virgin-islands/";
+const canonical = "https://www.mycaribbeancharters.com/us-virgin-islands";
 
 checkMigrationPage({
   path: landing,

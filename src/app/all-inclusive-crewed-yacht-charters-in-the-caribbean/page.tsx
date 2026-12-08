@@ -9,7 +9,7 @@ import { proposalPath } from "@/lib/charter-enquiry-fields";
 
 const site = "https://www.mycaribbeancharters.com";
 const canonicalPath = "/all-inclusive-crewed-yacht-charters-in-the-caribbean/";
-const canonical = site + canonicalPath;
+const canonical = site + canonicalPath.slice(0, -1);
 const title = "Crewed Yacht Charter Caribbean | All-Inclusive Private Yachts";
 const description = "Discover crewed Caribbean yacht charters with professional captains and crews. Explore all-inclusive catamarans, private yachts and personalized island itineraries.";
 const heroImage = "/images/crewed-charter-catamaran.webp";

@@ -15,7 +15,7 @@ import styles from "./sail-stay.module.css";
 
 const mcc = "https://www.mycaribbeancharters.com";
 const photos = "/images/sail-stay";
-const canonical = `${mcc}/sail-stay-bvi/`;
+const canonical = `${mcc}/sail-stay-bvi`;
 const title = "BVI Sail & Stay | Villa and Yacht Charter Holidays";
 const description = "Combine a British Virgin Islands villa stay with a private yacht charter. Explore BVI Sail & Stay holidays with personalized planning from My Caribbean Charters.";
 
@@ -186,9 +186,9 @@ export default async function SailStayPage({ searchParams }: { searchParams: Pro
 
         <div className="bg-[#F8F7F4]">
           <div className={`${container} space-y-10 py-14 md:space-y-14 md:py-20`}>
-            <FeaturedCollection headingId="featured-yachts" title="Featured BVI Yachts" items={featuredYachts} browseHref={`${canonical}bvi-yachts/`} browseLabel="Browse BVI yachts" />
+            <FeaturedCollection headingId="featured-yachts" title="Featured BVI Yachts" items={featuredYachts} browseHref="/managed-yachts" browseLabel="Browse BVI yachts" />
             <p className="text-sm leading-relaxed text-[#061625]/80">Yacht and villa combinations are subject to availability. This package excludes Christmas and New Year’s weeks. <a className={textLink} href={`${mcc}/booking-process/`}>See how booking works <ArrowUpRight className="size-4" aria-hidden="true" /></a></p>
-            <FeaturedCollection headingId="featured-villas" title="Featured BVI Villas" items={featuredVillas} browseHref={`${canonical}bvi-villa/`} browseLabel="Browse BVI villas" />
+            <FeaturedCollection headingId="featured-villas" title="Featured BVI Villas" items={featuredVillas} browseHref="/sail-stay-bvi/bvi-villa" browseLabel="Browse BVI villas" />
           </div>
         </div>
 

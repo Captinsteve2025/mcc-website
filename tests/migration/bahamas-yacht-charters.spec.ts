@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 import { checkMigrationPage } from "./check-page";
 
 const path = "/the-bahamas";
-const canonical = "https://www.mycaribbeancharters.com/the-bahamas/";
+const canonical = "https://www.mycaribbeancharters.com/the-bahamas";
 const fleet = "/charter-yachts?destination=bahamas";
-const proposal = "/request-my-yacht-proposal/?destination=bahamas";
+const proposal = "/request-my-yacht-proposal?destination=bahamas";
 
 checkMigrationPage({
   path,

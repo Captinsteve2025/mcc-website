@@ -17,6 +17,13 @@ const legacyPages = {
   "/managed-yachts/athena": "/charter-yachts/6a873c1014a03f6e63589afd",
   "/managed-yachts/sea-monkeys": "/charter-yachts/6a947ca05e5fe48061ee4ea5",
   "/explore-bareboat-charters-in-the-bvi-beyond": "/charters/bareboat",
+  "/destinations/antigua": "/antigua",
+  "/destinations/bahamas": "/the-bahamas",
+  "/destinations/british-virgin-islands": "/the-british-virgin-islands",
+  "/destinations/grenadines": "/st-vincent-the-grenadines",
+  "/destinations/st-martin": "/st-martin-aguilla-st-barths",
+  "/destinations/us-virgin-islands": "/us-virgin-islands",
+  "/charter-yacht-blog/page/1": "/charter-yacht-blog",
 };
 
 export const legacyRedirects = [
@@ -26,10 +33,4 @@ export const legacyRedirects = [
   ...Object.entries(legacyPages).map(([source, destination]) => ({
     source, destination, permanent: true as const,
   })),
-  {
-    source: "/",
-    has: [{ type: "query" as const, key: "mc_sail_stay", value: "songbird" }],
-    destination: "/sail-stay-bvi/songbird",
-    permanent: true as const,
-  },
 ];

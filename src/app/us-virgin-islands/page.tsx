@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 
-const canonical = "https://www.mycaribbeancharters.com/us-virgin-islands/";
+const canonical = "https://www.mycaribbeancharters.com/us-virgin-islands";
 const title = "USVI Yacht Charter | St Thomas & St John Private Yachts";
 const description = "Plan a private US Virgin Islands yacht charter from St. Thomas, explore St. John and St. Croix, and compare crewed yachts, boarding options and itineraries.";
 const heroImage = "/images/charter-blog/6873db313a713b6b1ebc.webp";

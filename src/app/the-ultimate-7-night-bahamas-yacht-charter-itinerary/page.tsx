@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 
 const site = "https://www.mycaribbeancharters.com";
-const canonical = `${site}/the-ultimate-7-night-bahamas-yacht-charter-itinerary/`;
+const canonical = `${site}/the-ultimate-7-night-bahamas-yacht-charter-itinerary`;
 const title = "The Ultimate 7-Night Bahamas Yacht Charter Itinerary";
 const description = "Plan seven nights aboard a crewed yacht from Nassau through the Exuma Cays. Explore Warderick Wells, Staniel Cay and Shroud Cay before disembarking on Day 8.";
 const heroImage = "/images/bahamas-exumas.webp";

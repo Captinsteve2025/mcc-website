@@ -11,7 +11,7 @@ import { regionalGuides } from "./regional-guides";
 const title = "Caribbean Yacht Charter Destinations | My Caribbean Charters";
 const description = "Compare yacht charter destinations in the British and US Virgin Islands, St Martin, the Grenadines, the Bahamas and Antigua.";
 const canonical = "https://www.mycaribbeancharters.com/destinations";
-const proposal = "/request-my-yacht-proposal/?origin=%2Fdestinations%2F#enquire";
+const proposal = "/request-my-yacht-proposal?origin=%2Fdestinations%2F#enquire";
 
 export const metadata: Metadata = {
   title,

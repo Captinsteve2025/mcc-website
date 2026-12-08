@@ -7,9 +7,9 @@ checkMigrationPage({
   heading: "Yacht Charter Reviews",
   title: "Yacht Charter Reviews | My Caribbean Charters",
   description: "Read guest reviews and experiences with My Caribbean Charters and discover our personalized approach to private yacht charter planning in the Caribbean.",
-  canonical: "https://www.mycaribbeancharters.com/reviews/",
+  canonical: "https://www.mycaribbeancharters.com/reviews",
   callsToAction: [
-    { name: "Request a yacht proposal", href: "/request-my-yacht-proposal/?origin=%2Freviews%2F#enquire" },
+    { name: "Request a yacht proposal", href: "/request-my-yacht-proposal?origin=%2Freviews%2F#enquire" },
   ],
 });
 

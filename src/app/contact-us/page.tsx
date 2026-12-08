@@ -9,7 +9,7 @@ import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 
 const canonicalPath = "/contact-us/";
-const canonical = `https://www.mycaribbeancharters.com${canonicalPath}`;
+const canonical = `https://www.mycaribbeancharters.com${canonicalPath.slice(0, -1)}`;
 const title = "Plan Your Caribbean Yacht Charter | My Caribbean Charters";
 const description = "Speak with My Caribbean Charters about your ideal private yacht holiday. Get expert help choosing the right yacht, destination and charter experience.";
 const enquiryHref = `${proposalPath}?origin=${encodeURIComponent(canonicalPath)}#enquire`;

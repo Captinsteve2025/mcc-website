@@ -16,6 +16,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Charter Yachts | Live Listings from My Caribbean Charters",
+  alternates: { canonical: "https://www.mycaribbeancharters.com/charter-yachts" },
   description:
     "Search live crewed and bareboat charter yacht listings from Central Yacht Agent by destination, yacht type and guest count, with indicative starting rates.",
 };

@@ -10,7 +10,7 @@ import { proposalPath } from "@/lib/charter-enquiry-fields";
 import { charterStyleHref } from "@/lib/charter-styles";
 
 const path = "/caribbean-yacht-charters";
-const canonical = "https://www.mycaribbeancharters.com" + path + "/";
+const canonical = "https://www.mycaribbeancharters.com" + path;
 const title = "Caribbean Yacht Charters | Crewed, All-Inclusive & Bareboat";
 const description =
   "Compare private crewed, all-inclusive, captain-only, bareboat and cabin yacht charters. Explore Caribbean destinations and request a tailored yacht proposal.";

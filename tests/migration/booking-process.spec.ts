@@ -10,7 +10,7 @@ checkMigrationPage({
   heading: "How to Book a Yacht Charter",
   title: "How to Book a Yacht Charter | My Caribbean Charters",
   description: "Learn how to book a Caribbean yacht charter, from requesting a proposal and comparing yachts to reviewing your agreement and getting ready to board.",
-  canonical: "https://www.mycaribbeancharters.com/booking-process/",
+  canonical: "https://www.mycaribbeancharters.com/booking-process",
   callsToAction: [
     { name: "Request a Yacht Proposal", href: proposalLink },
     { name: "Browse Charter Yachts", href: "/charter-yachts" },
