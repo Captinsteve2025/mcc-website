@@ -75,7 +75,7 @@ export const destinations: Destination[] = [
     id: "stmartin",
     name: "St Martin",
     slug: "st-martin",
-    image: "/images/st-martin-swimming.jpg",
+    image: "/images/st-martin-selector.jpg", // Photo by imarkberry on Pixabay
     yachtCount: 24,
     description: "French-Dutch island paradise",
   },
@@ -91,7 +91,7 @@ export const destinations: Destination[] = [
     id: "bahamas",
     name: "Bahamas",
     slug: "bahamas",
-    image: "/images/bahamas-exumas.jpg",
+    image: "/images/bahamas-selector.jpg", // Photo by Dominik Ruhl on Pexels
     yachtCount: 36,
     description: "Island-hopping paradise",
   },
