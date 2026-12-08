@@ -1,9 +1,13 @@
 export const dynamic = 'force-dynamic';
 
 import { Header } from "@/components/Header";
+import { CharterConcierge } from "@/components/concierge/CharterConcierge";
 import { Footer } from "@/components/Footer";
 import { ChevronRight, Anchor, Wind, Sun, Calendar, Clock } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
+import { Suspense } from "react";
+import { StMartinFeaturedYachts } from "@/app/destinations/st-martin/StMartinFeaturedYachts";
 import type { Metadata } from "next";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 
@@ -40,32 +44,33 @@ const highlights = [
 const anchorages = [
   {
     name: "Marigot, French Side",
-
+    image: "/images/st-martin/marigot.webp",
     description: "Charming French harbor town with open-air markets and bistros"
   },
   {
     name: "Philipsburg, Dutch Side",
-
+    image: "/images/st-martin/philipsburg.webp",
     description: "Duty-free shopping, casinos, and the famous Maho Beach"
   },
   {
     name: "Anguilla",
-
+    image: "/images/st-martin/anguilla.webp",
     description: "Short sail to pristine beaches and world-class resorts"
   },
   {
     name: "St. Barthélemy",
-
+    image: "/images/st-martin/gustavia.webp",
     description: "Glamorous French island with designer boutiques and gourmet dining"
   },
   {
     name: "Tintamarre Island",
-
+    image: "/images/st-martin/tintamarre-illustrative.webp",
+    imageCaption: "Illustrative anchorage photo",
     description: "Uninhabited nature reserve with pristine snorkeling"
   },
   {
     name: "Pinel Island",
-
+    image: "/images/st-martin/pinel.webp",
     description: "Idyllic beach paradise just off the French coast"
   },
 ];
@@ -151,7 +156,7 @@ export default function StMartinDestinationPage() {
                 href="/charter-yachts?destination=st-martin"
                 className="inline-flex items-center gap-2 bg-[#EE9739] hover:bg-[#EA6F33] text-[#061625] px-6 py-3 rounded-full font-medium transition-all duration-300"
               >
-                Browse Charter Yachts
+                View Charter Yachts
                 <ChevronRight className="w-4 h-4" />
               </Link>
               <Link
@@ -160,6 +165,7 @@ export default function StMartinDestinationPage() {
               >
                 Get Expert Advice
               </Link>
+              <CharterConcierge destination="st-martin" />
             </div>
           </div>
         </div>
@@ -215,6 +221,12 @@ export default function StMartinDestinationPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {anchorages.map((spot) => (
               <div key={spot.name} className="rounded-xl border border-[#061625]/10 bg-[#F8F7F4] p-6">
+                <figure className="mb-4">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+                    <Image src={spot.image} alt={spot.imageCaption ?? spot.name} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+                  </div>
+                  {spot.imageCaption && <figcaption className="mt-2 text-sm text-[#061625]/75">{spot.imageCaption}</figcaption>}
+                </figure>
                 <h3 className="mb-2 font-display text-xl font-normal italic text-[#061625]">{spot.name}</h3>
                 <p className="text-sm leading-relaxed text-[#061625]/80">{spot.description}</p>
               </div>
@@ -223,13 +235,17 @@ export default function StMartinDestinationPage() {
         </div>
       </section>
 
-      {/* Best Boats Section */}
-      <section className="py-16 md:py-24 bg-[#f8f7f4]">
+      {/* Featured Yachts Section */}
+      <section aria-labelledby="st-martin-featured-yachts" className="py-16 md:py-24 bg-[#f8f7f4]">
         <div className="container mx-auto px-4">
           <div className="mb-8 text-center">
-            <h2 className="mb-4 font-display text-3xl font-normal italic text-[#061625] md:text-4xl">Find a charter yacht</h2>
+            <h2 id="st-martin-featured-yachts" className="mb-4 font-display text-3xl font-normal italic text-[#061625] md:text-4xl">Featured Yachts in the Caribbean Leewards</h2>
             <p className="mx-auto max-w-2xl text-[#061625]/80">Browse yachts by their published cruising areas. Ask MCC to confirm which yachts operate on your chosen dates.</p>
           </div>
+
+          <Suspense fallback={<p className="mb-10 text-center text-[#061625]/75">Loading yacht listings…</p>}>
+            <StMartinFeaturedYachts />
+          </Suspense>
 
           <div className="text-center">
             <Link

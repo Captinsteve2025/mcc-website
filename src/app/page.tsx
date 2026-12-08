@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic';
 
+import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { AuthoritySection } from "@/components/AuthoritySection";
@@ -13,6 +14,11 @@ import { Testimonials } from "@/components/Testimonials";
 import { EnquiryCTA } from "@/components/EnquiryCTA";
 import { Footer } from "@/components/Footer";
 import { ServiceSchema, FAQSchema } from "@/components/StructuredData";
+import { CharterConcierge } from "@/components/concierge/CharterConcierge";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://www.mycaribbeancharters.com/" },
+};
 
 // Homepage FAQ for rich snippets
 const homepageFAQs = [
@@ -59,15 +65,17 @@ export default function Home() {
       <FAQSchema items={homepageFAQs} />
 
       <Header />
-      <Hero />
-      <CharterStyles />
-      <CrewedSpecialOffers homepage />
-      <AuthoritySection />
-      <Suspense>
-        <ManagedFleetSection />
-      </Suspense>
-      <Destinations />
-      <HowItWorks />
+      <CharterConcierge>
+        <Hero />
+        <CharterStyles />
+        <CrewedSpecialOffers homepage />
+        <AuthoritySection />
+        <Suspense>
+          <ManagedFleetSection />
+        </Suspense>
+        <Destinations />
+        <HowItWorks />
+      </CharterConcierge>
       <Testimonials />
       <EnquiryCTA />
       <Footer />

@@ -6,6 +6,18 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### St Martin featured yacht listings (Implemented)
+
+The St Martin page features up to three Central Yacht Agent listings with published Caribbean Leewards coverage and catalogue photography. The yacht cards link to their catalogue details. The fleet buttons open the St Martin filter, which covers the broader Leewards region. The charter team confirms island itineraries and availability by date.
+
+### St Martin anchorage photography (Implemented)
+
+The destination page uses [Lauren Ostrout’s view of Marigot](https://unsplash.com/photos/QOvtWyzNFME), [Tomasz Tomal’s view of Great Bay in Philipsburg](https://unsplash.com/photos/948zYke541Q), [jaegeranna1’s Anguilla beach photo](https://pixabay.com/photos/anguilla-beach-white-sand-caribbean-3716733/), and [Bucaioni Francois’s view of Gustavia, St. Barthélemy](https://unsplash.com/photos/19uLIK_l59Y). The Pinel Island card uses the beach photo the site owner selected by [Loris Boulinguez](https://unsplash.com/photos/vr19mXfsP_s). The Tintamarre card labels its user-selected [Dominik Ruhl photo](https://www.pexels.com/photo/aerial-view-of-a-tropical-island-7425280/) as illustrative.
+
+### Homepage destination selector photos (Implemented)
+
+The St Martin and Bahamas cards use the two user-selected Pexafy photos. The St Martin card uses [imarkberry’s Pixabay photo](https://pixabay.com/photos/ocean-islands-island-beach-sea-4860922/) and the Bahamas card uses [Dominik Ruhl’s Pexels photo](https://www.pexels.com/photo/aerial-view-of-a-tropical-island-7425276/). The cards retain their existing destinations.
+
 ### Privacy Policy, Contact Us and All-Inclusive Crewed Charters (Implemented)
 
 The three pages use their existing WordPress paths and public canonicals. The Privacy Policy describes the Next.js site's analytics, browser storage and enquiry handling and awaits MCC review of its wording and retention practices. Contact Us uses the published MCC numbers, the configured bookings address and the existing proposal form. The all-inclusive guide retains the source inclusions, exclusions and destination coverage and links to the live crewed yacht selection. The contact and charter photos reuse MCC site assets. All three preview routes returned HTTP 200 with their public canonicals. Production acceptance is pending.
@@ -297,3 +309,7 @@ The [reviews page](src/app/reviews/page.tsx) preserves the [MCC public reviews c
 ### Destinations hub and legacy destination guides (Implemented for review)
 
 The destination hub, homepage destination cards, and navigation point directly to six destination guides. Four guides use their established WordPress route, with page-specific permanent aliases for the previous Next.js route. Three regional guides preserve multi-island search intent. The package replaces unverified destination imagery where the MCC WordPress inventory supplies a location-matched image and uses text treatments where replacement imagery is outstanding. See the [destination audit](docs/migration/destinations-hub.md) for sources and review items. Preview and commercial approval are tracked separately.
+
+### MCC AI Charter Concierge (Implemented for review)
+
+Get Expert Advice, Let our experts guide you, and Start Planning open the same concierge conversation on the homepage. Start Planning also opens the concierge on supported destination pages. Search uses the existing CYA catalogue and the MCC fleet register. Guests can refine matches before sharing an email and can request availability or a broker-reviewed courtesy hold. Shortlists use guest-only notifications through the existing private enquiry outbox. Preview acceptance, commercial review and the production release remain separate milestones.

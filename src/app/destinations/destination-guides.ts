@@ -21,7 +21,7 @@ export const destinationGuides = [
     name: "St Martin, Anguilla & St Barths",
     href: "/st-martin-aguilla-st-barths",
     description: "Combine Marigot and Simpson Bay with time ashore in Anguilla and Gustavia when the route allows.",
-    image: null,
+    image: "/images/st-martin-selector.jpg",
   },
   {
     id: "grenadines",
@@ -37,7 +37,7 @@ export const destinationGuides = [
     name: "Bahamas",
     href: "/the-bahamas",
     description: "Use Nassau as a starting point for a charter through the shallow banks and anchorages of the Exumas.",
-    image: null,
+    image: "/images/bahamas-selector.jpg",
   },
   {
     id: "antigua",

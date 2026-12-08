@@ -3,6 +3,7 @@ import { Anchor, ArrowRight, ChevronDown, MapPin, Sailboat, Waves } from "lucide
 import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
+import { CharterConcierge } from "@/components/concierge/CharterConcierge";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -146,6 +147,7 @@ export default function BahamasYachtCharterPage() {
               <Button asChild size="lg" variant="outline" className={`px-6 ${heroSecondary} ${darkFocus}`}>
                 <a href={proposalHref}>Request a yacht proposal</a>
               </Button>
+              <CharterConcierge destination="bahamas" />
             </div>
           </div>
         </section>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { charterStyleIcons } from "@/components/charter-style-icons";
+import { ConciergeTrigger } from "@/components/concierge/CharterConcierge";
 import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
 
 export function CharterStyles() {
@@ -135,13 +136,12 @@ export function CharterStyles() {
         {/* Bottom CTA */}
         <div className="mt-16 text-center">
           <p className="text-[#061625]/60 text-base mb-5">Not sure which style is right for you?</p>
-          <Link
-            href="#enquire"
-            className="inline-flex items-center gap-3 bg-[#EE9739] hover:bg-[#EA6F33] text-[#061625] px-8 py-4 rounded-full font-medium text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 group"
+          <ConciergeTrigger
+            className="inline-flex items-center gap-3 bg-[#EE9739] hover:bg-[#EA6F33] text-[#061625] px-8 py-4 rounded-full font-medium text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D85F2D] group"
           >
             <span>Let our experts guide you</span>
-            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-          </Link>
+            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          </ConciergeTrigger>
         </div>
       </div>
     </section>

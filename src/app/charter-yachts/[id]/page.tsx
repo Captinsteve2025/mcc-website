@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { CourtesyHold } from "@/components/concierge/CourtesyHold";
+import { asDestination, isDate, validNumber, yachtIdPattern } from "@/lib/concierge/trip";
 import { YachtEnquiryForm } from "@/components/yacht/YachtEnquiryForm";
 import { YachtHeroGallery } from "@/components/yacht/YachtHeroGallery";
 import { YachtSectionNav, type SectionTab } from "@/components/yacht/YachtSectionNav";
@@ -323,6 +325,16 @@ export default async function YachtDetailPage({
         <YachtSectionNav tabs={tabs} yachtId={id} />
 
         <div className="container mx-auto px-4 [overflow-wrap:anywhere]">
+          {one("concierge") === "1" && yachtIdPattern.test(id) && validNumber(partySize) && (
+            <div className="mb-4 rounded-xl border border-[#061625]/15 bg-white p-4">
+              <CourtesyHold id={id} name={name} initial={{
+                guests: partySize,
+                ...(asDestination(destination) ? { destination: asDestination(destination) } : {}),
+                ...(isDate(one("start")) ? { start: one("start") } : {}),
+                ...(isDate(one("end")) ? { end: one("end") } : {}),
+              }} />
+            </div>
+          )}
           <YachtPricingPanel
             yachtId={id}
             yachtName={name}

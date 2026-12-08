@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { Header } from "@/components/Header";
+import { CharterConcierge } from "@/components/concierge/CharterConcierge";
 import { Footer } from "@/components/Footer";
 import { ChevronRight, Anchor, Wind, Sun, Calendar, Clock } from "lucide-react";
 import Link from "next/link";
@@ -163,6 +164,7 @@ export default function AntiguaDestinationPage() {
               >
                 Get Expert Advice
               </Link>
+              <CharterConcierge destination="antigua" />
             </div>
           </div>
         </div>

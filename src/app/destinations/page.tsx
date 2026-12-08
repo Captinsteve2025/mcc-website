@@ -33,7 +33,7 @@ export default function DestinationsPage() {
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
               Compare short passages in the Virgin Islands, shallow-water anchorages in the Bahamas, and island-hopping routes across the eastern Caribbean.
             </p>
-            <Button asChild className="mt-8 min-h-11 rounded-full bg-[#EE9739] text-[#061625] hover:bg-[#EA6F33]">
+            <Button asChild className="mt-8 h-auto min-h-11 max-w-full whitespace-normal rounded-full bg-[#EE9739] py-3 text-center text-[#061625] hover:bg-[#EA6F33]">
               <Link href={proposal}>Get help choosing a destination <ArrowRight aria-hidden="true" /></Link>
             </Button>
           </div>

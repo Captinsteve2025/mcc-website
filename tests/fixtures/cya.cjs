@@ -192,6 +192,25 @@ globalThis.fetch = (input, init) => {
     // Exercise pagination without spending most of the shared rate limit
     // walking two-record pages for each full-catalogue request.
     const { page, limit, filters } = JSON.parse(init?.body ?? "{}");
+    if (limit === 20 && filters?.location_areas?.length === 1 && String(filters.location_areas[0]) === "12") {
+      const leewardYacht = {
+        ...catalogueYacht,
+        id: "740000000000000000000001",
+        yachtName: "Fixture Leeward One",
+        seasonAreas: ["Caribbean Leewards"],
+      };
+      const yachts = [
+        catalogue[0],
+        leewardYacht,
+        { ...leewardYacht, id: "740000000000000000000002", yachtName: "Hidden Leeward Yacht", viewyacht_show: false },
+        leewardYacht,
+        { ...leewardYacht, id: "740000000000000000000003", yachtName: "Leeward Yacht Without a Photo", image: null },
+        { ...leewardYacht, id: "740000000000000000000004", yachtName: "Fixture Leeward Two", seasonAreas: [{ label: "Caribbean Leewards" }] },
+        { ...leewardYacht, id: "740000000000000000000005", yachtName: "Fixture Leeward Three" },
+        { ...leewardYacht, id: "740000000000000000000006", yachtName: "Fixture Leeward Four" },
+      ];
+      return Promise.resolve(Response.json({ yachts, totalYachts: yachts.length }));
+    }
     if (filters?.location_areas?.length && filters?.yachtTypes?.includes("catamaran") && limit === 20) {
       // Include records the featured row should reject even if upstream returns them.
       const yachts = [
