@@ -1,19 +1,18 @@
 import { expect, test, type Page } from "@playwright/test";
 
 type AnalyticsEvent = { name: string; data?: Record<string, string> };
-type AnalyticsWindow = Window & {
-  mccEvents: AnalyticsEvent[];
-  va: (command: string, event: AnalyticsEvent) => void;
-};
+type AnalyticsWindow = Window & { mccEvents: AnalyticsEvent[] };
 
 async function recordEvents(page: Page) {
   await page.route("**/_vercel/insights/script.js*", route => route.fulfill({ contentType: "application/javascript", body: "" }));
   await page.addInitScript(() => {
-    const browser = window as unknown as AnalyticsWindow;
-    browser.mccEvents = [];
-    browser.va = (command, event) => {
-      if (command === "event") browser.mccEvents.push({ name: event.name, data: event.data });
-    };
+    const captured: AnalyticsEvent[] = [];
+    Object.assign(window, {
+      mccEvents: captured,
+      va(command: string, event: AnalyticsEvent) {
+        if (command === "event") captured.push({ name: event.name, data: event.data });
+      },
+    });
   });
 }
 
