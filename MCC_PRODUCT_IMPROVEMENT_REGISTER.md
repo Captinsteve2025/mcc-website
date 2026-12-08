@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### St Martin featured yacht listings (Implemented)
+
+The St Martin page features up to three Central Yacht Agent listings with published Caribbean Leewards coverage and catalogue photography. The yacht cards link to their catalogue details. The fleet buttons open the St Martin filter, which covers the broader Leewards region. The charter team confirms island itineraries and availability by date.
+
 ### St Martin anchorage photography (Implemented)
 
 The destination page uses [Lauren Ostrout’s view of Marigot](https://unsplash.com/photos/QOvtWyzNFME), [Tomasz Tomal’s view of Great Bay in Philipsburg](https://unsplash.com/photos/948zYke541Q), [jaegeranna1’s Anguilla beach photo](https://pixabay.com/photos/anguilla-beach-white-sand-caribbean-3716733/), and [Bucaioni Francois’s view of Gustavia, St. Barthélemy](https://unsplash.com/photos/19uLIK_l59Y). The Pinel Island card uses the beach photo the site owner selected by [Loris Boulinguez](https://unsplash.com/photos/vr19mXfsP_s). The Tintamarre card labels its user-selected [Dominik Ruhl photo](https://www.pexels.com/photo/aerial-view-of-a-tropical-island-7425280/) as illustrative.
