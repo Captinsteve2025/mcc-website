@@ -4,7 +4,7 @@ import { checkMigrationPage } from "./check-page";
 const path = "/faq";
 const canonical = "https://www.mycaribbeancharters.com/faq";
 const content = "#main-content article";
-const proposalHref = "/request-my-yacht-proposal/?origin=%2Ffaq%2F#enquire";
+const proposalHref = "/request-my-yacht-proposal?origin=%2Ffaq%2F#enquire";
 
 checkMigrationPage({
   path,
