@@ -302,6 +302,10 @@ The Crewed Charters guide uses the existing Luxury Yachts card layout to show up
 
 The Crewed Charters guide displays up to six distinct crewed yachts with current Central Yacht Agent specials and published cruising areas in the BVI or USVI. Each card shows a Special Offer tag and links to the yacht and its existing enquiry form. The public cards omit CYA's free-text broker terms and unstructured pricing. Production and commercial verification are pending.
 
+### Crewed Charters fleet loading (Implemented for review)
+
+The Crewed Charters page caches verified featured yacht and special-offer results for revalidation every five minutes. Crew checks are batched and share pending requests when the same yacht appears in both sections.
+
 ### BVI and USVI special offers on the homepage (Implemented)
 
 The homepage shows up to three active Virgin Islands offers immediately after Choose Your Style. It uses the Crewed Charters offer feed and cards. View all special offers opens the full list on Crewed Charters. The homepage omits the section when the feed has no eligible offers or is unavailable. Production verification is pending.
