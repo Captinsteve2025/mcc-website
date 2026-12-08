@@ -1,0 +1,35 @@
+// Each yacht was matched against the original WordPress listing and a public CYA record.
+// Atlas is the 55 ft Bali. The 54 ft Aquila with the same name has a separate listing.
+const products = {
+  "atlas-3": "69f83bfe8ae166becdd09e45",
+  dante: "69f3949d3c03330912dce947",
+  exumas: "6a67a12bbd06ec5cd86bbbcc",
+  "mane-et-nocte": "69f35e1fb5a1600bf785878f",
+  "murphys-law": "6a023394ce6b8709506dfedd",
+  oya: "69f34f83b5a1600bf785873b",
+  "seazen-ii-2": "69f34f81b5a1600bf7858734",
+  "sol-madinina": "6989a0d75d1304a729360160",
+  "whiskey-sunset": "69f83bff8ae166becdd09e48",
+};
+
+const legacyPages = {
+  "/sail-stay-bvi/bvi-yachts": "/managed-yachts",
+  "/managed-yachts/athena": "/charter-yachts/6a873c1014a03f6e63589afd",
+  "/managed-yachts/sea-monkeys": "/charter-yachts/6a947ca05e5fe48061ee4ea5",
+  "/explore-bareboat-charters-in-the-bvi-beyond": "/charters/bareboat",
+};
+
+export const legacyRedirects = [
+  ...Object.entries(products).map(([slug, id]) => ({
+    source: `/product/${slug}`, destination: `/charter-yachts/${id}`, permanent: true as const,
+  })),
+  ...Object.entries(legacyPages).map(([source, destination]) => ({
+    source, destination, permanent: true as const,
+  })),
+  {
+    source: "/",
+    has: [{ type: "query" as const, key: "mc_sail_stay", value: "songbird" }],
+    destination: "/sail-stay-bvi/songbird",
+    permanent: true as const,
+  },
+];
