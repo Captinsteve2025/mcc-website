@@ -1,6 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
+import { track } from "@vercel/analytics";
 import { ArrowRight, Ship } from "lucide-react";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type MutableRefObject, type ReactNode } from "react";
@@ -78,6 +79,7 @@ export function CharterConcierge({ destination, children }: { destination?: Dest
     const controller = new AbortController();
     setSearchError("");
     const timer = window.setTimeout(() => {
+      track("concierge_search_started");
       fetch("/api/charter-concierge/search", {
         method: "POST", headers: { "Content-Type": "application/json" }, body: searchingKey, signal: controller.signal,
       }).then(async response => {
@@ -85,16 +87,19 @@ export function CharterConcierge({ destination, children }: { destination?: Dest
         if (controller.signal.aborted) return;
         if (response.ok) {
           setResults(data);
+          track("concierge_search_finished", { outcome: data.matches.length ? "matches" : "no_matches" });
           if (data.matches.length && !firstMatches.current) {
             firstMatches.current = true;
             trackEvent("concierge_first_matches", { count: data.matches.length });
           }
         } else {
+          track("concierge_search_finished", { outcome: "error" });
           setSearchError(data.error ?? "Couldn’t load yachts. Try again.");
         }
         setResolvedKey(searchingKey);
       }).catch(() => {
         if (!controller.signal.aborted) {
+          track("concierge_search_finished", { outcome: "error" });
           setSearchError("Couldn’t load yachts. Try again.");
           setResolvedKey(searchingKey);
         }
@@ -120,6 +125,7 @@ export function CharterConcierge({ destination, children }: { destination?: Dest
         launched.current = true;
       }
       trackEvent("concierge_open", { source: destination ? "destination" : "homepage" });
+      track("concierge_opened", { source: destination ? "destination" : "site" });
     }
     setOpen(value);
   }
@@ -272,7 +278,7 @@ export function CharterConcierge({ destination, children }: { destination?: Dest
                       <p className="text-xs text-[#061625]/75">Indicative rate · {match.availability}</p>
                       <p className="mb-1 text-sm text-[#061625]/85">{match.reason}</p>
                       <div className="mt-auto flex flex-col items-start gap-1.5 text-sm">
-                        <Link className={textLink + " inline-flex min-h-9 items-center"} href={yachtHref(match.id, trip)}>Explore yacht<span className="sr-only"> {match.name}</span></Link>
+                        <Link className={textLink + " inline-flex min-h-9 items-center"} href={yachtHref(match.id, trip)} onClick={() => track("concierge_yacht_clicked")}>Explore yacht<span className="sr-only"> {match.name}</span></Link>
                         {match.basis && <button type="button" className={textLink + " min-h-9 text-left disabled:opacity-50"} disabled={loading || !!searchError} onClick={() => compare(match)}>More around this price<span className="sr-only"> for {match.name}</span></button>}
                         <button type="button" className={action + " w-full"} disabled={loading || !!searchError} onClick={() => setTarget({ kind: "availability", id: match.id, name: match.name })}>Check availability<span className="sr-only"> for {match.name}</span></button>
                       </div>

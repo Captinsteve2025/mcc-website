@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { charterAttribution, charterSubmissionContext } from "@/lib/charter-attribution";
+import { useFormAnalytics } from "@/lib/form-analytics";
 import { charterTypes, cruisingAreas, isCruisingArea, validGuestBreakdown, type CruisingArea } from "@/lib/charter-enquiry-fields";
 
 const field = "grid min-w-0 gap-1.5 text-sm font-medium text-[#061625]";
@@ -16,6 +17,7 @@ const noReceipt = "We couldn’t confirm receipt. Your details are still here. P
 type YachtPreference = { id: string; name: string };
 
 export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?: CruisingArea; initialYacht?: YachtPreference }) {
+  const analytics = useFormAnalytics("charter_enquiry");
   const [area, setArea] = useState<string>(initialArea ?? "");
   const [prefillYacht, setPrefillYacht] = useState(initialYacht);
   const [yacht, setYacht] = useState(initialYacht?.name ?? "");
@@ -88,6 +90,7 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
     inFlight.current = true;
     setBusy(true);
     setError("");
+    analytics.record("submitted");
     try {
       const response = await fetch("/api/yacht-enquiries", {
         method: "POST",
@@ -96,17 +99,21 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
       });
       const result = await response.json();
       if (response.ok && result.saved === true && typeof result.reference === "string") {
+        analytics.record("accepted");
         setReceipt({ reference: result.reference, emailPending: result.emailPending === true });
         attempt.current = undefined;
       } else if ([400, 403, 409, 413, 415, 429].includes(response.status)) {
+        analytics.record("failed");
         setLocked(false);
         attempt.current = undefined;
         setError(response.status === 429 ? "Too many requests. Please try again later." : "Please check your details and try again. If you already received a reference, keep it for follow-up.");
       } else {
+        analytics.record("failed");
         setLocked(true);
         setError(noReceipt);
       }
     } catch {
+      analytics.record("failed");
       setLocked(true);
       setError(noReceipt);
     } finally {
@@ -126,7 +133,7 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
   );
 
   return (
-    <form aria-label="Charter enquiry" aria-busy={busy} method="post" action="/api/yacht-enquiries" onSubmit={submit}
+    <form ref={analytics.formRef} onFocus={analytics.onFocus} aria-label="Charter enquiry" aria-busy={busy} method="post" action="/api/yacht-enquiries" onSubmit={submit}
       className="min-w-0 rounded-2xl bg-white p-5 text-[#061625] shadow-xl sm:p-8 lg:p-10">
       <fieldset disabled={busy || locked} className="min-w-0">
         <legend className="mb-4 font-display text-2xl italic">Your charter plans</legend>

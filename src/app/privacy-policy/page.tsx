@@ -50,7 +50,9 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2>Website analytics and browser storage</h2>
             <p>
-              We use Vercel Web Analytics to see which pages are visited and Vercel Speed Insights to measure how the site performs.
+              We use Vercel Web Analytics to see which pages are visited and which steps visitors reach in our enquiry forms and charter concierge.
+              These analytics events record the type of interaction and its outcome, with no form answers or contact details.
+              Vercel Speed Insights measures how the site performs.
               You can read more about Vercel&apos;s handling of data in its <a href="https://vercel.com/legal/privacy-policy">privacy policy</a>.
             </p>
             <p>

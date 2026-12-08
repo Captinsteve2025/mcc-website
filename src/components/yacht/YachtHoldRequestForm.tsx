@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
+import { useFormAnalytics } from "@/lib/form-analytics";
 import { formatHoldDate, HOLD_BOOKINGS_EMAIL, holdGuestLimit, holdRequestToday, type CharterDateSelection } from "@/lib/hold-request";
 
 type HoldRequest = {
@@ -27,6 +28,7 @@ type Props = {
 };
 
 export function YachtHoldRequestForm({ yachtId, yachtName, dates, maxGuests }: Props) {
+  const analytics = useFormAnalytics("yacht_hold");
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -43,6 +45,8 @@ export function YachtHoldRequestForm({ yachtId, yachtName, dates, maxGuests }: P
   }, [receipt]);
 
   async function submit(payload: HoldRequest) {
+    const isNewRequest = !receipt;
+    if (isNewRequest) analytics.record("submitted");
     setSending(true);
     setError("");
     try {
@@ -53,14 +57,17 @@ export function YachtHoldRequestForm({ yachtId, yachtName, dates, maxGuests }: P
       });
       const result = await response.json();
       if (!response.ok) {
+        if (isNewRequest) analytics.record("failed");
         if (response.status === 409 && !receipt) attemptedRequest.current = null;
         setError(receipt ? "We couldn’t check email delivery. Your request is already saved." : result.error ?? "We couldn’t confirm receipt. Please try again.");
         return;
       }
       if (typeof result.reference !== "string" || typeof result.emailsAccepted !== "boolean") throw new Error();
+      if (isNewRequest) analytics.record("accepted");
       setCanRetryEmail(false);
       setReceipt({ reference: result.reference, emailsAccepted: result.emailsAccepted });
     } catch {
+      if (isNewRequest) analytics.record("failed");
       setError(receipt ? "We couldn’t check email delivery. Your request is already saved." : "We couldn’t confirm receipt. Your details are still here. Please try again.");
     } finally {
       setSending(false);
@@ -124,6 +131,8 @@ export function YachtHoldRequestForm({ yachtId, yachtName, dates, maxGuests }: P
     <form
       aria-label={`${yachtName} hold request`}
       aria-busy={sending}
+      ref={analytics.formRef}
+      onFocus={analytics.onFocus}
       onSubmit={handleSubmit}
       className="mt-4 space-y-3 rounded-xl bg-white p-4 text-sm text-[#061625]"
     >

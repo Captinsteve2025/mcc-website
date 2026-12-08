@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { useEffect } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { trackEvent } from "@/lib/analytics";
+import { useFormAnalytics } from "@/lib/form-analytics";
 import { charterSubmissionContext } from "@/lib/charter-attribution";
 import { MCC_PHONE_DISPLAY, MCC_PHONE_HREF } from "@/lib/managed-yachts";
 
@@ -80,6 +81,7 @@ const labelClass = "mb-1.5 block text-sm font-medium text-[#061625]";
 const errorClass = "mt-1.5 text-sm text-[#B42318]";
 
 export function YachtEnquiryForm({ yachtSlug, yachtName, cyaYachtId, initialDates, initialGuests, maxGuests = 100 }: YachtEnquiryFormProps) {
+  const analytics = useFormAnalytics("yacht_proposal");
   const [values, setValues] = useState<FormValues>({
     ...EMPTY_VALUES,
     preferredDates: initialDates ?? "",
@@ -118,7 +120,8 @@ export function YachtEnquiryForm({ yachtSlug, yachtName, cyaYachtId, initialDate
     setErrors((prev) => ({ ...prev, [key]: undefined }));
   };
 
-  const trackStart = () => {
+  const trackStart = (event: FocusEvent<HTMLFormElement>) => {
+    analytics.onFocus(event);
     if (startTracked.current) return;
     startTracked.current = true;
     trackEvent("yacht_enquiry_start", { yacht_id: cyaYachtId ?? yachtSlug });
@@ -167,15 +170,18 @@ export function YachtEnquiryForm({ yachtSlug, yachtName, cyaYachtId, initialDate
     const serialized = JSON.stringify(data);
     if (attempt.current?.data !== serialized) attempt.current = { data: serialized, id: crypto.randomUUID() };
     const body = JSON.stringify({ ...data, client_request_id: attempt.current.id });
+    analytics.record("submitted");
     try {
       setEmailPending(await submitProposal(body));
       submittedBody.current = body;
     } catch {
+      analytics.record("failed");
       setStatus("error");
       setServerError("We couldn’t send your request. Your details are still here. Please try again or call");
       return;
     }
 
+    analytics.record("accepted");
     setSubmitted(values);
     setStatus("saved");
   };
@@ -229,7 +235,7 @@ export function YachtEnquiryForm({ yachtSlug, yachtName, cyaYachtId, initialDate
   const submitting = status === "submitting";
 
   return (
-    <form method="post" action="/api/yacht-enquiries" onSubmit={handleSubmit} noValidate className="space-y-5 rounded-2xl bg-white p-6 shadow-xl sm:p-8" aria-label="Charter proposal request" aria-busy={submitting} onFocus={trackStart}>
+    <form ref={analytics.formRef} method="post" action="/api/yacht-enquiries" onSubmit={handleSubmit} noValidate className="space-y-5 rounded-2xl bg-white p-6 shadow-xl sm:p-8" aria-label="Charter proposal request" aria-busy={submitting} onFocus={trackStart}>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="preferredDates" className={labelClass}>Preferred charter dates <span aria-hidden="true">*</span></label>
