@@ -7,16 +7,24 @@ import { YachtEnquirySection } from "@/components/yacht/YachtEnquirySection";
 import { YachtFAQ } from "@/components/yacht/YachtFAQ";
 import { YachtFeatures } from "@/components/yacht/YachtFeatures";
 import { YachtFinalCta } from "@/components/yacht/YachtFinalCta";
-import { YachtHero } from "@/components/yacht/YachtHero";
+import { YachtHeroGallery } from "@/components/yacht/YachtHeroGallery";
 import { YachtIntro } from "@/components/yacht/YachtIntro";
 import { YachtPageView } from "@/components/yacht/YachtPageView";
 import { YachtPricing } from "@/components/yacht/YachtPricing";
 import { YachtWhyMcc } from "@/components/yacht/YachtWhyMcc";
+import { getYachtDetail } from "@/lib/cya";
 import { atlas, atlasFaqs, MCC_SITE_URL } from "@/lib/managed-yachts";
+import { mccFleetRegister } from "@/lib/mcc-fleet-register";
+import { collectGallery } from "@/lib/yacht-detail";
+import { AtlasHero } from "./AtlasHero";
 
 const pageUrl = `${MCC_SITE_URL}/managed-yachts/atlas`;
+const cyaId = mccFleetRegister.find(({ name, builder }) => name === atlas.name && builder === atlas.builder)?.cyaId;
 
-export default function AtlasPage() {
+export default async function AtlasPage() {
+  const detail = cyaId ? await getYachtDetail(cyaId).catch(() => null) : null;
+  const photos = detail ? collectGallery(detail).filter(({ src }) => src.startsWith("https://")) : [];
+
   return (
     <div className="flex min-h-screen flex-col bg-white pb-20 md:pb-0">
       <Header />
@@ -31,12 +39,22 @@ export default function AtlasPage() {
         name="ATLAS Aquila 54 Private Crewed Charter"
         description="Private crewed charter aboard ATLAS, a 2024 Aquila 54 luxury power catamaran cruising the US and British Virgin Islands, subject to operating permissions."
         url={pageUrl}
-        image={`${MCC_SITE_URL}${atlas.shareImage}`}
+        image={photos[0]?.src ?? `${MCC_SITE_URL}${atlas.shareImage}`}
       />
       <FAQSchema items={atlasFaqs} />
 
       <div className="flex-1">
-        <YachtHero yacht={atlas} />
+        <AtlasHero photo={photos[0]?.src} />
+        {cyaId && photos.length > 0 && (
+          <section id="gallery" aria-labelledby="atlas-gallery-title" className="bg-white py-16 md:py-24">
+            <div className="container mx-auto px-4">
+              <h2 id="atlas-gallery-title" className="mb-8 text-center font-display text-3xl font-normal italic text-[#061625] md:text-4xl">
+                ATLAS Photo Gallery
+              </h2>
+              <YachtHeroGallery yachtId={cyaId} yachtName={atlas.name} images={photos} />
+            </div>
+          </section>
+        )}
         <YachtIntro />
         <YachtFeatures />
         <YachtDestinations />

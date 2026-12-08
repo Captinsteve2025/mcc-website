@@ -180,6 +180,10 @@ Desktop thumbnail rows fill the height of the hero image, with consistent gutter
 
 The Phase 2 draft fixes a desktop wrap in the yacht identity text while retaining the existing high-gallery assertion. See the [baseline diagnosis and screenshot comparison](docs/migration/phase-2-preparation.md#ci-baseline). Approval and production release are pending.
 
+### ATLAS managed yacht photography (Implemented)
+
+The ATLAS page uses the main photograph and gallery supplied by Central Yacht Agent for the Aquila 54 listed in the MCC fleet register. The gallery uses the existing yacht photo viewer and opens all 13 images currently supplied, including the hero. Production release and verification are pending. [ATLAS managed yacht page](https://www.mycaribbeancharters.com/managed-yachts/atlas)
+
 ### Yacht specifications default state
 
 Detailed specifications are open when the catalogue yacht page loads. Visitors can collapse and reopen the section. The build and all 18 desktop and mobile Chromium fixture checks passed. Production verification is pending.
