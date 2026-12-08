@@ -10,7 +10,9 @@ test("legacy aliases redirect directly and preserve attribution with or without 
       expect(response.status(), path).toBe(308);
       const target = new URL(response.headers().location, response.url());
       expect(target.origin).toBe(new URL(response.url()).origin);
-      expect(target.pathname).toBe(destination);
+      const expectedDestination = new URL(destination, response.url());
+      expect(target.pathname).toBe(expectedDestination.pathname);
+      expect(target.hash).toBe(expectedDestination.hash);
       expect(target.search).toBe(query);
     }
   }

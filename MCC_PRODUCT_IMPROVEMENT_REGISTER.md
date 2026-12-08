@@ -79,6 +79,8 @@ Two-stage replacement, separate milestone from M5:
 
 The archive and paginated article list serve 118 published MCC posts from the December 6 WordPress export. Four entries link to existing dedicated routes. The others use the shared article template at their original slugs. The import copies featured and inline photography and carries over live metadata. The [blog migration notes](docs/migration/charter-blog.md) record the source, 14 unavailable inline images, route verification, and release dependencies. A Blog link in the desktop and mobile menus opens the archive. Preview and production acceptance are pending.
 
+The seven-day Caribbean catamaran packing guide keeps its existing article URL and imagery. The refresh adds a checklist, explains typical crewed-yacht inclusions and links to Crewed Charters. Production release awaits review.
+
 ### About My Caribbean Charters (Implemented)
 
 The [existing About URL](https://www.mycaribbeancharters.com/about-andrea-expert-caribbean-yacht-broker/) retains its public canonical, title and description. The page introduces owners Steve Varrow and Andrea González, explains the charter broker's role and fee arrangement, and links to the existing proposal, booking and reviews pages. It uses only the [joint owners photograph from the MCC media library](https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/Image_20250428_135329_339-scaled-2.webp). Production verification and commercial approval are pending.
@@ -305,6 +307,8 @@ The Crewed Charters guide uses the existing Luxury Yachts card layout to show up
 ### BVI and USVI crewed yacht special offers (Implemented)
 
 The Crewed Charters guide displays up to six distinct crewed yachts with current Central Yacht Agent specials and published cruising areas in the BVI or USVI. Each card shows a Special Offer tag and links to the yacht and its existing enquiry form. The public cards omit CYA's free-text broker terms and unstructured pricing. Production and commercial verification are pending.
+
+The legacy `/yacht-charter-special-offers` URL now has a permanent redirect to the Crewed Charters offers section. When no offers can be shown, the section links to the existing proposal form for upcoming offers. Production release awaits review.
 
 ### Crewed Charters fleet loading (Implemented for review)
 

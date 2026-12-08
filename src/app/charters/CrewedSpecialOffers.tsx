@@ -3,6 +3,7 @@ import { Suspense, type ReactNode } from "react";
 import { ArrowRight, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
+import { proposalPath } from "@/lib/charter-enquiry-fields";
 import { getCrewedSpecialOffers } from "./crewed-special-offers";
 
 const offersHeadingId = "crewed-special-offers";
@@ -59,9 +60,16 @@ async function Offers({ homepage }: { homepage: boolean }) {
   return (
     <OffersSection>
       {yachts?.length ? <OfferCards yachts={yachts} /> : (
-        <p className="text-center text-[#061625]/75">
-          {yachts ? "There are no current offers listed for the BVI or USVI." : "Special offers are temporarily unavailable."}
-        </p>
+        <div className="text-center">
+          <p className="text-[#061625]/75">
+            {yachts ? "There are no current offers listed for the BVI or USVI." : "Special offers are temporarily unavailable."}
+          </p>
+          <Button asChild variant="outline" className="mt-5 min-h-12 rounded-full">
+            <Link href={`${proposalPath}#enquire`}>
+              Ask about upcoming offers <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
       )}
       {homepage && (
         <div className="mt-8 text-center">

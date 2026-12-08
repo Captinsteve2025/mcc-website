@@ -24,6 +24,7 @@ const legacyPages = {
   "/destinations/st-martin": "/st-martin-aguilla-st-barths",
   "/destinations/us-virgin-islands": "/us-virgin-islands",
   "/charter-yacht-blog/page/1": "/charter-yacht-blog",
+  "/yacht-charter-special-offers": "/charters/crewed#crewed-special-offers",
 };
 
 export const legacyRedirects = [
