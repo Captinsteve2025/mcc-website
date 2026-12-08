@@ -32,32 +32,33 @@ const highlights = [
 const anchorages = [
   {
     name: "Marigot, French Side",
-    image: "/images/st-martin-swimming.jpg",
+    image: "/images/st-martin/marigot.webp",
     description: "Charming French harbor town with open-air markets and bistros"
   },
   {
     name: "Philipsburg, Dutch Side",
-    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80",
+    image: "/images/st-martin/philipsburg.webp",
     description: "Duty-free shopping, casinos, and the famous Maho Beach"
   },
   {
     name: "Anguilla",
-    image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=80",
+    image: "/images/st-martin/anguilla.webp",
     description: "Short sail to pristine beaches and world-class resorts"
   },
   {
     name: "St. Barthélemy",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80",
+    image: "/images/st-martin/gustavia.webp",
     description: "Glamorous French island with designer boutiques and gourmet dining"
   },
   {
     name: "Tintamarre Island",
-    image: "https://images.unsplash.com/photo-1580541631950-7282082b53ce?w=600&q=80",
+    image: "/images/st-martin/tintamarre-illustrative.webp",
+    imageCaption: "Illustrative anchorage photo",
     description: "Uninhabited nature reserve with pristine snorkeling"
   },
   {
     name: "Pinel Island",
-    image: "https://images.unsplash.com/photo-1548574505-5e239809ee19?w=600&q=80",
+    image: "/images/st-martin/pinel.webp",
     description: "Idyllic beach paradise just off the French coast"
   },
 ];
@@ -238,6 +239,11 @@ export default function StMartinDestinationPage() {
                   style={{ backgroundImage: `url('${spot.image}')` }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#061625]/90 via-[#061625]/30 to-transparent" />
+                {spot.imageCaption && (
+                  <p className="absolute right-4 top-4 rounded bg-[#061625]/85 px-2 py-1 text-xs text-white">
+                    {spot.imageCaption}
+                  </p>
+                )}
                 <div className="absolute inset-0 flex flex-col justify-end p-6">
                   <h3 className="font-display text-xl font-normal italic text-white mb-2">
                     {spot.name}
