@@ -1,12 +1,11 @@
 "use client";
 
 import { ChevronDown, Search, MapPin, Calendar, Ship, Users } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
+import { CharterBackdrop } from "@/components/cabin-charter/CharterMedia";
 import { ConciergeTrigger } from "@/components/concierge/CharterConcierge";
 import { destinations } from "@/lib/data";
 import { YachtNameSearch } from "@/components/yacht/YachtNameSearch";
-
-const VIDEO_URL = "https://www.mycaribbeancharters.com/wp-content/uploads/2025/09/BP-clipped-1080.mp4";
 
 const yachtTypes = [
   { value: "", label: "All Yacht Types" },
@@ -19,11 +18,6 @@ const yachtTypes = [
 ];
 
 export function Hero() {
-  const [videoLoaded, setVideoLoaded] = useState(false);
-  const [videoError, setVideoError] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
   // Search form state
   const [destination, setDestination] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -45,18 +39,6 @@ export function Hero() {
     window.location.href = `/charter-yachts?${searchParams()}`;
   };
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (video) {
-      video.play().then(() => {
-        setIsPlaying(true);
-        setVideoLoaded(true);
-      }).catch(() => {
-        setVideoLoaded(true);
-      });
-    }
-  }, []);
-
   const scrollToContent = () => {
     const element = document.getElementById("charter-styles");
     if (element) element.scrollIntoView({ behavior: "smooth" });
@@ -69,23 +51,8 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[640px] md:min-h-[700px] flex items-center justify-center overflow-hidden">
-      {/* Background Layer - Navy base color with video */}
       <div className="absolute inset-0 bg-[#061625]">
-        {!videoError && (
-          <video
-            ref={videoRef}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            onLoadedData={() => setVideoLoaded(true)}
-            onError={() => setVideoError(true)}
-            onPlay={() => setIsPlaying(true)}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded && isPlaying ? 'opacity-100' : 'opacity-0'}`}
-          >
-            <source src={VIDEO_URL} type="video/mp4" />
-          </video>
-        )}
+        <CharterBackdrop />
       </div>
 
       {/* Content */}

@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Homepage hero video (Implemented for review)
+
+The homepage uses the site's locally hosted Tortola footage and matching poster from the cabin charter page. The shared video controls support pausing and show the poster for reduced motion or if playback fails. The original homepage clip was linked to a WordPress upload that became unavailable on the public domain after cutover.
+
 ### St Martin featured yacht listings (Implemented)
 
 The St Martin page features up to three Central Yacht Agent listings with published Caribbean Leewards coverage and catalogue photography. The yacht cards link to their catalogue details. The fleet buttons open the St Martin filter, which covers the broader Leewards region. The charter team confirms island itineraries and availability by date.
