@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Homepage destination selector photos (Implemented)
+
+The St Martin and Bahamas cards use the two user-selected Pexafy photos. The St Martin card uses [imarkberry’s Pixabay photo](https://pixabay.com/photos/ocean-islands-island-beach-sea-4860922/) and the Bahamas card uses [Dominik Ruhl’s Pexels photo](https://www.pexels.com/photo/aerial-view-of-a-tropical-island-7425276/). The cards retain their existing destinations.
+
 ### Privacy Policy, Contact Us and All-Inclusive Crewed Charters (Implemented)
 
 The three pages use their existing WordPress paths and public canonicals. The Privacy Policy describes the Next.js site's analytics, browser storage and enquiry handling and awaits MCC review of its wording and retention practices. Contact Us uses the published MCC numbers, the configured bookings address and the existing proposal form. The all-inclusive guide retains the source inclusions, exclusions and destination coverage and links to the live crewed yacht selection. The contact and charter photos reuse MCC site assets. All three preview routes returned HTTP 200 with their public canonicals. Production acceptance is pending.
