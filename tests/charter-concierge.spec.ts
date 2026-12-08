@@ -57,7 +57,7 @@ test("sends a guest-only shortlist and retries a failed email without duplicate 
   const message = mail(reference)[1].message;
   expect(message.to).toEqual([email]);
   expect(message.text).toContain("USD $25,000 / week");
-  expect(message.text).toContain("/charter-yachts/" + atlas);
+  expect(message.text).toContain("https://mcc-website-one.vercel.app/charter-yachts/" + atlas);
   expect(message.text).toContain("Accommodates 6 guests");
 });
 

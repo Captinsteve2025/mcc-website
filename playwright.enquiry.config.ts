@@ -14,6 +14,7 @@ function server(port: number, previewUrl?: string, concierge = false) {
       CYA_API_BASE: `https://cya-fixture-${randomUUID()}.invalid`,
       CYA_API_KEY: "fixture",
       CYA_ALLOWED_ORIGIN: url,
+      MCC_PUBLIC_SITE_URL: "",
       SUPABASE_URL: process.env.ENQUIRY_FIXTURE_URL ?? "",
       SUPABASE_SERVICE_ROLE_KEY: process.env.ENQUIRY_FIXTURE_KEY ?? "",
       NEXT_PUBLIC_SUPABASE_URL: "",

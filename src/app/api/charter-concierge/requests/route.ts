@@ -7,6 +7,7 @@ import { deliverCharterNotification, enquiryReferencePattern, enquiryServices } 
 import { CyaApiError, getYachtDetail } from "@/lib/cya";
 import { holdRequestToday } from "@/lib/hold-request";
 import { parseAccommodation, str } from "@/lib/yacht-detail";
+import { YACHT_SITE_ORIGIN } from "@/lib/yacht-social";
 import { readConciergeJson } from "@/lib/concierge/http";
 import { managedPriority } from "@/lib/concierge/inventory";
 import { readShortlist } from "@/lib/concierge/shortlist";
@@ -94,7 +95,7 @@ export async function POST(request: Request) {
         item.rate + " · Indicative",
         item.reason,
         item.availability,
-        new URL(yachtHref(item.id), "https://www.mycaribbeancharters.com").href,
+        new URL(yachtHref(item.id), YACHT_SITE_ORIGIN).href,
       ].join("\n")).join("\n\n");
       const guest: Email = {
         ...MCC_BOOKINGS_ENVELOPE, to: [email],
