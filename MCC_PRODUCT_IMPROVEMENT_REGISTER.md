@@ -156,6 +156,8 @@ Guest hold and proposal receipts use the MCC logo, navy header, and orange accen
 
 Each yacht listing publishes a title, description, canonical URL and 1200 × 630 JPEG for social sharing. Catalogue previews use the CYA listing and its main photo. Managed yachts use their published listing details and existing imagery. Production-build checks confirmed the Meta crawler receives listing metadata in the HTML head, with decoded social images at 1200 × 630. Production and Meta cache verification are pending.
 
+Catalogue and managed yacht listing canonicals use `https://www.mycaribbeancharters.com` with each listing's existing path. The 27 unmatched legacy boat URLs are deferred.
+
 ### Yacht overview and cruising area
 
 The catalogue page places the overview directly below the photos, with the published cruising area and preferred pickup underneath. When CYA supplies the description on the main photo, the overview uses that text and makes the full brochure copy available in an expandable section. Published BVI-only rules take precedence when applicable across the yacht’s seasons. The build and 14 desktop and mobile fixture checks passed. Replays of authenticated CYA records for C’est La Vie, OHANA and Endless Summer III also passed. Production verification is pending.

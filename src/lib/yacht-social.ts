@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { yachtSeasonAreaNames, type Yacht } from "@/lib/cya";
+import { MCC_SITE_URL } from "@/lib/managed-yachts";
 import { cleanText, guestAgeRestriction, lengthWithUnit, parseAccommodation, parseSeasons, str } from "@/lib/yacht-detail";
 
 export const SOCIAL_IMAGE_WIDTH = 1200;
@@ -49,7 +50,7 @@ export function buildYachtSocialMetadata(
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: new URL(listingPath, MCC_SITE_URL).href },
     openGraph: { type: "website", siteName, locale: "en_US", title, description, url, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };

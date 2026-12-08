@@ -44,6 +44,20 @@ test("returns 404 for a yacht outside the fixture catalogue", async ({ page }) =
   expect(response?.status()).toBe(404);
 });
 
+test("publishes the public canonical for catalogue and managed yacht listings", async ({ page }) => {
+  for (const path of [
+    "/charter-yachts/aaaaaaaaaaaaaaaaaaaaaaaa",
+    "/managed-yachts/atlas",
+    "/managed-yachts/aquanimity",
+  ]) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveCount(1);
+    await expect(canonical).toHaveAttribute("href", `https://www.mycaribbeancharters.com${path}`);
+  }
+});
+
 test("shows at most three comparable yachts and carries the party's search", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   const yachtUrl = "/charter-yachts/aaaaaaaaaaaaaaaaaaaaaaaa";
