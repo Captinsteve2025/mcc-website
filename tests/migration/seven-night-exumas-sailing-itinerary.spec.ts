@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { checkMigrationPage } from "./check-page";
 
 const path = "/the-ultimate-7-night-bahamas-yacht-charter-itinerary";
-const canonical = `https://www.mycaribbeancharters.com${path}/`;
+const canonical = `https://www.mycaribbeancharters.com${path}`;
 const proposal = "/request-my-yacht-proposal?destination=bahamas";
 const fleet = "/charter-yachts?destination=bahamas";
 const destination = "/destinations/bahamas";

@@ -9,7 +9,7 @@ import { isCruisingArea, proposalPath } from "@/lib/charter-enquiry-fields";
 export const metadata: Metadata = {
   title: "Request a Yacht Proposal | My Caribbean Charters",
   description: "Tell our Caribbean charter team where you’d like to go, who’s travelling and what you have in mind. We’ll help you find the right yacht or cabin charter.",
-  alternates: { canonical: "https://www.mycaribbeancharters.com" + proposalPath },
+  alternates: { canonical: "https://www.mycaribbeancharters.com" + proposalPath.slice(0, -1) },
 };
 
 export default async function RequestYachtProposal({ searchParams }: { searchParams: Promise<{ destination?: string | string[]; yacht?: string | string[] }> }) {

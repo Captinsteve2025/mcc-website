@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!charter) notFound();
 
   const site = "https://www.mycaribbeancharters.com";
-  const url = site + charterStyleHref(charter.slug) + "/";
+  const url = site + charterStyleHref(charter.slug);
   const title = `Caribbean ${charter.name} | My Caribbean Charters`;
 
   return {

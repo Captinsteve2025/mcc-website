@@ -2,8 +2,13 @@ import type { NextConfig } from "next";
 import { legacyRedirects } from "./legacy-redirects";
 
 const nextConfig: NextConfig = {
+  // Match legacy aliases before applying the default slashless URL policy.
+  skipTrailingSlashRedirect: true,
   async redirects() {
-    return legacyRedirects;
+    return [
+      ...legacyRedirects.flatMap((rule) => [rule, { ...rule, source: `${rule.source}/` }]),
+      { source: "/:path+/", destination: "/:path+", permanent: true },
+    ];
   },
   // Build stamp consumed by the site-health deployment metadata card. Vercel
   // injects the commit hash itself (VERCEL_GIT_COMMIT_SHA); the timestamp is

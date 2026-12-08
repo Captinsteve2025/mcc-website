@@ -8,7 +8,7 @@ const description = "Explore an Ipanema 58 cabin charter in the British Virgin I
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "https://www.mycaribbeancharters.com/ipanema-58-cabin-charter/" },
+  alternates: { canonical: "https://www.mycaribbeancharters.com/ipanema-58-cabin-charter" },
   openGraph: { title, description, type: "website", siteName: "My Caribbean Charters" },
 };
 

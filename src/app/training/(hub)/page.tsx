@@ -11,7 +11,7 @@ import { useScrollDepthTracking } from "@/hooks/useScrollDepthTracking";
 import { BreadcrumbSchema } from "@/components/StructuredData";
 import { JsonLd } from "@/components/JsonLd";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
-import { TrainingEnquiryForm } from "./TrainingEnquiryForm";
+import { TrainingEnquiryForm } from "../TrainingEnquiryForm";
 
 // MCC Brand Colors
 const coral = "#EE9739";

@@ -9,7 +9,7 @@ import { proposalPath } from "@/lib/charter-enquiry-fields";
 
 const site = "https://www.mycaribbeancharters.com";
 const canonicalPath = "/about-andrea-expert-caribbean-yacht-broker/";
-const canonical = site + canonicalPath;
+const canonical = site + canonicalPath.slice(0, -1);
 const title = "About My Caribbean Charters | Caribbean Yacht Charter Experts";
 const description =
   "Meet My Caribbean Charters and learn about our BVI-based yacht charter expertise, professional industry experience and personalized approach to planning private charters.";

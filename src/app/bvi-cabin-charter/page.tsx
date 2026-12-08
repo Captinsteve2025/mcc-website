@@ -20,6 +20,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
+  alternates: { canonical: "https://www.mycaribbeancharters.com/bvi-cabin-charter" },
   openGraph: { title, description, type: "website", siteName: "My Caribbean Charters" },
 };
 

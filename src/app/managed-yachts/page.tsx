@@ -35,6 +35,7 @@ async function loadManagedYacht(entry: (typeof mccFleetRegister)[number]) {
 
 export const metadata = {
   title: "Managed Yachts | My Caribbean Charters",
+  alternates: { canonical: "https://www.mycaribbeancharters.com/managed-yachts" },
   description:
     "Yachts under full management with My Caribbean Charters — maintenance, clearing and charter administration handled end to end.",
 };

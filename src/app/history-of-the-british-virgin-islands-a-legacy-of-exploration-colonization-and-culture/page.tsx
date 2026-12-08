@@ -11,7 +11,7 @@ import styles from "./history.module.css";
 
 const mcc = "https://www.mycaribbeancharters.com";
 const slug = "history-of-the-british-virgin-islands-a-legacy-of-exploration-colonization-and-culture";
-const canonical = `${mcc}/${slug}/`;
+const canonical = `${mcc}/${slug}`;
 const title = "History of the British Virgin Islands: A Legacy of Exploration, Colonization, and Culture";
 const description = "Explore the history of the British Virgin Islands, from Indigenous settlement and European exploration to piracy, emancipation, and the culture of the BVI today.";
 const socialImage = `${mcc}/wp-content/uploads/2025/04/boys-jost-van-dyke_orig.webp`;

@@ -1,32 +1,44 @@
 import { expect, test } from "@playwright/test";
 import { legacyRedirects } from "../../legacy-redirects";
 
-test("verified legacy URLs redirect permanently to their precise destinations", async ({ request, isMobile }) => {
+test("legacy aliases redirect directly and preserve attribution with or without a trailing slash", async ({ request, isMobile }) => {
   test.skip(Boolean(isMobile), "Check HTTP redirect rules once");
-  for (const rule of legacyRedirects) {
-    const query = "has" in rule && rule.has ? "?mc_sail_stay=songbird" : "?utm_source=migration";
-    const response = await request.get(rule.source + query, { maxRedirects: 0 });
-    expect(response.status(), rule.source).toBe(308);
-    const target = new URL(response.headers().location, response.url());
-    expect(target.pathname).toBe(rule.destination);
-    expect(target.search).toBe(query);
-
-    if (rule.source !== "/") {
-      const legacy = await request.get(rule.source + "/" + query, { maxRedirects: 0 });
-      expect(legacy.status(), rule.source + "/").toBe(308);
-      const first = new URL(legacy.headers().location, legacy.url());
-      // Next's existing trailing-slash normalization can run before the mapping.
-      if (first.pathname === rule.source) {
-        expect(first.search).toBe(query);
-        expect(first.origin).toBe(target.origin);
-      } else {
-        expect(first.href).toBe(target.href);
-      }
+  const query = "?utm_source=migration&utm_content=first&utm_content=second";
+  for (const { source, destination } of legacyRedirects) {
+    for (const path of [source, `${source}/`]) {
+      const response = await request.get(path + query, { maxRedirects: 0 });
+      expect(response.status(), path).toBe(308);
+      const target = new URL(response.headers().location, response.url());
+      expect(target.origin).toBe(new URL(response.url()).origin);
+      expect(target.pathname).toBe(destination);
+      expect(target.search).toBe(query);
     }
   }
+});
 
-  const namesake = await request.get("/product/allegra", { maxRedirects: 0 });
-  expect(namesake.status()).toBe(404);
+test("legacy Sail & Stay links redirect to the clean listing and preserve attribution", async ({ request, isMobile }) => {
+  test.skip(Boolean(isMobile), "Check HTTP redirect rules once");
+  for (const stay of ["songbird", "nanny-cay-condo", "frenchmans-paradise", "island-spice"]) {
+    const response = await request.get(`/?mc_sail_stay=${stay}&utm_source=migration`, { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    const target = new URL(response.headers().location, response.url());
+    expect(target.pathname).toBe(`/sail-stay-bvi/${stay}`);
+    expect(target.search).toBe("?utm_source=migration");
+    const listing = await request.get(target.href, { maxRedirects: 0 });
+    expect(listing.status()).toBe(200);
+    expect(await listing.text()).toContain(`rel="canonical" href="https://www.mycaribbeancharters.com${target.pathname}"`);
+  }
+
   const unrelated = await request.get("/?mc_sail_stay=other", { maxRedirects: 0 });
   expect(unrelated.status()).toBe(200);
+});
+
+test("unresolved legacy pages still return 404", async ({ request, isMobile }) => {
+  test.skip(Boolean(isMobile), "Check HTTP redirect rules once");
+  for (const path of [
+    "/product/xxx", "/product/elyse", "/product/allegra", "/product/largo-winch",
+    "/product/lumir-2", "/product/teleost", "/all-inclusive-preference-sheet",
+  ]) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
 });

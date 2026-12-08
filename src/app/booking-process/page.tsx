@@ -9,7 +9,7 @@ import { proposalPath } from "@/lib/charter-enquiry-fields";
 
 const site = "https://www.mycaribbeancharters.com";
 const canonicalPath = "/booking-process/";
-const canonical = site + canonicalPath;
+const canonical = site + canonicalPath.slice(0, -1);
 const title = "How to Book a Yacht Charter | My Caribbean Charters";
 const description = "Learn how to book a Caribbean yacht charter, from requesting a proposal and comparing yachts to reviewing your agreement and getting ready to board.";
 const heroImage = "/images/crewed-charter-catamaran.webp";

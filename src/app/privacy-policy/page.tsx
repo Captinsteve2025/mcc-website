@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 
-const canonical = "https://www.mycaribbeancharters.com/privacy-policy/";
+const canonical = "https://www.mycaribbeancharters.com/privacy-policy";
 const title = "Privacy Policy | My Caribbean Charters";
 const description = "Learn how My Caribbean Charters handles website analytics, charter enquiries and requests about your personal information.";
 

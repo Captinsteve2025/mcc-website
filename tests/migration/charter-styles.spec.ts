@@ -19,7 +19,7 @@ for (const charter of charterStyles) {
     heading: charter.name,
     title: `Caribbean ${charter.name} | My Caribbean Charters`,
     description: charter.description,
-    canonical: `https://www.mycaribbeancharters.com${path}/`,
+    canonical: `https://www.mycaribbeancharters.com${path}`,
     // The catalogue and each linked yacht share the fixture server's rate limit.
     linkCheckTimeout: charter.slug === "crewed" || charter.slug === "luxury" ? 120_000 : undefined,
     callsToAction: [

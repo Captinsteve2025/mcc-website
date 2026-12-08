@@ -9,7 +9,7 @@ checkMigrationPage({
   heading: "Charter Yacht Blog",
   title: blog.seo.title,
   description: blog.seo.description,
-  canonical: blog.seo.canonical,
+  canonical: blog.seo.canonical.replace(/\/$/, ""),
   callsToAction: [{ name: "Next page", href: "/charter-yacht-blog/page/2" }],
 });
 
@@ -37,7 +37,7 @@ test("navigates between archive pages and keeps the original article path", asyn
   await page.getByRole("link", { name: "Next page" }).click();
   await expect(page).toHaveURL(/\/charter-yacht-blog\/page\/2$/);
   await expect(page.locator('[aria-current="page"]')).toHaveText("2");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.mycaribbeancharters.com/charter-yacht-blog/page/2/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.mycaribbeancharters.com/charter-yacht-blog/page/2");
   await page.getByRole("link", { name: "Previous page" }).click();
   await expect(page).toHaveURL(/\/charter-yacht-blog$/);
   await page.locator("[data-blog-archive] article").first().getByRole("link").click();
@@ -46,7 +46,7 @@ test("navigates between archive pages and keeps the original article path", asyn
   await expect(page).toHaveTitle(latest.seo.title);
   const canonical = page.locator('link[rel="canonical"]');
   await expect(canonical).toHaveCount(1);
-  await expect(canonical).toHaveAttribute("href", latest.seo.canonical);
+  await expect(canonical).toHaveAttribute("href", latest.seo.canonical.replace(/\/$/, ""));
   const socialImage = page.locator('meta[property="og:image"]');
   await expect(socialImage).toHaveCount(1);
   await expect(socialImage).toHaveAttribute("content", new URL(latest.seo.ogImage, latest.seo.canonical).href);
@@ -61,8 +61,8 @@ test("exposes indexable article URLs and rejects unknown pages", async ({ reques
   const sitemap = await request.get("/charter-yacht-blog/sitemap.xml");
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
-  expect(xml).toContain(latest.seo.canonical);
-  expect(xml).toContain("https://www.mycaribbeancharters.com/the-best-caribbean-yacht-charter-itineraries-for-families/");
+  expect(xml).toContain(latest.seo.canonical.replace(/\/$/, ""));
+  expect(xml).toContain("https://www.mycaribbeancharters.com/the-best-caribbean-yacht-charter-itineraries-for-families");
   expect(xml).not.toContain("jay-ellis-proves-one-suit");
   expect((await request.get("/charter-yacht-blog/page/12")).status()).toBe(200);
   expect((await request.get("/charter-yacht-blog/page/13")).status()).toBe(404);

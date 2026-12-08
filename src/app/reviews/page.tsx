@@ -10,7 +10,7 @@ import reviews from "./reviews.json";
 const title = "Yacht Charter Reviews | My Caribbean Charters";
 const description =
   "Read guest reviews and experiences with My Caribbean Charters and discover our personalized approach to private yacht charter planning in the Caribbean.";
-const canonical = "https://www.mycaribbeancharters.com/reviews/";
+const canonical = "https://www.mycaribbeancharters.com/reviews";
 const proposalHref = `${proposalPath}?origin=%2Freviews%2F#enquire`;
 
 export const metadata: Metadata = {
