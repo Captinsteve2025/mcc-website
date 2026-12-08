@@ -79,6 +79,8 @@ Two-stage replacement, separate milestone from M5:
 
 The archive and paginated article list serve 118 published MCC posts from the December 6 WordPress export. Four entries link to existing dedicated routes. The others use the shared article template at their original slugs. The import copies featured and inline photography and carries over live metadata. The [blog migration notes](docs/migration/charter-blog.md) record the source, 14 unavailable inline images, route verification, and release dependencies. A Blog link in the desktop and mobile menus opens the archive. Preview and production acceptance are pending.
 
+The [November BVI guide](https://www.mycaribbeancharters.com/november-in-the-bvi-golden-light-yacht) now leads with weather, typical sailing conditions and when to book. Its blog card and search metadata use the updated title. The autumn sailing article and the BVI charter planning section link to the guide. Release review is pending.
+
 ### Family yacht charter booking guide (Implemented)
 
 The [family charter guide](https://www.mycaribbeancharters.com/family-friendly-luxury-how-to-plan-the-perfect-yacht-vacation-with-kids) compares four destinations, summarizes the existing seven-day BVI family itinerary, and gives parents questions to ask about yacht layouts, safety equipment and crew experience. It keeps the existing title and canonical and uses the existing proposal form. The original yacht examples remain available with the October 2025 article photography and brochures. Current terms and availability are confirmed by enquiry. Preview verification and commercial review are pending.
