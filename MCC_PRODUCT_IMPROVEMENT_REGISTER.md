@@ -305,3 +305,7 @@ The Managed Yachts directory includes LYRA, MAIA, CYRUS, BIA and FOXY LADY. Each
 ### Yacht charter guest reviews (Implemented)
 
 The [reviews page](src/app/reviews/page.tsx) preserves the [MCC public reviews canonical](https://www.mycaribbeancharters.com/reviews/) with all 16 published testimonials, their Facebook links and locally optimized thumbnails from the source page. The hero uses the existing MCC Caribbean water image. The homepage and footer link to the reviews, and the page uses the site's existing proposal flow. The legacy Google widget has an empty Place ID. Preview verification and production verification are tracked separately.
+
+### MCC AI Charter Concierge (Implemented for review)
+
+Start Planning opens the concierge on the homepage and supported destination pages. Search uses the existing CYA catalogue and the MCC fleet register. Guests can refine matches before sharing an email and can request availability or a broker-reviewed courtesy hold. Shortlists use guest-only notifications through the existing private enquiry outbox. Preview acceptance, commercial review and the production release remain separate milestones.

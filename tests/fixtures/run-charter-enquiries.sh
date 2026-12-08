@@ -24,7 +24,7 @@ docker exec "$fixture-pg" psql -U postgres -v ON_ERROR_STOP=1 -c "
   CREATE ROLE fixture_api LOGIN PASSWORD 'fixture-only';
   GRANT anon, service_role TO fixture_api;
 " >/dev/null
-for migration in 20261111165445 20261122175241 20261125200000 20261125203000 20261205170000; do
+for migration in 20261111165445 20261122175241 20261125200000 20261125203000 20261205170000 20261208180000; do
   docker exec -i "$fixture-pg" psql -U postgres -v ON_ERROR_STOP=1 < supabase/migrations/"${migration}"_*.sql >/dev/null
 done
 docker exec -i "$fixture-pg" psql -U postgres -v ON_ERROR_STOP=1 < tests/fixtures/charter-enquiry-permissions.sql

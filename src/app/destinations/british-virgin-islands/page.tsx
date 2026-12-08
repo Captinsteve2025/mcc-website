@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Anchor, ArrowRight, MapPin } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { CharterConcierge } from "@/components/concierge/CharterConcierge";
 import { Button } from "@/components/ui/button";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 import { BviFeaturedYachtCards } from "./BviFeaturedYachtCards";
@@ -123,6 +124,7 @@ export default function BVIDestinationPage() {
               <Button asChild size="lg" variant="outline" className={secondaryButton}>
                 <Link href={proposalHref}>Request a BVI proposal</Link>
               </Button>
+              <CharterConcierge destination="british-virgin-islands" />
             </div>
           </div>
         </header>

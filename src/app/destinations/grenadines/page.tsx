@@ -1,6 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { Header } from "@/components/Header";
+import { CharterConcierge } from "@/components/concierge/CharterConcierge";
 import { Footer } from "@/components/Footer";
 import { YachtCard } from "@/components/YachtCard";
 import { yachts } from "@/lib/data";
@@ -178,6 +179,7 @@ export default function GrenadinesDestinationPage() {
               >
                 Get Expert Advice
               </Link>
+              <CharterConcierge destination="grenadines" />
             </div>
           </div>
         </div>

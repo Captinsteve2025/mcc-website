@@ -4,10 +4,10 @@ import { randomUUID } from "node:crypto";
 const baseURL = "http://127.0.0.1:3171";
 const chromium = process.env.PLAYWRIGHT_LOCAL_CHROMIUM;
 
-function server(port: number, previewUrl?: string) {
+function server(port: number, previewUrl?: string, concierge = false) {
   const url = `http://127.0.0.1:${port}`;
   return {
-    command: `node --require ./tests/fixtures/cya.cjs --require ./tests/fixtures/charter-enquiry.cjs ./node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port ${port}`,
+    command: `node --require ./tests/fixtures/cya.cjs ${concierge ? "--require ./tests/fixtures/concierge-cya.cjs" : ""} --require ./tests/fixtures/charter-enquiry.cjs ./node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port ${port}`,
     url,
     reuseExistingServer: false,
     env: {
@@ -34,13 +34,14 @@ function server(port: number, previewUrl?: string) {
 
 export default defineConfig({
   testDir: "./tests",
-  testMatch: "charter-enquiry.spec.ts",
+  testMatch: ["charter-enquiry.spec.ts", "charter-concierge.spec.ts"],
   workers: 1,
   outputDir: ".playwright/enquiry-results",
   reporter: "list",
   use: { baseURL, launchOptions: chromium ? { executablePath: chromium } : undefined, trace: "retain-on-failure" },
   webServer: [
     server(3171),
+    server(3174, undefined, true),
     server(3172, "https://abababababababababab.supabase.co"),
     server(3173, "https://namxtdeusrcwrwffqxte.supabase.co"),
   ],

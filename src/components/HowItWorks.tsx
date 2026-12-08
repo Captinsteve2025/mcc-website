@@ -1,9 +1,10 @@
 "use client";
 
-import { MessageSquare, Ship, Search, Shield, Anchor, ArrowRight } from "lucide-react";
+import { MessageSquare, Ship, Search, Shield, Anchor } from "lucide-react";
 import { bookingSteps } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { CharterConcierge } from "@/components/concierge/CharterConcierge";
 
 const iconMap: Record<string, React.ReactNode> = {
   MessageSquare: <MessageSquare className="w-6 h-6" />,
@@ -43,14 +44,9 @@ export function HowItWorks() {
               <p className="text-white/60 text-sm">Our experts respond within 24 hours</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-white px-8">
-                <Link href="#enquire">
-                  Start Planning
-                  <ArrowRight className="ml-2 w-4 h-4" />
-                </Link>
-              </Button>
+              <CharterConcierge />
               <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10 bg-transparent">
-                <Link href="/search">Browse Yachts</Link>
+                <Link href="/charter-yachts">Browse Yachts</Link>
               </Button>
             </div>
           </div>

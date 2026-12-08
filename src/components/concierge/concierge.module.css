@@ -1,0 +1,26 @@
+.indicator {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #ee9739;
+}
+
+.indicator::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  content: "";
+  animation: concierge-pulse 1.8s ease-out 3;
+  opacity: 0;
+}
+
+@keyframes concierge-pulse {
+  from { opacity: 0.65; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator::after { animation: none; }
+}
