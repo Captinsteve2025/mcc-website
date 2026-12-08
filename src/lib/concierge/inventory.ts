@@ -112,7 +112,8 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
   const age = guestAgeRestriction(accommodation);
   if (age && trip.guests! > age.adults && ((trip.children !== undefined && trip.guests! - trip.children > age.adults)
     || (trip.youngest !== undefined && trip.youngest >= age.age))) return null;
-  const ageUnknown = Boolean(age && trip.guests! > age.adults && (trip.children === undefined || trip.youngest === undefined));
+  const restrictedCapacity = Boolean(age && trip.guests! > age.adults);
+  const ageUnknown = restrictedCapacity && (trip.children === undefined || trip.youngest === undefined);
 
   const amenities = parseWatersports(yacht).items.filter(item => !/^(?:no|none|not available)\b/i.test(item));
   const privateChef = parseCrew(yacht).some(member => /\bchef\b/i.test(member.role));
@@ -176,7 +177,7 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
     trip.preferences.includes("Scuba diving") && !diveFit && rendezvous && "rendezvous diving listed",
     childFit && "families welcome",
     sportFit && "watersports equipment listed", (foodFit || relaxFit) && "chef listed",
-    ageUnknown && "age restrictions may apply",
+    restrictedCapacity && "age restrictions may apply",
   ].filter(Boolean);
 
   const priority = managedPriority(id);

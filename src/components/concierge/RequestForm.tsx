@@ -12,7 +12,7 @@ export type RequestTarget =
   | { kind: "shortlist"; token: string; matches: Match[] }
   | { kind: "availability" | "hold"; id: string; name: string };
 
-export function RequestForm({ target, initialTrip, onClose, onTrip }: {
+export function RequestForm({ target, initialTrip: trip, onClose, onTrip }: {
   target: RequestTarget;
   initialTrip: Trip;
   onClose?: () => void;
@@ -20,7 +20,6 @@ export function RequestForm({ target, initialTrip, onClose, onTrip }: {
 }) {
   const fieldId = useId();
   const heading = useRef<HTMLHeadingElement>(null);
-  const [trip, setTrip] = useState(initialTrip);
   const [email, setEmail] = useState(() => readSession().email ?? "");
   const [editEmail, setEditEmail] = useState(() => !readSession().email);
   const [marketing, setMarketing] = useState(false);
@@ -47,7 +46,6 @@ export function RequestForm({ target, initialTrip, onClose, onTrip }: {
 
   function updateDates(changes: Partial<Trip>) {
     const next = { ...trip, ...changes };
-    setTrip(next);
     onTrip(next);
     setDateValue("");
     setError("");
@@ -99,7 +97,7 @@ export function RequestForm({ target, initialTrip, onClose, onTrip }: {
       }
       updateDates(requireStart
         ? { start: dateValue, end: undefined, flexible: false }
-        : { end: dateValue, timing: initialTrip.timing, flexible: false });
+        : { end: dateValue, timing: trip.timing, flexible: false });
       return;
     }
     if (editEmail) {
