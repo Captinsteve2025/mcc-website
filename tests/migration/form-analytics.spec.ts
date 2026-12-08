@@ -1,24 +1,41 @@
 import { expect, test, type Page } from "@playwright/test";
 
 type AnalyticsEvent = { name: string; data?: Record<string, string> };
-type AnalyticsWindow = Window & { mccEvents: AnalyticsEvent[] };
+type AnalyticsWindow = Window & { mccEvents: AnalyticsEvent[]; mccTrackingReady: boolean };
 
-async function recordEvents(page: Page) {
+async function recordEvents(page: Page, initiallyReady = true) {
   await page.route("**/_vercel/insights/script.js*", route => route.fulfill({ contentType: "application/javascript", body: "" }));
-  await page.addInitScript(() => {
+  await page.addInitScript(ready => {
     const captured: AnalyticsEvent[] = [];
-    Object.assign(window, {
-      mccEvents: captured,
-      va(command: string, event: AnalyticsEvent) {
-        if (command === "event") captured.push({ name: event.name, data: event.data });
-      },
+    const browser = window as unknown as AnalyticsWindow;
+    browser.mccEvents = captured;
+    browser.mccTrackingReady = ready;
+    function record(command: string, event: AnalyticsEvent) {
+      if (command === "event") captured.push({ name: event.name, data: event.data });
+    }
+    Object.defineProperty(window, "va", {
+      configurable: true,
+      get: () => browser.mccTrackingReady ? record : undefined,
+      set: () => {},
     });
-  });
+  }, initiallyReady);
 }
 
 function events(page: Page) {
   return page.evaluate(() => (window as unknown as AnalyticsWindow).mccEvents);
 }
+
+test("delivers form visibility and start events in order when analytics initializes late", async ({ page }) => {
+  await recordEvents(page, false);
+  await page.goto("/request-my-yacht-proposal");
+  const form = page.getByRole("form", { name: "Charter enquiry" });
+  await form.getByLabel("Full name").click();
+  expect(await events(page)).toEqual([]);
+  await page.evaluate(() => { (window as unknown as AnalyticsWindow).mccTrackingReady = true; });
+  await expect.poll(() => events(page)).toEqual(["viewed", "started"].map(step => ({
+    name: `web_form_${step}`, data: { form_type: "charter_enquiry" },
+  })));
+});
 
 test("tracks enquiry visibility, start, failure and confirmed retry without form data", async ({ page }) => {
   await recordEvents(page);
