@@ -29,7 +29,7 @@ export const destinationGuides = [
     name: "St Vincent & the Grenadines",
     href: "/st-vincent-the-grenadines",
     description: "Sail between Bequia and Mayreau, and explore the protected waters of the Tobago Cays.",
-    image: "/images/charter-blog/88824d2c23804b9efa1a.webp",
+    image: "/images/destinations/grenadines-card.jpg",
   },
   {
     id: "bahamas",

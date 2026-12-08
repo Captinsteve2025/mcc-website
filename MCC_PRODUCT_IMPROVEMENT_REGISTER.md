@@ -316,6 +316,8 @@ The [reviews page](src/app/reviews/page.tsx) preserves the [MCC public reviews c
 
 The destination hub, homepage destination cards, and navigation point directly to six destination guides. Four guides use their established WordPress route, with page-specific permanent aliases for the previous Next.js route. Three regional guides preserve multi-island search intent. The package replaces unverified destination imagery where the MCC WordPress inventory supplies a location-matched image and uses text treatments where replacement imagery is outstanding. See the [destination audit](docs/migration/destinations-hub.md) for sources and review items. Preview and commercial approval are tracked separately.
 
+The destination hub serves the Grenadines card photo as a pre-sized JPEG after the mobile WebKit check timed out on its generated image. It uses the same MCC charter blog photograph.
+
 ### MCC AI Charter Concierge (Implemented for review)
 
 Get Expert Advice, Let our experts guide you, and Start Planning open the same concierge conversation on the homepage. Start Planning also opens the concierge on supported destination pages. Search uses the existing CYA catalogue and the MCC fleet register. Guests can refine matches before sharing an email and can request availability or a broker-reviewed courtesy hold. Shortlists use guest-only notifications through the existing private enquiry outbox. Preview acceptance, commercial review and the production release remain separate milestones.
