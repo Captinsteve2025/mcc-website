@@ -18,6 +18,14 @@ test("legacy aliases redirect directly and preserve attribution with or without 
   }
 });
 
+test("the legacy special-offers link lands on the offer heading", async ({ page }) => {
+  await page.goto("/yacht-charter-special-offers/?utm_source=migration");
+  await expect(page).toHaveURL(/\/charters\/crewed\?utm_source=migration#crewed-special-offers$/);
+  const section = page.getByRole("region", { name: "BVI & USVI Special Offers" });
+  await expect(section.getByRole("list", { name: "Crewed yacht special offers" })).toBeVisible();
+  await expect(section.getByRole("heading", { name: "BVI & USVI Special Offers" })).toBeInViewport();
+});
+
 test("legacy Sail & Stay links redirect to the clean listing and preserve attribution", async ({ request, isMobile }) => {
   test.skip(Boolean(isMobile), "Check HTTP redirect rules once");
   for (const stay of ["songbird", "nanny-cay-condo", "frenchmans-paradise", "island-spice"]) {

@@ -53,46 +53,56 @@ function OffersSection({ children }: { children: ReactNode }) {
   );
 }
 
-async function Offers({ homepage }: { homepage: boolean }) {
-  const yachts = await getCrewedSpecialOffers(homepage ? 3 : 6).catch(() => null);
-  if (homepage && !yachts?.length) return null;
+async function CrewedOffers() {
+  const yachts = await getCrewedSpecialOffers().catch(() => null);
+  if (yachts?.length) return <OfferCards yachts={yachts} />;
+
+  return (
+    <div className="text-center">
+      <p className="text-[#061625]/75">
+        {yachts ? "There are no current offers listed for the BVI or USVI." : "Special offers are temporarily unavailable."}
+      </p>
+      <Button asChild variant="outline" className="mt-5 min-h-12 rounded-full">
+        <Link href={`${proposalPath}#enquire`}>
+          Ask about upcoming offers <ArrowRight aria-hidden="true" />
+        </Link>
+      </Button>
+    </div>
+  );
+}
+
+async function HomepageOffers() {
+  const yachts = await getCrewedSpecialOffers(3).catch(() => null);
+  if (!yachts?.length) return null;
 
   return (
     <OffersSection>
-      {yachts?.length ? <OfferCards yachts={yachts} /> : (
-        <div className="text-center">
-          <p className="text-[#061625]/75">
-            {yachts ? "There are no current offers listed for the BVI or USVI." : "Special offers are temporarily unavailable."}
-          </p>
-          <Button asChild variant="outline" className="mt-5 min-h-12 rounded-full">
-            <Link href={`${proposalPath}#enquire`}>
-              Ask about upcoming offers <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
-      )}
-      {homepage && (
-        <div className="mt-8 text-center">
-          <Button asChild variant="outline" className="min-h-12 rounded-full">
-            <Link href={`/charters/crewed#${offersHeadingId}`}>
-              View all special offers <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
-      )}
+      <OfferCards yachts={yachts} />
+      <div className="mt-8 text-center">
+        <Button asChild variant="outline" className="min-h-12 rounded-full">
+          <Link href={`/charters/crewed#${offersHeadingId}`}>
+            View all special offers <ArrowRight aria-hidden="true" />
+          </Link>
+        </Button>
+      </div>
     </OffersSection>
   );
 }
 
 export function CrewedSpecialOffers({ homepage = false }: { homepage?: boolean }) {
-  const fallback = homepage ? null : (
-    <OffersSection>
-      <p role="status" className="text-center text-[#061625]/75">Loading special offers…</p>
-    </OffersSection>
-  );
+  if (homepage) {
+    return (
+      <Suspense fallback={null}>
+        <HomepageOffers />
+      </Suspense>
+    );
+  }
+
   return (
-    <Suspense fallback={fallback}>
-      <Offers homepage={homepage} />
-    </Suspense>
+    <OffersSection>
+      <Suspense fallback={<p role="status" className="text-center text-[#061625]/75">Loading special offers…</p>}>
+        <CrewedOffers />
+      </Suspense>
+    </OffersSection>
   );
 }
