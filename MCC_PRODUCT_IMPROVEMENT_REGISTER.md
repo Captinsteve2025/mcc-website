@@ -81,6 +81,8 @@ The archive and paginated article list serve 118 published MCC posts from the De
 
 The seven-day Caribbean catamaran packing guide keeps its existing article URL and imagery. The refresh adds a checklist, explains typical crewed-yacht inclusions and links to Crewed Charters. Production release awaits review.
 
+The [November BVI guide](https://www.mycaribbeancharters.com/november-in-the-bvi-golden-light-yacht) now leads with weather, typical sailing conditions and when to book. Its blog card and search metadata use the updated title. The autumn sailing article and the BVI charter planning section link to the guide. Release review is pending.
+
 ### About My Caribbean Charters (Implemented)
 
 The [existing About URL](https://www.mycaribbeancharters.com/about-andrea-expert-caribbean-yacht-broker/) retains its public canonical, title and description. The page introduces owners Steve Varrow and Andrea González, explains the charter broker's role and fee arrangement, and links to the existing proposal, booking and reviews pages. It uses only the [joint owners photograph from the MCC media library](https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/Image_20250428_135329_339-scaled-2.webp). Production verification and commercial approval are pending.
