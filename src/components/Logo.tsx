@@ -14,8 +14,8 @@ export function Logo({ variant = "light", className = "" }: LogoProps) {
     <Image
       src={source}
       alt="My Caribbean Charters"
-      width={3000}
-      height={1825}
+      width={92}
+      height={56}
       className={`h-12 w-auto object-contain lg:h-14 ${className}`}
       priority
     />

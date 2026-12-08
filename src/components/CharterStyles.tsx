@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
@@ -44,14 +45,26 @@ export function CharterStyles() {
                 onMouseLeave={() => setHoveredIndex(null)}
               >
                 <div className={`relative h-[336px] rounded-2xl overflow-hidden transition-all duration-500 ${isHovered ? 'scale-[1.02]' : 'scale-100'}`}>
-                  {/* Background Image */}
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out"
-                    style={{
-                      backgroundImage: `url('${style.image}')`,
-                      transform: isHovered ? 'scale(1.1)' : 'scale(1)'
-                    }}
-                  />
+                  {style.slug === "crewed" ? (
+                    <Image
+                      src={style.image}
+                      alt=""
+                      fill
+                      // The 16:9 source needs about 600px of width to cover the 336px-tall card.
+                      sizes="600px"
+                      quality={65}
+                      className="object-cover transition-transform duration-700 ease-out"
+                      style={{ transform: isHovered ? "scale(1.1)" : "scale(1)" }}
+                    />
+                  ) : (
+                    <div
+                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out"
+                      style={{
+                        backgroundImage: `url('${style.image}')`,
+                        transform: isHovered ? "scale(1.1)" : "scale(1)",
+                      }}
+                    />
+                  )}
 
                   {/* Gradient Overlay */}
                   <div className={`absolute inset-0 transition-opacity duration-500 ${isHovered ? 'opacity-90' : 'opacity-70'}`}

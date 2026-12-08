@@ -18,6 +18,10 @@ The St Martin page features up to three Central Yacht Agent listings with publis
 
 The destination page uses [Lauren Ostrout’s view of Marigot](https://unsplash.com/photos/QOvtWyzNFME), [Tomasz Tomal’s view of Great Bay in Philipsburg](https://unsplash.com/photos/948zYke541Q), [jaegeranna1’s Anguilla beach photo](https://pixabay.com/photos/anguilla-beach-white-sand-caribbean-3716733/), and [Bucaioni Francois’s view of Gustavia, St. Barthélemy](https://unsplash.com/photos/19uLIK_l59Y). The Pinel Island card uses the beach photo the site owner selected by [Loris Boulinguez](https://unsplash.com/photos/vr19mXfsP_s). The Tintamarre card labels its user-selected [Dominik Ruhl photo](https://www.pexels.com/photo/aerial-view-of-a-tropical-island-7425280/) as illustrative.
 
+### Homepage image delivery (Implemented for review)
+
+Header logo downloads use dimensions sized for the displayed mark. The Crewed Charters card lazy-loads a compressed rendition through Next Image using the existing photo and center crop.
+
 ### Homepage destination selector photos (Implemented)
 
 The St Martin and Bahamas cards use the two user-selected Pexafy photos. The St Martin card uses [imarkberry’s Pixabay photo](https://pixabay.com/photos/ocean-islands-island-beach-sea-4860922/) and the Bahamas card uses [Dominik Ruhl’s Pexels photo](https://www.pexels.com/photo/aerial-view-of-a-tropical-island-7425276/). The cards retain their existing destinations.
