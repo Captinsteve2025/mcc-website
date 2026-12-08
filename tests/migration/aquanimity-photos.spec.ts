@@ -19,6 +19,7 @@ for (const width of [1440, 768, 390, 320]) {
     const hero = page.getByRole("img", { name: heroAlt });
     await expect(hero).toHaveAttribute("src", mainPhoto);
     await expect.poll(() => hero.evaluate((photo: HTMLImageElement) => photo.naturalWidth)).toBe(800);
+    await testInfo.attach(`aquanimity-hero-${width}px`, { body: await page.screenshot({ scale: "css" }), contentType: "image/png" });
     await expect(page.getByRole("link", { name: "Check Aquanimity availability" }).first()).toHaveAttribute("href", "#enquire");
     await expect(page.locator("#enquire")).toHaveCount(1);
 
@@ -34,7 +35,7 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(viewer).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
-    await testInfo.attach(`aquanimity-${width}px`, { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
+    await testInfo.attach(`aquanimity-gallery-${width}px`, { body: await page.screenshot({ scale: "css" }), contentType: "image/png" });
   });
 }
 
