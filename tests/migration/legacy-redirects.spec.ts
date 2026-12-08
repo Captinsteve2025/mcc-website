@@ -10,10 +10,20 @@ test("legacy aliases redirect directly and preserve attribution with or without 
       expect(response.status(), path).toBe(308);
       const target = new URL(response.headers().location, response.url());
       expect(target.origin).toBe(new URL(response.url()).origin);
-      expect(target.pathname).toBe(destination);
+      const expectedDestination = new URL(destination, response.url());
+      expect(target.pathname).toBe(expectedDestination.pathname);
+      expect(target.hash).toBe(expectedDestination.hash);
       expect(target.search).toBe(query);
     }
   }
+});
+
+test("the legacy special-offers link lands on the offer heading", async ({ page }) => {
+  await page.goto("/yacht-charter-special-offers/?utm_source=migration");
+  await expect(page).toHaveURL(/\/charters\/crewed\?utm_source=migration#crewed-special-offers$/);
+  const section = page.getByRole("region", { name: "BVI & USVI Special Offers" });
+  await expect(section.getByRole("list", { name: "Crewed yacht special offers" })).toBeVisible();
+  await expect(section.getByRole("heading", { name: "BVI & USVI Special Offers" })).toBeInViewport();
 });
 
 test("legacy Sail & Stay links redirect to the clean listing and preserve attribution", async ({ request, isMobile }) => {
