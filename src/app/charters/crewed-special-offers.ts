@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { cyaFetch } from "@/lib/cya";
 import { candidateFromCatalogue, fetchFullCatalogue, regionsOverlap } from "@/lib/similar-yachts";
 import { excludesCrewedCharter, verifyPublishedCrews } from "./featured-yachts";
@@ -29,10 +30,10 @@ function currentOfferYachtIds(specials: unknown[], today: string) {
   return latestOffers;
 }
 
-export async function getCrewedSpecialOffers(limit = 6) {
+async function loadCrewedSpecialOffers(limit: number, today: string) {
   const response = await cyaFetch<{ specials?: unknown[] }>("/specials", { revalidate: 300 });
   if (!Array.isArray(response?.specials)) throw new Error("CYA did not return a specials list.");
-  const offers = currentOfferYachtIds(response.specials, islandDate.format(new Date()));
+  const offers = currentOfferYachtIds(response.specials, today);
   if (offers.size === 0) return [];
 
   const candidates = (await fetchFullCatalogue()).flatMap((record) => {
@@ -51,4 +52,15 @@ export async function getCrewedSpecialOffers(limit = 6) {
   }).sort((a, b) => b.start.localeCompare(a.start) || a.name.localeCompare(b.name));
 
   return verifyPublishedCrews(candidates, limit);
+}
+
+const getCachedCrewedPageOffers = unstable_cache(
+  (today: string) => loadCrewedSpecialOffers(6, today),
+  ["charters-crewed-page-special-offers"],
+  { revalidate: 300 },
+);
+
+export function getCrewedSpecialOffers(limit = 6) {
+  const today = islandDate.format(new Date());
+  return limit === 6 ? getCachedCrewedPageOffers(today) : loadCrewedSpecialOffers(limit, today);
 }

@@ -79,7 +79,7 @@ async function Offers({ homepage }: { homepage: boolean }) {
 export function CrewedSpecialOffers({ homepage = false }: { homepage?: boolean }) {
   const fallback = homepage ? null : (
     <OffersSection>
-      <p className="text-center text-[#061625]/75">Loading special offers…</p>
+      <p role="status" className="text-center text-[#061625]/75">Loading special offers…</p>
     </OffersSection>
   );
   return (
