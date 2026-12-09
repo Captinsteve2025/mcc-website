@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronDown, Mail, MapPin, Phone } from "lucide-react";
 import { Footer } from "@/components/Footer";
+import { CharterConcierge } from "@/components/concierge/CharterConcierge";
+import { Button } from "@/components/ui/button";
 import { charterStyleIcons } from "@/components/charter-style-icons";
 import { Header } from "@/components/Header";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
@@ -120,7 +122,25 @@ export default async function CharterPage({ params }: PageProps) {
           </div>
         </section>
 
-        {charter.slug === "crewed" && <CrewedSpecialOffers />}
+        {charter.slug === "crewed" && (
+          <>
+            <CrewedSpecialOffers />
+            <section aria-labelledby="crewed-charter-planning" className="bg-primary py-8 text-white md:py-12">
+              <div className="container mx-auto flex flex-col items-center justify-center gap-5 px-5 lg:flex-row lg:gap-8">
+                <div className="text-center lg:text-left">
+                  <h2 id="crewed-charter-planning" className="text-lg font-medium text-white/90">Ready to start your Caribbean adventure?</h2>
+                  <p className="text-sm text-white/70">Our experts respond within 24 hours</p>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <CharterConcierge />
+                  <Button asChild variant="outline" size="lg" className="min-h-12 border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white">
+                    <Link href="/charter-yachts">Browse Yachts</Link>
+                  </Button>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
         {(charter.slug === "luxury" || charter.slug === "crewed") && (
           <FeaturedYachtSelection style={charter.slug} />
         )}
