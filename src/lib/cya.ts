@@ -6,6 +6,8 @@
 // 403). CYA should confirm this behavior is supported for ongoing
 // server-side integration.
 
+import { elapsedMs, getOfferFetchTimings, timeOfferStep, type OfferFetchTimings } from "./homepage-offer-timings";
+
 const DEFAULT_ALLOWED_ORIGIN = "https://mcc-website-one.vercel.app";
 
 export class CyaApiError extends Error {
@@ -95,7 +97,8 @@ const memoryCache = new Map<string, { data: unknown; expiresAt: number }>();
 const INSTANCE_MAX_REQUESTS_PER_MINUTE = 40;
 const requestTimestamps: number[] = [];
 
-async function waitForRateSlot(): Promise<void> {
+async function waitForRateSlot(timings?: OfferFetchTimings): Promise<void> {
+  let queuedAt: number | undefined;
   for (;;) {
     const now = Date.now();
     while (requestTimestamps.length > 0 && requestTimestamps[0] <= now - 60_000) {
@@ -103,8 +106,15 @@ async function waitForRateSlot(): Promise<void> {
     }
     if (requestTimestamps.length < INSTANCE_MAX_REQUESTS_PER_MINUTE) {
       requestTimestamps.push(now);
+      if (timings && queuedAt !== undefined) {
+        const waitMs = elapsedMs(queuedAt);
+        timings.queuedAttempts++;
+        timings.queueTotalMs += waitMs;
+        timings.queueMaxMs = Math.max(timings.queueMaxMs, waitMs);
+      }
       return;
     }
+    if (timings) queuedAt ??= performance.now();
     const waitMs = Math.min(requestTimestamps[0] + 60_000 - now, 2_000);
     await new Promise((resolve) => setTimeout(resolve, Math.max(waitMs, 50)));
   }
@@ -126,16 +136,20 @@ export async function cyaFetch<T>(
 ): Promise<T> {
   const { baseUrl, origin, key } = getCyaConfig();
   const normalizedPath = joinCyaPath(path);
+  const timings = getOfferFetchTimings(normalizedPath);
   const revalidate = init?.revalidate ?? 300;
   const cacheKey = `${normalizedPath}:${JSON.stringify(init?.body ?? "")}`;
 
   const hit = memoryCache.get(cacheKey);
-  if (hit && hit.expiresAt > Date.now()) return hit.data as T;
+  if (hit && hit.expiresAt > Date.now()) {
+    if (timings) timings.memoryHits++;
+    return hit.data as T;
+  }
 
-  await waitForRateSlot();
+  await waitForRateSlot(timings);
 
-  const doFetch = () =>
-    fetch(`${baseUrl}${normalizedPath}`, {
+  const doFetch = () => timeOfferStep(
+    () => fetch(`${baseUrl}${normalizedPath}`, {
       method: init?.method,
       headers: {
         "X-API-Key": key,
@@ -147,7 +161,14 @@ export async function cyaFetch<T>(
       body: init?.body,
       signal: AbortSignal.timeout(10_000),
       next: { revalidate },
-    });
+    }),
+    timings && ((ms) => {
+      // This includes Next's data-cache lookup when the fetch is cached.
+      timings.fetchAttempts++;
+      timings.fetchTotalMs += ms;
+      timings.fetchMaxMs = Math.max(timings.fetchMaxMs, ms);
+    }),
+  );
 
   let response = await doFetch();
 
@@ -159,8 +180,11 @@ export async function cyaFetch<T>(
     const retryAfter = Number(response.headers.get("retry-after") ?? "NaN");
     const suggestedSeconds = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 2;
     if (suggestedSeconds <= 5) {
-      await new Promise((resolve) => setTimeout(resolve, suggestedSeconds * 1000 + 250));
-      await waitForRateSlot();
+      await timeOfferStep(
+        () => new Promise((resolve) => setTimeout(resolve, suggestedSeconds * 1000 + 250)),
+        timings && ((ms) => { timings.retryDelayMs += ms; }),
+      );
+      await waitForRateSlot(timings);
       response = await doFetch();
       if (!response.ok) throw await parseErrorResponse(response);
     } else {

@@ -133,6 +133,7 @@ export default function SevenDayBviItineraryPage() {
                       src={day.image}
                       alt={day.alt}
                       fill
+                      unoptimized={"preOptimized" in day && day.preOptimized}
                       sizes="(min-width: 1152px) 435px, (min-width: 768px) 38vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
                       className="object-cover"
                     />
