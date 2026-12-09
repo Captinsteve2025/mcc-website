@@ -15,7 +15,7 @@ function fetchTimings() {
 
 function createTimings() {
   return {
-    specials: { elapsedMs: 0 },
+    specials: { elapsedMs: 0, received: null as number | null, eligibleYachts: null as number | null },
     catalogue: { elapsedMs: 0, reused: false, pageMs: [] as number[] },
     crew: { elapsedMs: 0, sharedChecks: 0, batches: [] as { checks: number; elapsedMs: number }[] },
     requests: {
