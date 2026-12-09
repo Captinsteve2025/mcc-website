@@ -153,6 +153,21 @@ test("Crewed Charters shows all eligible Caribbean and Bahamas offers", async ({
   await expect(page.locator("#enquire")).toBeVisible();
 });
 
+for (const width of [1440, 768, 390, 320]) {
+  test(`Crewed Charters offer photos open their listings at ${width}px`, async ({ page, isMobile }) => {
+    test.skip(Boolean(isMobile) !== (width <= 390), "Run on the matching device profile");
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/charters/crewed");
+
+    const offers = page.getByRole("region", { name: "Caribbean Special Offers" });
+    const photo = offers.getByRole("link", { name: "View Fixture Crewed Power Cat", exact: true }).locator("img");
+    await expect(photo).toBeVisible();
+    if (isMobile) await photo.tap();
+    else await photo.click();
+    await expect(page).toHaveURL(/\/charter-yachts\/720000000000000000000001$/);
+  });
+}
+
 test("Bareboat Charters leaves out the featured listings and search button", async ({ page }) => {
   await page.goto("/charters/bareboat");
   await expect(page.getByRole("list", { name: "Featured yacht listings" })).toHaveCount(0);

@@ -9,9 +9,8 @@ import { recentSpecialOfferCards } from "./recent-special-offers";
 
 const offersHeadingId = "crewed-special-offers";
 
-function OfferCards({ yachts, linkPhotos = false }: {
+function OfferCards({ yachts }: {
   yachts: Awaited<ReturnType<typeof getCrewedSpecialOffers>>;
-  linkPhotos?: boolean;
 }) {
   return (
     <>
@@ -28,16 +27,14 @@ function OfferCards({ yachts, linkPhotos = false }: {
           return (
             <li key={yacht.id} className="overflow-hidden rounded-2xl border border-[#061625]/10 bg-white shadow-sm">
               <div className="relative aspect-[4/3] overflow-hidden bg-[#061625]/10">
-                {linkPhotos ? (
-                  <Link
-                    href={href}
-                    prefetch={false}
-                    aria-label={`View ${yacht.name}`}
-                    className="group absolute inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#D85F2D]"
-                  >
-                    {photo}
-                  </Link>
-                ) : photo}
+                <Link
+                  href={href}
+                  prefetch={false}
+                  aria-label={`View ${yacht.name}`}
+                  className="group absolute inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#D85F2D]"
+                >
+                  {photo}
+                </Link>
                 <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#EE9739] px-3 py-1.5 text-sm font-semibold text-[#061625]">
                   <Tag aria-hidden="true" className="size-4" /> Special Offer
                 </span>
@@ -98,7 +95,7 @@ async function CrewedOffers() {
 function HomepageOfferCards({ yachts }: { yachts: Awaited<ReturnType<typeof getCrewedSpecialOffers>> }) {
   return (
     <OffersSection>
-      <OfferCards yachts={yachts} linkPhotos />
+      <OfferCards yachts={yachts} />
       <div className="mt-8 text-center">
         <Button asChild variant="outline" className="min-h-12 rounded-full">
           <Link href={`/charters/crewed#${offersHeadingId}`}>
