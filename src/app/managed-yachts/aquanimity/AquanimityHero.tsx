@@ -1,21 +1,14 @@
-import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { TrackedCta } from "@/components/yacht/TrackedCta";
 import { type ManagedYacht } from "@/lib/managed-yachts";
+import { AquanimityHeroPhoto } from "./AquanimityHeroPhoto";
 
-export function YachtHero({ yacht }: { yacht: ManagedYacht }) {
+export function AquanimityHero({ yacht, photo }: { yacht: ManagedYacht; photo?: string }) {
   const facts = [...yacht.quickFacts, yacht.displayRate ?? "Charter rates on request"];
   return (
-    <section className="relative flex min-h-[100svh] min-h-[700px] items-center justify-center overflow-hidden bg-[#061625] pt-20 text-white">
-      <Image
-        src={yacht.heroImage}
-        alt={yacht.heroImageAlt}
-        fill
-        priority
-        sizes="100vw"
-        className="-z-10 object-cover object-center"
-      />
-      <div className="absolute inset-0 -z-10 bg-[#061625]/70" />
+    <section className="relative isolate flex min-h-[max(700px,100svh)] items-center justify-center overflow-hidden bg-[#061625] pt-20 text-white">
+      <AquanimityHeroPhoto photo={photo} fallback={yacht.heroImage} alt={yacht.heroImageAlt} />
+      <div className="absolute inset-0 -z-10 bg-[#061625]/60" />
 
       <div className="container relative mx-auto px-4 py-16 text-center">
         <p className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-white/80 md:text-base">

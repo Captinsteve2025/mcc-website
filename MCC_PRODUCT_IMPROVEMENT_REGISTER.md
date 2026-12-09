@@ -192,6 +192,10 @@ The Phase 2 draft fixes a desktop wrap in the yacht identity text while retainin
 
 The ATLAS page uses the main photograph and gallery supplied by Central Yacht Agent for the Aquila 54 listed in the MCC fleet register. The existing yacht photo viewer opens all 13 images currently supplied, including the hero. The page uses the verified CYA photo URLs if the feed request fails. The local Chromium fixture checks passed at 1440, 768, 390 and 320 px. Production release and verification are pending. [ATLAS managed yacht page](https://www.mycaribbeancharters.com/managed-yachts/atlas)
 
+### Aquanimity managed yacht photography (Implemented)
+
+The Aquanimity page uses the main photograph and all 20 gallery photos supplied by Central Yacht Agent for the Dufour 48 listed in the MCC fleet register. The existing photo viewer uses the current feed, with a snapshot of the verified URLs and captions if the feed request fails. The existing local Aquanimity photo backs up the hero if the CYA photo cannot load. Production release and verification are pending. [Aquanimity managed yacht page](https://www.mycaribbeancharters.com/managed-yachts/aquanimity)
+
 ### Yacht specifications default state
 
 Detailed specifications are open when the catalogue yacht page loads. Visitors can collapse and reopen the section. The build and all 18 desktop and mobile Chromium fixture checks passed. Production verification is pending.

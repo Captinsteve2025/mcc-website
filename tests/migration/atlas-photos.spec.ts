@@ -18,6 +18,7 @@ for (const width of [1440, 768, 390, 320]) {
     const hero = page.getByRole("img", { name: "ATLAS, Aquila 54 luxury power catamaran" });
     await expect(hero).toHaveAttribute("src", mainPhoto);
     await expect.poll(() => hero.evaluate((photo: HTMLImageElement) => photo.naturalWidth)).toBe(800);
+    await testInfo.attach(`atlas-hero-${width}px`, { body: await page.screenshot({ scale: "css" }), contentType: "image/png" });
     await expect(page.getByRole("link", { name: "Check ATLAS availability" }).first()).toHaveAttribute("href", "#enquire");
     await expect(page.locator("#enquire")).toHaveCount(1);
 
@@ -33,6 +34,6 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(viewer).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
-    await testInfo.attach(`atlas-${width}px`, { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
+    await testInfo.attach(`atlas-gallery-${width}px`, { body: await page.screenshot({ scale: "css" }), contentType: "image/png" });
   });
 }
