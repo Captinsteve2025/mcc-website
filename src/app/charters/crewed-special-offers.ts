@@ -86,7 +86,7 @@ async function loadCrewedSpecialOffers(today: string, limit?: number) {
 
 const getCachedCrewedPageOffers = unstable_cache(
   (today: string) => loadCrewedSpecialOffers(today),
-  ["charters-crewed-page-special-offers"],
+  ["charters-crewed-page-special-offers", process.env.CYA_API_BASE ?? ""],
   { revalidate: 300 },
 );
 

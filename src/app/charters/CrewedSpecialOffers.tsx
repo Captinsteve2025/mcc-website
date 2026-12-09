@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 import { getCrewedSpecialOffers, getHomepageCrewedSpecialOffers } from "./crewed-special-offers";
+import { recentSpecialOfferCards } from "./recent-special-offers";
 
 const offersHeadingId = "crewed-special-offers";
 
@@ -27,11 +28,12 @@ function OfferCards({ yachts }: { yachts: Awaited<ReturnType<typeof getCrewedSpe
             </div>
             <div className="p-5">
               <h3 className="break-words font-display text-2xl italic">
-                <Link href={`/charter-yachts/${yacht.id}`} className="hover:underline">{yacht.name}</Link>
+                <Link href={`/charter-yachts/${yacht.id}`} prefetch={false} className="hover:underline">{yacht.name}</Link>
               </h3>
               <p className="mt-2 break-words text-sm text-[#061625]/75">{yacht.area}</p>
               <Link
                 href={`/charter-yachts/${yacht.id}#enquire`}
+                prefetch={false}
                 aria-label={`Ask about the special offer on ${yacht.name}`}
                 className="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
               >
@@ -76,10 +78,7 @@ async function CrewedOffers() {
   );
 }
 
-async function HomepageOffers() {
-  const yachts = await getHomepageCrewedSpecialOffers().catch(() => null);
-  if (!yachts?.length) return null;
-
+function HomepageOfferCards({ yachts }: { yachts: Awaited<ReturnType<typeof getCrewedSpecialOffers>> }) {
   return (
     <OffersSection>
       <OfferCards yachts={yachts} />
@@ -94,10 +93,16 @@ async function HomepageOffers() {
   );
 }
 
+async function HomepageOffers() {
+  const yachts = await getHomepageCrewedSpecialOffers().catch(() => null);
+  return yachts?.length ? <HomepageOfferCards yachts={yachts} /> : null;
+}
+
 export function CrewedSpecialOffers({ homepage = false }: { homepage?: boolean }) {
+  const recent = recentSpecialOfferCards(homepage ? 3 : undefined);
   if (homepage) {
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={recent.length ? <HomepageOfferCards yachts={recent} /> : null}>
         <HomepageOffers />
       </Suspense>
     );
@@ -105,7 +110,9 @@ export function CrewedSpecialOffers({ homepage = false }: { homepage?: boolean }
 
   return (
     <OffersSection>
-      <Suspense fallback={<p role="status" className="text-center text-[#061625]/75">Loading special offers…</p>}>
+      <Suspense fallback={recent.length ? <OfferCards yachts={recent} /> : (
+        <p role="status" className="text-center text-[#061625]/75">Loading special offers…</p>
+      )}>
         <CrewedOffers />
       </Suspense>
     </OffersSection>
