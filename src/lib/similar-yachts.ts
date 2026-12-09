@@ -561,13 +561,16 @@ export function recommendSimilarYachts(
   return { subject, considered: catalogue.length, eligible: ranked, excluded, strictMatches, broaderMatches };
 }
 
-export async function loadYachtRecommendations(subject: SubjectProfile): Promise<RecommendationResult> {
+export async function loadYachtRecommendations(subject: SubjectProfile, signal?: AbortSignal): Promise<RecommendationResult> {
   if (!subject.class || !subject.lengthFt || !subject.guests || !subject.regions.length || subject.minPrice === null) {
     return recommendSimilarYachts(subject, []);
   }
 
   const { priceTolerance, lengthTolerance } = RECOMMENDATION_CONFIG.fallback;
-  const candidates = candidatesFromCatalogue(await fetchFullCatalogue());
+  const catalogue = await fetchFullCatalogue();
+  // The shared catalogue refresh can still serve other pages after this request times out.
+  signal?.throwIfAborted();
+  const candidates = candidatesFromCatalogue(catalogue);
   // The catalogue floor can be older than the brochure. Use it for a
   // bounded shortlist, then compare current brochure rates and terms.
   const shortlist = candidates
@@ -576,7 +579,7 @@ export async function loadYachtRecommendations(subject: SubjectProfile): Promise
   const ranked = rankCandidates(subject, shortlist).slice(0, 8);
   const checked = await Promise.all(ranked.map(async ({ candidate }) => {
     try {
-      const detail = await getYachtDetail(candidate.id);
+      const detail = await getYachtDetail(candidate.id, signal);
       const profile = subjectFromDetail(detail, candidate.id);
       if (profile.minPrice === null || profile.pricingBases.length > 1) return null;
       return {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { setTimeout as delay } from "node:timers/promises";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache, Suspense, type ComponentProps } from "react";
@@ -60,6 +61,8 @@ import { summarizePricing } from "@/lib/yacht-pricing";
 
 export const dynamic = "force-dynamic";
 
+const RECOMMENDATIONS_TIMEOUT_MS = 3_000;
+
 type Params = Promise<{ id: string }>;
 const loadDetail = cache((id: string) => getYachtDetail(id, AbortSignal.timeout(7_000)));
 
@@ -85,7 +88,11 @@ async function SimilarYachts({ subject, searchQuery }: {
   subject: Parameters<typeof loadYachtRecommendations>[0];
   searchQuery: string;
 }) {
-  const recommendation = await loadYachtRecommendations(subject).catch(() => null);
+  const controller = new AbortController();
+  const recommendation = await Promise.race([
+    delay(RECOMMENDATIONS_TIMEOUT_MS, null, { signal: controller.signal }),
+    loadYachtRecommendations(subject, controller.signal),
+  ]).catch(() => null).finally(() => controller.abort());
   return recommendation ? (
     <YachtRecommendations
       strictMatches={recommendation.strictMatches}
