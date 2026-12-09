@@ -1,13 +1,13 @@
 import { CheckCircle2 } from "lucide-react";
+import type { ReactNode } from "react";
 import { TrackedCta } from "@/components/yacht/TrackedCta";
 import { type ManagedYacht } from "@/lib/managed-yachts";
-import { AquanimityHeroPhoto } from "./AquanimityHeroPhoto";
 
-export function AquanimityHero({ yacht, photo }: { yacht: ManagedYacht; photo?: string }) {
+export function AquanimityHero({ yacht, photo }: { yacht: ManagedYacht; photo: ReactNode }) {
   const facts = [...yacht.quickFacts, yacht.displayRate ?? "Charter rates on request"];
   return (
     <section className="relative isolate flex min-h-[max(700px,100svh)] items-center justify-center overflow-hidden bg-[#061625] pt-20 text-white">
-      <AquanimityHeroPhoto photo={photo} fallback={yacht.heroImage} alt={yacht.heroImageAlt} />
+      {photo}
       <div className="absolute inset-0 -z-10 bg-[#061625]/60" />
 
       <div className="container relative mx-auto px-4 py-16 text-center">
