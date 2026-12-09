@@ -87,6 +87,8 @@ The [November BVI guide](https://www.mycaribbeancharters.com/november-in-the-bvi
 
 The [family charter guide](https://www.mycaribbeancharters.com/family-friendly-luxury-how-to-plan-the-perfect-yacht-vacation-with-kids) compares four destinations, summarizes the existing seven-day BVI family itinerary, and gives parents questions to ask about yacht layouts, safety equipment and crew experience. It keeps the existing title and canonical and uses the existing proposal form. The original yacht examples remain available with the October 2025 article photography and brochures. Current terms and availability are confirmed by enquiry. Preview verification and commercial review are pending.
 
+The [seven-day BVI family itinerary](https://www.mycaribbeancharters.com/the-best-caribbean-yacht-charter-itineraries-for-families) serves a resized WebP of its existing Norman Island Caves photograph directly. The itinerary browser checks continue to verify that the photograph decodes. Production verification is pending.
+
 ### About My Caribbean Charters (Implemented)
 
 The [existing About URL](https://www.mycaribbeancharters.com/about-andrea-expert-caribbean-yacht-broker/) retains its public canonical, title and description. The page introduces owners Steve Varrow and Andrea González, explains the charter broker's role and fee arrangement, and links to the existing proposal, booking and reviews pages. It uses only the [joint owners photograph from the MCC media library](https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/Image_20250428_135329_339-scaled-2.webp). Production verification and commercial approval are pending.
