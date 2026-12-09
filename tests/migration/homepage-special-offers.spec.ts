@@ -17,6 +17,23 @@ for (const width of [1440, 768, 390, 320]) {
     ]);
     expect(await offers.evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
 
+    const cards = offers.getByRole("listitem");
+    for (const card of await cards.all()) {
+      const title = card.getByRole("heading").getByRole("link");
+      const name = (await title.innerText()).trim();
+      const href = await title.getAttribute("href");
+      expect(href).toMatch(/^\/charter-yachts\//);
+      await expect(card.getByRole("link", { name: `View ${name}`, exact: true })).toHaveAttribute("href", href!);
+    }
+    const firstCard = cards.first();
+    const firstTitle = firstCard.getByRole("heading").getByRole("link");
+    const firstHref = (await firstTitle.getAttribute("href"))!;
+    const photoLink = firstCard.getByRole("link", { name: "View Fixture Crewed Power Cat", exact: true });
+    if (isMobile) await photoLink.tap();
+    else await photoLink.click();
+    await expect(page).toHaveURL(new URL(firstHref, page.url()).href);
+    await page.goto("/");
+
     const fullList = offers.getByRole("link", { name: "View all special offers" });
     await expect(fullList).toHaveAttribute("href", "/charters/crewed#crewed-special-offers");
     await fullList.click();
