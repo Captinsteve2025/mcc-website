@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
@@ -6,14 +7,19 @@ import { managedYachtPreviews } from "@/lib/managed-yacht-previews";
 import { FleetCarousel } from "./FleetCarousel";
 import { getHomepageFleet } from "./homepage-fleet";
 
-type FleetCard = Omit<Awaited<ReturnType<typeof getHomepageFleet>>[number], "rate"> & { rate?: string };
-
 const dedicatedDetails: Record<string, string> = {
   "6a02975bce6b8709506dffee": "/managed-yachts/aquanimity",
   "6ad1205f98bf0985e90c6763": "/managed-yachts/atlas",
 };
 
-function FleetSection({ yachts }: { yachts: FleetCard[] }) {
+async function FleetRate({ yachtId, fleet }: { yachtId: string; fleet: ReturnType<typeof getHomepageFleet> }) {
+  const rate = (await fleet).find(yacht => yacht.id === yachtId)?.rate;
+  return rate ? <>From {rate}</> : null;
+}
+
+export function ManagedFleetSection() {
+  const fleet = getHomepageFleet(AbortSignal.timeout(2_500));
+  const yachts = managedYachtPreviews;
   return (
     <section aria-labelledby="featured-yachts-heading" className="bg-[#F8F7F4] py-16 md:py-24">
       <div className="mx-auto max-w-7xl">
@@ -41,7 +47,9 @@ function FleetSection({ yachts }: { yachts: FleetCard[] }) {
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
                     <h3 className="break-words font-display text-xl font-normal italic lg:text-2xl">{yacht.name}</h3>
                     <p className="mt-2 text-sm text-[#061625]/75">{yacht.length} · {yacht.guests} guests · {yacht.cabins} cabins</p>
-                    {yacht.rate && <p className="mb-4 mt-3 text-sm font-semibold">From {yacht.rate}</p>}
+                    <p className="mb-4 mt-3 min-h-5 text-sm font-semibold">
+                      <Suspense fallback={null}><FleetRate yachtId={yacht.id} fleet={fleet} /></Suspense>
+                    </p>
                     <span className="mt-auto flex items-center gap-2 text-sm font-medium group-hover:underline">
                       View Yacht <ArrowRight aria-hidden="true" className="h-4 w-4" />
                     </span>
@@ -60,14 +68,4 @@ function FleetSection({ yachts }: { yachts: FleetCard[] }) {
       </div>
     </section>
   );
-}
-
-export function ManagedFleetFallback() {
-  return <FleetSection yachts={managedYachtPreviews} />;
-}
-
-export async function ManagedFleetSection() {
-  const signal = AbortSignal.timeout(2_500);
-  const yachts = await getHomepageFleet(signal);
-  return <FleetSection yachts={signal.aborted ? managedYachtPreviews : yachts} />;
 }
