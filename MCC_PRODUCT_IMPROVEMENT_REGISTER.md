@@ -330,6 +330,10 @@ The Crewed Charters guide lists all eligible crewed yachts with a Central Yacht 
 
 The legacy `/yacht-charter-special-offers` URL now has a permanent redirect to the Crewed Charters offers section. The offers section appears before featured yachts so loading those listings does not move the redirect target. When no offers can be shown, the section links to the existing proposal form for upcoming offers. Local Chromium checks passed at 1440, 768, 390 and 320 px. Production release awaits review.
 
+### Crewed Charters planning bar (Implemented for review)
+
+The planning bar appears directly after Caribbean Special Offers. It reuses the homepage concierge trigger and its brief orange indicator pulse, which respects reduced-motion settings. Browse Yachts opens the existing catalogue. Preview and production verification are pending.
+
 ### Crewed Charters offer photo links (Implemented for review)
 
 The photo and yacht name on each special-offer card open the same yacht detail page. The separate enquiry link remains available. The Crewed Charters browser tests exercise the photo link on mobile and desktop. Preview and production verification are pending.
