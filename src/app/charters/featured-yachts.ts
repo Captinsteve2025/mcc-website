@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { getYachtDetail, type Yacht } from "../../lib/cya";
+import { homepageOfferTimings, timeOfferStep } from "../../lib/homepage-offer-timings";
 import { candidateFromCatalogue, fetchFullCatalogue, lengthToFeet } from "../../lib/similar-yachts";
 import { parseCrew } from "../../lib/yacht-detail";
 
@@ -74,7 +75,11 @@ const pendingCrewChecks = new Map<string, Promise<boolean>>();
 
 function checkPublishedCrew(id: string): Promise<boolean> {
   const pending = pendingCrewChecks.get(id);
-  if (pending) return pending;
+  if (pending) {
+    const timings = homepageOfferTimings.getStore()?.crew;
+    if (timings) timings.sharedChecks++;
+    return pending;
+  }
 
   const result = getYachtDetail(id).then(hasPublishedCharterCrew).finally(() => {
     pendingCrewChecks.delete(id);
@@ -90,11 +95,14 @@ export async function verifyPublishedCrews<T extends { id: string }>(candidates:
   if (target <= 0) return [];
   const batchSize = Math.min(target, 6);
   const confirmed: T[] = [];
+  const timings = homepageOfferTimings.getStore()?.crew;
   let crewCheckFailed = false;
   for (let i = 0; i < shortlisted.length && confirmed.length < target; i += batchSize) {
-    const results = await Promise.allSettled(shortlisted.slice(i, i + batchSize).map(async (yacht) =>
-      await checkPublishedCrew(yacht.id) ? yacht : null,
-    ));
+    const batch = shortlisted.slice(i, i + batchSize);
+    const results = await timeOfferStep(
+      () => Promise.allSettled(batch.map(async (yacht) => await checkPublishedCrew(yacht.id) ? yacht : null)),
+      timings && ((ms) => { timings.batches.push({ checks: batch.length, elapsedMs: ms }); }),
+    );
     for (const result of results) {
       if (result.status === "rejected") crewCheckFailed = true;
       else if (result.value) confirmed.push(result.value);

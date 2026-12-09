@@ -5,7 +5,8 @@ export const days = [
     title: "Tortola to Norman Island",
     description: "Meet your crew at the agreed marina on Tortola, get fitted for life jackets and settle aboard before the first sail. If there’s time and the water is calm, snorkel at the mouths of the Norman Island Caves. Make dinner aboard an easy first evening in The Bight.",
     overnight: "The Bight, Norman Island",
-    image: "/images/sail-stay/itinerary/norman-island-caves.webp",
+    image: "/images/sail-stay/itinerary/norman-island-caves-960.webp",
+    preOptimized: true,
     alt: "Clear water beneath the rocky cliffs and cave entrances at Norman Island",
   },
   {

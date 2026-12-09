@@ -1,4 +1,5 @@
 import { getYachtDetail, searchYachts } from "./cya";
+import { homepageOfferTimings, timeOfferStep } from "./homepage-offer-timings";
 import { guestAgeRestriction, parseAccommodation } from "./yacht-detail";
 import type { Yacht as CyaYacht } from "./cya";
 
@@ -606,6 +607,7 @@ export async function loadYachtRecommendations(subject: SubjectProfile): Promise
 // through the shared cached searchYachts client, so the per-instance rate
 // guard and Next fetch cache still apply.
 async function walkCatalogue(): Promise<CyaYacht[]> {
+  const timings = homepageOfferTimings.getStore()?.catalogue;
   const all: CyaYacht[] = [];
   const seen = new Set<string>();
   const pageSize = 200;
@@ -614,7 +616,10 @@ async function walkCatalogue(): Promise<CyaYacht[]> {
   let observedPageSize = pageSize;
   let total: number | null = null;
   for (let page = 1; page <= maxPages; page++) {
-    const response = await searchYachts({ page, limit: pageSize, searchTerm: "", filters: {} });
+    const response = await timeOfferStep(
+      () => searchYachts({ page, limit: pageSize, searchTerm: "", filters: {} }),
+      timings && ((ms) => { timings.pageMs.push(ms); }),
+    );
     if (!Array.isArray(response.yachts)) throw new Error("CYA did not return a catalogue page.");
     const rows = response.yachts as CyaYacht[];
     total ??= typeof response.totalYachts === "number" ? response.totalYachts : null;
@@ -636,7 +641,11 @@ async function walkCatalogue(): Promise<CyaYacht[]> {
 let catalogue: { promise: Promise<CyaYacht[]>; expiresAt: number } | null = null;
 
 export function fetchFullCatalogue(): Promise<CyaYacht[]> {
-  if (catalogue && catalogue.expiresAt > Date.now()) return catalogue.promise;
+  if (catalogue && catalogue.expiresAt > Date.now()) {
+    const timings = homepageOfferTimings.getStore()?.catalogue;
+    if (timings) timings.reused = true;
+    return catalogue.promise;
+  }
   const promise = walkCatalogue().catch((error) => {
     if (catalogue?.promise === promise) catalogue = null;
     throw error;

@@ -4,7 +4,7 @@ import { ArrowRight, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
-import { getCrewedSpecialOffers } from "./crewed-special-offers";
+import { getCrewedSpecialOffers, getHomepageCrewedSpecialOffers } from "./crewed-special-offers";
 
 const offersHeadingId = "crewed-special-offers";
 
@@ -72,7 +72,7 @@ async function CrewedOffers() {
 }
 
 async function HomepageOffers() {
-  const yachts = await getCrewedSpecialOffers(3).catch(() => null);
+  const yachts = await getHomepageCrewedSpecialOffers().catch(() => null);
   if (!yachts?.length) return null;
 
   return (
