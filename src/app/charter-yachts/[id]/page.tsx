@@ -31,6 +31,7 @@ import { YachtCrewSection } from "@/components/yacht/YachtCrewSection";
 import { YachtDiningSection } from "@/components/yacht/YachtDiningSection";
 import { YachtCtaButtons } from "@/components/yacht/YachtCtaButtons";
 import { YachtRecommendations } from "@/components/yacht/YachtRecommendations";
+import { ManagedYachtPreview } from "@/components/yacht/ManagedYachtPreview";
 import { CyaApiError, getYachtDetail, yachtSeasonAreaNames } from "@/lib/cya";
 import { mccFleetRegister } from "@/lib/mcc-fleet-register";
 import { loadYachtRecommendations, subjectFromDetail } from "@/lib/similar-yachts";
@@ -131,13 +132,7 @@ export default async function YachtDetailPage({
   } catch (error) {
     if (error instanceof CyaApiError && error.status === 404) notFound();
     const managed = mccFleetRegister.find(entry => entry.cyaId === id);
-    return (
-      <main className="container mx-auto px-4 py-20 text-[#061625]">
-        <h1 className="font-display text-4xl italic">{managed?.name ?? "Charter yacht"}</h1>
-        <p className="my-5" role="status">Yacht details are temporarily unavailable.</p>
-        <Link href="/request-my-yacht-proposal#enquire" className="underline">Ask our charter team</Link>
-      </main>
-    );
+    return <ManagedYachtPreview id={id} name={managed?.name} />;
   }
 
   if (!yacht) notFound();

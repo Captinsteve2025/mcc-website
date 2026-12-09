@@ -1,7 +1,9 @@
+"use client";
+
+import { useParams } from "next/navigation";
+import { ManagedYachtPreview } from "@/components/yacht/ManagedYachtPreview";
+
 export default function LoadingYacht() {
-  return (
-    <main className="container mx-auto px-4 py-20 text-[#061625]">
-      <p role="status">Opening yacht details…</p>
-    </main>
-  );
+  const { id } = useParams<{ id: string }>();
+  return <ManagedYachtPreview id={id} pending />;
 }
