@@ -33,7 +33,7 @@ import { YachtDiningSection } from "@/components/yacht/YachtDiningSection";
 import { YachtCtaButtons } from "@/components/yacht/YachtCtaButtons";
 import { YachtRecommendations } from "@/components/yacht/YachtRecommendations";
 import { ManagedYachtPreview } from "@/components/yacht/ManagedYachtPreview";
-import { CyaApiError, getYachtDetail, yachtSeasonAreaNames } from "@/lib/cya";
+import { CyaApiError, getYachtDetail, withYachtPagePriority, yachtSeasonAreaNames } from "@/lib/cya";
 import { mccFleetRegister } from "@/lib/mcc-fleet-register";
 import { loadYachtRecommendations, subjectFromDetail } from "@/lib/similar-yachts";
 import { getYachtCrew, getYachtAvailability, mergeCrewProfiles } from "@/lib/yacht-content";
@@ -64,7 +64,7 @@ export const dynamic = "force-dynamic";
 const RECOMMENDATIONS_TIMEOUT_MS = 3_000;
 
 type Params = Promise<{ id: string }>;
-const loadDetail = cache((id: string) => getYachtDetail(id, AbortSignal.timeout(7_000)));
+const loadDetail = cache((id: string) => withYachtPagePriority(() => getYachtDetail(id, AbortSignal.timeout(7_000))));
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { id } = await params;
@@ -147,7 +147,7 @@ export default async function YachtDetailPage({
   const subject = subjectFromDetail(yacht, id);
   const partySize = /^\d{1,3}$/.test(one("guests")) ? Number(one("guests")) : 0;
   if (partySize > 0) subject.guests = partySize;
-  const availability = getYachtAvailability(id);
+  const availability = withYachtPagePriority(() => getYachtAvailability(id));
   const managedCrew = await getYachtCrew(id);
   // Crew: admin-approved profiles first, then crew CYA supplies in the detail
   // record. When neither source has crew, the section is skipped — and the

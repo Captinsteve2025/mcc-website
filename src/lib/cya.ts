@@ -6,6 +6,7 @@
 // 403). CYA should confirm this behavior is supported for ongoing
 // server-side integration.
 
+import { AsyncLocalStorage } from "node:async_hooks";
 import { setTimeout as sleep } from "node:timers/promises";
 import { elapsedMs, getOfferFetchTimings, timeOfferStep, type OfferFetchTimings } from "./homepage-offer-timings";
 
@@ -96,29 +97,43 @@ const memoryCache = new Map<string, { data: unknown; expiresAt: number }>();
 
 // Per-instance sliding-window guard: 40 requests/60s, below CYA's 60/min.
 const INSTANCE_MAX_REQUESTS_PER_MINUTE = 40;
+const YACHT_PAGE_RESERVED_REQUESTS = 8;
 const requestTimestamps: number[] = [];
+type CyaRequestPriority = "background" | "yacht-page";
+const cyaRequestPriority = new AsyncLocalStorage<CyaRequestPriority>();
 
-async function waitForRateSlot(timings?: OfferFetchTimings, signal?: AbortSignal): Promise<void> {
+export function withYachtPagePriority<T>(load: () => Promise<T>): Promise<T> {
+  return cyaRequestPriority.run("yacht-page", load);
+}
+
+async function waitForRateSlot(priority: CyaRequestPriority, timings?: OfferFetchTimings, signal?: AbortSignal): Promise<void> {
+  // Background work shares the same window but cannot use the reserved slots.
+  const limit = priority === "yacht-page" ? INSTANCE_MAX_REQUESTS_PER_MINUTE
+    : INSTANCE_MAX_REQUESTS_PER_MINUTE - YACHT_PAGE_RESERVED_REQUESTS;
   let queuedAt: number | undefined;
-  for (;;) {
-    signal?.throwIfAborted();
-    const now = Date.now();
-    while (requestTimestamps.length > 0 && requestTimestamps[0] <= now - 60_000) {
-      requestTimestamps.shift();
-    }
-    if (requestTimestamps.length < INSTANCE_MAX_REQUESTS_PER_MINUTE) {
-      requestTimestamps.push(now);
-      if (timings && queuedAt !== undefined) {
-        const waitMs = elapsedMs(queuedAt);
-        timings.queuedAttempts++;
-        timings.queueTotalMs += waitMs;
-        timings.queueMaxMs = Math.max(timings.queueMaxMs, waitMs);
+  try {
+    for (;;) {
+      signal?.throwIfAborted();
+      const now = Date.now();
+      while (requestTimestamps.length > 0 && requestTimestamps[0] <= now - 60_000) {
+        requestTimestamps.shift();
       }
-      return;
+      if (requestTimestamps.length < limit) {
+        requestTimestamps.push(now);
+        return;
+      }
+      if (timings) queuedAt ??= performance.now();
+      const nextSlotAt = requestTimestamps[requestTimestamps.length - limit] + 60_000;
+      const waitMs = Math.min(nextSlotAt - now, 2_000);
+      await sleep(Math.max(waitMs, 50), undefined, { signal });
     }
-    if (timings) queuedAt ??= performance.now();
-    const waitMs = Math.min(requestTimestamps[0] + 60_000 - now, 2_000);
-    await sleep(Math.max(waitMs, 50), undefined, { signal });
+  } finally {
+    if (timings && queuedAt !== undefined) {
+      const waitMs = elapsedMs(queuedAt);
+      timings.queuedAttempts++;
+      timings.queueTotalMs += waitMs;
+      timings.queueMaxMs = Math.max(timings.queueMaxMs, waitMs);
+    }
   }
 }
 
@@ -141,6 +156,7 @@ export async function cyaFetch<T>(
   const timings = getOfferFetchTimings(normalizedPath);
   const signal = init?.signal ?? undefined;
   const revalidate = init?.revalidate ?? 300;
+  const priority = cyaRequestPriority.getStore() ?? "background";
   const cacheKey = `${normalizedPath}:${JSON.stringify(init?.body ?? "")}`;
 
   const hit = memoryCache.get(cacheKey);
@@ -149,7 +165,7 @@ export async function cyaFetch<T>(
     return hit.data as T;
   }
 
-  await waitForRateSlot(timings, signal);
+  await waitForRateSlot(priority, timings, signal);
 
   const doFetch = () => timeOfferStep(
     () => fetch(`${baseUrl}${normalizedPath}`, {
@@ -187,7 +203,7 @@ export async function cyaFetch<T>(
         () => sleep(suggestedSeconds * 1000 + 250, undefined, { signal }),
         timings && ((ms) => { timings.retryDelayMs += ms; }),
       );
-      await waitForRateSlot(timings, signal);
+      await waitForRateSlot(priority, timings, signal);
       response = await doFetch();
       if (!response.ok) throw await parseErrorResponse(response);
     } else {

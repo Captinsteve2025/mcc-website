@@ -1,18 +1,16 @@
 import { CheckCircle2 } from "lucide-react";
+import type { ReactNode } from "react";
 import { TrackedCta } from "@/components/yacht/TrackedCta";
-import { YachtPhoto } from "@/components/yacht/YachtPhoto";
 import { atlas } from "@/lib/managed-yachts";
 
-export function AtlasHero({ photo }: { photo?: string }) {
+export function AtlasHero({ photo }: { photo: ReactNode }) {
   const facts = [...atlas.quickFacts, atlas.displayRate ?? "Charter rates on request"];
   return (
     <section className="relative isolate flex min-h-[max(700px,100svh)] items-center justify-center overflow-hidden bg-[#061625] pt-20 text-white">
-      {photo && (
-        <div className="absolute inset-0 -z-10">
-          <YachtPhoto src={photo} alt={atlas.heroImageAlt} priority />
-          <div className="absolute inset-0 bg-[#061625]/60" />
-        </div>
-      )}
+      <div className="absolute inset-0 -z-10">
+        {photo}
+        <div className="absolute inset-0 bg-[#061625]/60" />
+      </div>
 
       <div className="container relative mx-auto px-4 py-16 text-center">
         <p className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-white/80 md:text-base">
