@@ -133,16 +133,20 @@ test("crewed samples enforce the length cutoff and exclude incompatible catalogu
   ]);
 });
 
-test("Crewed Charters tags six distinct Virgin Islands special offers", async ({ page }) => {
+test("Crewed Charters shows all eligible Caribbean and Bahamas offers", async ({ page }) => {
   await page.goto("/charters/crewed");
-  const selection = page.getByRole("region", { name: "BVI & USVI Special Offers" });
+  const selection = page.getByRole("region", { name: "Caribbean Special Offers" });
   const cards = selection.getByRole("listitem");
   await expect(cards.getByRole("heading")).toHaveText([
     "Fixture Crewed Power Cat", "Fixture Crewed Sailing Cat", "Fixture Crewed Catamaran",
-    "Fixture Offer Alpha", "Fixture Offer Bravo", "Fixture Offer Charlie",
+    "Fixture Offer Alpha", "Fixture Offer Bravo", "Fixture Offer Charlie", "Fixture Offer Delta",
+    "Fixture Crewed Catamaran Five", "Fixture Offer Open End", "Fixture Offer Mixed Area",
+    "Fixture Offer Belize", "Fixture Offer Windwards", "Fixture Offer Final Caribbean", "Fixture Offer Bahamas",
   ]);
-  await expect(cards.getByText("Special Offer", { exact: true })).toHaveCount(6);
-  await expect(cards.getByText("US Virgin Islands", { exact: true })).toHaveCount(3);
+  await expect(cards.getByText("Special Offer", { exact: true })).toHaveCount(14);
+  await expect(cards.filter({ hasText: "Fixture Offer Bahamas" }).getByText("Bahamas", { exact: true })).toBeVisible();
+  await expect(cards.filter({ hasText: "Fixture Offer Mixed Area" }).getByText("Caribbean Windwards", { exact: true })).toBeVisible();
+  await expect(cards.getByText("Western Mediterranean", { exact: true })).toHaveCount(0);
   const enquiry = selection.getByRole("link", { name: "Ask about the special offer on Fixture Crewed Power Cat" });
   await expect(enquiry).toHaveAttribute("href", "/charter-yachts/720000000000000000000001#enquire");
   await enquiry.click();
@@ -153,5 +157,5 @@ test("Bareboat Charters leaves out the featured listings and search button", asy
   await page.goto("/charters/bareboat");
   await expect(page.getByRole("list", { name: "Featured yacht listings" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Yacht Search", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "BVI & USVI Special Offers" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Caribbean Special Offers" })).toHaveCount(0);
 });

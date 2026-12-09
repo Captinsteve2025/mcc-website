@@ -318,9 +318,9 @@ The Featured BVI Charter Catamarans row adds up to three live sailing or power c
 
 The Crewed Charters guide uses the existing Luxury Yachts card layout to show up to six Caribbean or Bahamas catamarans longer than 50 feet with a captain and chef listed by Central Yacht Agent. Each card opens the existing yacht detail page. Yacht Search appears beneath the cards and stays available when the catalogue is unavailable. The charter-style suite covers the six-card limit, the exact cutoff in feet and metres, crew and vessel eligibility, and the search handoff. Preview and commercial verification are tracked separately.
 
-### BVI and USVI crewed yacht special offers (Implemented)
+### Caribbean and Bahamas crewed yacht special offers (Implemented for review)
 
-The Crewed Charters guide displays up to six distinct crewed yachts with current Central Yacht Agent specials and published cruising areas in the BVI or USVI. Each card shows a Special Offer tag and links to the yacht and its existing enquiry form. The public cards omit CYA's free-text broker terms and unstructured pricing. Production and commercial verification are pending.
+The Crewed Charters guide lists all eligible crewed yachts with a Central Yacht Agent offer during the next 12 months and at least one published Caribbean or Bahamas cruising area. The site accepts records with a valid start and a blank end date while CYA carries them. Each yacht appears once with a Special Offer tag and links to its yacht and enquiry pages. Preview, production and commercial verification are pending.
 
 The legacy `/yacht-charter-special-offers` URL now has a permanent redirect to the Crewed Charters offers section. The offers section appears before featured yachts so loading those listings does not move the redirect target. When no offers can be shown, the section links to the existing proposal form for upcoming offers. Local Chromium checks passed at 1440, 768, 390 and 320 px. Production release awaits review.
 
@@ -328,9 +328,9 @@ The legacy `/yacht-charter-special-offers` URL now has a permanent redirect to t
 
 The Crewed Charters page caches verified featured yacht and special-offer results for revalidation every five minutes. Crew checks are batched and share pending requests when the same yacht appears in both sections.
 
-### BVI and USVI special offers on the homepage (Implemented)
+### Caribbean special offers on the homepage (Implemented for review)
 
-The homepage shows up to three active Virgin Islands offers immediately after Choose Your Style. It uses the Crewed Charters offer feed and cards. View all special offers opens the full list on Crewed Charters. The homepage omits the section when the feed has no eligible offers or is unavailable. Production verification is pending.
+The homepage shows up to three offers from the Caribbean and Bahamas immediately after Choose Your Style, with active offers first. View all special offers opens the full Crewed Charters list. Preview and production verification are pending.
 
 ### Post-launch sitemap and URL cleanup (Implemented for review)
 

@@ -21,9 +21,9 @@ test("legacy aliases redirect directly and preserve attribution with or without 
 test("the legacy special-offers link lands on the offer heading", async ({ page }) => {
   await page.goto("/yacht-charter-special-offers/?utm_source=migration");
   await expect(page).toHaveURL(/\/charters\/crewed\?utm_source=migration#crewed-special-offers$/);
-  const section = page.getByRole("region", { name: "BVI & USVI Special Offers" });
+  const section = page.getByRole("region", { name: "Caribbean Special Offers" });
   await expect(section.getByRole("list", { name: "Crewed yacht special offers" })).toBeVisible();
-  await expect(section.getByRole("heading", { name: "BVI & USVI Special Offers" })).toBeInViewport();
+  await expect(section.getByRole("heading", { name: "Caribbean Special Offers" })).toBeInViewport();
 });
 
 test("legacy Sail & Stay links redirect to the clean listing and preserve attribution", async ({ request, isMobile }) => {
