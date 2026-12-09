@@ -3,6 +3,7 @@ import { cyaFetch } from "@/lib/cya";
 import { homepageOfferTimings, logHomepageOfferTimings, timeOfferStep } from "@/lib/homepage-offer-timings";
 import { candidateFromCatalogue, fetchFullCatalogue } from "@/lib/similar-yachts";
 import { excludesCrewedCharter, isCaribbeanCruisingArea, verifyPublishedCrews } from "./featured-yachts";
+import { recentSpecialOfferCards } from "./recent-special-offers";
 
 const islandDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Tortola", year: "numeric", month: "2-digit", day: "2-digit",
@@ -48,11 +49,15 @@ function relevantOfferYachtIds(specials: unknown[], today: string) {
 async function loadCrewedSpecialOffers(today: string, limit?: number) {
   const timings = homepageOfferTimings.getStore();
   const response = await timeOfferStep(
-    () => cyaFetch<{ specials?: unknown[] }>("/specials", { revalidate: 300 }),
+    () => cyaFetch<{ specials?: unknown[] }>("/specials", { revalidate: 300, signal: AbortSignal.timeout(3_000) }),
     timings && ((ms) => { timings.specials.elapsedMs = ms; }),
   );
   if (!Array.isArray(response?.specials)) throw new Error("CYA did not return a specials list.");
   const offers = relevantOfferYachtIds(response.specials, today);
+  if (timings) {
+    timings.specials.received = response.specials.length;
+    timings.specials.eligibleYachts = offers.size;
+  }
   if (offers.size === 0) return [];
 
   const catalogue = await timeOfferStep(
@@ -83,9 +88,16 @@ const getCachedCrewedPageOffers = unstable_cache(
   { revalidate: 300 },
 );
 
-export function getCrewedSpecialOffers(limit?: number) {
+export async function getCrewedSpecialOffers(limit?: number) {
   const today = islandDate.format(new Date());
-  return limit === undefined ? getCachedCrewedPageOffers(today) : loadCrewedSpecialOffers(today, limit);
+  try {
+    const offers = await (limit === undefined ? getCachedCrewedPageOffers(today) : loadCrewedSpecialOffers(today, limit));
+    return offers.length ? offers : recentSpecialOfferCards(limit);
+  } catch (error) {
+    const recent = recentSpecialOfferCards(limit);
+    if (recent.length) return recent;
+    throw error;
+  }
 }
 
 export function getHomepageCrewedSpecialOffers() {

@@ -7,7 +7,7 @@ import { AuthoritySection } from "@/components/AuthoritySection";
 import { CharterStyles } from "@/components/CharterStyles";
 import { Suspense } from "react";
 import { CrewedSpecialOffers } from "./charters/CrewedSpecialOffers";
-import { ManagedFleetSection } from "./_managed-fleet/ManagedFleetSection";
+import { ManagedFleetFallback, ManagedFleetSection } from "./_managed-fleet/ManagedFleetSection";
 import { Destinations } from "@/components/Destinations";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Testimonials } from "@/components/Testimonials";
@@ -70,7 +70,7 @@ export default function Home() {
         <CharterStyles />
         <CrewedSpecialOffers homepage />
         <AuthoritySection />
-        <Suspense>
+        <Suspense fallback={<ManagedFleetFallback />}>
           <ManagedFleetSection />
         </Suspense>
         <Destinations />

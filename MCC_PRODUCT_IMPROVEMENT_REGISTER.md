@@ -365,3 +365,7 @@ The destination hub serves pre-sized, lazy-loaded JPEG copies of its six existin
 ### MCC AI Charter Concierge (Implemented for review)
 
 Get Expert Advice, Let our experts guide you, and Start Planning open the same concierge conversation on the homepage. Start Planning also opens the concierge on supported destination pages. Search uses the existing CYA catalogue and the MCC fleet register. Guests can refine matches before sharing an email and can request availability or a broker-reviewed courtesy hold. Shortlists use guest-only notifications through the existing private enquiry outbox. Preview acceptance, commercial review and the production release remain separate milestones.
+
+### Managed yacht navigation (Implemented)
+
+The managed fleet directory renders its roster links while Central Yacht Agent verifies listings and supplies photos. The directory keeps its roster links if that lookup exceeds three seconds. Yacht links show an opening status, and catalogue yacht pages load similar-yacht recommendations after rendering the selected yacht. Production release and verification are pending. [Managed yacht directory](https://www.mycaribbeancharters.com/managed-yachts)

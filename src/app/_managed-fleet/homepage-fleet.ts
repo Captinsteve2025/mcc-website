@@ -76,21 +76,21 @@ function toCard(yacht: Yacht, entry: FleetEntry, today: string) {
   };
 }
 
-export async function getHomepageFleet() {
+export async function getHomepageFleet(signal: AbortSignal) {
   const today = new Date().toISOString().slice(0, 10);
   const eligible = mccFleetRegister.filter((entry) => entry.homepage);
   const cards = [];
   for (const management of ["full-management", "management-lite"]) {
     const entries = eligible.filter((entry) => entry.management === management);
-    const results = await Promise.allSettled(entries.map(async (entry) => toCard(await getYachtDetail(entry.cyaId), entry, today)));
+    const results = await Promise.allSettled(entries.map(async (entry) => toCard(await getYachtDetail(entry.cyaId, signal), entry, today)));
     for (const [index, result] of results.entries()) {
       if (result.status === "fulfilled" && result.value) {
         cards.push(result.value);
-      } else if (result.status === "rejected") {
+      } else if (result.status === "rejected" && !signal.aborted) {
         console.warn("[homepage fleet] CYA yacht unavailable", { id: entries[index].cyaId });
       }
     }
-    if (cards.length >= 4) break;
+    if (cards.length >= 4 || signal.aborted) break;
   }
   return cards.slice(0, 4);
 }

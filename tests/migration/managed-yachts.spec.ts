@@ -48,8 +48,36 @@ for (const width of [1440, 768, 390, 320]) {
 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await testInfo.attach(`managed-yachts-${width}px`, {
-      body: await page.screenshot({ fullPage: true }),
+      body: await page.screenshot({ scale: "css" }),
       contentType: "image/png",
     });
   });
 }
+
+test("opens a managed yacht from the homepage navigation", async ({ page, isMobile }) => {
+  test.skip(Boolean(isMobile), "Use the desktop navigation");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Managed Yachts", exact: true }).click();
+
+  const fleet = page.getByRole("list", { name: "MCC full-management fleet" });
+  const athenaCard = fleet.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "ATHENA", exact: true }) });
+  await athenaCard.getByRole("link").click();
+  await expect(page).toHaveURL(/\/charter-yachts\/6a873c1014a03f6e63589afd$/);
+  await expect(page.getByRole("heading", { level: 1, name: "ATHENA", exact: true })).toBeVisible();
+});
+
+test("homepage managed cards open dedicated and catalogue yacht pages", async ({ page }) => {
+  await page.goto("/");
+  const fleet = page.getByRole("list", { name: "Featured yachts" });
+  const aquanimity = fleet.getByRole("link").filter({ has: page.getByRole("heading", { name: "AQUANIMITY", exact: true }) });
+  await expect(aquanimity).toHaveAttribute("href", "/managed-yachts/aquanimity");
+  await aquanimity.click();
+  await expect(page).toHaveURL(/\/managed-yachts\/aquanimity$/);
+
+  await page.goto("/");
+  const athena = fleet.getByRole("link").filter({ has: page.getByRole("heading", { name: "ATHENA", exact: true }) });
+  await athena.click();
+  await expect(page).toHaveURL(/\/charter-yachts\/6a873c1014a03f6e63589afd$/);
+  await expect(page.getByRole("heading", { level: 1, name: "ATHENA", exact: true })).toBeVisible();
+});

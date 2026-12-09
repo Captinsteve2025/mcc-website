@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache, Suspense, type ComponentProps } from "react";
 import { holdRequestsEnabled } from "@/lib/hold-request-server";
 import {
   ArrowLeft,
@@ -30,7 +31,8 @@ import { YachtCrewSection } from "@/components/yacht/YachtCrewSection";
 import { YachtDiningSection } from "@/components/yacht/YachtDiningSection";
 import { YachtCtaButtons } from "@/components/yacht/YachtCtaButtons";
 import { YachtRecommendations } from "@/components/yacht/YachtRecommendations";
-import { getYachtDetail, yachtSeasonAreaNames } from "@/lib/cya";
+import { CyaApiError, getYachtDetail, yachtSeasonAreaNames } from "@/lib/cya";
+import { mccFleetRegister } from "@/lib/mcc-fleet-register";
 import { loadYachtRecommendations, subjectFromDetail } from "@/lib/similar-yachts";
 import { getYachtCrew, getYachtAvailability, mergeCrewProfiles } from "@/lib/yacht-content";
 import {
@@ -58,12 +60,13 @@ import { summarizePricing } from "@/lib/yacht-pricing";
 export const dynamic = "force-dynamic";
 
 type Params = Promise<{ id: string }>;
+const loadDetail = cache((id: string) => getYachtDetail(id, AbortSignal.timeout(7_000)));
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { id } = await params;
   if (!CYA_YACHT_ID.test(id)) return {};
   try {
-    return cyaYachtSocialMetadata(id, await getYachtDetail(id));
+    return cyaYachtSocialMetadata(id, await loadDetail(id));
   } catch {
     return { title: "Charter Yacht | My Caribbean Charters" };
   }
@@ -75,6 +78,32 @@ function SectionHeading({ id, title }: { id: string; title: string }) {
       {title}
     </h2>
   );
+}
+
+async function SimilarYachts({ subject, searchQuery }: {
+  subject: Parameters<typeof loadYachtRecommendations>[0];
+  searchQuery: string;
+}) {
+  const recommendation = await loadYachtRecommendations(subject).catch(() => null);
+  return recommendation ? (
+    <YachtRecommendations
+      strictMatches={recommendation.strictMatches}
+      broaderMatches={recommendation.broaderMatches}
+      searchQuery={searchQuery}
+    />
+  ) : null;
+}
+
+type AvailabilityRequest = ReturnType<typeof getYachtAvailability>;
+
+async function YachtAvailabilityButtons({ yachtId, availability }: { yachtId: string; availability: AvailabilityRequest }) {
+  return <YachtCtaButtons yachtId={yachtId} hasLiveData={(await availability).hasLiveData} />;
+}
+
+async function LiveYachtPricing({ availability, ...props }: Omit<ComponentProps<typeof YachtPricingPanel>, "availability"> & {
+  availability: AvailabilityRequest;
+}) {
+  return <YachtPricingPanel {...props} availability={await availability} />;
 }
 
 export default async function YachtDetailPage({
@@ -98,9 +127,17 @@ export default async function YachtDetailPage({
 
   let yacht: Record<string, unknown> | null = null;
   try {
-    yacht = await getYachtDetail(id);
-  } catch {
-    yacht = null;
+    yacht = await loadDetail(id);
+  } catch (error) {
+    if (error instanceof CyaApiError && error.status === 404) notFound();
+    const managed = mccFleetRegister.find(entry => entry.cyaId === id);
+    return (
+      <main className="container mx-auto px-4 py-20 text-[#061625]">
+        <h1 className="font-display text-4xl italic">{managed?.name ?? "Charter yacht"}</h1>
+        <p className="my-5" role="status">Yacht details are temporarily unavailable.</p>
+        <Link href="/request-my-yacht-proposal#enquire" className="underline">Ask our charter team</Link>
+      </main>
+    );
   }
 
   if (!yacht) notFound();
@@ -108,11 +145,8 @@ export default async function YachtDetailPage({
   const subject = subjectFromDetail(yacht, id);
   const partySize = /^\d{1,3}$/.test(one("guests")) ? Number(one("guests")) : 0;
   if (partySize > 0) subject.guests = partySize;
-  const [managedCrew, availability, recommendation] = await Promise.all([
-    getYachtCrew(id),
-    getYachtAvailability(id),
-    loadYachtRecommendations(subject).catch(() => null),
-  ]);
+  const availability = getYachtAvailability(id);
+  const managedCrew = await getYachtCrew(id);
   // Crew: admin-approved profiles first, then crew CYA supplies in the detail
   // record. When neither source has crew, the section is skipped — and the
   // missing-fields note below distinguishes "no crew published" from a
@@ -257,7 +291,9 @@ export default async function YachtDetailPage({
                 <p className="mt-2 font-display text-2xl italic text-[#EE9739]">{heroPrice}</p>
                 <p className="mt-1 text-xs text-white/60">Indicative weekly rate — subject to confirmation</p>
               </div>
-              <YachtCtaButtons yachtId={id} hasLiveData={availability.hasLiveData} />
+              <Suspense fallback={<YachtCtaButtons yachtId={id} />}>
+                <YachtAvailabilityButtons yachtId={id} availability={availability} />
+              </Suspense>
             </div>
           </div>
         </section>
@@ -335,7 +371,13 @@ export default async function YachtDetailPage({
               }} />
             </div>
           )}
-          <YachtPricingPanel
+          <Suspense fallback={
+            <div id="rates" className="scroll-mt-32 py-6 text-[#061625]">
+              <p role="status">Loading rates and availability…</p>
+              <Link id="enquire" href="/request-my-yacht-proposal#enquire" className="mt-2 inline-block underline">Request a charter proposal</Link>
+            </div>
+          }>
+          <LiveYachtPricing
             yachtId={id}
             yachtName={name}
             maxGuests={accommodation.pax}
@@ -468,6 +510,7 @@ export default async function YachtDetailPage({
               </div>
             }
           />
+          </Suspense>
         </div>
 
         <div className="container mx-auto px-4 [overflow-wrap:anywhere]">
@@ -511,7 +554,7 @@ export default async function YachtDetailPage({
         </div>
 
         {/* --- Amenities, reviews and footer notes --- */}
-        <div className={`container mx-auto px-4${recommendation ? "" : " pb-24"}`}>
+        <div className="container mx-auto px-4">
             {/* --- Amenities --- */}
             {amenities.length > 0 && (
               <section className="mt-14">
@@ -539,13 +582,9 @@ export default async function YachtDetailPage({
 
         {/* --- Discover More: deterministic similar-yacht recommendations,
             after the enquiry section, before the footer --- */}
-        {recommendation && (
-          <YachtRecommendations
-            strictMatches={recommendation.strictMatches}
-            broaderMatches={recommendation.broaderMatches}
-            searchQuery={recommendationQuery.toString()}
-          />
-        )}
+        <Suspense fallback={null}>
+          <SimilarYachts subject={subject} searchQuery={recommendationQuery.toString()} />
+        </Suspense>
       </main>
 
       <Footer />

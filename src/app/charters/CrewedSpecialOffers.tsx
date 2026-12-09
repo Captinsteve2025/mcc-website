@@ -10,6 +10,10 @@ const offersHeadingId = "crewed-special-offers";
 
 function OfferCards({ yachts }: { yachts: Awaited<ReturnType<typeof getCrewedSpecialOffers>> }) {
   return (
+    <>
+    {yachts[0] && "snapshot" in yachts[0] && (
+      <p className="mb-5 text-center text-sm text-[#061625]/75">Recent offers. Ask us to confirm availability.</p>
+    )}
     <ul aria-label="Crewed yacht special offers" className="grid gap-5 md:grid-cols-3">
       {yachts.map((yacht) => (
         <li key={yacht.id} className="overflow-hidden rounded-2xl border border-[#061625]/10 bg-white shadow-sm">
@@ -37,6 +41,7 @@ function OfferCards({ yachts }: { yachts: Awaited<ReturnType<typeof getCrewedSpe
         </li>
       ))}
     </ul>
+    </>
   );
 }
 

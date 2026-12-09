@@ -6,6 +6,7 @@
 // 403). CYA should confirm this behavior is supported for ongoing
 // server-side integration.
 
+import { setTimeout as sleep } from "node:timers/promises";
 import { elapsedMs, getOfferFetchTimings, timeOfferStep, type OfferFetchTimings } from "./homepage-offer-timings";
 
 const DEFAULT_ALLOWED_ORIGIN = "https://mcc-website-one.vercel.app";
@@ -97,9 +98,10 @@ const memoryCache = new Map<string, { data: unknown; expiresAt: number }>();
 const INSTANCE_MAX_REQUESTS_PER_MINUTE = 40;
 const requestTimestamps: number[] = [];
 
-async function waitForRateSlot(timings?: OfferFetchTimings): Promise<void> {
+async function waitForRateSlot(timings?: OfferFetchTimings, signal?: AbortSignal): Promise<void> {
   let queuedAt: number | undefined;
   for (;;) {
+    signal?.throwIfAborted();
     const now = Date.now();
     while (requestTimestamps.length > 0 && requestTimestamps[0] <= now - 60_000) {
       requestTimestamps.shift();
@@ -116,7 +118,7 @@ async function waitForRateSlot(timings?: OfferFetchTimings): Promise<void> {
     }
     if (timings) queuedAt ??= performance.now();
     const waitMs = Math.min(requestTimestamps[0] + 60_000 - now, 2_000);
-    await new Promise((resolve) => setTimeout(resolve, Math.max(waitMs, 50)));
+    await sleep(Math.max(waitMs, 50), undefined, { signal });
   }
 }
 
@@ -137,6 +139,7 @@ export async function cyaFetch<T>(
   const { baseUrl, origin, key } = getCyaConfig();
   const normalizedPath = joinCyaPath(path);
   const timings = getOfferFetchTimings(normalizedPath);
+  const signal = init?.signal ?? undefined;
   const revalidate = init?.revalidate ?? 300;
   const cacheKey = `${normalizedPath}:${JSON.stringify(init?.body ?? "")}`;
 
@@ -146,7 +149,7 @@ export async function cyaFetch<T>(
     return hit.data as T;
   }
 
-  await waitForRateSlot(timings);
+  await waitForRateSlot(timings, signal);
 
   const doFetch = () => timeOfferStep(
     () => fetch(`${baseUrl}${normalizedPath}`, {
@@ -159,7 +162,7 @@ export async function cyaFetch<T>(
         ...(init?.headers as Record<string, string> | undefined),
       },
       body: init?.body,
-      signal: AbortSignal.timeout(10_000),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(10_000)]) : AbortSignal.timeout(10_000),
       next: { revalidate },
     }),
     timings && ((ms) => {
@@ -181,10 +184,10 @@ export async function cyaFetch<T>(
     const suggestedSeconds = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 2;
     if (suggestedSeconds <= 5) {
       await timeOfferStep(
-        () => new Promise((resolve) => setTimeout(resolve, suggestedSeconds * 1000 + 250)),
+        () => sleep(suggestedSeconds * 1000 + 250, undefined, { signal }),
         timings && ((ms) => { timings.retryDelayMs += ms; }),
       );
-      await waitForRateSlot(timings);
+      await waitForRateSlot(timings, signal);
       response = await doFetch();
       if (!response.ok) throw await parseErrorResponse(response);
     } else {
@@ -850,9 +853,10 @@ export function yachtSeasonAreaNames(yacht: Yacht): string[] {
 /* The documented detail endpoint is GET /yachts_get/{yacht_id}. Live
  * verification confirmed it works and returns the full field set, so the
  * include-parameter and legacy-path variants are no longer probed. */
-export function getYachtDetail(id: string): Promise<Record<string, unknown>> {
+export function getYachtDetail(id: string, signal?: AbortSignal): Promise<Record<string, unknown>> {
   return cyaFetch<Record<string, unknown>>(`/yachts_get/${encodeURIComponent(id)}`, {
     revalidate: 300,
+    signal,
   });
 }
 
