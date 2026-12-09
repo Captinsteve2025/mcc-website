@@ -246,6 +246,10 @@ globalThis.fetch = (input, init) => {
   if (url.pathname === `/yachts_get/${yacht.id}`) {
     return Promise.resolve(Response.json(yacht));
   }
+  if (url.pathname === "/yachts_get/69f34bbdb5a1600bf7858714") {
+    const id = "69f34bbdb5a1600bf7858714";
+    return Promise.resolve(Response.json({ ...yacht, id, _id: id, yachtName: "Adeona" }));
+  }
   if (url.pathname.startsWith("/yachts_get/")) {
     const fleetDetail = managedFleetDetail(url.pathname.split("/").at(-1), yacht);
     if (fleetDetail) return Promise.resolve(Response.json(fleetDetail));

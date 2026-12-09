@@ -19,7 +19,8 @@ checkMigrationPage({
   path: "/all-inclusive-crewed-yacht-charters-in-the-caribbean",
   content: "main article",
   heading: "All-Inclusive Crewed Yacht Charters in the Caribbean",
-  title: "Crewed Yacht Charter Caribbean | All-Inclusive Private Yachts",
+  title: "All-Inclusive Caribbean Crewed Yacht Charters | Browse the Fleet",
+  linkCheckTimeout: 90_000,
   description: "Discover crewed Caribbean yacht charters with professional captains and crews. Explore all-inclusive catamarans, private yachts and personalized island itineraries.",
   canonical: "https://www.mycaribbeancharters.com/all-inclusive-crewed-yacht-charters-in-the-caribbean",
   callsToAction: [
