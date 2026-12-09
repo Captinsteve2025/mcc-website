@@ -57,17 +57,23 @@ import {
 } from "@/lib/yacht-detail";
 import { CYA_YACHT_ID, cyaYachtSocialMetadata } from "@/lib/yacht-social";
 import { summarizePricing } from "@/lib/yacht-pricing";
+import { getYachtTrace, markYachtRender, timeYachtStage, yachtTraceScenario, yachtTracingEnabled } from "./yacht-detail-timings";
 
 export const dynamic = "force-dynamic";
 
 type Params = Promise<{ id: string }>;
-const loadDetail = cache((id: string) => getYachtDetail(id, AbortSignal.timeout(7_000)));
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+const loadDetail = cache((id: string, scenario: ReturnType<typeof yachtTraceScenario>) => {
+  const signal = AbortSignal.timeout(7_000);
+  return timeYachtStage(getYachtTrace(id, scenario), "detail", () => getYachtDetail(id, signal), signal);
+});
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: SearchParams }): Promise<Metadata> {
   const { id } = await params;
   if (!CYA_YACHT_ID.test(id)) return {};
+  const scenario = yachtTraceScenario(yachtTracingEnabled() ? (await searchParams).yachtTrace : undefined);
   try {
-    return cyaYachtSocialMetadata(id, await loadDetail(id));
+    return cyaYachtSocialMetadata(id, await loadDetail(id, scenario));
   } catch {
     return { title: "Charter Yacht | My Caribbean Charters" };
   }
@@ -81,11 +87,12 @@ function SectionHeading({ id, title }: { id: string; title: string }) {
   );
 }
 
-async function SimilarYachts({ subject, searchQuery }: {
+async function SimilarYachts({ subject, searchQuery, trace }: {
   subject: Parameters<typeof loadYachtRecommendations>[0];
   searchQuery: string;
+  trace: ReturnType<typeof getYachtTrace>;
 }) {
-  const recommendation = await loadYachtRecommendations(subject).catch(() => null);
+  const recommendation = await timeYachtStage(trace, "recommendations", () => loadYachtRecommendations(subject)).catch(() => null);
   return recommendation ? (
     <YachtRecommendations
       strictMatches={recommendation.strictMatches}
@@ -112,12 +119,14 @@ export default async function YachtDetailPage({
   searchParams,
 }: {
   params: Params;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  searchParams: SearchParams;
 }) {
   const { id } = await params;
   if (!CYA_YACHT_ID.test(id)) notFound();
 
   const query = await searchParams;
+  const scenario = yachtTraceScenario(yachtTracingEnabled() ? query.yachtTrace : undefined);
+  const trace = getYachtTrace(id, scenario);
   const one = (key: string) => {
     const value = query[key];
     return (Array.isArray(value) ? value[0] : value) ?? "";
@@ -128,10 +137,11 @@ export default async function YachtDetailPage({
 
   let yacht: Record<string, unknown> | null = null;
   try {
-    yacht = await loadDetail(id);
+    yacht = await loadDetail(id, scenario);
   } catch (error) {
     if (error instanceof CyaApiError && error.status === 404) notFound();
     const managed = mccFleetRegister.find(entry => entry.cyaId === id);
+    markYachtRender(trace, "fallback");
     return <ManagedYachtPreview id={id} name={managed?.name} />;
   }
 
@@ -140,8 +150,8 @@ export default async function YachtDetailPage({
   const subject = subjectFromDetail(yacht, id);
   const partySize = /^\d{1,3}$/.test(one("guests")) ? Number(one("guests")) : 0;
   if (partySize > 0) subject.guests = partySize;
-  const availability = getYachtAvailability(id);
-  const managedCrew = await getYachtCrew(id);
+  const availability = timeYachtStage(trace, "availability", () => getYachtAvailability(id));
+  const managedCrew = await timeYachtStage(trace, "crew", () => getYachtCrew(id));
   // Crew: admin-approved profiles first, then crew CYA supplies in the detail
   // record. When neither source has crew, the section is skipped — and the
   // missing-fields note below distinguishes "no crew published" from a
@@ -258,6 +268,7 @@ export default async function YachtDetailPage({
     if (value) recommendationQuery.set(key, value);
   }
 
+  markYachtRender(trace, "detail");
   return (
     <div className="flex min-h-screen flex-col bg-[#f8f7f4]">
       <Header compact />
@@ -578,7 +589,7 @@ export default async function YachtDetailPage({
         {/* --- Discover More: deterministic similar-yacht recommendations,
             after the enquiry section, before the footer --- */}
         <Suspense fallback={null}>
-          <SimilarYachts subject={subject} searchQuery={recommendationQuery.toString()} />
+          <SimilarYachts subject={subject} searchQuery={recommendationQuery.toString()} trace={trace} />
         </Suspense>
       </main>
 

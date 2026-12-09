@@ -369,3 +369,7 @@ Get Expert Advice, Let our experts guide you, and Start Planning open the same c
 ### Managed yacht navigation (Implemented)
 
 The managed fleet directory renders its roster links while Central Yacht Agent verifies listings and supplies photos. The directory keeps its roster links if that lookup exceeds three seconds. Yacht links show an opening status, and catalogue yacht pages load similar-yacht recommendations after rendering the selected yacht. Production release and verification are pending. [Managed yacht directory](https://www.mycaribbeancharters.com/managed-yachts)
+
+### Catalogue yacht timeout investigation (Preview diagnostics)
+
+The diagnostic preview records when the yacht details are ready to render and measures the detail, crew, availability and recommendation stages. It records Central Yacht Agent rate-limit wait, retry delay and fetch time for each stage. The preview can delay one stage at a time to measure when the yacht heading appears and when the response finishes. Production retains the existing rendering and timeout behavior.
