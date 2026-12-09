@@ -377,139 +377,139 @@ export default async function YachtDetailPage({
               <Link id="enquire" href="/request-my-yacht-proposal#enquire" className="mt-2 inline-block underline">Request a charter proposal</Link>
             </div>
           }>
-          <LiveYachtPricing
-            yachtId={id}
-            yachtName={name}
-            maxGuests={accommodation.pax}
-            pricing={pricing}
-            availability={availability}
-            canRequestHold={holdRequestsEnabled()}
-            yachtDetails={
-              <div className="space-y-8">
-                {/* --- Accommodation --- */}
-                {hasAccommodation && (
-                  <section>
-                    <SectionHeading id="accommodation" title="Accommodation" />
-                    {hasAccommodationFacts && (
-                      <dl className="grid gap-3 sm:grid-cols-3">
-                        {accommodation.pax !== null && (
-                          <div className="rounded-lg bg-white p-4 shadow-sm">
-                            <Users className="h-5 w-5 text-[#EE9739]" aria-hidden="true" />
-                            <dt className="mt-2 text-xs uppercase tracking-wide text-[#061625]/60">Guests</dt>
-                            <dd className="text-[#061625]">{guestCapacity}</dd>
-                          </div>
-                        )}
-                        {accommodation.cabins !== null && (
-                          <div className="rounded-lg bg-white p-4 shadow-sm">
-                            <BedDouble className="h-5 w-5 text-[#EE9739]" aria-hidden="true" />
-                            <dt className="mt-2 text-xs uppercase tracking-wide text-[#061625]/60">Cabins</dt>
-                            <dd className="text-[#061625]">{accommodation.cabins}</dd>
-                          </div>
-                        )}
-                        {accommodation.bathrooms && (
-                          <div className="rounded-lg bg-white p-4 shadow-sm">
-                            <Snowflake className="h-5 w-5 text-[#EE9739]" aria-hidden="true" />
-                            <dt className="mt-2 text-xs uppercase tracking-wide text-[#061625]/60">Bathrooms</dt>
-                            <dd className="text-[#061625]">{accommodation.bathrooms}</dd>
-                          </div>
-                        )}
-                      </dl>
-                    )}
-                    {restrictedGuests && (
-                      <p className="mt-3 text-sm text-[#061625]/80">
-                        Guests {restrictedGuests.adults + 1} and {restrictedGuests.maximum} are subject to the under-{restrictedGuests.age} rule. Please confirm approval requirements with our charter team.
-                      </p>
-                    )}
-                    {accommodation.configLine && (
-                      <p className="mt-4 rounded-lg bg-white p-4 leading-relaxed text-[#061625]/80 shadow-sm">
-                        {accommodation.configLine}.
-                      </p>
-                    )}
-                    {accommodation.description && (
-                      <div className="mt-4 rounded-lg bg-white p-4 shadow-sm">
-                        <h3 className="mb-2 text-sm font-semibold text-[#061625]">Accommodation details</h3>
-                        <p className="whitespace-pre-line leading-relaxed text-[#061625]/80">{accommodation.description}</p>
-                      </div>
-                    )}
-                    {accommodation.otherFields.length > 0 && (
-                      <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                        {accommodation.otherFields.map((f) => (
-                          <div key={f.label} className="rounded-lg bg-white p-4 shadow-sm">
-                            <dt className="text-xs uppercase tracking-wide text-[#061625]/60">{f.label}</dt>
-                            <dd className="whitespace-pre-line text-[#061625]">{f.value}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
-                  </section>
-                )}
+            <LiveYachtPricing
+              yachtId={id}
+              yachtName={name}
+              maxGuests={accommodation.pax}
+              pricing={pricing}
+              availability={availability}
+              canRequestHold={holdRequestsEnabled()}
+              yachtDetails={
+                <div className="space-y-8">
+                  {/* --- Accommodation --- */}
+                  {hasAccommodation && (
+                    <section>
+                      <SectionHeading id="accommodation" title="Accommodation" />
+                      {hasAccommodationFacts && (
+                        <dl className="grid gap-3 sm:grid-cols-3">
+                          {accommodation.pax !== null && (
+                            <div className="rounded-lg bg-white p-4 shadow-sm">
+                              <Users className="h-5 w-5 text-[#EE9739]" aria-hidden="true" />
+                              <dt className="mt-2 text-xs uppercase tracking-wide text-[#061625]/60">Guests</dt>
+                              <dd className="text-[#061625]">{guestCapacity}</dd>
+                            </div>
+                          )}
+                          {accommodation.cabins !== null && (
+                            <div className="rounded-lg bg-white p-4 shadow-sm">
+                              <BedDouble className="h-5 w-5 text-[#EE9739]" aria-hidden="true" />
+                              <dt className="mt-2 text-xs uppercase tracking-wide text-[#061625]/60">Cabins</dt>
+                              <dd className="text-[#061625]">{accommodation.cabins}</dd>
+                            </div>
+                          )}
+                          {accommodation.bathrooms && (
+                            <div className="rounded-lg bg-white p-4 shadow-sm">
+                              <Snowflake className="h-5 w-5 text-[#EE9739]" aria-hidden="true" />
+                              <dt className="mt-2 text-xs uppercase tracking-wide text-[#061625]/60">Bathrooms</dt>
+                              <dd className="text-[#061625]">{accommodation.bathrooms}</dd>
+                            </div>
+                          )}
+                        </dl>
+                      )}
+                      {restrictedGuests && (
+                        <p className="mt-3 text-sm text-[#061625]/80">
+                          Guests {restrictedGuests.adults + 1} and {restrictedGuests.maximum} are subject to the under-{restrictedGuests.age} rule. Please confirm approval requirements with our charter team.
+                        </p>
+                      )}
+                      {accommodation.configLine && (
+                        <p className="mt-4 rounded-lg bg-white p-4 leading-relaxed text-[#061625]/80 shadow-sm">
+                          {accommodation.configLine}.
+                        </p>
+                      )}
+                      {accommodation.description && (
+                        <div className="mt-4 rounded-lg bg-white p-4 shadow-sm">
+                          <h3 className="mb-2 text-sm font-semibold text-[#061625]">Accommodation details</h3>
+                          <p className="whitespace-pre-line leading-relaxed text-[#061625]/80">{accommodation.description}</p>
+                        </div>
+                      )}
+                      {accommodation.otherFields.length > 0 && (
+                        <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+                          {accommodation.otherFields.map((f) => (
+                            <div key={f.label} className="rounded-lg bg-white p-4 shadow-sm">
+                              <dt className="text-xs uppercase tracking-wide text-[#061625]/60">{f.label}</dt>
+                              <dd className="whitespace-pre-line text-[#061625]">{f.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+                    </section>
+                  )}
 
-                {/* --- Full specifications --- */}
-                {specGroups.length > 0 && (
-                  <section>
-                    <SectionHeading id="specifications" title="Specifications" />
-                    <details open className="rounded-xl border border-[#061625]/15 bg-white p-4">
-                      <summary className="cursor-pointer font-semibold text-[#061625]">Detailed yacht specifications</summary>
-                      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
-                        {specGroups.map((group) => (
-                          <div key={group.title} className="rounded-xl bg-white p-6 shadow-sm">
-                            <h3 className="mb-4 font-display text-xl italic text-[#061625]">{group.title}</h3>
-                            <dl className="space-y-2.5">
-                              {group.rows.map(([label, value]) => (
-                                <div key={label} className="grid grid-cols-2 items-baseline gap-3 border-b border-[#061625]/5 pb-2.5 last:border-0 last:pb-0">
-                                  <dt className="text-sm text-[#061625]/60">{label}</dt>
-                                  <dd className="min-w-0 text-right text-sm font-medium text-[#061625]">{value}</dd>
-                                </div>
-                              ))}
-                            </dl>
-                          </div>
-                        ))}
-                      </div>
-                    </details>
-                  </section>
-                )}
-              </div>
-            }
-            proposal={
-              <div id="enquire" tabIndex={-1} className="scroll-mt-32">
-                <div className="rounded-2xl bg-[#061625] p-6 text-white md:p-8">
-                  <h2 className="mb-2 font-display text-3xl font-normal italic">Request a charter proposal</h2>
-                  <p className="mb-5 text-sm text-white/80">
-                    Share your preferred dates and group size. Our charter team will check availability and prepare a personalized charter proposal.
-                  </p>
-                  {(preferredDates || guests) && (
-                    <p className="mb-5 flex items-start gap-2 rounded-lg bg-white/10 p-3 text-xs text-white/90">
-                      <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-[#EE9739]" aria-hidden="true" />
-                      <span>
-                        {preferredDates && <>Dates carried from your search: {preferredDates}. </>}
-                        {guests && <>Guests: {guests}. </>}
-                        Please confirm the details below.
-                      </span>
-                    </p>
+                  {/* --- Full specifications --- */}
+                  {specGroups.length > 0 && (
+                    <section>
+                      <SectionHeading id="specifications" title="Specifications" />
+                      <details open className="rounded-xl border border-[#061625]/15 bg-white p-4">
+                        <summary className="cursor-pointer font-semibold text-[#061625]">Detailed yacht specifications</summary>
+                        <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
+                          {specGroups.map((group) => (
+                            <div key={group.title} className="rounded-xl bg-white p-6 shadow-sm">
+                              <h3 className="mb-4 font-display text-xl italic text-[#061625]">{group.title}</h3>
+                              <dl className="space-y-2.5">
+                                {group.rows.map(([label, value]) => (
+                                  <div key={label} className="grid grid-cols-2 items-baseline gap-3 border-b border-[#061625]/5 pb-2.5 last:border-0 last:pb-0">
+                                    <dt className="text-sm text-[#061625]/60">{label}</dt>
+                                    <dd className="min-w-0 text-right text-sm font-medium text-[#061625]">{value}</dd>
+                                  </div>
+                                ))}
+                              </dl>
+                            </div>
+                          ))}
+                        </div>
+                      </details>
+                    </section>
                   )}
                 </div>
-                <div className="mt-6">
-                  <YachtEnquiryForm
-                    yachtSlug={slug}
-                    yachtName={name}
-                    cyaYachtId={id}
-                    initialDates={preferredDates || undefined}
-                    initialGuests={guests || undefined}
-                    maxGuests={accommodation.pax !== null && Number.isSafeInteger(accommodation.pax) && accommodation.pax > 0
-                      ? accommodation.pax
-                      : undefined}
-                  />
+              }
+              proposal={
+                <div id="enquire" tabIndex={-1} className="scroll-mt-32">
+                  <div className="rounded-2xl bg-[#061625] p-6 text-white md:p-8">
+                    <h2 className="mb-2 font-display text-3xl font-normal italic">Request a charter proposal</h2>
+                    <p className="mb-5 text-sm text-white/80">
+                      Share your preferred dates and group size. Our charter team will check availability and prepare a personalized charter proposal.
+                    </p>
+                    {(preferredDates || guests) && (
+                      <p className="mb-5 flex items-start gap-2 rounded-lg bg-white/10 p-3 text-xs text-white/90">
+                        <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-[#EE9739]" aria-hidden="true" />
+                        <span>
+                          {preferredDates && <>Dates carried from your search: {preferredDates}. </>}
+                          {guests && <>Guests: {guests}. </>}
+                          Please confirm the details below.
+                        </span>
+                      </p>
+                    )}
+                  </div>
+                  <div className="mt-6">
+                    <YachtEnquiryForm
+                      yachtSlug={slug}
+                      yachtName={name}
+                      cyaYachtId={id}
+                      initialDates={preferredDates || undefined}
+                      initialGuests={guests || undefined}
+                      maxGuests={accommodation.pax !== null && Number.isSafeInteger(accommodation.pax) && accommodation.pax > 0
+                        ? accommodation.pax
+                        : undefined}
+                    />
+                  </div>
+                  {guestQuote && (
+                    <figure className="mt-6 border-l-2 border-[#EE9739] pl-4 text-[#061625]">
+                      <figcaption className="mb-2 text-sm font-semibold">From a guest aboard {name}</figcaption>
+                      <blockquote className="whitespace-pre-line text-sm leading-relaxed">“{guestQuote.comment}”</blockquote>
+                      <a href="#reviews" className="mt-2 inline-block text-sm font-medium underline underline-offset-4">Read guest reviews</a>
+                    </figure>
+                  )}
                 </div>
-                {guestQuote && (
-                  <figure className="mt-6 border-l-2 border-[#EE9739] pl-4 text-[#061625]">
-                    <figcaption className="mb-2 text-sm font-semibold">From a guest aboard {name}</figcaption>
-                    <blockquote className="whitespace-pre-line text-sm leading-relaxed">“{guestQuote.comment}”</blockquote>
-                    <a href="#reviews" className="mt-2 inline-block text-sm font-medium underline underline-offset-4">Read guest reviews</a>
-                  </figure>
-                )}
-              </div>
-            }
-          />
+              }
+            />
           </Suspense>
         </div>
 

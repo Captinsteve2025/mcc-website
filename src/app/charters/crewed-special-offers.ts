@@ -11,6 +11,8 @@ const islandDate = new Intl.DateTimeFormat("en-CA", {
 const brokerTerms = /\b(?:commissions?|broker[\s-]+(?:only|comms)|agents?[\s-]+only|fam(?:iliari[sz]ation)?[\s-]+trip)\b/i;
 const adminTestTitle = /^\s*(?:this is a )?test from admin[.!]?\s*$/i;
 
+type SpecialOfferCard = { id: string; name: string; image: string | null; area: string; snapshot?: true };
+
 function isDate(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value);
@@ -88,7 +90,7 @@ const getCachedCrewedPageOffers = unstable_cache(
   { revalidate: 300 },
 );
 
-export async function getCrewedSpecialOffers(limit?: number) {
+export async function getCrewedSpecialOffers(limit?: number): Promise<SpecialOfferCard[]> {
   const today = islandDate.format(new Date());
   try {
     const offers = await (limit === undefined ? getCachedCrewedPageOffers(today) : loadCrewedSpecialOffers(today, limit));

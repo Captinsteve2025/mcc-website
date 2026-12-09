@@ -11,36 +11,36 @@ const offersHeadingId = "crewed-special-offers";
 function OfferCards({ yachts }: { yachts: Awaited<ReturnType<typeof getCrewedSpecialOffers>> }) {
   return (
     <>
-    {yachts[0] && "snapshot" in yachts[0] && (
-      <p className="mb-5 text-center text-sm text-[#061625]/75">Recent offers. Ask us to confirm availability.</p>
-    )}
-    <ul aria-label="Crewed yacht special offers" className="grid gap-5 md:grid-cols-3">
-      {yachts.map((yacht) => (
-        <li key={yacht.id} className="overflow-hidden rounded-2xl border border-[#061625]/10 bg-white shadow-sm">
-          <div className="relative aspect-[4/3] overflow-hidden bg-[#061625]/10">
-            {yacht.image ? <YachtPhoto src={yacht.image} alt="" /> : (
-              <div className="flex h-full items-center justify-center text-sm text-[#061625]/70">Photo not available</div>
-            )}
-            <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#EE9739] px-3 py-1.5 text-sm font-semibold text-[#061625]">
-              <Tag aria-hidden="true" className="size-4" /> Special Offer
-            </span>
-          </div>
-          <div className="p-5">
-            <h3 className="break-words font-display text-2xl italic">
-              <Link href={`/charter-yachts/${yacht.id}`} className="hover:underline">{yacht.name}</Link>
-            </h3>
-            <p className="mt-2 break-words text-sm text-[#061625]/75">{yacht.area}</p>
-            <Link
-              href={`/charter-yachts/${yacht.id}#enquire`}
-              aria-label={`Ask about the special offer on ${yacht.name}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
-            >
-              Ask about this offer <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-            </Link>
-          </div>
-        </li>
-      ))}
-    </ul>
+      {yachts[0]?.snapshot && (
+        <p className="mb-5 text-center text-sm text-[#061625]/75">Recent offers. Ask us to confirm availability.</p>
+      )}
+      <ul aria-label="Crewed yacht special offers" className="grid gap-5 md:grid-cols-3">
+        {yachts.map((yacht) => (
+          <li key={yacht.id} className="overflow-hidden rounded-2xl border border-[#061625]/10 bg-white shadow-sm">
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#061625]/10">
+              {yacht.image ? <YachtPhoto src={yacht.image} alt="" /> : (
+                <div className="flex h-full items-center justify-center text-sm text-[#061625]/70">Photo not available</div>
+              )}
+              <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#EE9739] px-3 py-1.5 text-sm font-semibold text-[#061625]">
+                <Tag aria-hidden="true" className="size-4" /> Special Offer
+              </span>
+            </div>
+            <div className="p-5">
+              <h3 className="break-words font-display text-2xl italic">
+                <Link href={`/charter-yachts/${yacht.id}`} className="hover:underline">{yacht.name}</Link>
+              </h3>
+              <p className="mt-2 break-words text-sm text-[#061625]/75">{yacht.area}</p>
+              <Link
+                href={`/charter-yachts/${yacht.id}#enquire`}
+                aria-label={`Ask about the special offer on ${yacht.name}`}
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
+              >
+                Ask about this offer <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+              </Link>
+            </div>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
