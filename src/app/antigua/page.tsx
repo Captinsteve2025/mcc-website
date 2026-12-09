@@ -228,12 +228,21 @@ export default function AntiguaDestinationPage() {
         </div>
       </section>
 
-      {/* Best Boats Section */}
-      <section className="py-16 md:py-24 bg-[#f8f7f4]">
+      <section aria-labelledby="antigua-crewed-yachts" className="py-16 md:py-24 bg-[#f8f7f4]">
         <div className="container mx-auto px-4">
           <div className="mb-8 text-center">
-            <h2 className="mb-4 font-display text-3xl font-normal italic text-[#061625] md:text-4xl">Find a charter yacht</h2>
-            <p className="mx-auto max-w-2xl text-[#061625]/80">Browse yachts by their published cruising areas. Ask MCC to confirm which yachts operate on your chosen dates.</p>
+            <h2 id="antigua-crewed-yachts" className="mb-4 font-display text-3xl font-normal italic text-[#061625] md:text-4xl">Antigua crewed yachts</h2>
+            <p className="mx-auto max-w-2xl text-[#061625]/80">Plan a crewed charter from Antigua to sheltered anchorages and nearby Barbuda. Ask us to confirm the yacht, embarkation port and any delivery fee for your dates.</p>
+          </div>
+
+          <div className="mx-auto mb-8 max-w-xl rounded-xl border border-[#061625]/10 bg-white p-6 sm:p-8">
+            <h3 className="font-display text-2xl font-normal italic text-[#061625]">Adeona</h3>
+            <p className="mt-3 leading-relaxed text-[#061625]/80">
+              This 67-foot crewed catamaran accommodates up to eight guests. Her published charter terms list delivery from Saint Martin to Antigua.
+            </p>
+            <Link href="/charter-yachts/69f34bbdb5a1600bf7858714" className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 focus-visible:outline-[#EE9739]">
+              View Adeona <ChevronRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="text-center">

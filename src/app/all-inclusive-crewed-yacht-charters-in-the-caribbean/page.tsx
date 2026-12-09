@@ -10,10 +10,23 @@ import { proposalPath } from "@/lib/charter-enquiry-fields";
 const site = "https://www.mycaribbeancharters.com";
 const canonicalPath = "/all-inclusive-crewed-yacht-charters-in-the-caribbean/";
 const canonical = site + canonicalPath.slice(0, -1);
-const title = "Crewed Yacht Charter Caribbean | All-Inclusive Private Yachts";
+const title = "All-Inclusive Caribbean Crewed Yacht Charters | Browse the Fleet";
 const description = "Discover crewed Caribbean yacht charters with professional captains and crews. Explore all-inclusive catamarans, private yachts and personalized island itineraries.";
 const heroImage = "/images/crewed-charter-catamaran.webp";
 const enquiryHref = `${proposalPath}?origin=${encodeURIComponent(canonicalPath)}#enquire`;
+const featuredYachts = [
+  {
+    name: "Athena",
+    href: "/charter-yachts/6a873c1014a03f6e63589afd",
+    details: "This Lagoon sailing catamaran’s published all-inclusive charter includes a captain, a chef and freshly prepared meals. She sleeps up to 10 guests in five en-suite cabins.",
+  },
+  {
+    name: "Adeona",
+    href: "/charter-yachts/69f34bbdb5a1600bf7858714",
+    details: "This 67-foot catamaran sleeps up to eight guests and publishes fully inclusive Caribbean terms for seven-night charters from December 2026 through September 2027.",
+  },
+];
+
 const destinations = [
   { name: "British Virgin Islands", href: "/destinations/british-virgin-islands" },
   { name: "US Virgin Islands", href: "/us-virgin-islands" },
@@ -80,6 +93,24 @@ export default function AllInclusiveCrewedYachtChartersPage() {
               </section>
             </div>
           </div>
+        </section>
+
+        <section aria-labelledby="featured-yachts" className="mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-20">
+          <h2 id="featured-yachts" className="font-display text-3xl italic md:text-4xl">Compare all-inclusive crewed yachts</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-[#061625]/85">
+            These yachts publish all-inclusive charter terms. Ask us to confirm availability, inclusions and any additional costs for your itinerary.
+          </p>
+          <ul className="mt-8 grid gap-5 md:grid-cols-2">
+            {featuredYachts.map(({ name, href, details }) => (
+              <li key={href} className="rounded-2xl border border-[#061625]/15 bg-[#F8F7F4] p-6 sm:p-8">
+                <h3 className="font-display text-2xl italic">{name}</h3>
+                <p className="mt-3 leading-relaxed text-[#061625]/85">{details}</p>
+                <Link href={href} className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 focus-visible:outline-[#EE9739]">
+                  View {name} <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-6 md:grid-cols-2 md:gap-14 md:py-20">
