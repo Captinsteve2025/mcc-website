@@ -334,6 +334,8 @@ The Crewed Charters page caches verified featured yacht and special-offer result
 
 The homepage shows up to three offers from the Caribbean and Bahamas immediately after Choose Your Style, with active offers first. View all special offers opens the full Crewed Charters list. Preview and production verification are pending.
 
+The photo and yacht name on each homepage offer open the same yacht detail page. The offer enquiry link opens that yacht's enquiry section.
+
 The `[homepage-special-offers]` server log records the specials lookup, catalogue pages and crew checks, with rate-limit waits and fetch time measured separately. In the local production build with live CYA data, the first load spent 4.0 seconds walking ten catalogue pages. A separate fixture test reproduced a 33.8-second wait for a catalogue request's rate-limit slot. Production timing verification is pending release.
 
 ### Post-launch sitemap and URL cleanup (Implemented for review)
