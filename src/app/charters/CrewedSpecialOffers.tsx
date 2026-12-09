@@ -45,7 +45,7 @@ function OffersSection({ children }: { children: ReactNode }) {
     <section aria-labelledby={offersHeadingId} className="bg-[#F8F7F4] py-14 md:py-20">
       <div className="container mx-auto px-5 md:px-8">
         <h2 id={offersHeadingId} className="mb-8 scroll-mt-24 text-center font-display text-3xl font-normal italic md:text-4xl">
-          BVI &amp; USVI Special Offers
+          Caribbean Special Offers
         </h2>
         {children}
       </div>
@@ -60,7 +60,7 @@ async function CrewedOffers() {
   return (
     <div className="text-center">
       <p className="text-[#061625]/75">
-        {yachts ? "There are no current offers listed for the BVI or USVI." : "Special offers are temporarily unavailable."}
+        {yachts ? "There are no special offers listed for the Caribbean or Bahamas." : "Special offers are temporarily unavailable."}
       </p>
       <Button asChild variant="outline" className="mt-5 min-h-12 rounded-full">
         <Link href={`${proposalPath}#enquire`}>

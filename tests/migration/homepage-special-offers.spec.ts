@@ -6,14 +6,14 @@ for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: width <= 390 ? 844 : 900 });
     await page.goto("/");
 
-    const offers = page.getByRole("region", { name: "BVI & USVI Special Offers" });
+    const offers = page.getByRole("region", { name: "Caribbean Special Offers" });
     await expect(offers.getByRole("listitem").getByRole("heading")).toHaveText([
       "Fixture Crewed Power Cat", "Fixture Crewed Sailing Cat", "Fixture Crewed Catamaran",
     ]);
     const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
-    const index = headings.indexOf("BVI & USVI Special Offers");
+    const index = headings.indexOf("Caribbean Special Offers");
     expect(headings.slice(index - 1, index + 2)).toEqual([
-      "Choose Your Style", "BVI & USVI Special Offers", "Caribbean Experts. Crew Inspired. Client Focused.",
+      "Choose Your Style", "Caribbean Special Offers", "Caribbean Experts. Crew Inspired. Client Focused.",
     ]);
     expect(await offers.evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);
 
@@ -21,6 +21,6 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(fullList).toHaveAttribute("href", "/charters/crewed#crewed-special-offers");
     await fullList.click();
     await expect(page).toHaveURL(/\/charters\/crewed#crewed-special-offers$/);
-    await expect(page.getByRole("region", { name: "BVI & USVI Special Offers" }).getByRole("listitem")).toHaveCount(6);
+    await expect(page.getByRole("region", { name: "Caribbean Special Offers" }).getByRole("listitem")).toHaveCount(14);
   });
 }

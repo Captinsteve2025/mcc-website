@@ -71,6 +71,7 @@ const featuredCrew = [
   { crewName: "Fixture Captain", crewPosition: "Captain" },
   { crewName: "Fixture Chef", crewPosition: "Chef" },
 ];
+const offerYachtId = (number) => `73${String(number).padStart(22, "0")}`;
 const catalogue = [
   { ...catalogueYacht, ...yacht },
   { ...catalogueYacht, id: "c".repeat(24), yachtName: "Wrong Region", seasonAreas: ["Caribbean Virgin Islands (US)"] },
@@ -99,30 +100,43 @@ const catalogue = [
   { ...catalogueYacht, id: "720000000000000000000006", yachtName: "Fixture Crewed Catamaran Six", length: 79, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
   { ...catalogueYacht, id: "720000000000000000000007", yachtName: "Fixture Crewed Catamaran Seven", length: 78, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
   { ...catalogueYacht, id: "720000000000000000000008", yachtName: "Fixture Crewed Catamaran Eight", length: 77, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
-  ...["Alpha", "Bravo", "Charlie", "Delta", "Broker", "Expired", "Upcoming"].map((name, index) => ({
+  ...[
+    ["Alpha"], ["Bravo"], ["Charlie"], ["Delta"], ["Broker"], ["Expired"], ["Upcoming"],
+    ["Bahamas", ["Bahamas"]], ["Open End", ["Caribbean Leewards"]],
+    ["Mixed Area", ["Caribbean Windwards", "Western Mediterranean"]], ["Belize", ["Belize"]],
+    ["Windwards", ["Caribbean Windwards"]], ["Mediterranean", ["Western Mediterranean"]],
+    ["Final Caribbean"], ["Invalid End"], ["Admin Test"],
+  ].map(([name, regions], index) => ({
     ...catalogueYacht,
-    id: `73000000000000000000000${index + 1}`,
+    id: offerYachtId(index + 1),
     yachtName: `Fixture Offer ${name}`,
     length: 42,
     min_price: null,
-    seasonAreas: ["Caribbean Virgin Islands (US)"],
+    seasonAreas: regions ?? ["Caribbean Virgin Islands (US)"],
     crewDetails: featuredCrew,
   })),
 ];
 
 const yachtSpecials = [
-  "730000000000000000000005", "730000000000000000000006", "730000000000000000000007",
-  "720000000000000000000004", "720000000000000000000005",
+  offerYachtId(5), offerYachtId(6), offerYachtId(7), "720000000000000000000004",
   "720000000000000000000001", "720000000000000000000001", "720000000000000000000002", "720000000000000000000003",
-  "730000000000000000000001", "730000000000000000000002", "730000000000000000000003",
-  "730000000000000000000004",
+  offerYachtId(1), offerYachtId(2), offerYachtId(3), offerYachtId(4), "720000000000000000000005",
+  offerYachtId(8), offerYachtId(9), offerYachtId(10), offerYachtId(11), offerYachtId(12),
+  offerYachtId(13), offerYachtId(14), offerYachtId(15), offerYachtId(16),
 ].map((yachtId, index) => ({
   yachtId,
   specialId: `fixture-special-${index}`,
-  specialTitle: "Fixture charter special",
+  specialTitle: yachtId === offerYachtId(16) ? "This is a test from Admin" : "Fixture charter special",
   specialDetails: index === 0 ? "Broker commission only" : "Fixture offer details",
-  start_date: index === 2 ? "2098-01-01" : `2000-01-${String(20 - index).padStart(2, "0")}`,
-  end_date: index === 1 ? "2001-01-01" : "2099-01-01",
+  start_date: {
+    [offerYachtId(7)]: "2098-01-01",
+    [offerYachtId(8)]: new Date(Date.now() + 300 * 86_400_000).toISOString().slice(0, 10),
+  }[yachtId] ?? `2000-01-${String(31 - index).padStart(2, "0")}`,
+  end_date: {
+    [offerYachtId(6)]: "2001-01-01",
+    [offerYachtId(9)]: "",
+    [offerYachtId(15)]: "Not a date",
+  }[yachtId] ?? "2099-01-01",
 }));
 
 // Synthetic charter data for the managed fleet browser suites. IDs match the register

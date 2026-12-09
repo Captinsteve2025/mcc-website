@@ -1,14 +1,14 @@
 import { unstable_cache } from "next/cache";
 import { cyaFetch } from "@/lib/cya";
 import { homepageOfferTimings, logHomepageOfferTimings, timeOfferStep } from "@/lib/homepage-offer-timings";
-import { candidateFromCatalogue, fetchFullCatalogue, regionsOverlap } from "@/lib/similar-yachts";
-import { excludesCrewedCharter, verifyPublishedCrews } from "./featured-yachts";
+import { candidateFromCatalogue, fetchFullCatalogue } from "@/lib/similar-yachts";
+import { excludesCrewedCharter, isCaribbeanCruisingArea, verifyPublishedCrews } from "./featured-yachts";
 
-const virginIslands = ["British Virgin Islands", "US Virgin Islands"];
 const islandDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Tortola", year: "numeric", month: "2-digit", day: "2-digit",
 });
 const brokerTerms = /\b(?:commissions?|broker[\s-]+(?:only|comms)|agents?[\s-]+only|fam(?:iliari[sz]ation)?[\s-]+trip)\b/i;
+const adminTestTitle = /^\s*(?:this is a )?test from admin[.!]?\s*$/i;
 
 function isDate(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -16,29 +16,43 @@ function isDate(value: unknown): value is string {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-function currentOfferYachtIds(specials: unknown[], today: string) {
-  const latestOffers = new Map<string, string>();
+function compareOfferStarts(a: string, b: string, today: string) {
+  const aUpcoming = a > today;
+  const bUpcoming = b > today;
+  if (aUpcoming !== bUpcoming) return aUpcoming ? 1 : -1;
+  return aUpcoming ? a.localeCompare(b) : b.localeCompare(a);
+}
+
+function relevantOfferYachtIds(specials: unknown[], today: string) {
+  const nextYear = Number(today.slice(0, 4)) + 1;
+  const monthAndDay = today.slice(4);
+  const horizon = `${nextYear}${monthAndDay === "-02-29" ? "-02-28" : monthAndDay}`;
+  const offerStarts = new Map<string, string>();
   for (const value of specials) {
     if (!value || typeof value !== "object") continue;
     const { yachtId, specialTitle, specialDetails, start_date, end_date } = value as Record<string, unknown>;
     if (typeof yachtId !== "string" || !/^[a-f0-9]{24}$/i.test(yachtId)) continue;
-    if (!isDate(start_date) || !isDate(end_date) || start_date > today || end_date < today) continue;
+    if (!isDate(start_date) || start_date > horizon) continue;
+    const openEnded = end_date == null || (typeof end_date === "string" && end_date.trim() === "");
+    if (!openEnded && (!isDate(end_date) || end_date < today || end_date < start_date)) continue;
+    if (typeof specialTitle === "string" && adminTestTitle.test(specialTitle)) continue;
     const text = [specialTitle, specialDetails].filter(value => typeof value === "string").join(" ");
     if (!text.trim() || brokerTerms.test(text)) continue;
     const id = yachtId.toLowerCase();
-    if (start_date > (latestOffers.get(id) ?? "")) latestOffers.set(id, start_date);
+    const previous = offerStarts.get(id);
+    if (!previous || compareOfferStarts(start_date, previous, today) < 0) offerStarts.set(id, start_date);
   }
-  return latestOffers;
+  return offerStarts;
 }
 
-async function loadCrewedSpecialOffers(limit: number, today: string) {
+async function loadCrewedSpecialOffers(today: string, limit?: number) {
   const timings = homepageOfferTimings.getStore();
   const response = await timeOfferStep(
     () => cyaFetch<{ specials?: unknown[] }>("/specials", { revalidate: 300 }),
     timings && ((ms) => { timings.specials.elapsedMs = ms; }),
   );
   if (!Array.isArray(response?.specials)) throw new Error("CYA did not return a specials list.");
-  const offers = currentOfferYachtIds(response.specials, today);
+  const offers = relevantOfferYachtIds(response.specials, today);
   if (offers.size === 0) return [];
 
   const catalogue = await timeOfferStep(
@@ -51,14 +65,11 @@ async function loadCrewedSpecialOffers(limit: number, today: string) {
     const start = offers.get(yacht.id.toLowerCase());
     if (!start) return [];
 
-    // The specials feed has no structured location. Restrict cards to yachts
-    // whose published cruising areas are all in the BVI or USVI.
-    const areas = regionsOverlap(virginIslands, yacht.regions);
-    if (areas.length === 0 || areas.length !== yacht.regions.length) return [];
-    const islands = regionsOverlap(areas, virginIslands);
-    const area = islands.length === 2 ? "British & US Virgin Islands" : islands[0];
-    return [{ id: yacht.id, name: yacht.name, image: yacht.image, area, start }];
-  }).sort((a, b) => b.start.localeCompare(a.start) || a.name.localeCompare(b.name));
+    // CYA supplies cruising areas on the yacht rather than the special.
+    const areas = yacht.regions.filter(isCaribbeanCruisingArea);
+    if (areas.length === 0) return [];
+    return [{ id: yacht.id, name: yacht.name, image: yacht.image, area: areas.join(", "), start }];
+  }).sort((a, b) => compareOfferStarts(a.start, b.start, today) || a.name.localeCompare(b.name));
 
   return timeOfferStep(
     () => verifyPublishedCrews(candidates, limit),
@@ -67,14 +78,14 @@ async function loadCrewedSpecialOffers(limit: number, today: string) {
 }
 
 const getCachedCrewedPageOffers = unstable_cache(
-  (today: string) => loadCrewedSpecialOffers(6, today),
+  (today: string) => loadCrewedSpecialOffers(today),
   ["charters-crewed-page-special-offers"],
   { revalidate: 300 },
 );
 
-export function getCrewedSpecialOffers(limit = 6) {
+export function getCrewedSpecialOffers(limit?: number) {
   const today = islandDate.format(new Date());
-  return limit === 6 ? getCachedCrewedPageOffers(today) : loadCrewedSpecialOffers(limit, today);
+  return limit === undefined ? getCachedCrewedPageOffers(today) : loadCrewedSpecialOffers(today, limit);
 }
 
 export function getHomepageCrewedSpecialOffers() {

@@ -14,6 +14,10 @@ export type FeaturedCharterStyle = keyof typeof featuredYachtSections;
 const caribbeanArea = /\b(?:caribbean|bahamas|virgin islands|antigua|grenadines|st\.? (?:martin|maarten))\b/i;
 const nonCrewedTerms = /\b(?:bare[\s_-]*boat|(?:captain|skipper)[\s_-]*only)\b/i;
 
+export function isCaribbeanCruisingArea(area: string) {
+  return caribbeanArea.test(area) || /\bbelize\b/i.test(area);
+}
+
 export function excludesCrewedCharter(record: Yacht) {
   return [record.charter_type, record.pricing_basis].some(
     (value) => typeof value === "string" && nonCrewedTerms.test(value),
@@ -84,16 +88,16 @@ function checkPublishedCrew(id: string): Promise<boolean> {
   return result;
 }
 
-export async function verifyPublishedCrews<T extends { id: string }>(candidates: T[], count: number) {
-  // Bound catalogue detail requests. The catalogue summaries can specify
-  // pricing terms, but the detail record supplies the actual crew profiles.
-  if (count <= 0) return [];
-  const shortlisted = candidates.slice(0, 12);
-  const batchSize = Math.min(count, 6);
+export async function verifyPublishedCrews<T extends { id: string }>(candidates: T[], count?: number) {
+  // Featured sections need only a shortlist. Full listings verify every match.
+  const shortlisted = count === undefined ? candidates : candidates.slice(0, 12);
+  const target = count ?? shortlisted.length;
+  if (target <= 0) return [];
+  const batchSize = Math.min(target, 6);
   const confirmed: T[] = [];
   const timings = homepageOfferTimings.getStore()?.crew;
   let crewCheckFailed = false;
-  for (let i = 0; i < shortlisted.length && confirmed.length < count; i += batchSize) {
+  for (let i = 0; i < shortlisted.length && confirmed.length < target; i += batchSize) {
     const batch = shortlisted.slice(i, i + batchSize);
     const results = await timeOfferStep(
       () => Promise.allSettled(batch.map(async (yacht) => await checkPublishedCrew(yacht.id) ? yacht : null)),
@@ -106,5 +110,5 @@ export async function verifyPublishedCrews<T extends { id: string }>(candidates:
   }
 
   if (confirmed.length === 0 && crewCheckFailed) throw new Error("Could not verify yacht crews.");
-  return confirmed.slice(0, count);
+  return confirmed.slice(0, target);
 }
