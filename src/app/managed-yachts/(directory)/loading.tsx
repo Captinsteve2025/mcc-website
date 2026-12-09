@@ -1,3 +1,5 @@
+import { FleetCards, managedFleet } from "./FleetCards";
+
 export default function LoadingManagedYachts() {
-  return <p role="status" className="text-[#061625]/75">Loading managed yachts…</p>;
+  return <FleetCards yachts={managedFleet} />;
 }

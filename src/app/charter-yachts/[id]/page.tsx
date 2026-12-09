@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { holdRequestsEnabled } from "@/lib/hold-request-server";
 import {
   ArrowLeft,
@@ -77,6 +78,20 @@ function SectionHeading({ id, title }: { id: string; title: string }) {
   );
 }
 
+async function SimilarYachts({ subject, searchQuery }: {
+  subject: Parameters<typeof loadYachtRecommendations>[0];
+  searchQuery: string;
+}) {
+  const recommendation = await loadYachtRecommendations(subject).catch(() => null);
+  return recommendation ? (
+    <YachtRecommendations
+      strictMatches={recommendation.strictMatches}
+      broaderMatches={recommendation.broaderMatches}
+      searchQuery={searchQuery}
+    />
+  ) : null;
+}
+
 export default async function YachtDetailPage({
   params,
   searchParams,
@@ -108,10 +123,9 @@ export default async function YachtDetailPage({
   const subject = subjectFromDetail(yacht, id);
   const partySize = /^\d{1,3}$/.test(one("guests")) ? Number(one("guests")) : 0;
   if (partySize > 0) subject.guests = partySize;
-  const [managedCrew, availability, recommendation] = await Promise.all([
+  const [managedCrew, availability] = await Promise.all([
     getYachtCrew(id),
     getYachtAvailability(id),
-    loadYachtRecommendations(subject).catch(() => null),
   ]);
   // Crew: admin-approved profiles first, then crew CYA supplies in the detail
   // record. When neither source has crew, the section is skipped — and the
@@ -511,7 +525,7 @@ export default async function YachtDetailPage({
         </div>
 
         {/* --- Amenities, reviews and footer notes --- */}
-        <div className={`container mx-auto px-4${recommendation ? "" : " pb-24"}`}>
+        <div className="container mx-auto px-4">
             {/* --- Amenities --- */}
             {amenities.length > 0 && (
               <section className="mt-14">
@@ -539,13 +553,9 @@ export default async function YachtDetailPage({
 
         {/* --- Discover More: deterministic similar-yacht recommendations,
             after the enquiry section, before the footer --- */}
-        {recommendation && (
-          <YachtRecommendations
-            strictMatches={recommendation.strictMatches}
-            broaderMatches={recommendation.broaderMatches}
-            searchQuery={recommendationQuery.toString()}
-          />
-        )}
+        <Suspense fallback={null}>
+          <SimilarYachts subject={subject} searchQuery={recommendationQuery.toString()} />
+        </Suspense>
       </main>
 
       <Footer />
