@@ -29,8 +29,22 @@ function createTimings() {
 export type OfferFetchTimings = ReturnType<typeof fetchTimings>;
 
 export const homepageOfferTimings = new AsyncLocalStorage<ReturnType<typeof createTimings>>();
+const scopedCyaTimings = new AsyncLocalStorage<OfferFetchTimings>();
+
+export function measureCyaRequests<T>(work: () => Promise<T>, record: (timings: OfferFetchTimings) => void) {
+  const timings = fetchTimings();
+  return scopedCyaTimings.run(timings, async () => {
+    try {
+      return await work();
+    } finally {
+      record(timings);
+    }
+  });
+}
 
 export function getOfferFetchTimings(path: string): OfferFetchTimings | undefined {
+  const scoped = scopedCyaTimings.getStore();
+  if (scoped) return scoped;
   const requests = homepageOfferTimings.getStore()?.requests;
   if (!requests) return;
   if (path === "/specials") return requests.specials;

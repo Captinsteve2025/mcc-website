@@ -100,25 +100,28 @@ const requestTimestamps: number[] = [];
 
 async function waitForRateSlot(timings?: OfferFetchTimings, signal?: AbortSignal): Promise<void> {
   let queuedAt: number | undefined;
-  for (;;) {
-    signal?.throwIfAborted();
-    const now = Date.now();
-    while (requestTimestamps.length > 0 && requestTimestamps[0] <= now - 60_000) {
-      requestTimestamps.shift();
-    }
-    if (requestTimestamps.length < INSTANCE_MAX_REQUESTS_PER_MINUTE) {
-      requestTimestamps.push(now);
-      if (timings && queuedAt !== undefined) {
-        const waitMs = elapsedMs(queuedAt);
-        timings.queuedAttempts++;
-        timings.queueTotalMs += waitMs;
-        timings.queueMaxMs = Math.max(timings.queueMaxMs, waitMs);
+  try {
+    for (;;) {
+      signal?.throwIfAborted();
+      const now = Date.now();
+      while (requestTimestamps.length > 0 && requestTimestamps[0] <= now - 60_000) {
+        requestTimestamps.shift();
       }
-      return;
+      if (requestTimestamps.length < INSTANCE_MAX_REQUESTS_PER_MINUTE) {
+        requestTimestamps.push(now);
+        return;
+      }
+      if (timings) queuedAt ??= performance.now();
+      const waitMs = Math.min(requestTimestamps[0] + 60_000 - now, 2_000);
+      await sleep(Math.max(waitMs, 50), undefined, { signal });
     }
-    if (timings) queuedAt ??= performance.now();
-    const waitMs = Math.min(requestTimestamps[0] + 60_000 - now, 2_000);
-    await sleep(Math.max(waitMs, 50), undefined, { signal });
+  } finally {
+    if (timings && queuedAt !== undefined) {
+      const waitMs = elapsedMs(queuedAt);
+      timings.queuedAttempts++;
+      timings.queueTotalMs += waitMs;
+      timings.queueMaxMs = Math.max(timings.queueMaxMs, waitMs);
+    }
   }
 }
 
