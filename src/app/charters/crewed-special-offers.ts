@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { cyaFetch } from "@/lib/cya";
+import { homepageOfferTimings, logHomepageOfferTimings, timeOfferStep } from "@/lib/homepage-offer-timings";
 import { candidateFromCatalogue, fetchFullCatalogue, regionsOverlap } from "@/lib/similar-yachts";
 import { excludesCrewedCharter, verifyPublishedCrews } from "./featured-yachts";
 
@@ -31,12 +32,20 @@ function currentOfferYachtIds(specials: unknown[], today: string) {
 }
 
 async function loadCrewedSpecialOffers(limit: number, today: string) {
-  const response = await cyaFetch<{ specials?: unknown[] }>("/specials", { revalidate: 300 });
+  const timings = homepageOfferTimings.getStore();
+  const response = await timeOfferStep(
+    () => cyaFetch<{ specials?: unknown[] }>("/specials", { revalidate: 300 }),
+    timings && ((ms) => { timings.specials.elapsedMs = ms; }),
+  );
   if (!Array.isArray(response?.specials)) throw new Error("CYA did not return a specials list.");
   const offers = currentOfferYachtIds(response.specials, today);
   if (offers.size === 0) return [];
 
-  const candidates = (await fetchFullCatalogue()).flatMap((record) => {
+  const catalogue = await timeOfferStep(
+    fetchFullCatalogue,
+    timings && ((ms) => { timings.catalogue.elapsedMs = ms; }),
+  );
+  const candidates = catalogue.flatMap((record) => {
     const yacht = candidateFromCatalogue(record);
     if (!yacht || excludesCrewedCharter(record)) return [];
     const start = offers.get(yacht.id.toLowerCase());
@@ -51,7 +60,10 @@ async function loadCrewedSpecialOffers(limit: number, today: string) {
     return [{ id: yacht.id, name: yacht.name, image: yacht.image, area, start }];
   }).sort((a, b) => b.start.localeCompare(a.start) || a.name.localeCompare(b.name));
 
-  return verifyPublishedCrews(candidates, limit);
+  return timeOfferStep(
+    () => verifyPublishedCrews(candidates, limit),
+    timings && ((ms) => { timings.crew.elapsedMs = ms; }),
+  );
 }
 
 const getCachedCrewedPageOffers = unstable_cache(
@@ -63,4 +75,8 @@ const getCachedCrewedPageOffers = unstable_cache(
 export function getCrewedSpecialOffers(limit = 6) {
   const today = islandDate.format(new Date());
   return limit === 6 ? getCachedCrewedPageOffers(today) : loadCrewedSpecialOffers(limit, today);
+}
+
+export function getHomepageCrewedSpecialOffers() {
+  return logHomepageOfferTimings(() => getCrewedSpecialOffers(3));
 }

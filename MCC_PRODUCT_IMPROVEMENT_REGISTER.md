@@ -332,6 +332,8 @@ The Crewed Charters page caches verified featured yacht and special-offer result
 
 The homepage shows up to three active Virgin Islands offers immediately after Choose Your Style. It uses the Crewed Charters offer feed and cards. View all special offers opens the full list on Crewed Charters. The homepage omits the section when the feed has no eligible offers or is unavailable. Production verification is pending.
 
+The `[homepage-special-offers]` server log records the specials lookup, catalogue pages and crew checks, with rate-limit waits and fetch time measured separately. In the local production build with live CYA data, the first load spent 4.0 seconds walking ten catalogue pages. A separate fixture test reproduced a 33.8-second wait for a catalogue request's rate-limit slot. Production timing verification is pending release.
+
 ### Post-launch sitemap and URL cleanup (Implemented for review)
 
 The main and blog sitemaps list the exact URLs served by Next.js. Page canonicals use the same URLs. Verified legacy aliases redirect straight to their destinations, and former Sail & Stay query links preserve attribution while removing the former route selector. Seven unresolved legacy pages are excluded from the change. Production verification and Search Console resubmission follow the maintainer release.
