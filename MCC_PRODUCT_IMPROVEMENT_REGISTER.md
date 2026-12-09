@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Crewed yacht links on three existing pages (Implemented for review)
+
+The BVI anchorages article links to Aquanimity, ATLAS and Athena. The all-inclusive guide uses a fleet-focused search title and links to Athena and Adeona with the inclusions and terms published on their listings. The Antigua landing links to Adeona, whose published charter terms explicitly include delivery to Antigua. Dates, final terms and delivery fees are confirmed by enquiry. The three existing canonicals remain in use. Preview and commercial review are pending.
+
 ### Homepage hero video (Implemented for review)
 
 The homepage preview restores Steve’s original sailboat-at-anchor footage from `BP-clipped-1080.mp4`. It loads the compressed 720p MP4 at viewport widths of 768 px and above and the 480p MP4 on narrower screens. A still frame from the clip displays while the video loads, when playback fails, or when reduced motion is preferred. The pause control remains available during playback.
