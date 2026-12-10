@@ -181,15 +181,26 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(concierge.getByRole("link")).toHaveCount(0);
     await expect(concierge.getByRole("button")).toHaveCount(1);
 
+    const explainers = concierge.getByRole("list", { name: "How yacht matching works" });
+    await expect(explainers.getByRole("heading")).toHaveText(["Travel dates", "Guest count", "Charter budget"]);
+    const button = concierge.getByRole("button", { name: "Find My Yacht Matches", exact: true });
+    const explainerBox = await explainers.boundingBox();
+    const buttonBox = await button.boundingBox();
+    if (!explainerBox || !buttonBox) throw new Error("Expected the explainers and CTA to have visible bounds");
+    expect(explainerBox.width).toBeGreaterThan(width * 0.8);
+    expect(explainerBox.x).toBeGreaterThanOrEqual(0);
+    expect(explainerBox.x + explainerBox.width).toBeLessThanOrEqual(width);
+    expect(buttonBox.y).toBeGreaterThanOrEqual(explainerBox.y + explainerBox.height);
+
     const indicator = concierge.getByText("Yacht Concierge", { exact: true }).locator("span");
     const animation = () => indicator.evaluate((element) => getComputedStyle(element, "::after").animationName);
     expect(await animation()).toBe("none");
-    await concierge.scrollIntoViewIfNeeded();
+    await indicator.scrollIntoViewIfNeeded();
     await expect.poll(animation).toMatch(/pulse/);
     await page.emulateMedia({ reducedMotion: "reduce" });
     expect(await animation()).toBe("none");
 
-    await concierge.getByRole("button", { name: "Find My Yacht Matches", exact: true }).click();
+    await button.click();
     await expect(page.getByRole("dialog", { name: "MCC AI Charter Concierge" })).toBeVisible();
   });
 }
