@@ -24,7 +24,7 @@ export function CourtesyHold({ id, name, initial }: { id: string; name: string; 
       </Dialog.Trigger>
       <Panel title="Courtesy hold" description="Ask MCC to review a hold for your charter dates.">
         <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
-          {trip && <RequestForm target={{ kind: "hold", id, name }} initialTrip={trip} onTrip={value => {
+          {trip && <RequestForm target={{ kind: "hold", id, name }} initialTrip={trip} entryPoint="yacht_detail" onTrip={value => {
             setTrip(value);
             updateSession({ trip: value });
           }} />}

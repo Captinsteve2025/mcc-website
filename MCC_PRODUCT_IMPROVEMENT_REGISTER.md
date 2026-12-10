@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Google Ads and GA4 tracking (Implemented for review)
+
+The shared Next.js layout installs Google Tag Manager. The general charter enquiry emits a lead event after the API confirms the save. The concierge records structured trip choices, displayed matches, yacht selection, and confirmed shortlist, availability and courtesy-hold requests. Tag Assistant verification and release approval are pending.
+
 ### Crewed yacht links on three existing pages (Implemented for review)
 
 The BVI anchorages article links to Aquanimity, ATLAS and Athena. The all-inclusive guide uses a fleet-focused search title and links to Athena and Adeona with the inclusions and terms published on their listings. The Antigua landing links to Adeona, whose published charter terms explicitly include delivery to Antigua. Dates, final terms and delivery fees are confirmed by enquiry. The three existing canonicals remain in use. Preview and commercial review are pending.

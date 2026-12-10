@@ -53,7 +53,7 @@ export function CrewedConciergeBar() {
           ))}
         </ul>
         <div className="mt-7 flex justify-center md:mt-8">
-          <CharterConcierge>
+          <CharterConcierge crewed>
             <ConciergeTrigger className={action + " min-h-12 w-full max-w-xs gap-2 px-6 text-base sm:w-auto"}>
               Find My Yacht Matches <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
             </ConciergeTrigger>
