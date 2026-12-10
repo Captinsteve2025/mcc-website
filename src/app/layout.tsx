@@ -5,6 +5,13 @@ import "./globals.css";
 import { CharterAttribution } from "@/components/CharterAttribution";
 import { OrganizationSchema, WebSiteSchema, LocalBusinessSchema } from "@/components/StructuredData";
 
+const gtmId = "GTM-W8SLH2F";
+const gtmBootstrap = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${gtmId}');`;
+
 export const dynamic = 'force-dynamic';
 
 export const viewport: Viewport = {
@@ -42,7 +49,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <script id="mcc-gtm" dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />
+      </head>
       <body className="font-sans" suppressHydrationWarning>
+        <noscript>
+          <iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0"
+            style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager" />
+        </noscript>
         {/* Global Structured Data for SEO */}
         <OrganizationSchema />
         <WebSiteSchema />

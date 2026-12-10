@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 import { useFormAnalytics } from "@/lib/form-analytics";
+import { pushMccEvent, tripGroupType, type TrackingEntry } from "@/lib/mcc-tracking";
 import { holdRequestToday } from "@/lib/hold-request";
 import { displayDates, emailPattern, isDate, type Match, type Trip } from "@/lib/concierge/trip";
 import { action, chip, control, textLink } from "./Panel";
@@ -11,11 +12,12 @@ import { readSession, referenceFor, updateSession } from "./session";
 
 export type RequestTarget =
   | { kind: "shortlist"; token: string; matches: Match[] }
-  | { kind: "availability" | "hold"; id: string; name: string };
+  | { kind: "availability" | "hold"; id: string; name: string; managed?: boolean };
 
-export function RequestForm({ target, initialTrip: trip, onClose, onTrip }: {
+export function RequestForm({ target, initialTrip: trip, entryPoint, onClose, onTrip }: {
   target: RequestTarget;
   initialTrip: Trip;
+  entryPoint: TrackingEntry;
   onClose?: () => void;
   onTrip: (trip: Trip) => void;
 }) {
@@ -66,17 +68,26 @@ export function RequestForm({ target, initialTrip: trip, onClose, onTrip }: {
     const selection = target.kind === "shortlist" ? target.matches.map(({ id, rate, reason }) => [id, rate, reason]) : undefined;
     const fingerprint = JSON.stringify({ ...details, selection });
     if (requestRef.current?.fingerprint !== fingerprint) requestRef.current = { fingerprint, reference: referenceFor(fingerprint) };
+    const { reference } = requestRef.current;
     if (!success) analytics.record("submitted");
     try {
       const response = await fetch("/api/charter-concierge/requests", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...details, shortlist, reference: requestRef.current.reference }),
+        body: JSON.stringify({ ...details, shortlist, reference }),
       });
       const body = await response.json();
       if (!response.ok || !body.saved) {
         if (!success) analytics.record("failed");
         setError(body.error ?? "We couldn’t confirm receipt. Please try again.");
         return;
+      }
+      if (body.saved === true && body.reference === reference && (kind !== "shortlist" || body.emailPending === false)) {
+        pushMccEvent(`mcc_concierge_${kind}_submitted`, {
+          entryPoint, destination: trip.destination, guests: trip.guests, groupType: tripGroupType(trip),
+          yachtId: target.kind === "shortlist" ? undefined : target.id,
+          managed: target.kind === "shortlist" ? undefined : target.managed,
+          charterType: "crewed",
+        }, reference);
       }
       if (!success) {
         trackEvent(`concierge_${kind}_request`);

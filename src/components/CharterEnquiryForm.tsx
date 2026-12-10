@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { charterAttribution, charterSubmissionContext } from "@/lib/charter-attribution";
 import { useFormAnalytics } from "@/lib/form-analytics";
+import { pushMccEvent, type TrackingFields } from "@/lib/mcc-tracking";
 import { charterTypes, cruisingAreas, isCruisingArea, validGuestBreakdown, type CruisingArea } from "@/lib/charter-enquiry-fields";
 
 const field = "grid min-w-0 gap-1.5 text-sm font-medium text-[#061625]";
@@ -25,7 +26,7 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
   const [locked, setLocked] = useState(false);
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState<{ reference: string; emailPending: boolean }>();
-  const attempt = useRef<string>();
+  const attempt = useRef<{ body: string; reference: string; tracking: TrackingFields }>();
   const inFlight = useRef(false);
   const confirmed = useRef<HTMLHeadingElement>(null);
   const message = useRef<HTMLParagraphElement>(null);
@@ -64,9 +65,14 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
         setError("Please check your details and try again.");
         return;
       }
-      attempt.current = JSON.stringify({
+      const reference = crypto.randomUUID();
+      const yachtId = yacht === prefillYacht?.name ? prefillYacht.id : null;
+      const destination = text("area");
+      const charterType = text("charter");
+      const budgetUsd = budget ? Number(budget) : null;
+      const body = JSON.stringify({
         ...context,
-        client_request_id: crypto.randomUUID(),
+        client_request_id: reference,
         enquiry_kind: "general",
         full_name: text("name"),
         email: text("email"),
@@ -77,14 +83,23 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
         adult_count: adults,
         child_count: children,
         preferred_yacht: yacht.trim() || null,
-        preferred_yacht_id: yacht === prefillYacht?.name ? prefillYacht.id : null,
+        preferred_yacht_id: yachtId,
         special_occasion: text("occasion") || null,
         additional_requests: text("preferences") || null,
         privacy_consent: fields.get("privacy") === "on",
-        cruising_area: text("area"),
-        charter_type: text("charter"),
-        budget_usd: budget ? Number(budget) : null,
+        cruising_area: destination,
+        charter_type: charterType,
+        budget_usd: budgetUsd,
       });
+      attempt.current = {
+        body,
+        reference,
+        tracking: {
+          entryPoint: window.location.pathname === "/" ? "homepage" : "proposal",
+          destination, guests, yachtId, charterType, budget: budgetUsd,
+          groupType: children === null ? undefined : children > 0 ? "family" : "adults_only",
+        },
+      };
     }
 
     inFlight.current = true;
@@ -92,14 +107,18 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
     setError("");
     analytics.record("submitted");
     try {
+      const submission = attempt.current;
       const response = await fetch("/api/yacht-enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: attempt.current,
+        body: submission.body,
       });
       const result = await response.json();
       if (response.ok && result.saved === true && typeof result.reference === "string") {
         analytics.record("accepted");
+        if (result.reference === submission.reference) {
+          pushMccEvent("mcc_enquiry_submitted", submission.tracking, submission.reference);
+        }
         setReceipt({ reference: result.reference, emailPending: result.emailPending === true });
         attempt.current = undefined;
       } else if ([400, 403, 409, 413, 415, 429].includes(response.status)) {
