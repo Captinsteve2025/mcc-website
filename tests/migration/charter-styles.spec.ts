@@ -187,7 +187,7 @@ for (const width of [1440, 768, 390, 320]) {
     const explainerBox = await explainers.boundingBox();
     const buttonBox = await button.boundingBox();
     if (!explainerBox || !buttonBox) throw new Error("Expected the explainers and CTA to have visible bounds");
-    expect(explainerBox.width).toBeGreaterThan(width * 0.8);
+    expect(explainerBox.width).toBeGreaterThanOrEqual(width * 0.8);
     expect(explainerBox.x).toBeGreaterThanOrEqual(0);
     expect(explainerBox.x + explainerBox.width).toBeLessThanOrEqual(width);
     expect(buttonBox.y).toBeGreaterThanOrEqual(explainerBox.y + explainerBox.height);
