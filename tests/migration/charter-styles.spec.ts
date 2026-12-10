@@ -169,28 +169,28 @@ for (const width of [1440, 768, 390, 320]) {
 }
 
 for (const width of [1440, 768, 390, 320]) {
-  test(`Crewed Charters planning bar sits below offers and opens the concierge at ${width}px`, async ({ page, isMobile }) => {
+  test(`Crewed Charters has one concierge action below offers at ${width}px`, async ({ page, isMobile }) => {
     test.skip(Boolean(isMobile) !== (width <= 390), "Run on the matching device profile");
     await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/charters/crewed");
 
-    const planning = page.getByRole("region", { name: "Ready to start your Caribbean adventure?" });
-    await expect(planning).toBeVisible();
-    await expect(planning.locator("xpath=preceding-sibling::*[1]")).toHaveAccessibleName("Caribbean Special Offers");
-    await expect(planning.locator("xpath=following-sibling::*[1]")).toHaveAccessibleName("Featured catamarans over 50 feet");
-    await expect(planning.getByRole("link", { name: "Browse Yachts" })).toHaveAttribute("href", "/charter-yachts");
+    const concierge = page.getByRole("region", { name: "Which crewed yachts fit your trip?" });
+    await expect(concierge.locator("xpath=preceding-sibling::*[1]")).toHaveAccessibleName("Caribbean Special Offers");
+    await expect(concierge.locator("xpath=following-sibling::*[1]")).toHaveAccessibleName("Featured catamarans over 50 feet");
+    await expect(concierge.getByRole("link")).toHaveCount(0);
+    await expect(concierge.getByRole("button")).toHaveCount(1);
 
-    const help = planning.getByText("Need Help?", { exact: true });
-    await expect(help).toBeVisible();
-    const indicator = help.locator("span");
+    const indicator = concierge.getByText("Yacht Concierge", { exact: true }).locator("span");
     const animation = () => indicator.evaluate((element) => getComputedStyle(element, "::after").animationName);
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    expect(await animation()).toMatch(/concierge-pulse/);
+    expect(await animation()).toBe("none");
+    await concierge.scrollIntoViewIfNeeded();
+    await expect.poll(animation).toMatch(/pulse/);
     await page.emulateMedia({ reducedMotion: "reduce" });
     expect(await animation()).toBe("none");
 
-    await planning.getByRole("button", { name: "Start Planning" }).click();
-    await expect(page.getByRole("dialog")).toBeVisible();
+    await concierge.getByRole("button", { name: "Find My Yacht Matches", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "MCC AI Charter Concierge" })).toBeVisible();
   });
 }
 

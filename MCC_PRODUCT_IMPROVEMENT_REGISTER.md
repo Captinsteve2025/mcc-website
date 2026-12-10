@@ -332,7 +332,7 @@ The legacy `/yacht-charter-special-offers` URL now has a permanent redirect to t
 
 ### Crewed Charters planning bar (Implemented for review)
 
-The planning bar appears directly after Caribbean Special Offers. It reuses the homepage concierge trigger and its brief orange indicator pulse, which respects reduced-motion settings. Browse Yachts opens the existing catalogue. Preview and production verification are pending.
+The Yacht Concierge bar appears directly after Caribbean Special Offers. Find My Yacht Matches is its only action and opens the existing concierge search. The orange dot pulses twice when the bar first comes into view and stays steady for visitors who prefer reduced motion. Preview and production verification of the revised bar are pending.
 
 ### Crewed Charters offer photo links (Implemented for review)
 
