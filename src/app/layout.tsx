@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
+import { MetaAdvertising } from "@/components/MetaAdvertising";
+import { metaEnabled } from "@/lib/meta-server";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -74,6 +77,7 @@ export default function RootLayout({
         <main id="main-content">
           {children}
         </main>
+        {metaEnabled() && <Suspense fallback={null}><MetaAdvertising /></Suspense>}
         <Analytics />
         <SpeedInsights />
       </body>

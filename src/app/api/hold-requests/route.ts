@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
+import { prepareMetaLead } from "@/lib/meta-server";
 import { CYA_YACHT_ID_PATTERN, HOLD_GUEST_LIMIT, holdRequestToday, MANAGED_YACHT_HOLD_PREFIX } from "@/lib/hold-request";
 import { deliverHoldEmails, getHoldDatabase, getYachtForHold, holdRequestsEnabled } from "@/lib/hold-request-server";
 
@@ -60,6 +61,7 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const requesterHash = createHmac("sha256", process.env.SUPABASE_SERVICE_ROLE_KEY!).update(ip).digest("hex");
   let db: ReturnType<typeof getHoldDatabase>;
+  let newHold = false;
   try {
     db = getHoldDatabase();
     const { data: previous, error: readError } = await db.from("yacht_hold_requests")
@@ -97,9 +99,29 @@ export async function POST(request: Request) {
       );
     }
     if (data !== "saved") throw new Error();
+    newHold = !previous;
   } catch {
     console.error("[hold-request] request could not be saved");
     return NextResponse.json({ error: "We couldn’t confirm receipt. Your details are still here. Please try again." }, { status: 503 });
+  }
+
+  let metaEventId: string | undefined;
+  const meta = newHold ? prepareMetaLead(request, "yacht-hold", id) : undefined;
+  if (meta) {
+    // The hold RPC returns "saved" on replay, including concurrent requests.
+    // Claim the event separately so a tracking failure cannot veto the hold.
+    try {
+      const { error } = await db.from("mcc_meta_hold_leads").insert({ event_id: meta.id })
+        .abortSignal(AbortSignal.timeout(1200));
+      if (!error) {
+        meta.schedule();
+        metaEventId = meta.id;
+      } else if (error.code !== "23505") {
+        console.warn("[meta-capi] Hold event claim failed");
+      }
+    } catch {
+      console.warn("[meta-capi] Hold event claim failed");
+    }
   }
 
   let emailsAccepted = false;
@@ -109,5 +131,5 @@ export async function POST(request: Request) {
     console.error("[hold-request] saved request has pending email");
   }
 
-  return NextResponse.json({ reference: id, emailsAccepted }, { status: emailsAccepted ? 200 : 202 });
+  return NextResponse.json({ reference: id, emailsAccepted, metaEventId }, { status: emailsAccepted ? 200 : 202 });
 }

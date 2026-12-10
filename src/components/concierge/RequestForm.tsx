@@ -1,5 +1,7 @@
 "use client";
 
+import { trackMetaLead } from "@/lib/meta-browser";
+
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
@@ -82,6 +84,7 @@ export function RequestForm({ target, initialTrip: trip, entryPoint, onClose, on
         return;
       }
       if (body.saved === true && body.reference === reference && (kind !== "shortlist" || body.emailPending === false)) {
+        if (kind !== "shortlist") trackMetaLead(body.metaEventId);
         pushMccEvent(`mcc_concierge_${kind}_submitted`, {
           entryPoint, destination: trip.destination, guests: trip.guests, groupType: tripGroupType(trip),
           yachtId: target.kind === "shortlist" ? undefined : target.id,

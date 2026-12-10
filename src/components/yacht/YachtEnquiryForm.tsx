@@ -1,5 +1,7 @@
 "use client";
 
+import { trackMetaLead } from "@/lib/meta-browser";
+
 import { useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { useEffect } from "react";
 import { CheckCircle2 } from "lucide-react";
@@ -73,6 +75,7 @@ async function submitProposal(body: string): Promise<boolean> {
   });
   const result = await response.json();
   if (!response.ok || result.saved !== true) throw new Error();
+  trackMetaLead(result.metaEventId);
   return result.emailPending === true;
 }
 

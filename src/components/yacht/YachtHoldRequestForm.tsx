@@ -1,5 +1,7 @@
 "use client";
 
+import { trackMetaLead } from "@/lib/meta-browser";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { useFormAnalytics } from "@/lib/form-analytics";
@@ -63,6 +65,7 @@ export function YachtHoldRequestForm({ yachtId, yachtName, dates, maxGuests }: P
         return;
       }
       if (typeof result.reference !== "string" || typeof result.emailsAccepted !== "boolean") throw new Error();
+      if (result.reference === payload.id) trackMetaLead(result.metaEventId);
       if (isNewRequest) analytics.record("accepted");
       setCanRetryEmail(false);
       setReceipt({ reference: result.reference, emailsAccepted: result.emailsAccepted });
