@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { isIP } from "node:net";
 import { NextResponse } from "next/server";
+import { prepareMetaLead } from "@/lib/meta-server";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 import { MCC_BOOKINGS_ENVELOPE, isRetiredBookingsAddress } from "@/lib/bookings-email";
 import { deliverCharterNotification, enquiryReferencePattern, enquiryServices } from "@/lib/charter-enquiry";
@@ -45,6 +46,7 @@ export async function POST(request: Request) {
   const ip = isIP(source) ? source.toLowerCase() : "unknown";
   const marketing = body.marketing === true && kind !== "shortlist";
   const hash = createHash("sha256").update(JSON.stringify({ kind, yachtId, email, trip, shortlist, marketing })).digest("hex");
+  let firstSave = false;
   let name: string | null = null;
   let yacht: string | null = null;
   try {
@@ -133,15 +135,18 @@ export async function POST(request: Request) {
         { status: 429, headers: { ...headers, "Retry-After": "3600" } });
       if (saved === "conflict" || saved === "legacy") return replyError("This reference belongs to another request.", 409);
       if (saved !== "saved" && saved !== "replayed") throw new Error("Intake incomplete");
+      firstSave = saved === "saved";
     }
   } catch (error) {
     if (error instanceof CyaApiError && error.status === 404) return replyError("This yacht could not be found.", 404);
     return replyError("We couldn’t confirm receipt. Your details are still here. Please try again.", 503);
   }
 
+  const meta = firstSave && kind !== "shortlist" ? prepareMetaLead(request, `concierge-${kind}`, reference) : undefined;
+  meta?.schedule();
   const audiences = kind === "shortlist" ? ["guest"] as const : ["broker", "guest"] as const;
   const delivery = await Promise.all(audiences.map(audience => deliverCharterNotification(services, reference, audience)
     .catch(() => "pending")));
   const emailPending = delivery.some(outcome => outcome !== "accepted");
-  return NextResponse.json({ saved: true, reference, emailPending }, { status: emailPending ? 202 : 200, headers });
+  return NextResponse.json({ saved: true, reference, emailPending, metaEventId: meta?.id }, { status: emailPending ? 202 : 200, headers });
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { trackMetaLead } from "@/lib/meta-browser";
+
 import { useRef, useState, type FormEvent } from "react";
 import { charterSubmissionContext } from "@/lib/charter-attribution";
 import { useFormAnalytics } from "@/lib/form-analytics";
@@ -72,6 +74,7 @@ export function CabinEnquiry({ mode, dates, departureId, cabin, nights, yachtId,
       });
       const result = await response.json();
       if (response.ok && result.saved === true) {
+        trackMetaLead(result.metaEventId);
         if (!retrying) analytics.record("accepted");
         setBrokerPending(result.brokerEmailPending === true);
         setStatus(result.emailPending === true || result.brokerEmailPending === true ? "email-pending" : "saved");

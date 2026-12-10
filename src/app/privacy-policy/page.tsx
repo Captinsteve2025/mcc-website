@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { metaEnabled } from "@/lib/meta-server";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 
 const canonical = "https://www.mycaribbeancharters.com/privacy-policy";
@@ -60,6 +61,19 @@ export default function PrivacyPolicyPage() {
               This context may accompany your enquiry so our team can understand what prompted it.
             </p>
           </section>
+
+          {metaEnabled() && <section id="meta-advertising">
+            <h2>Optional Meta advertising</h2>
+            <p>
+              If you allow Meta advertising, we use the Meta Pixel and Conversions API to measure visits and saved charter enquiries
+              and to help Meta optimise our Facebook and Instagram campaigns. Meta can receive browser and advertising cookie
+              identifiers, an IP address, browser information and an event ID. We keep enquiry form answers and contact details out of these events.
+            </p>
+            <p>
+              Use <a href="#advertising-preferences">Advertising preferences</a> to decline or withdraw consent.
+              Your preference is stored for 90 days. You can read more in <a href="https://www.facebook.com/privacy/policy/">Meta&apos;s privacy policy</a>.
+            </p>
+          </section>}
 
           <section>
             <h2>Embedded content and external links</h2>

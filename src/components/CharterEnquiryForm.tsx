@@ -1,5 +1,7 @@
 "use client";
 
+import { trackMetaLead } from "@/lib/meta-browser";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -117,6 +119,7 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
       if (response.ok && result.saved === true && typeof result.reference === "string") {
         analytics.record("accepted");
         if (result.reference === submission.reference) {
+          trackMetaLead(result.metaEventId);
           pushMccEvent("mcc_enquiry_submitted", submission.tracking, submission.reference);
         }
         setReceipt({ reference: result.reference, emailPending: result.emailPending === true });

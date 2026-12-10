@@ -1,5 +1,6 @@
 import { isIP } from "node:net";
 import { NextResponse } from "next/server";
+import { prepareMetaLead } from "@/lib/meta-server";
 import { deliverEnquiry, legacyEnquiryDelivery, enquiryServices, pendingDelivery, saveEnquiry, validateEnquiry } from "@/lib/charter-enquiry";
 
 export const runtime = "nodejs";
@@ -70,12 +71,15 @@ export async function POST(request: Request) {
   }
 
   const reference = enquiry.client_request_id;
+  const meta = status === "saved" ? prepareMetaLead(request, "charter-enquiry", reference) : undefined;
+  meta?.schedule();
   const delivery = await (status === "legacy" ? legacyEnquiryDelivery(services, reference) : deliverEnquiry(services, reference))
     .catch(() => null) ?? pendingDelivery();
   const emailPending = delivery.broker !== "accepted" || delivery.guest !== "accepted";
   return NextResponse.json({
     saved: true,
     reference,
+    metaEventId: meta?.id,
     emailPending,
     brokerEmailPending: enquiry.enquiry_kind === "cabin" ? delivery.broker !== "accepted" : undefined,
   }, { status: emailPending ? 202 : 200, headers });

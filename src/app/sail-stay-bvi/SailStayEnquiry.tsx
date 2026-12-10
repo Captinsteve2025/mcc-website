@@ -1,5 +1,7 @@
 "use client";
 
+import { trackMetaLead } from "@/lib/meta-browser";
+
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Minus, Plus } from "lucide-react";
@@ -102,6 +104,7 @@ export function SailStayEnquiry({ year, month, interest }: { year: number; month
       });
       const data = await res.json();
       if (res.ok && data.saved === true) {
+        trackMetaLead(data.metaEventId);
         if (!retryingNotification) analytics.record("accepted");
         setStatus(data.emailPending === true ? "email-pending" : "saved");
       } else {
