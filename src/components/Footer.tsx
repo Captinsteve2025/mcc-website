@@ -73,7 +73,7 @@ const authorityBadges = [
   },
 ];
 
-export function Footer() {
+export function Footer({ showLogin = false }: { showLogin?: boolean }) {
   return (
     <footer className="bg-[#061625] text-white">
       <div className="container mx-auto px-4 py-12 md:py-16">
@@ -187,9 +187,13 @@ export function Footer() {
         {/* Copyright Section */}
         <div className="mt-8 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-white/50 text-sm">© {new Date().getFullYear()} My Caribbean Charters. All rights reserved.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link href="/privacy" className="text-white/50 hover:text-white text-sm transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="text-white/50 hover:text-white text-sm transition-colors">Terms of Service</Link>
+            {showLogin && (
+              // eslint-disable-next-line @next/next/no-html-link-for-pages -- Sign-in needs its own document security headers.
+              <a href="/login" className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline focus-visible:underline">Log in</a>
+            )}
           </div>
         </div>
       </div>

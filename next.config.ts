@@ -10,6 +10,26 @@ const nextConfig: NextConfig = {
       { source: "/:path+/", destination: "/:path+", permanent: true },
     ];
   },
+  async headers() {
+    return ["/login", "/admin/special-offers"].map(source => ({
+      source,
+      headers: [{
+        key: "Content-Security-Policy",
+        value: [
+          "default-src 'self'",
+          "script-src 'self' 'unsafe-inline'",
+          "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+          "font-src 'self' https://fonts.gstatic.com",
+          "img-src 'self' https: data:",
+          "connect-src 'self'",
+          "frame-src 'none'",
+          "frame-ancestors 'none'",
+          "base-uri 'self'",
+          "form-action 'self'",
+        ].join("; "),
+      }],
+    }));
+  },
   // Build stamp consumed by the site-health deployment metadata card. Vercel
   // injects the commit hash itself (VERCEL_GIT_COMMIT_SHA); the timestamp is
   // set here at build time so the health page never shows a stale date.

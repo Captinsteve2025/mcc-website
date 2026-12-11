@@ -75,7 +75,7 @@ export default function Home() {
       </CharterConcierge>
       <Testimonials />
       <EnquiryCTA />
-      <Footer />
+      <Footer showLogin />
     </main>
   );
 }

@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Special Offers CMS (Implemented for review)
+
+A Log in link in the homepage footer opens the shared sign-in entry for approved staff. The private staff editor supports manual drafts, CYA lookup and copy to draft, private card previews, and approval or withdrawal. The database migration grants offer access to enrolled staff. The [staff editor release notes](docs/ops/special-offers-admin.md) describe setup and acceptance. Admin release and public rollout are pending.
+
 ### Meta advertising conversion tracking (Implemented for review)
 
 The application owns MCC Pixel PageViews and deduplicated browser and Conversions API Leads for saved charter enquiries, concierge availability and courtesy holds. Meta requires separate advertising consent. GTM retains the existing Google tags and event triggers. The [Meta tracking audit and release checklist](docs/meta-conversion-tracking.md) records the activation settings and production acceptance steps.
