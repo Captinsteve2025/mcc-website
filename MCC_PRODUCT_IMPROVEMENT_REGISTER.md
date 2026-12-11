@@ -10,6 +10,8 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 The application owns MCC Pixel PageViews and deduplicated browser and Conversions API Leads for saved charter enquiries, concierge availability and courtesy holds. Meta requires separate advertising consent. GTM retains the existing Google tags and event triggers. The [Meta tracking audit and release checklist](docs/meta-conversion-tracking.md) records the activation settings and production acceptance steps.
 
+The compact advertising prompt is implemented for tagged paid Meta arrivals. Visitors can open Advertising preferences from any public page. Preview and production verification are pending.
+
 ### Google Ads and GA4 tracking (Implemented for review)
 
 The shared Next.js layout installs Google Tag Manager. The general charter enquiry emits a lead event after the API confirms the save. The concierge records structured trip choices, displayed matches, yacht selection, and confirmed shortlist, availability and courtesy-hold requests. Tag Assistant verification and release approval are pending.

@@ -20,6 +20,8 @@ The draft GTM variable **MCC - Meta Pixel ID** and triggers **MCC - Meta - Produ
 
 Guest-only shortlist requests, training enquiries, failed requests, legacy receipts, and email delivery retries produce no Meta Lead. The standalone hold migration stores only a unique opaque event ID and timestamp to prevent concurrent requests from both claiming a Lead. A tracking claim failure leaves hold intake and notifications operating.
 
+The compact consent prompt appears inline on the initial landing page when the visitor has no saved choice and the URL has both a Meta source and a paid medium. Athena's website ad already uses `utm_source=facebook&utm_medium=paid`. Organic social referrers and `fbclid` alone do not identify paid traffic. The Advertising preferences control remains available below the page content.
+
 The consent cookie lasts 90 days. Declining or withdrawing consent stops browser measurement and clears Meta attribution cookies on the site. Consent is evaluated again on the enquiry request for server-side measurement. Tag setup disables automatic configuration and sends explicit events from a same-origin frame with a fixed URL and no referrer. The application sends no page query strings, visitor-entered fields, contact details or internal IDs. A valid `fbclid` can become a first-party `_fbc` cookie after consent so Meta can attribute ad clicks. CAPI sends approved Meta cookie identifiers, available client IP and user agent, a fixed canonical source URL and the event ID. Actual page paths are deliberately excluded from Meta reports. Review Automatic Advanced Matching and automatic event detection in Events Manager before release.
 
 ## Release and acceptance
