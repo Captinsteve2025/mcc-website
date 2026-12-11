@@ -20,10 +20,20 @@ export type SpecialOfferFields = {
 
 export type SpecialOffer = SpecialOfferFields & { id: string; updated_at: string };
 
+export type CyaSpecial = { id: string | null; title: string; details: string; start: string; end: string };
+
 export type CyaOfferSource = {
   yacht: { name: string; area: string; image: string | null } | null;
-  offers: Array<{ id: string | null; title: string; details: string; start: string; end: string }>;
+  offers: CyaSpecial[];
   feedAvailable: boolean;
+};
+
+export type CyaListedSpecial = CyaSpecial & {
+  yachtId: string;
+  yachtName: string;
+  areas: string[];
+  image: string | null;
+  timing: "active" | "upcoming";
 };
 
 const yachtIdPattern = /^[a-f0-9]{24}$/i;

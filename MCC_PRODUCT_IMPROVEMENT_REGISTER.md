@@ -8,7 +8,7 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ### Special Offers CMS (Implemented for review)
 
-A Log in link in the homepage footer opens the shared sign-in entry for approved staff. The private staff editor supports manual drafts, CYA lookup and copy to draft, private card previews, and approval or withdrawal. The database migration grants offer access to enrolled staff. The [staff editor release notes](docs/ops/special-offers-admin.md) describe setup and acceptance. Admin release and public rollout are pending.
+A Log in link in the homepage footer opens the shared sign-in entry for approved staff. The database migration and first staff login were verified in production. The private editor now has an update for review that starts with active and upcoming CYA specials in the Caribbean and Bahamas. Staff can search and filter the feed, select an offer, edit its display settings and preview the resulting draft. The [staff editor release notes](docs/ops/special-offers-admin.md) describe setup and acceptance. The updated workflow and public rollout are pending release.
 
 ### Meta advertising conversion tracking (Implemented for review)
 

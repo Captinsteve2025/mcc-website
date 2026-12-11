@@ -11,7 +11,9 @@ The homepage footer links to the generic `/login` page. Approved staff sign in t
 
 ## Preparing an offer
 
-Enter an MCC yacht page link or CYA ID. **Load from CYA** fetches the vessel name, cruising areas, and available photo and lists specials for that yacht. **Copy to draft** copies the selected headline and terms for review. The source dates are shown separately so staff can confirm the book-by date and travel window. If CYA is unavailable, staff can enter the yacht and offer details manually.
+Start in **CYA specials**. The list shows active and upcoming guest-facing specials in the Caribbean and Bahamas. It excludes yachts that CYA explicitly labels bareboat or captain-only. Search by yacht or offer name, or filter by cruising area and timing. Select an offer to bring its yacht, headline, photo when available, and terms into the editor. If it has already been saved, the list opens the existing record with its staff edits. Expand the CYA source to review the original terms and dates before setting the booking deadline and travel window.
+
+Use **Enter manually** to start with an MCC yacht page link or CYA yacht ID. **Load from CYA** can still look up that yacht and copy one of its specials into the form.
 
 Set the badge, guest-facing terms, dates, and placements, then save the record. The private preview shows the badge, terms, and yacht link. Approval requires guest-facing terms and a booking deadline. **Approved for rollout** records the staff decision for a later release.
 
