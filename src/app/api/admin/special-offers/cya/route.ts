@@ -2,15 +2,14 @@ import { NextResponse, type NextRequest } from "next/server";
 import { cyaFetch, getYachtDetail, yachtSeasonAreaNames } from "@/lib/cya";
 import { collectGallery, str } from "@/lib/yacht-detail";
 import { getSpecialOfferYachtId, type CyaOfferSource } from "@/lib/special-offers";
-import { getSpecialOffersStaff } from "@/lib/special-offers-server";
+import { getSpecialOffersDatabase } from "@/lib/special-offers-server";
 
 export const dynamic = "force-dynamic";
 
 const noStore = { "Cache-Control": "private, no-store" };
 
 export async function GET(request: NextRequest) {
-  const token = /^Bearer (\S+)$/i.exec(request.headers.get("authorization") ?? "")?.[1];
-  if (!token || !(await getSpecialOffersStaff(token))) {
+  if (!(await getSpecialOffersDatabase())) {
     return NextResponse.json({ error: "Staff access is required." }, { status: 403, headers: noStore });
   }
 

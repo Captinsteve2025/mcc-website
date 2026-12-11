@@ -1,13 +1,13 @@
 # Special Offers staff editor
 
-The staff editor lives at `/admin/special-offers`. Its first release is private. The homepage, Crewed Charters page, and yacht pages have no dependency on the editor or its tables.
+The homepage footer links to the generic `/login` page. Approved staff sign in there to open the private editor at `/admin/special-offers`. Public offer sections and yacht pages have no dependency on the editor or its tables.
 
 ## Access and setup
 
 1. Verify the destination Supabase project. Use the existing website `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` for Supabase Auth and the Data API. The editor uses each staff member's access token.
 2. Apply only the reviewed `20261211160121_mcc_special_offers_admin.sql` migration to the verified project. The two tables are isolated from the enquiry schema. Preview deployments require a separate Supabase project to enable the editor.
 3. Provision a named user through the approved Supabase Auth workflow and verify that the user has a working email and password sign-in. Once staff membership is approved, an authorised database administrator inserts that user's Auth UUID into `public.mcc_special_offer_staff`. Removing the membership row revokes the editor and CYA lookup access even if the user's session remains active.
-4. After deploying the approved admin release, verify that a signed-out visitor sees the sign-in form, an unlisted account cannot access drafts, and a staff account can save and reopen a draft. The admin session stays in the open page. Reloading it requires signing in again.
+4. After deploying the approved admin release, verify that the homepage login opens `/login`, a signed-out request for the editor redirects there, an unlisted account cannot access drafts, and a staff account can save and reopen a draft. The server keeps the access token in a secure HTTP-only cookie for up to 30 minutes. Sign-out clears the cookie.
 
 ## Preparing an offer
 

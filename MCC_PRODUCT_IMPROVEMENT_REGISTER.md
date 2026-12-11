@@ -8,7 +8,7 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ### Special Offers CMS (Implemented for review)
 
-The private staff editor supports named sign-in, manual drafts, CYA lookup and copy to draft, private card previews, and approval or withdrawal. The database migration grants offer access to enrolled staff. The [staff editor release notes](docs/ops/special-offers-admin.md) describe setup and acceptance. Admin release and public rollout are pending.
+A Log in link in the homepage footer opens the shared sign-in entry for approved staff. The private staff editor supports manual drafts, CYA lookup and copy to draft, private card previews, and approval or withdrawal. The database migration grants offer access to enrolled staff. The [staff editor release notes](docs/ops/special-offers-admin.md) describe setup and acceptance. Admin release and public rollout are pending.
 
 ### Meta advertising conversion tracking (Implemented for review)
 

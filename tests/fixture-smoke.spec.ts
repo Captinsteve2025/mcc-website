@@ -16,6 +16,21 @@ test.beforeEach(async ({ page, baseURL }) => {
   });
 });
 
+test("offers the homepage login and keeps the specials editor private", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator('a[href="/admin/special-offers"]')).toHaveCount(0);
+  await page.getByRole("link", { name: "Log in", exact: true }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole("heading", { name: "Log in", exact: true })).toBeVisible();
+
+  const editor = await request.get("/admin/special-offers", { maxRedirects: 0 });
+  expect(editor.status()).toBe(307);
+  expect(editor.headers().location).toBe("/login");
+
+  const lookup = await request.get("/api/admin/special-offers/cya?yacht=6a873c1014a03f6e63589afd");
+  expect(lookup.status()).toBe(403);
+});
+
 test("browses the fixture catalogue and opens a yacht", async ({ page }) => {
   const response = await page.goto("/charter-yachts");
   expect(response?.status()).toBe(200);
