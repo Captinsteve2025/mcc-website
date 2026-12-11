@@ -1,6 +1,17 @@
 import type { NextConfig } from "next";
 import { legacyRedirects } from "./legacy-redirects";
 
+function offersConnectOrigin() {
+  try {
+    const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
+    return url.protocol === "https:" || (url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname))
+      ? url.origin
+      : "";
+  } catch {
+    return "";
+  }
+}
+
 const nextConfig: NextConfig = {
   // Match legacy aliases before applying the default slashless URL policy.
   skipTrailingSlashRedirect: true,
@@ -9,6 +20,26 @@ const nextConfig: NextConfig = {
       ...legacyRedirects.flatMap((rule) => [rule, { ...rule, source: `${rule.source}/` }]),
       { source: "/:path+/", destination: "/:path+", permanent: true },
     ];
+  },
+  async headers() {
+    return [{
+      source: "/admin/special-offers",
+      headers: [{
+        key: "Content-Security-Policy",
+        value: [
+          "default-src 'self'",
+          "script-src 'self' 'unsafe-inline'",
+          "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+          "font-src 'self' https://fonts.gstatic.com",
+          "img-src 'self' https: data:",
+          `connect-src 'self' ${offersConnectOrigin()}`.trimEnd(),
+          "frame-src 'none'",
+          "frame-ancestors 'none'",
+          "base-uri 'self'",
+          "form-action 'self'",
+        ].join("; "),
+      }],
+    }];
   },
   // Build stamp consumed by the site-health deployment metadata card. Vercel
   // injects the commit hash itself (VERCEL_GIT_COMMIT_SHA); the timestamp is

@@ -1,0 +1,20 @@
+# Special Offers staff editor
+
+The staff editor lives at `/admin/special-offers`. Its first release is private. The homepage, Crewed Charters page, and yacht pages have no dependency on the editor or its tables.
+
+## Access and setup
+
+1. Verify the destination Supabase project. Use the existing website `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` for Supabase Auth and the Data API. The editor uses each staff member's access token.
+2. Apply only the reviewed `20261211160121_mcc_special_offers_admin.sql` migration to the verified project. The two tables are isolated from the enquiry schema. Preview deployments require a separate Supabase project to enable the editor.
+3. Provision a named user through the approved Supabase Auth workflow and verify that the user has a working email and password sign-in. Once staff membership is approved, an authorised database administrator inserts that user's Auth UUID into `public.mcc_special_offer_staff`. Removing the membership row revokes the editor and CYA lookup access even if the user's session remains active.
+4. After deploying the approved admin release, verify that a signed-out visitor sees the sign-in form, an unlisted account cannot access drafts, and a staff account can save and reopen a draft. The admin session stays in the open page. Reloading it requires signing in again.
+
+## Preparing an offer
+
+Enter an MCC yacht page link or CYA ID. **Load from CYA** fetches the vessel name, cruising areas, and available photo and lists specials for that yacht. **Copy to draft** copies the selected headline and terms for review. The source dates are shown separately so staff can confirm the book-by date and travel window. If CYA is unavailable, staff can enter the yacht and offer details manually.
+
+Set the badge, guest-facing terms, dates, and placements, then save the record. The private preview shows the badge, terms, and yacht link. Approval requires guest-facing terms and a booking deadline. **Approved for rollout** records the staff decision for a later release.
+
+## Public release
+
+In a separately approved change, wire the homepage, Crewed Charters, and yacht pages to the same active, approved offer by yacht ID. The offers card image must open the relevant offer on the existing yacht page. Verify eligible dates, withdrawal, expiry, the existing offers redirect, and enquiry links. Preserve a rollback to the current public sections.
