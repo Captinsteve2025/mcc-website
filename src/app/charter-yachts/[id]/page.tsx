@@ -58,6 +58,8 @@ import {
 } from "@/lib/yacht-detail";
 import { CYA_YACHT_ID, cyaYachtSocialMetadata } from "@/lib/yacht-social";
 import { summarizePricing } from "@/lib/yacht-pricing";
+import { getYachtPublicSpecialOffers } from "@/lib/public-special-offers";
+import { YachtPublicSpecialOffers } from "./YachtPublicSpecialOffers";
 
 export const dynamic = "force-dynamic";
 
@@ -132,6 +134,7 @@ export default async function YachtDetailPage({
   const preferredDates = [one("start"), one("end")].filter(Boolean).join(" to ");
   const guests = one("guests").replace(/\D/g, "");
   const destination = one("destination");
+  const specialOffers = getYachtPublicSpecialOffers(id.toLowerCase());
 
   let yacht: Record<string, unknown> | null = null;
   try {
@@ -139,7 +142,17 @@ export default async function YachtDetailPage({
   } catch (error) {
     if (error instanceof CyaApiError && error.status === 404) notFound();
     const managed = mccFleetRegister.find(entry => entry.cyaId === id);
-    return <ManagedYachtPreview id={id} name={managed?.name} />;
+    const offers = await specialOffers;
+    return (
+      <>
+        <ManagedYachtPreview id={id} name={managed?.name ?? offers[0]?.yacht_name} />
+        {offers.length > 0 && (
+          <div className="container mx-auto max-w-4xl px-4 pb-12">
+            <YachtPublicSpecialOffers offers={offers} enquiryHref="/request-my-yacht-proposal#enquire" />
+          </div>
+        )}
+      </>
+    );
   }
 
   if (!yacht) notFound();
@@ -148,7 +161,7 @@ export default async function YachtDetailPage({
   const partySize = /^\d{1,3}$/.test(one("guests")) ? Number(one("guests")) : 0;
   if (partySize > 0) subject.guests = partySize;
   const availability = withYachtPagePriority(() => getYachtAvailability(id));
-  const managedCrew = await getYachtCrew(id);
+  const [managedCrew, offers] = await Promise.all([getYachtCrew(id), specialOffers]);
   // Crew: admin-approved profiles first, then crew CYA supplies in the detail
   // record. When neither source has crew, the section is skipped — and the
   // missing-fields note below distinguishes "no crew published" from a
@@ -244,6 +257,7 @@ export default async function YachtDetailPage({
 
   // Only render tabs for sections that have real data for this yacht.
   const tabs: SectionTab[] = [{ id: "overview", label: "Overview" }];
+  if (offers.length > 0) tabs.unshift({ id: "yacht-special-offers", label: "Special offers" });
   tabs.push({ id: "rates", label: "Rates & Availability" });
   if (hasAccommodation) tabs.push({ id: "accommodation", label: "Accommodation" });
   if (crew.length > 0 || crewGeneral) tabs.push({ id: "crew", label: "Crew" });
@@ -302,6 +316,7 @@ export default async function YachtDetailPage({
 
         {/* --- Gallery, yacht overview and quick specifications --- */}
         <section className="container mx-auto px-4 pb-10 pt-6 md:pt-5">
+          {offers.length > 0 && <div className="mb-6"><YachtPublicSpecialOffers offers={offers} /></div>}
           <div id="gallery" className="scroll-mt-32">
             <YachtHeroGallery yachtId={id} yachtName={name} images={gallery} />
           </div>

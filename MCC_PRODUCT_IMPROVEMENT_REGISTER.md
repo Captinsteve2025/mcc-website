@@ -6,9 +6,9 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
-### Special Offers CMS (Implemented for review)
+### Special Offers CMS (Staff workflow live, public release in review)
 
-A Log in link in the homepage footer opens the shared sign-in entry for approved staff. The database migration and first staff login were verified in production. The private editor now has an update for review that starts with active and upcoming CYA specials in the Caribbean and Bahamas. Staff can search and filter the feed, select an offer, edit its display settings and preview the resulting draft. The [staff editor release notes](docs/ops/special-offers-admin.md) describe setup and acceptance. The updated workflow and public rollout are pending release.
+A Log in link in the homepage footer opens the shared sign-in entry for approved staff. The database migration, staff login, CYA picker and saved offers were verified in production. The public update for review shows approved offers on the selected homepage, Crewed Charters and yacht pages. Offer photos link to the matching yacht offer when that placement is enabled. The guest feed filters out expired offers and exposes only public fields. The [staff editor release notes](docs/ops/special-offers-admin.md) describe activation and verification. The public deployment and activation migration are pending.
 
 ### Meta advertising conversion tracking (Implemented for review)
 
