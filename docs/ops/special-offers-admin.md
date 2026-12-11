@@ -1,6 +1,6 @@
 # Special Offers staff editor
 
-The homepage footer links to the generic `/login` page. Approved staff sign in there to open the private editor at `/admin/special-offers`. Public offer sections and yacht pages have no dependency on the editor or its tables.
+The homepage footer links to the generic `/login` page. Approved staff sign in there to open the private editor at `/admin/special-offers`. The public site reads the approved guest fields through the publication view after the public release is enabled.
 
 ## Access and setup
 
@@ -15,8 +15,12 @@ Start in **CYA specials**. The list shows active and upcoming guest-facing speci
 
 Use **Enter manually** to start with an MCC yacht page link or CYA yacht ID. **Load from CYA** can still look up that yacht and copy one of its specials into the form.
 
-Set the badge, guest-facing terms, dates, and placements, then save the record. The private preview shows the badge, terms, and yacht link. Approval requires guest-facing terms and a booking deadline. **Approved for rollout** records the staff decision for a later release.
+Set the badge, guest-facing terms, dates, and placements, then save the record. The private preview shows the badge, terms, and yacht link. Approval requires guest-facing terms and a booking deadline. After the public release, **Approved for rollout** makes an eligible offer available to the selected placements. Use **Draft** or **Withdrawn** to take it off the site.
 
 ## Public release
 
-In a separately approved change, wire the homepage, Crewed Charters, and yacht pages to the same active, approved offer by yacht ID. The offers card image must open the relevant offer on the existing yacht page. Verify eligible dates, withdrawal, expiry, the existing offers redirect, and enquiry links. Preserve a rollback to the current public sections.
+1. Deploy the approved website PR. Until the publication view exists, the offer lists use the existing CYA feed.
+2. Apply `20261211194127_mcc_public_special_offers.sql` to the verified MCC Supabase project. The view uses the existing production Supabase URL and publishable key. It exposes only guest fields for approved offers that have a placement and whose book-by and travel end dates have not passed in Tortola. The database also excludes broker-only, commission and broker-bonus terms.
+3. Verify each approved offer on its selected pages, the card image link to the matching yacht offer, the existing offers redirect and enquiry links. Check that held and withdrawn offers are absent. The server can cache the guest feed for up to 30 seconds.
+
+To roll back publication, remove the guest view, its source-column grant and its guest policy in an approved rollback migration. With the view absent, the website returns to the existing CYA cards and the staff editor retains its records. The permission regression fixture is `tests/fixtures/special-offers-public-permissions.sql` and runs in an isolated database after both offers migrations.
