@@ -27,8 +27,11 @@ test("offers the homepage login and keeps the specials editor private", async ({
   expect(editor.status()).toBe(307);
   expect(editor.headers().location).toBe("/login");
 
-  const lookup = await request.get("/api/admin/special-offers/cya?yacht=6a873c1014a03f6e63589afd");
-  expect(lookup.status()).toBe(403);
+  for (const query of ["", "?yacht=6a873c1014a03f6e63589afd"]) {
+    const lookup = await request.get(`/api/admin/special-offers/cya${query}`);
+    expect(lookup.status()).toBe(403);
+    expect(lookup.headers()["cache-control"]).toBe("private, no-store");
+  }
 });
 
 test("browses the fixture catalogue and opens a yacht", async ({ page }) => {
