@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { CharterConcierge, ConciergeTrigger } from "@/components/concierge/CharterConcierge";
+import { ConciergeTrigger } from "@/components/concierge/CharterConcierge";
 import { action } from "@/components/concierge/Panel";
 
 export function CrewedConciergeBar({ headline, introduction }: { headline: string; introduction: string }) {
@@ -18,11 +18,9 @@ export function CrewedConciergeBar({ headline, introduction }: { headline: strin
           </h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-[#3f4b55] md:text-lg">{introduction}</p>
         </div>
-        <CharterConcierge crewed>
-          <ConciergeTrigger className={action + " min-h-12 shrink-0 gap-3 px-6 text-base"}>
-            Ask the Concierge <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-          </ConciergeTrigger>
-        </CharterConcierge>
+        <ConciergeTrigger className={action + " min-h-12 shrink-0 gap-3 px-6 text-base"}>
+          Ask Our Concierge <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+        </ConciergeTrigger>
       </div>
     </section>
   );

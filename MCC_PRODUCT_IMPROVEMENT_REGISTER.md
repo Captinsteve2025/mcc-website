@@ -350,7 +350,7 @@ The legacy `/yacht-charter-special-offers` URL now has a permanent redirect to t
 
 ### Crewed Charters planning bar (Implemented for review)
 
-The Crewed Charters introduction presents a free concierge Q&A with one **Ask the Concierge** action. The button sits to the right of the introduction on desktop and below it on mobile. It opens the existing charter concierge, which asks about destination and group size before suggesting yachts. Special offers and featured yachts follow the concierge section. Preview and production verification are tracked separately.
+The Crewed Charters hero offers free yacht recommendations through **Find Yachts for My Trip**. **Ask Our Concierge** sits to the right of the introduction on desktop and below it on mobile. Both buttons open the same charter concierge session, which asks about destination and group size before suggesting yachts. Special offers and featured yachts follow the concierge section. Preview and production verification are tracked separately.
 
 ### Crewed Charters offer photo links (Implemented for review)
 
