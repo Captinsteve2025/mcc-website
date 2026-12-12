@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Related charter links (Implemented for review)
+
+One list of canonical pages per topic generates reciprocal links across the BVI destination, family itinerary, cost and timing guides, and across the St. Martin destination, itinerary and bareboat guide. Add a page to its topic group once its canonical route is ready. The [link groups](src/lib/related-charter-pages.ts) include published pages only. Preview and production verification are tracked separately.
+
 ### Special Offers CMS (Staff workflow live, public release in review)
 
 A Log in link in the homepage footer opens the shared sign-in entry for approved staff. The database migration, staff login, CYA picker and saved offers were verified in production. The public update for review shows approved offers on the selected homepage, Crewed Charters and yacht pages. Offer photos link to the matching yacht offer when that placement is enabled. The guest feed filters out expired offers and exposes only public fields. The [staff editor release notes](docs/ops/special-offers-admin.md) describe activation and verification. The public deployment and activation migration are pending.

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { RelatedCharterLinks } from "@/components/RelatedCharterLinks";
 import { Button } from "@/components/ui/button";
 import styles from "./sail-stay.module.css";
 
@@ -15,7 +16,6 @@ export type Guide = {
   image: string;
   intro: string;
   sections: { title: string; entries: { title: string; copy: string; link?: { text: string; href: string } }[] }[];
-  related: { text: string; href: string };
 };
 
 const mcc = "https://www.mycaribbeancharters.com";
@@ -62,8 +62,8 @@ export function CharterGuide({ guide }: { guide: Guide }) {
               </ul>
             </section>
           ))}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#061625]/10 bg-[#F8F7F4] p-5 sm:p-7">
-            <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal rounded-full"><Link href={guide.related.href}>{guide.related.text} <ArrowRight aria-hidden="true" /></Link></Button>
+          <RelatedCharterLinks path={`/${guide.slug}`} />
+          <div className="rounded-2xl border border-[#061625]/10 bg-[#F8F7F4] p-5 sm:p-7">
             <Button asChild className="h-auto min-h-11 whitespace-normal rounded-full text-[#061625]"><Link href="/sail-stay-bvi#lets-start-planning">Design Your Sail & Stay Package <ArrowRight aria-hidden="true" /></Link></Button>
           </div>
         </div>

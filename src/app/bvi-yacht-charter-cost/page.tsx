@@ -25,7 +25,6 @@ const guide: Guide = {
       ],
     },
   ],
-  related: { text: "Explore the best times to charter", href: "/best-time-bvi-yacht-charter" },
 };
 
 export const metadata = guideMetadata(guide);

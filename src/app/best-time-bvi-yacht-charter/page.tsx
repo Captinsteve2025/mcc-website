@@ -25,7 +25,6 @@ const guide: Guide = {
       ],
     },
   ],
-  related: { text: "Explore BVI charter costs", href: "/bvi-yacht-charter-cost" },
 };
 
 export const metadata = guideMetadata(guide);

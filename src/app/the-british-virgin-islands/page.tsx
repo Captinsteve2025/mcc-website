@@ -8,11 +8,13 @@ import { Header } from "@/components/Header";
 import { CharterConcierge } from "@/components/concierge/CharterConcierge";
 import { Button } from "@/components/ui/button";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
+import { getRelatedCharterPages } from "@/lib/related-charter-pages";
 import { BviFeaturedYachtCards } from "@/app/destinations/british-virgin-islands/BviFeaturedYachtCards";
 
 export const dynamic = "force-dynamic";
 
-const canonical = "https://www.mycaribbeancharters.com/the-british-virgin-islands";
+const path = "/the-british-virgin-islands";
+const canonical = `https://www.mycaribbeancharters.com${path}`;
 const title = "BVI Yacht Charter | British Virgin Islands Luxury Yachts";
 const description = "Plan a British Virgin Islands yacht charter from Tortola. Explore Virgin Gorda, Norman Island and Jost Van Dyke, browse BVI yachts and request a tailored proposal.";
 const heroImage = "/images/charter-blog/e46e4217c0aef3ba578e.webp";
@@ -74,10 +76,13 @@ const itinerary = [
   { days: "Day 7", stop: "Return to Tortola", description: "Plan a last swim if time allows, then return to your confirmed Tortola marina for disembarkation." },
 ];
 
+const planningDetails: Record<string, string> = {
+  "/best-time-bvi-yacht-charter": "Compare sailing conditions and quieter weeks.",
+  "/bvi-yacht-charter-cost": "See what can affect your budget and what to ask about your quote.",
+};
 const planningLinks = [
-  { href: "/best-time-bvi-yacht-charter", label: "Best time to charter in the BVI", detail: "Compare sailing conditions and quieter weeks." },
+  ...getRelatedCharterPages(path).map((page) => ({ ...page, detail: planningDetails[page.href] })),
   { href: "/november-in-the-bvi-golden-light-yacht", label: "Sailing the BVI in November", detail: "See what weather and sailing conditions to expect and when to book." },
-  { href: "/bvi-yacht-charter-cost", label: "BVI yacht charter cost guide", detail: "See what can affect your budget and what to ask about your quote." },
   { href: "/sail-stay-bvi", label: "BVI Sail & Stay", detail: "Combine sailing with time at a private villa." },
 ];
 
@@ -218,17 +223,17 @@ export default function BVIDestinationPage() {
         </section>
 
         <section aria-labelledby="bvi-planning" className={`${container} grid gap-10 py-12 md:grid-cols-2 md:py-16`}>
-          <div>
+          <nav aria-label="Related charter planning">
             <h2 id="bvi-planning" className={sectionHeading}>Plan your BVI charter</h2>
             <ul className="mt-5 space-y-4">
               {planningLinks.map(({ href, label, detail }) => (
                 <li key={href}>
                   <Link href={href} className={contentLink}>{label}</Link>
-                  <p className="mt-1 text-sm leading-relaxed text-[#061625]/80">{detail}</p>
+                  {detail && <p className="mt-1 text-sm leading-relaxed text-[#061625]/80">{detail}</p>}
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
           <div>
             <h2 className={sectionHeading}>BVI charter FAQs</h2>
             <div className="mt-5 divide-y divide-[#061625]/15 border-y border-[#061625]/15">
