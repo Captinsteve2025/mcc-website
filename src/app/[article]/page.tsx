@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { RelatedCharterLinks } from "@/components/RelatedCharterLinks";
 import { absoluteUrl, archiveHref, displayDate, getArticle } from "../charter-yacht-blog/content";
 import styles from "../charter-yacht-blog/article.module.css";
 
@@ -86,6 +87,7 @@ export default async function CharterBlogArticle(props: Props) {
         <div className="container mx-auto max-w-3xl px-4 py-9 sm:px-6 md:py-14">
           { /* The importer strips scripts, handlers, unsafe URLs and WordPress styles. */ }
           <div className={styles.body} dangerouslySetInnerHTML={{ __html: article.body }} />
+          <RelatedCharterLinks path={`/${article.slug}`} className="mt-10 border-t border-[#061625]/15 pt-6" />
           <aside className="mt-10 rounded-2xl bg-[#061625] p-6 text-white sm:p-8">
             <h2 className="font-display text-3xl font-normal italic">Plan your Caribbean charter</h2>
             <Link href="/charter-yachts" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#EE9739] px-4 py-2 text-sm font-semibold text-[#061625] hover:bg-[#EA6F33] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EE9739]">

@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 import { Header } from "@/components/Header";
 import { CharterConcierge } from "@/components/concierge/CharterConcierge";
 import { Footer } from "@/components/Footer";
+import { RelatedCharterLinks } from "@/components/RelatedCharterLinks";
 import { ChevronRight, Anchor, Wind, Sun, Calendar, Clock } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,7 +14,8 @@ import { proposalPath } from "@/lib/charter-enquiry-fields";
 
 const title = "St Martin, Anguilla & St Barths Yacht Charters";
 const description = "Plan a crewed yacht charter through St Martin, Anguilla and St Barths. Compare cruising stops and ask MCC to tailor the itinerary.";
-const canonical = "https://www.mycaribbeancharters.com/st-martin-aguilla-st-barths";
+const path = "/st-martin-aguilla-st-barths";
+const canonical = `https://www.mycaribbeancharters.com${path}`;
 const proposalHref = `${proposalPath}?destination=st-martin&origin=%2Fst-martin-aguilla-st-barths%2F#enquire`;
 
 export const metadata: Metadata = {
@@ -356,6 +358,8 @@ export default function StMartinDestinationPage() {
           </div>
         </div>
       </section>
+
+      <RelatedCharterLinks path={path} className="container mx-auto border-t border-[#061625]/15 px-4 py-10 md:py-14" />
 
       {/* CTA Section */}
       <section className="py-16 md:py-24 bg-[#061625]" id="enquire">

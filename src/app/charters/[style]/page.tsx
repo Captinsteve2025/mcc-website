@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ChevronDown, Mail, MapPin, Phone } from "lucide-
 import { Footer } from "@/components/Footer";
 import { charterStyleIcons } from "@/components/charter-style-icons";
 import { Header } from "@/components/Header";
+import { RelatedCharterLinks } from "@/components/RelatedCharterLinks";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 import { proposalPath } from "@/lib/charter-enquiry-fields";
 import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
@@ -198,6 +199,8 @@ export default async function CharterPage({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        <RelatedCharterLinks path={charterStyleHref(charter.slug)} className="container mx-auto px-5 py-10 md:px-8" />
 
         <nav aria-label="Other charter styles" className="bg-[#f8f7f4] py-10">
           <div className="container mx-auto px-5 md:px-8">

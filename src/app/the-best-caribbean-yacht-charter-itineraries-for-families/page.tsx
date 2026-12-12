@@ -4,11 +4,13 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { RelatedCharterLinks } from "@/components/RelatedCharterLinks";
 import { Button } from "@/components/ui/button";
 import { proposalPath, type CruisingArea } from "@/lib/charter-enquiry-fields";
 import { days } from "./itinerary";
 
-const canonical = "https://www.mycaribbeancharters.com/the-best-caribbean-yacht-charter-itineraries-for-families";
+const path = "/the-best-caribbean-yacht-charter-itineraries-for-families";
+const canonical = `https://www.mycaribbeancharters.com${path}`;
 const heading = "7-Day BVI Yacht Charter Itinerary for Families";
 const title = `${heading} | MCC`;
 const description = "Plan a seven-day family yacht charter from Tortola to Norman Island, Cooper Island, Virgin Gorda, Anegada weather permitting, and Jost Van Dyke.";
@@ -36,11 +38,6 @@ const container = "mx-auto max-w-6xl px-4 sm:px-6 lg:px-8";
 const sectionTitle = "font-display text-3xl font-normal italic md:text-4xl";
 const routeLink = "inline-flex min-h-11 items-center justify-center rounded-md px-3 py-2 text-sm font-medium hover:bg-[#F8F7F4] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#061625]";
 const primaryButton = "min-h-12 text-[#061625] focus-visible:ring-offset-[#061625]";
-const relatedLinks = [
-  { href: "/destinations/british-virgin-islands", label: "Explore British Virgin Islands yacht charters" },
-  { href: "/best-time-bvi-yacht-charter", label: "Find the best time to charter in the BVI" },
-  { href: "/bvi-yacht-charter-cost", label: "Budget for a BVI yacht charter" },
-];
 
 export default function SevenDayBviItineraryPage() {
   return (
@@ -173,17 +170,7 @@ export default function SevenDayBviItineraryPage() {
               <p className="mt-2 leading-relaxed">Let everyone choose one thing they’d like to do. Keep room for naps, deck time or a beach stop, and follow your crew’s advice on swimming, landing and water toys.</p>
             </div>
           </div>
-          <nav aria-label="More BVI charter planning" className="mt-6 border-t border-[#061625]/15 pt-3">
-            <ul className="flex flex-wrap gap-x-2">
-              {relatedLinks.map(({ href, label }) => (
-                <li key={href}>
-                  <Link href={href} className={`${routeLink} justify-start gap-2 px-2 underline underline-offset-4`}>
-                    <span>{label}</span><ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <RelatedCharterLinks path={path} className="mt-6 border-t border-[#061625]/15 pt-6" />
         </section>
 
         <section aria-labelledby="enquiry-heading" className="bg-[#061625] text-white">
