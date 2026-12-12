@@ -317,7 +317,7 @@ export default function CaptainRankPage() {
               <span className="text-muted-foreground">•</span>
               <Link href="/training/offshore-passages" className="text-[#EE9739] hover:underline">Caribbean Offshore Passages</Link>
               <span className="text-muted-foreground">•</span>
-              <Link href="/search" className="text-[#EE9739] hover:underline">Browse Yachts</Link>
+              <Link href="/charter-yachts" className="text-[#EE9739] hover:underline">Browse Yachts</Link>
             </div>
           </div>
         </div>

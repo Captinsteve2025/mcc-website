@@ -472,7 +472,7 @@ export default function OffshorePassagesPage() {
               <span className="text-muted-foreground">•</span>
               <Link href="/training/owner-program" className="text-[#EE9739] hover:underline">Catamaran Owner Training</Link>
               <span className="text-muted-foreground">•</span>
-              <Link href="/bali" className="text-[#EE9739] hover:underline">Train on Bali Catamarans</Link>
+              <Link href="/training/day-skipper-st-martin" className="text-[#EE9739] hover:underline">Train on Bali Catamarans</Link>
             </div>
           </div>
         </div>

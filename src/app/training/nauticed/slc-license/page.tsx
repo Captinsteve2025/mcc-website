@@ -315,8 +315,6 @@ export default function SLCLicensePage() {
               <Link href="/training" className="text-[#EE9739] hover:underline">All Training Programs</Link>
               <span className="text-muted-foreground">•</span>
               <Link href="/training/day-skipper-st-martin" className="text-[#EE9739] hover:underline">St Martin Catamaran Training</Link>
-              <span className="text-muted-foreground">•</span>
-              <Link href="/bali" className="text-[#EE9739] hover:underline">Train on Bali Catamarans</Link>
             </div>
           </div>
         </div>

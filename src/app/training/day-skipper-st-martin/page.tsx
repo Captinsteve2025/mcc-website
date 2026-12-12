@@ -1067,7 +1067,7 @@ export default function DaySkipperStMartinPage() {
               <span className="text-muted-foreground">•</span>
               <Link href="/training/offshore-passages" className="text-[#EE9739] hover:underline">Caribbean Offshore Passages</Link>
               <span className="text-muted-foreground">•</span>
-              <Link href="/bali" className="text-[#EE9739] hover:underline">Train on Bali Catamarans</Link>
+              <Link href="#dates" className="text-[#EE9739] hover:underline">View St Martin Course Dates</Link>
             </div>
           </div>
         </div>

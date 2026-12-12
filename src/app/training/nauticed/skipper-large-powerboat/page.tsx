@@ -417,7 +417,7 @@ export default function SkipperLargePowerboatPage() {
               <span className="text-muted-foreground">•</span>
               <Link href="/training/day-skipper" className="text-[#EE9739] hover:underline">BVI Sailing Courses</Link>
               <span className="text-muted-foreground">•</span>
-              <Link href="/bali" className="text-[#EE9739] hover:underline">Train on Bali Catamarans</Link>
+              <Link href="/training/day-skipper-st-martin" className="text-[#EE9739] hover:underline">Train on Bali Catamarans</Link>
             </div>
           </div>
         </div>

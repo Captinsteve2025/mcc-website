@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Footer, enquiry privacy and training links (Implemented for review)
+
+The footer and shared charter enquiry link to the published Privacy Policy. The form link opens in a new tab to preserve the guest's draft. The footer displays the Maritime Training badge without a placeholder link and omits the unpublished Terms of Service route. Training pages now link to the live yacht catalogue, St Martin training and course dates, or the existing owner programme enquiry. The release pull request records browser and production verification.
+
 ### Related charter links (Implemented for review)
 
 One list of canonical pages per topic generates reciprocal links across the BVI destination, family itinerary, cost and timing guides, and across the St. Martin destination, itinerary and bareboat guide. Add a page to its topic group once its canonical route is ready. The [link groups](src/lib/related-charter-pages.ts) include published pages only. Preview and production verification are tracked separately.
