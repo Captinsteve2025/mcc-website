@@ -94,40 +94,39 @@ export default async function CharterPage({ params }: PageProps) {
           </div>
         </section>
 
-        <section className="bg-[#f8f7f4] py-14 md:py-20">
-          <div className="container mx-auto grid gap-10 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <h2 className="max-w-xl text-balance font-display text-3xl font-normal italic md:text-5xl">{content.headline}</h2>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#3f4b55] md:text-lg">{content.introduction}</p>
-              {content.related && (
-                <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-                  {content.related.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href} className="inline-flex items-center gap-2 py-2 text-sm font-semibold underline underline-offset-4 hover:text-[#061625]">
-                        {link.label} <ArrowRight aria-hidden="true" className="size-4" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
+        {charter.slug === "crewed" ? (
+          <CrewedConciergeBar headline={content.headline} introduction={content.introduction} />
+        ) : (
+          <section className="bg-[#f8f7f4] py-14 md:py-20">
+            <div className="container mx-auto grid gap-10 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
+              <div>
+                <h2 className="max-w-xl text-balance font-display text-3xl font-normal italic md:text-5xl">{content.headline}</h2>
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#3f4b55] md:text-lg">{content.introduction}</p>
+                {content.related && (
+                  <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                    {content.related.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className="inline-flex items-center gap-2 py-2 text-sm font-semibold underline underline-offset-4 hover:text-[#061625]">
+                          {link.label} <ArrowRight aria-hidden="true" className="size-4" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <ul className="divide-y divide-[#061625]/15 border-y border-[#061625]/15">
+                {content.highlights.map((highlight) => (
+                  <li key={highlight.title} className="py-5">
+                    <h3 className="font-display text-xl italic">{highlight.title}</h3>
+                    <p className="mt-1 leading-relaxed text-[#3f4b55]">{highlight.description}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="divide-y divide-[#061625]/15 border-y border-[#061625]/15">
-              {content.highlights.map((highlight) => (
-                <li key={highlight.title} className="py-5">
-                  <h3 className="font-display text-xl italic">{highlight.title}</h3>
-                  <p className="mt-1 leading-relaxed text-[#3f4b55]">{highlight.description}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {charter.slug === "crewed" && (
-          <>
-            <CrewedSpecialOffers />
-            <CrewedConciergeBar />
-          </>
+          </section>
         )}
+
+        {charter.slug === "crewed" && <CrewedSpecialOffers />}
         {(charter.slug === "luxury" || charter.slug === "crewed") && (
           <FeaturedYachtSelection style={charter.slug} />
         )}

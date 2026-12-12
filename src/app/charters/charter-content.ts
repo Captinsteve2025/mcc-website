@@ -34,14 +34,9 @@ export const charterContent: Record<CharterStyleSlug, CharterContent> = {
   },
   crewed: {
     imagePosition: "50% 46%",
-    headline: "Your captain charts the course. Your chef sets the table.",
-    introduction:
-      "Settle into a private yacht while your crew handles sailing, meals and the day-to-day planning. Share your preferences before departure, then spend your time snorkeling, heading ashore or staying on deck for another swim.",
-    highlights: [
-      { title: "A captain who knows the islands", description: "Plan your days with a captain who can suggest sheltered bays and adjust the route with the weather." },
-      { title: "Meals shaped around your group", description: "Share dietary needs and favorite dishes so the chef can plan menus for your stay." },
-      { title: "Time in and on the water", description: "Ask which yachts carry the gear you want, from snorkel equipment and paddleboards to other water toys." },
-    ],
+    headline: "Questions about your charter?",
+    introduction: "Tell us where you’d like to sail and who’s coming. We’ll suggest crewed yachts for your trip.",
+    highlights: [],
     destinations: [
       { name: "British Virgin Islands", slug: "british-virgin-islands", description: "Short hops between sheltered bays, island bars and snorkeling stops." },
       { name: "U.S. Virgin Islands", slug: "us-virgin-islands", description: "Swim off St. John and explore its beaches and national park." },
@@ -51,10 +46,6 @@ export const charterContent: Record<CharterStyleSlug, CharterContent> = {
       { question: "Do guests need sailing experience?", answer: "No sailing experience is required for a fully crewed charter. The captain is responsible for operating the yacht." },
     ],
     enquiry: "Share your dates, group size and the islands you’d like to visit. We’ll use those details to suggest yachts and crews.",
-    related: [
-      { label: "Explore Aquanimity", href: "/managed-yachts/aquanimity" },
-      { label: "Explore ATLAS", href: "/managed-yachts/atlas" },
-    ],
   },
   "sail-stay": {
     imagePosition: "50% 52%",

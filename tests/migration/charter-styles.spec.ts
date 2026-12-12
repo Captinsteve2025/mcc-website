@@ -169,39 +169,33 @@ for (const width of [1440, 768, 390, 320]) {
 }
 
 for (const width of [1440, 768, 390, 320]) {
-  test(`Crewed Charters has one concierge action below offers at ${width}px`, async ({ page, isMobile }) => {
+  test(`Crewed Charters opens the concierge from its intro at ${width}px`, async ({ page, isMobile }) => {
     test.skip(Boolean(isMobile) !== (width <= 390), "Run on the matching device profile");
     await page.setViewportSize({ width, height: 900 });
-    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/charters/crewed");
 
-    const concierge = page.getByRole("region", { name: "Which crewed yachts fit your trip?" });
-    await expect(concierge.locator("xpath=preceding-sibling::*[1]")).toHaveAccessibleName("Caribbean Special Offers");
-    await expect(concierge.locator("xpath=following-sibling::*[1]")).toHaveAccessibleName("Featured catamarans over 50 feet");
+    const concierge = page.getByRole("region", { name: "Questions about your charter?" });
+    const offers = concierge.locator("xpath=following-sibling::*[1]");
+    await expect(offers).toHaveAccessibleName("Caribbean Special Offers");
+    await expect(offers.locator("xpath=following-sibling::*[1]")).toHaveAccessibleName("Featured catamarans over 50 feet");
     await expect(concierge.getByRole("link")).toHaveCount(0);
     await expect(concierge.getByRole("button")).toHaveCount(1);
 
-    const explainers = concierge.getByRole("list", { name: "How yacht matching works" });
-    await expect(explainers.getByRole("heading")).toHaveText(["Travel dates", "Guest count", "Charter budget"]);
-    const button = concierge.getByRole("button", { name: "Find My Yacht Matches", exact: true });
-    const explainerBox = await explainers.boundingBox();
+    const button = page.getByRole("button", { name: "Ask the Concierge", exact: true });
+    await expect(button).toHaveCount(1);
+    const textBox = await concierge.getByRole("heading").boundingBox();
     const buttonBox = await button.boundingBox();
-    if (!explainerBox || !buttonBox) throw new Error("Expected the explainers and CTA to have visible bounds");
-    expect(explainerBox.width).toBeGreaterThanOrEqual(width * 0.8);
-    expect(explainerBox.x).toBeGreaterThanOrEqual(0);
-    expect(explainerBox.x + explainerBox.width).toBeLessThanOrEqual(width);
-    expect(buttonBox.y).toBeGreaterThanOrEqual(explainerBox.y + explainerBox.height);
-
-    const indicator = concierge.getByText("Yacht Concierge", { exact: true }).locator("span");
-    const animation = () => indicator.evaluate((element) => getComputedStyle(element, "::after").animationName);
-    expect(await animation()).toBe("none");
-    await indicator.scrollIntoViewIfNeeded();
-    await expect.poll(animation).toMatch(/pulse/);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    expect(await animation()).toBe("none");
+    if (!textBox || !buttonBox) throw new Error("Expected the heading and concierge button to have visible bounds");
+    expect(buttonBox.x).toBeGreaterThanOrEqual(0);
+    expect(buttonBox.x + buttonBox.width).toBeLessThanOrEqual(width);
+    if (width >= 768) expect(buttonBox.x).toBeGreaterThanOrEqual(textBox.x + textBox.width);
+    else expect(buttonBox.y).toBeGreaterThanOrEqual(textBox.y + textBox.height);
 
     await button.click();
-    await expect(page.getByRole("dialog", { name: "MCC AI Charter Concierge" })).toBeVisible();
+    const dialog = page.getByRole("dialog", { name: "MCC AI Charter Concierge" });
+    await expect(dialog.getByRole("heading", { name: "Where would you like to sail?" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(button).toBeFocused();
   });
 }
 
