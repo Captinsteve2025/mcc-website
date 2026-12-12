@@ -60,17 +60,6 @@ export function selectFeaturedCandidates(catalogue: Yacht[], style: FeaturedChar
   }).sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)) || b.lengthFt - a.lengthFt);
 }
 
-const getCachedCrewedYachts = unstable_cache(async () => {
-  const candidates = selectFeaturedCandidates(await fetchFullCatalogue(), "crewed");
-  return verifyPublishedCrews(candidates, featuredYachtSections.crewed.count);
-}, ["charters-featured-crewed-yachts"], { revalidate: 300 });
-
-export async function getFeaturedYachts(style: FeaturedCharterStyle) {
-  if (style === "crewed") return getCachedCrewedYachts();
-  const candidates = selectFeaturedCandidates(await fetchFullCatalogue(), style);
-  return candidates.slice(0, featuredYachtSections[style].count);
-}
-
 const pendingCrewChecks = new Map<string, Promise<boolean>>();
 
 function checkPublishedCrew(id: string): Promise<boolean> {
@@ -88,13 +77,14 @@ function checkPublishedCrew(id: string): Promise<boolean> {
   return result;
 }
 
-export async function verifyPublishedCrews<T extends { id: string }>(candidates: T[], count?: number) {
+async function collectPublishedCrews<T extends { id: string }>(candidates: T[], count?: number) {
   // Featured sections need only a shortlist. Full listings verify every match.
   const shortlisted = count === undefined ? candidates : candidates.slice(0, 12);
   const target = count ?? shortlisted.length;
-  if (target <= 0) return [];
-  const batchSize = Math.min(target, 6);
   const confirmed: T[] = [];
+  if (target <= 0) return { confirmed, crewCheckFailed: false };
+
+  const batchSize = Math.min(target, 6);
   const timings = homepageOfferTimings.getStore()?.crew;
   let crewCheckFailed = false;
   for (let i = 0; i < shortlisted.length && confirmed.length < target; i += batchSize) {
@@ -109,6 +99,40 @@ export async function verifyPublishedCrews<T extends { id: string }>(candidates:
     }
   }
 
+  return { confirmed: confirmed.slice(0, target), crewCheckFailed };
+}
+
+export async function verifyPublishedCrews<T extends { id: string }>(candidates: T[], count?: number) {
+  const { confirmed, crewCheckFailed } = await collectPublishedCrews(candidates, count);
   if (confirmed.length === 0 && crewCheckFailed) throw new Error("Could not verify yacht crews.");
-  return confirmed.slice(0, target);
+  return confirmed;
+}
+
+class IncompleteFeaturedYachts extends Error {
+  constructor(readonly confirmed: ReturnType<typeof selectFeaturedCandidates>) {
+    super("Could not complete the featured yacht crew checks.");
+  }
+}
+
+const getCachedCrewedYachts = unstable_cache(async () => {
+  const candidates = selectFeaturedCandidates(await fetchFullCatalogue(), "crewed");
+  const count = featuredYachtSections.crewed.count;
+  const { confirmed, crewCheckFailed } = await collectPublishedCrews(candidates, count);
+  // A failed refresh preserves the previous verified list in the data cache.
+  if (crewCheckFailed && confirmed.length < count) throw new IncompleteFeaturedYachts(confirmed);
+  return confirmed;
+}, ["charters-featured-crewed-yachts", process.env.CYA_API_BASE ?? ""], { revalidate: 300 });
+
+export async function getFeaturedYachts(style: FeaturedCharterStyle) {
+  if (style === "crewed") {
+    try {
+      return await getCachedCrewedYachts();
+    } catch (error) {
+      // On a cold cache, show the yachts that passed verification and retry on the next request.
+      if (error instanceof IncompleteFeaturedYachts && error.confirmed.length > 0) return error.confirmed;
+      throw error;
+    }
+  }
+  const candidates = selectFeaturedCandidates(await fetchFullCatalogue(), style);
+  return candidates.slice(0, featuredYachtSections[style].count);
 }

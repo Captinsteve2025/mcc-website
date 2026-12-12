@@ -360,6 +360,8 @@ The photo and yacht name on each special-offer card open the same yacht detail p
 
 The Crewed Charters page caches verified featured yacht and special-offer results for revalidation every five minutes. Crew checks are batched and share pending requests when the same yacht appears in both sections.
 
+A failed crew lookup during a featured yacht refresh preserves the previous verified list when available. On a cold cache, the page can show the yachts it verified and retry the full selection on the next request.
+
 ### Caribbean special offers on the homepage (Implemented for review)
 
 The homepage shows up to three offers from the Caribbean and Bahamas immediately after Choose Your Style, with active offers first. View all special offers opens the full Crewed Charters list. Preview and production verification are pending.
