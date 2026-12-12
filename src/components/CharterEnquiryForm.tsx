@@ -2,7 +2,8 @@
 
 import { trackMetaLead } from "@/lib/meta-browser";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ const noReceipt = "We couldn’t confirm receipt. Your details are still here. P
 type YachtPreference = { id: string; name: string };
 
 export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?: CruisingArea; initialYacht?: YachtPreference }) {
+  const privacyId = useId();
   const analytics = useFormAnalytics("charter_enquiry");
   const [area, setArea] = useState<string>(initialArea ?? "");
   const [prefillYacht, setPrefillYacht] = useState(initialYacht);
@@ -220,10 +222,15 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
             <Input className={control} name="phone" type="tel" autoComplete="tel" minLength={5} maxLength={40} />
           </label>
         </div>
-        <label className="mt-5 flex min-h-11 items-start gap-3 text-sm leading-relaxed">
-          <input className="mt-1 size-4 shrink-0 accent-[#061625]" name="privacy" type="checkbox" required />
-          <span>I agree that My Caribbean Charters may use my details to respond to this enquiry.</span>
-        </label>
+        <div className="mt-5 flex min-h-11 items-start gap-3 text-sm leading-relaxed">
+          <input id={privacyId} className="mt-1 size-4 shrink-0 accent-[#061625]" name="privacy" type="checkbox" required />
+          <div>
+            <label htmlFor={privacyId}>I agree that My Caribbean Charters may use my details to respond to this enquiry.</label>{" "}
+            <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">
+              Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+            </Link>
+          </div>
+        </div>
         <div className="hidden" aria-hidden="true">
           <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
         </div>

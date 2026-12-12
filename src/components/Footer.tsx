@@ -69,7 +69,6 @@ const authorityBadges = [
   {
     name: "Maritime Training",
     image: "/images/badge-maritime-training.png",
-    url: "#",
   },
 ];
 
@@ -162,15 +161,8 @@ export function Footer({ showLogin = false }: { showLogin?: boolean }) {
           <div className="flex flex-col items-center gap-6">
             <h4 className="font-semibold text-lg">Proud Members</h4>
             <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
-              {authorityBadges.map((badge) => (
-                <a
-                  key={badge.name}
-                  href={badge.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block opacity-90 hover:opacity-100 transition-opacity"
-                  title={badge.name}
-                >
+              {authorityBadges.map((badge) => {
+                const image = (
                   <Image
                     src={badge.image}
                     alt={badge.name}
@@ -178,8 +170,22 @@ export function Footer({ showLogin = false }: { showLogin?: boolean }) {
                     height={60}
                     className="h-10 md:h-12 w-auto object-contain"
                   />
-                </a>
-              ))}
+                );
+                return badge.url ? (
+                  <a
+                    key={badge.name}
+                    href={badge.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block opacity-90 hover:opacity-100 transition-opacity"
+                    title={badge.name}
+                  >
+                    {image}
+                  </a>
+                ) : (
+                  <span key={badge.name} className="block opacity-90">{image}</span>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -188,8 +194,7 @@ export function Footer({ showLogin = false }: { showLogin?: boolean }) {
         <div className="mt-8 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-white/50 text-sm">© {new Date().getFullYear()} My Caribbean Charters. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <Link href="/privacy" className="text-white/50 hover:text-white text-sm transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="text-white/50 hover:text-white text-sm transition-colors">Terms of Service</Link>
+            <Link href="/privacy-policy" className="text-white/50 hover:text-white text-sm transition-colors">Privacy Policy</Link>
             {showLogin && (
               // eslint-disable-next-line @next/next/no-html-link-for-pages -- Sign-in needs its own document security headers.
               <a href="/login" className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline focus-visible:underline">Log in</a>

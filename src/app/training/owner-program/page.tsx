@@ -582,9 +582,7 @@ export default function OwnerProgramPage() {
               <span className="text-muted-foreground">•</span>
               <Link href="/training/offshore-passages" className="text-[#EE9739] hover:underline">Caribbean Offshore Passages</Link>
               <span className="text-muted-foreground">•</span>
-              <Link href="/bali" className="text-[#EE9739] hover:underline">New Bali Catamarans</Link>
-              <span className="text-muted-foreground">•</span>
-              <Link href="/charter-ownership" className="text-[#EE9739] hover:underline">Charter Ownership Program</Link>
+              <Link href="#enquire" className="text-[#EE9739] hover:underline">Ask About Yacht Ownership</Link>
             </div>
           </div>
         </div>
