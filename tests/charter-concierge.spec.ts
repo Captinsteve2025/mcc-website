@@ -125,3 +125,21 @@ for (const width of [1440, 768, 390, 320]) {
     expect(messages.find(item => item.audience === "broker").message.text).toContain("expiry date, time and time zone");
   });
 }
+
+test("Crewed Charters concierge suggests yachts after destination and group size", async ({ page }) => {
+  await page.goto(origin + "/charters/crewed");
+  await page.getByRole("button", { name: "Ask the Concierge", exact: true }).click();
+
+  const dialog = page.getByRole("dialog", { name: "MCC AI Charter Concierge" });
+  const results = dialog.getByRole("region", { name: "Yacht matches" });
+  await expect(results).toHaveCount(0);
+  await dialog.getByRole("button", { name: "British Virgin Islands", exact: true }).click();
+  await expect(dialog.getByRole("heading", { name: "How many guests are coming?" })).toBeVisible();
+  await expect(results).toHaveCount(0);
+  await dialog.getByRole("button", { name: "6 guests", exact: true }).click();
+
+  await expect(results.getByRole("link", { name: "Explore yacht ATLAS", exact: true })).toHaveAttribute(
+    "href", "/charter-yachts/" + atlas + "?concierge=1&guests=6&destination=" + bvi,
+    { timeout: 15_000 },
+  );
+});
