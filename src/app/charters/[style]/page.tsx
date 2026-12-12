@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronDown, Mail, MapPin, Phone } from "lucide-react";
+import { CharterConcierge, ConciergeTrigger } from "@/components/concierge/CharterConcierge";
 import { Footer } from "@/components/Footer";
 import { charterStyleIcons } from "@/components/charter-style-icons";
 import { Header } from "@/components/Header";
@@ -55,8 +56,9 @@ export default async function CharterPage({ params }: PageProps) {
   )}`;
 
   const proposal = `${proposalPath}?origin=${encodeURIComponent(charterStyleHref(charter.slug) + "/")}#enquire`;
+  const heroAction = "mt-7 inline-flex items-center gap-3 rounded-full bg-[#EE9739] px-6 py-3 font-semibold text-[#061625] transition-colors hover:bg-[#EA6F33]";
 
-  return (
+  const pageContent = (
     <>
       <Header compact />
       <article>
@@ -85,12 +87,18 @@ export default async function CharterPage({ params }: PageProps) {
             </div>
             <h1 className="max-w-5xl text-balance font-display text-5xl font-normal italic md:text-7xl">{charter.name}</h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">{charter.description}</p>
-            <Link
-              href="#enquire"
-              className="mt-7 inline-flex items-center gap-3 rounded-full bg-[#EE9739] px-6 py-3 font-semibold text-[#061625] transition-colors hover:bg-[#EA6F33]"
-            >
-              Plan my charter <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
+            {charter.slug === "crewed" ? (
+              <>
+                <ConciergeTrigger className={heroAction + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EE9739]"}>
+                  Find Yachts for My Trip <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                </ConciergeTrigger>
+                <p className="mt-2 text-sm font-medium text-white/90">Free yacht recommendations · No obligation</p>
+              </>
+            ) : (
+              <Link href="#enquire" className={heroAction}>
+                Plan my charter <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+            )}
           </div>
         </section>
 
@@ -222,4 +230,6 @@ export default async function CharterPage({ params }: PageProps) {
       <Footer />
     </>
   );
+
+  return charter.slug === "crewed" ? <CharterConcierge crewed>{pageContent}</CharterConcierge> : pageContent;
 }

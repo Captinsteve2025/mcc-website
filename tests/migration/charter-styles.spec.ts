@@ -23,7 +23,7 @@ for (const charter of charterStyles) {
     // The catalogue and each linked yacht share the fixture server's rate limit.
     linkCheckTimeout: charter.slug === "crewed" || charter.slug === "luxury" ? 120_000 : undefined,
     callsToAction: [
-      { name: "Plan my charter", href: "#enquire" },
+      ...(charter.slug !== "crewed" ? [{ name: "Plan my charter", href: "#enquire" }] : []),
       ...(charter.slug === "luxury" || charter.slug === "crewed"
         ? [{ name: "Yacht Search", href: "/charter-yachts" }] : []),
       {
@@ -169,33 +169,38 @@ for (const width of [1440, 768, 390, 320]) {
 }
 
 for (const width of [1440, 768, 390, 320]) {
-  test(`Crewed Charters opens the concierge from its intro at ${width}px`, async ({ page, isMobile }) => {
+  test(`Crewed Charters opens the concierge from both buttons at ${width}px`, async ({ page, isMobile }) => {
     test.skip(Boolean(isMobile) !== (width <= 390), "Run on the matching device profile");
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/charters/crewed");
 
-    const concierge = page.getByRole("region", { name: "Questions about your charter?" });
+    const concierge = page.getByRole("region", { name: "Find crewed yachts for your trip" });
     const offers = concierge.locator("xpath=following-sibling::*[1]");
     await expect(offers).toHaveAccessibleName("Caribbean Special Offers");
     await expect(offers.locator("xpath=following-sibling::*[1]")).toHaveAccessibleName("Featured catamarans over 50 feet");
     await expect(concierge.getByRole("link")).toHaveCount(0);
     await expect(concierge.getByRole("button")).toHaveCount(1);
 
-    const button = page.getByRole("button", { name: "Ask the Concierge", exact: true });
-    await expect(button).toHaveCount(1);
+    const hero = page.locator("main article > section").first();
+    const heroButton = hero.getByRole("button", { name: "Find Yachts for My Trip", exact: true });
+    await expect(hero.getByText("Free yacht recommendations · No obligation", { exact: true })).toBeVisible();
+    const introButton = concierge.getByRole("button", { name: "Ask Our Concierge", exact: true });
     const textBox = await concierge.getByRole("heading").boundingBox();
-    const buttonBox = await button.boundingBox();
+    const buttonBox = await introButton.boundingBox();
     if (!textBox || !buttonBox) throw new Error("Expected the heading and concierge button to have visible bounds");
     expect(buttonBox.x).toBeGreaterThanOrEqual(0);
     expect(buttonBox.x + buttonBox.width).toBeLessThanOrEqual(width);
     if (width >= 768) expect(buttonBox.x).toBeGreaterThanOrEqual(textBox.x + textBox.width);
     else expect(buttonBox.y).toBeGreaterThanOrEqual(textBox.y + textBox.height);
 
-    await button.click();
     const dialog = page.getByRole("dialog", { name: "MCC AI Charter Concierge" });
-    await expect(dialog.getByRole("heading", { name: "Where would you like to sail?" })).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(button).toBeFocused();
+    for (const button of [heroButton, introButton]) {
+      await button.click();
+      await expect(dialog.getByRole("heading", { name: "Where would you like to sail?" })).toBeVisible();
+      await expect(page).toHaveURL(/\/charters\/crewed\/?$/);
+      await page.keyboard.press("Escape");
+      await expect(button).toBeFocused();
+    }
   });
 }
 

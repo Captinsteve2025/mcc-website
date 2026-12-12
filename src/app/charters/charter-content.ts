@@ -34,8 +34,8 @@ export const charterContent: Record<CharterStyleSlug, CharterContent> = {
   },
   crewed: {
     imagePosition: "50% 46%",
-    headline: "Questions about your charter?",
-    introduction: "Tell us where you’d like to sail and who’s coming. We’ll suggest crewed yachts for your trip.",
+    headline: "Find crewed yachts for your trip",
+    introduction: "Tell us where you’d like to sail and who’s coming. See suggested yachts before sharing your contact details.",
     highlights: [],
     destinations: [
       { name: "British Virgin Islands", slug: "british-virgin-islands", description: "Short hops between sheltered bays, island bars and snorkeling stops." },
