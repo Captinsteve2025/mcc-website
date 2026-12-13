@@ -29,7 +29,7 @@ function childPolicy(yacht: Yacht) {
 function matchYacht(yacht: Yacht, fit: CharterFit, allInclusive: boolean): string | null {
   if (fit === "families") {
     const allowed = childPolicy(yacht);
-    return allowed === true || /^(?:yes|true)$/i.test(str(allowed) ?? "") ? "Children welcome. Ask about age limits." : null;
+    return allInclusive && (allowed === true || /^(?:yes|true)$/i.test(str(allowed) ?? "")) ? "Children welcome. Ask about age limits." : null;
   }
   if (fit === "first-time") return allInclusive ? "All-inclusive option with a captain and chef." : null;
   if (fit === "celebrations") {
@@ -76,23 +76,27 @@ export async function getCharterFitYachts(fit: CharterFit) {
     const allInclusive = seasons.some(({ charterType }) => allInclusiveTerms.test(charterType ?? ""));
     const confirmedReason = matchYacht(yacht, fit, allInclusive);
     let reason = confirmedReason;
-    if (fit === "families" && !reason) {
+    if (fit === "families" && allInclusive && !reason) {
       const policy = childPolicy(yacht);
       const excludesChildren = policy === false || /^(?:no\b|false\b|0$|adults?[\s-]+only\b|(?:children|kids)\s+(?:are\s+)?not\s+(?:allowed|permitted|welcome)\b)/i.test(String(policy ?? "").trim());
-      const { pax, cabins } = parseAccommodation(yacht);
-      if (!excludesChildren && (pax ?? 0) >= 4 && (cabins ?? 0) >= 3) {
-        reason = `${cabins} guest cabins. Confirm children’s age suitability with the crew.`;
-      }
+      if (!excludesChildren) reason = "All-inclusive option with a captain and chef. Confirm children’s age suitability with the crew.";
     }
+    // Compare published four-guest USD rates on standard all-inclusive BVI seasons.
+    const familyRate = fit === "families" ? Math.min(...seasons.flatMap((season) => {
+      if (season.currency !== "USD" || !allInclusiveTerms.test(season.charterType ?? "")
+        || /holiday|christmas|new year|easter|thanksgiving/i.test(`${season.title} ${season.category ?? ""}`)) return [];
+      const rate = season.guestRates.find(({ guests }) => guests === 4)?.amount;
+      return rate === undefined ? [] : [rate];
+    })) : Infinity;
     return reason ? {
       yacht: { ...yacht, id, image: collectGallery(yacht).find(({ src }) => src.startsWith("https://"))?.src },
-      reason, priority, confirmed: Boolean(confirmedReason),
+      reason, priority, confirmed: Boolean(confirmedReason), familyRate,
     } : null;
   }));
 
   return {
     matches: verified.flatMap((result) => result.status === "fulfilled" && result.value ? [result.value] : [])
-      .sort((a, b) => Number(b.confirmed) - Number(a.confirmed) || b.priority - a.priority).slice(0, 6),
+      .sort((a, b) => Number(b.confirmed) - Number(a.confirmed) || a.familyRate - b.familyRate || b.priority - a.priority).slice(0, 6),
     incomplete: verified.some((result) => result.status === "rejected"),
   };
 }
