@@ -58,8 +58,11 @@ test("browses the fixture catalogue and opens a yacht", async ({ page }) => {
 });
 
 test("returns 404 for a yacht outside the fixture catalogue", async ({ page }) => {
-  const response = await page.goto("/charter-yachts/bbbbbbbbbbbbbbbbbbbbbbbb");
-  expect(response?.status()).toBe(404);
+  for (const id of ["bbbbbbbbbbbbbbbbbbbbbbbb", "nonexistent-yacht"]) {
+    const response = await page.goto(`/charter-yachts/${id}`);
+    expect(response?.status()).toBe(404);
+    await expect(page.getByText("This page could not be found.", { exact: true })).toBeVisible();
+  }
 });
 
 test("publishes the public canonical for catalogue and managed yacht listings", async ({ page }) => {

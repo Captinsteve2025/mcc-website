@@ -49,16 +49,16 @@ test("homepage cards open their charter guides", async ({ page }) => {
 
 test("homepage advice buttons share the Start Planning conversation and restore focus", async ({ page }) => {
   await page.goto("/");
-  const expertAdvice = page.getByRole("button", { name: "Get Expert Advice", exact: true });
+  const findYacht = page.getByRole("button", { name: "Find my perfect Yacht", exact: true });
   const expertsGuide = page.getByRole("button", { name: "Let our experts guide you", exact: true });
   const startPlanning = page.getByRole("button", { name: "Start Planning", exact: true });
   const concierge = page.getByRole("dialog", { name: "MCC AI Charter Concierge" });
 
-  await expertAdvice.click();
+  await findYacht.click();
   await expect(concierge.getByRole("heading", { name: "Where would you like to sail?" })).toBeVisible();
   await concierge.getByRole("button", { name: "Bahamas", exact: true }).click();
   await page.keyboard.press("Escape");
-  await expect(expertAdvice).toBeFocused();
+  await expect(findYacht).toBeFocused();
 
   for (const launcher of [expertsGuide, startPlanning]) {
     await launcher.click();

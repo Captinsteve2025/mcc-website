@@ -42,6 +42,32 @@ test("filters date conflicts and verifies the managed register and onboard divin
   expect((await search({ ...trip, cabins: 4 })).matches).toHaveLength(0);
 });
 
+for (const width of [1440, 768, 390, 320]) {
+  test(`homepage shows comparable concierge rates before requesting email at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto(origin);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your Caribbean Yacht Charter Starts Here");
+    await page.getByRole("button", { name: "Find my perfect Yacht", exact: true }).click();
+    const concierge = page.getByRole("dialog", { name: "MCC AI Charter Concierge" });
+    await concierge.getByRole("button", { name: "British Virgin Islands", exact: true }).click();
+    await concierge.getByRole("button", { name: "6 guests", exact: true }).click();
+    const match = concierge.getByRole("article").filter({ has: page.getByRole("heading", { name: "ATLAS", exact: true }) });
+    await expect(match.getByText("USD $25,000 per week", { exact: true })).toBeVisible({ timeout: 15_000 });
+    await expect(match.getByText("About $595 per guest per night", { exact: true })).toBeVisible();
+    await expect(match.getByText("Based on 6 guests and 7 nights", { exact: true })).toBeVisible();
+    await expect(match.getByText("Fits 6 guests in 3 cabins · managed by our BVI team", { exact: true })).toBeVisible();
+    await expect(match.getByText("Plus 5% advance provisioning allowance (APA)", { exact: true })).toBeVisible();
+    await match.getByText("Published rate terms", { exact: true }).click();
+    await expect(match.getByText("Crew gratuity is excluded.", { exact: true })).toBeVisible();
+    await expect(concierge.getByRole("textbox", { name: "Email address" })).toHaveCount(0);
+
+    await concierge.getByRole("button", { name: "6 guests · Change", exact: true }).click();
+    await concierge.getByRole("button", { name: "4 guests", exact: true }).click();
+    await expect(match.getByText("From USD $25,000 / week · All-inclusive · Party rate on request")).toBeVisible({ timeout: 15_000 });
+    await expect(match.getByText("per guest per night")).toHaveCount(0);
+  });
+}
+
 test("sends a guest-only shortlist and retries a failed email without duplicate intake", async ({ request }) => {
   const shortlist = await (await request.post(api + "/search", { data: { trip } })).json();
   const reference = randomUUID();

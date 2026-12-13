@@ -37,7 +37,7 @@ function validYachtId(value: unknown): value is string {
   return typeof value === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 64;
 }
 
-export function charterAttribution() {
+export function charterAttribution(viewedYacht?: NonNullable<Journey["yacht"]>) {
   const page = enquiryPage(window.location.pathname) ?? "/";
   const params = new URLSearchParams(window.location.search);
   const campaign = campaignAttribution(params);
@@ -63,9 +63,12 @@ export function charterAttribution() {
     journey = { ...current, destination: current.destination ?? explicitMarketingArea ?? area };
   }
 
-  if ((section === "managed-yachts" || section === "charter-yachts") && validYachtId(slug)) {
-    const name = document.querySelector("h1")?.textContent?.trim().slice(0, 100);
-    if (name) journey.yacht = { id: slug, name };
+  if (validYachtId(slug)) {
+    const name = section === "charter-yachts" && viewedYacht?.id === slug
+      ? viewedYacht.name
+      : section === "managed-yachts" ? document.querySelector("h1")?.textContent : undefined;
+    const yachtName = name?.trim().slice(0, 100);
+    if (yachtName) journey.yacht = { id: slug, name: yachtName };
   }
 
   try {

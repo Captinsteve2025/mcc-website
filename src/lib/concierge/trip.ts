@@ -39,7 +39,9 @@ export type Match = {
   rate: string;
   amount: number | null;
   basis: string | null;
+  rateTerms?: { apa: number | null; notes: string[] };
   reason: string;
+  fitReason?: string;
   managed: boolean;
   availability: string;
 };

@@ -416,6 +416,7 @@ test.describe("browser", () => {
     await expect(page.getByLabel("Cruising area")).toHaveValue("bahamas");
     await expect(page.getByLabel("Preferred yacht")).toHaveValue("Fixture Catamaran");
     expect(new URL(page.url()).searchParams.get("origin")).toBe("/the-bahamas/");
+    expect(new URL(page.url()).searchParams.get("utm_source")).toBe("journey");
   });
 
   test("form controls support keyboard navigation and focus a guest validation error", async ({ page }) => {
