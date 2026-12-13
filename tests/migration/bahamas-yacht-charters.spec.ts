@@ -5,6 +5,8 @@ const path = "/the-bahamas";
 const canonical = "https://www.mycaribbeancharters.com/the-bahamas";
 const fleet = "/charter-yachts?destination=bahamas";
 const proposal = "/request-my-yacht-proposal?destination=bahamas";
+// The fixture catalogue shares a 60-second CYA request window with the suite.
+const catalogueTestTimeout = 120_000;
 
 checkMigrationPage({
   path,
@@ -13,8 +15,7 @@ checkMigrationPage({
   title: "Bahamas Yacht Charter | Luxury Crewed & Private Yachts",
   description: "Plan a private Bahamas yacht charter with My Caribbean Charters. Discover Nassau, Palm Cay, the Exumas and the Abacos, and browse Bahamas charter yachts.",
   canonical,
-  // Catalogue links share the fixture server's CYA request budget.
-  linkCheckTimeout: 120_000,
+  linkCheckTimeout: catalogueTestTimeout,
   callsToAction: [
     { name: "Browse Bahamas yachts", href: fleet },
     { name: "Open the Bahamas fleet", href: fleet },
@@ -36,11 +37,12 @@ test("the previous Bahamas URL permanently redirects and preserves attribution",
 });
 
 test("Bahamas inventory and proposal links carry through the destination", async ({ page, isMobile }) => {
+  test.setTimeout(catalogueTestTimeout);
   await page.setViewportSize(isMobile ? { width: 320, height: 844 } : { width: 1440, height: 900 });
   await page.goto(path);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
   await page.getByRole("link", { name: "Browse Bahamas yachts", exact: true }).click();
-  await expect(page).toHaveURL(/\/charter-yachts\?destination=bahamas$/);
+  await expect(page).toHaveURL(/\/charter-yachts\?destination=bahamas$/, { timeout: 75_000 });
   await expect(page.getByRole("combobox", { name: "Destination", exact: true })).toHaveValue("bahamas");
 
   await page.goto(path);
