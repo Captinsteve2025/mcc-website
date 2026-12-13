@@ -19,6 +19,7 @@ import {
   FileText,
 } from "lucide-react";
 import { Header } from "@/components/Header";
+import { CatalogueYachtAttribution } from "@/components/CharterAttribution";
 import { Footer } from "@/components/Footer";
 import { CourtesyHold } from "@/components/concierge/CourtesyHold";
 import { asDestination, isDate, validNumber, yachtIdPattern } from "@/lib/concierge/trip";
@@ -126,14 +127,6 @@ export default async function YachtDetailPage({
   const { id } = await params;
   if (!CYA_YACHT_ID.test(id)) notFound();
 
-  const query = await searchParams;
-  const one = (key: string) => {
-    const value = query[key];
-    return (Array.isArray(value) ? value[0] : value) ?? "";
-  };
-  const preferredDates = [one("start"), one("end")].filter(Boolean).join(" to ");
-  const guests = one("guests").replace(/\D/g, "");
-  const destination = one("destination");
   const specialOffers = getYachtPublicSpecialOffers(id.toLowerCase());
 
   let yacht: Record<string, unknown> | null = null;
@@ -157,6 +150,28 @@ export default async function YachtDetailPage({
 
   if (!yacht) notFound();
 
+  // Resolve the listing before sending a loading shell so a definite miss
+  // can set the HTTP status. Valid listings can still stream their details.
+  return (
+    <Suspense fallback={<ManagedYachtPreview id={id} name={str(yacht.yachtName) ?? undefined} pending />}>
+      <YachtDetailContent id={id} yacht={yacht} query={await searchParams} specialOffers={specialOffers} />
+    </Suspense>
+  );
+}
+
+async function YachtDetailContent({ id, yacht, query, specialOffers }: {
+  id: string;
+  yacht: Record<string, unknown>;
+  query: Record<string, string | string[] | undefined>;
+  specialOffers: ReturnType<typeof getYachtPublicSpecialOffers>;
+}) {
+  const one = (key: string) => {
+    const value = query[key];
+    return (Array.isArray(value) ? value[0] : value) ?? "";
+  };
+  const preferredDates = [one("start"), one("end")].filter(Boolean).join(" to ");
+  const guests = one("guests").replace(/\D/g, "");
+  const destination = one("destination");
   const subject = subjectFromDetail(yacht, id);
   const partySize = /^\d{1,3}$/.test(one("guests")) ? Number(one("guests")) : 0;
   if (partySize > 0) subject.guests = partySize;
@@ -295,6 +310,7 @@ export default async function YachtDetailPage({
             </Link>
             <div className="lg:flex lg:items-end lg:justify-between lg:gap-6">
               <div className="min-w-0">
+                <CatalogueYachtAttribution id={id} name={name} />
                 <h1 className="break-words font-display text-4xl font-normal italic leading-tight md:text-5xl">{name}</h1>
                 <p className="mt-1 text-white/80">
                   {[builder, year !== null ? `Built ${year}` : null].filter(Boolean).join(" | ") || (yachtType ?? "Charter yacht")}

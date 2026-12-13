@@ -13,6 +13,8 @@ checkMigrationPage({
   title: "Bahamas Yacht Charter | Luxury Crewed & Private Yachts",
   description: "Plan a private Bahamas yacht charter with My Caribbean Charters. Discover Nassau, Palm Cay, the Exumas and the Abacos, and browse Bahamas charter yachts.",
   canonical,
+  // Catalogue links share the fixture server's CYA request budget.
+  linkCheckTimeout: 120_000,
   callsToAction: [
     { name: "Browse Bahamas yachts", href: fleet },
     { name: "Open the Bahamas fleet", href: fleet },

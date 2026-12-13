@@ -412,6 +412,10 @@ Find my perfect Yacht, Let our experts guide you, and Start Planning open the sa
 
 The managed fleet directory renders its roster links while Central Yacht Agent verifies listings and supplies photos. The directory keeps its roster links if that lookup exceeds three seconds. Yacht links show an opening status, and catalogue yacht pages load similar-yacht recommendations after rendering the selected yacht. Production release and verification are pending. [Managed yacht directory](https://www.mycaribbeancharters.com/managed-yachts)
 
+### Catalogue yacht status and proposal handoff (Implemented for review)
+
+Catalogue yacht pages resolve the listing before streaming supplementary details so a confirmed missing yacht returns HTTP 404. Valid yacht pages record the verified listing ID and name once rendered. The proposal flow can carry that yacht forward with the guest’s destination and campaign context. Production verification is pending.
+
 ### Similar-yacht recommendation deadline (Implemented for preview)
 
 Catalogue yacht pages give the recommendations section three seconds to load. When the deadline expires, the page finishes without the section. That request stops its shortlist lookups, and other pages can still use the shared catalogue refresh. Preview verification is tracked separately from production release.
