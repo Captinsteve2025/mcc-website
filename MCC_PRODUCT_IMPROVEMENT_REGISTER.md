@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Homepage CDN pilot (Implemented for preview)
+
+The public homepage document can be cached at Vercel's edge for 60 seconds. The rule excludes authorized requests, React Server Component requests and the legacy Sail & Stay redirect. The preview review compares fresh mobile visits with the uncached release and exercises the concierge and charter enquiry. Production approval follows the preview results.
+
 ### Footer, enquiry privacy and training links (Implemented for review)
 
 The footer and shared charter enquiry link to the published Privacy Policy. The form link opens in a new tab to preserve the guest's draft. The footer displays the Maritime Training badge without a placeholder link and omits the unpublished Terms of Service route. Training pages now link to the live yacht catalogue, St Martin training and course dates, or the existing owner programme enquiry. The release pull request records browser and production verification.

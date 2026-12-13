@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return ["/login", "/admin/special-offers"].map(source => ({
+    const privatePageHeaders = ["/login", "/admin/special-offers"].map(source => ({
       source,
       headers: [{
         key: "Content-Security-Policy",
@@ -29,6 +29,18 @@ const nextConfig: NextConfig = {
         ].join("; "),
       }],
     }));
+    return [
+      {
+        source: "/",
+        missing: [
+          { type: "header" as const, key: "authorization" },
+          { type: "header" as const, key: "rsc" },
+          { type: "query" as const, key: "mc_sail_stay" },
+        ],
+        headers: [{ key: "Vercel-CDN-Cache-Control", value: "public, max-age=60" }],
+      },
+      ...privatePageHeaders,
+    ];
   },
   // Build stamp consumed by the site-health deployment metadata card. Vercel
   // injects the commit hash itself (VERCEL_GIT_COMMIT_SHA); the timestamp is
