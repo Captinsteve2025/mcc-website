@@ -38,7 +38,7 @@ The BVI anchorages article links to Aquanimity, ATLAS and Athena. The all-inclus
 
 ### Homepage charter fit guide (Implemented for review)
 
-Four routes for families, first-time charterers, divers and celebration groups appear directly below the homepage hero. Each describes what to look for and links to an existing MCC guide or charter page. The primary button opens the existing AI Charter Concierge. Production acceptance follows preview review.
+Four routes for families, first-time charterers, divers and celebration groups appear directly below the homepage hero. Each opens a BVI crewed yacht shortlist in the existing catalogue. Matches use published CYA detail records and link directly to the yacht. The primary button opens the existing AI Charter Concierge on the homepage and in the shortlist. Production acceptance follows preview review.
 
 ### Homepage hero video (Approved for production)
 

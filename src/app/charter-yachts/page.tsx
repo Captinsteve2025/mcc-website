@@ -6,6 +6,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
 import { YachtNameSearch } from "@/components/yacht/YachtNameSearch";
+import { CharterConcierge, ConciergeTrigger } from "@/components/concierge/CharterConcierge";
+import { charterFitTitles, getCharterFitYachts, type CharterFit } from "./charter-fit";
 import {
   startYachtSearchSession,
   getOperatingAreas,
@@ -59,8 +61,14 @@ function readFilters(searchParams: Record<string, string | string[] | undefined>
 
 type CatalogueQuery = Record<string, string | string[] | undefined>;
 
+function readCharterFit(fit: CatalogueQuery[string]): CharterFit | null {
+  return typeof fit === "string" && Object.hasOwn(charterFitTitles, fit) ? fit as CharterFit : null;
+}
+
 export async function generateMetadata({ searchParams }: { searchParams: Promise<CatalogueQuery> }): Promise<Metadata> {
   const query = await searchParams;
+  const fit = readCharterFit(query.fit);
+  if (fit) return { ...catalogueMetadata, title: charterFitTitles[fit], alternates: undefined, robots: { index: false, follow: true } };
   const filters = readFilters(query);
   const page = Array.isArray(query.page) ? query.page[0] : query.page;
   if (Object.values(filters).some(Boolean) || Number.parseInt(page ?? "", 10) > 1) {
@@ -88,7 +96,7 @@ function yachtImage(yacht: Yacht): string | null {
   return typeof yacht.image === "string" && yacht.image.startsWith("https://") ? yacht.image : null;
 }
 
-function YachtCard({ yacht, detailHref }: { yacht: Yacht; detailHref: (id: string) => string }) {
+function YachtCard({ yacht, detailHref, matchReason }: { yacht: Yacht; detailHref: (id: string) => string; matchReason?: string }) {
   const image = yachtImage(yacht);
   const area = yachtAreaLabel(yacht);
   const price = yachtPrice(yacht);
@@ -134,6 +142,7 @@ function YachtCard({ yacht, detailHref }: { yacht: Yacht; detailHref: (id: strin
           )}
           {area && <li>{area}</li>}
         </ul>
+        {matchReason && <p className="mt-4 text-sm font-medium text-[#061625]">{matchReason}</p>}
         {price && <p className="mt-4 font-display text-xl italic text-[#061625]">{price}</p>}
         <div className="mt-auto pt-6">
           <Link
@@ -239,12 +248,51 @@ function RefinementBar({
   );
 }
 
+async function CharterFitCatalogue({ fit }: { fit: CharterFit }) {
+  const shortlist = await getCharterFitYachts(fit).catch(() => ({ matches: [], incomplete: true }));
+  return (
+    <div className="flex min-h-screen flex-col bg-[#F8F7F4]">
+      <Header />
+      <main className="flex-1">
+        <section className="bg-[#061625] px-4 pb-16 pt-36 text-center text-white md:pb-24 md:pt-44">
+          <h1 className="mx-auto max-w-3xl font-display text-5xl font-normal italic leading-tight md:text-6xl">{charterFitTitles[fit]}</h1>
+          <p className="mt-6 text-white/80">A shortlist of crewed yachts. Ask the concierge to check your dates and group needs.</p>
+        </section>
+        <section aria-label="Matching yachts" className="container mx-auto px-4 py-12 md:py-16">
+          {shortlist.matches.length > 0 ? (
+            <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {shortlist.matches.map(({ yacht, reason }) => (
+                <YachtCard key={String(yacht.id)} yacht={yacht} matchReason={reason} detailHref={(id) => `/charter-yachts/${id}`} />
+              ))}
+            </ul>
+          ) : (
+            <p className="text-center text-[#061625]/80">
+              {shortlist.incomplete ? "We couldn’t load the shortlist right now." : "We couldn’t verify a match in this shortlist."} The concierge can help find a yacht for your group.
+            </p>
+          )}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-5">
+            <CharterConcierge destination="british-virgin-islands" crewed>
+              <ConciergeTrigger className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#EE9739] px-6 py-3 font-semibold text-[#061625] hover:bg-[#EA6F33] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D85F2D]">
+                Find My Yacht with AI Concierge <ArrowRight className="size-4" aria-hidden="true" />
+              </ConciergeTrigger>
+            </CharterConcierge>
+            <Link href="/charter-yachts" className="text-sm font-semibold underline underline-offset-4">Browse all yachts</Link>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 export default async function CharterYachtsPage({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
+  const fit = readCharterFit(params.fit);
+  if (fit) return <CharterFitCatalogue fit={fit} />;
   const filters = readFilters(params);
   const page = Math.max(1, Number.parseInt(Array.isArray(params.page) ? params.page[0] : params.page ?? "1", 10) || 1);
 
