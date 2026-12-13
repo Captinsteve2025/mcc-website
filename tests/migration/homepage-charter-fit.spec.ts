@@ -20,12 +20,20 @@ for (const width of [1440, 768, 390, 320]) {
     const previousHeading = await section.evaluate(el => el.previousElementSibling?.querySelector("h1")?.textContent?.trim());
     expect(previousHeading).toBe("Your Caribbean Yacht Charter Starts Here");
     await expect(section.getByRole("heading", { level: 3 })).toHaveText(options.map(([name]) => name));
-    for (const [, label, fit] of options) {
-      await expect(section.getByRole("link", { name: label })).toHaveAttribute("href", `/charter-yachts?fit=${fit}`);
+    for (const [name, label, fit] of options) {
+      const card = section.getByRole("link", { name: label });
+      await expect(card).toHaveAttribute("href", `/charter-yachts?fit=${fit}`);
+      await expect(card.getByRole("heading", { name })).toBeVisible();
+      const photo = card.getByRole("img");
+      await photo.scrollIntoViewIfNeeded();
+      await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
     }
 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    await testInfo.attach(`homepage-charter-fit-${width}px`, { body: await section.screenshot(), contentType: "image/png" });
+    await testInfo.attach(`homepage-charter-fit-${width}px`, {
+      body: await section.screenshot({ style: "header { visibility: hidden; }" }),
+      contentType: "image/png",
+    });
 
     const trigger = section.getByRole("button", { name: "Find My Yacht with AI Concierge" });
     await trigger.focus();
@@ -59,7 +67,7 @@ test("charter-fit results link to verified yachts with the reason they match", a
 
   await page.route(url => url.origin !== baseURL, route => route.abort());
   await page.goto("/");
-  await page.getByRole("link", { name: "View yachts with scuba options" }).click();
+  await page.getByRole("link", { name: "View yachts with scuba options" }).getByRole("img").click();
   await expect(page.getByRole("heading", { name: "BVI Yachts for Scuba Divers" })).toBeVisible();
   await page.getByRole("link", { name: "View Fixture Crewed Sailing Cat", exact: true }).click();
   await expect(page).toHaveURL(/\/charter-yachts\/720000000000000000000002$/);
