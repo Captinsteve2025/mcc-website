@@ -15,6 +15,7 @@ checkMigrationPage({
     { name: "Request a Yacht Proposal", href: proposalLink },
     { name: "Browse Charter Yachts", href: "/charter-yachts" },
     { name: "Start Your Charter Enquiry", href: proposalLink },
+    { name: "BVI-based team", href: "/about-andrea-expert-caribbean-yacht-broker" },
   ],
 });
 

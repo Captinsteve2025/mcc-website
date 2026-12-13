@@ -140,7 +140,11 @@ export default function BookingProcessPage() {
               Why Use a Charter Broker?
             </h2>
             <p className="mt-4 leading-relaxed text-white/90">
-              Our BVI-based team knows local crews and fleets. We use that experience to compare options for your group, explain what’s included and help coordinate with the operator as you get ready to sail.
+              Our{" "}
+              <Link href="/about-andrea-expert-caribbean-yacht-broker" className="font-semibold text-white underline decoration-[#EE9739] underline-offset-4">
+                BVI-based team
+              </Link>{" "}
+              knows local crews and fleets. We use that experience to compare options for your group, explain what’s included and help coordinate with the operator as you get ready to sail.
             </p>
             <Button asChild className="mt-6 h-auto min-h-12 max-w-full whitespace-normal rounded-full px-5 py-3 text-[#061625]">
               <Link href={enquiryHref}>Start Your Charter Enquiry <ArrowRight aria-hidden="true" /></Link>
