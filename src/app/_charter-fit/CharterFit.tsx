@@ -6,7 +6,7 @@ import { ConciergeTrigger } from "@/components/concierge/CharterConcierge";
 const charterFits = [
   {
     name: "Families",
-    advice: "Look for cabins that suit your sleeping arrangements, an easy swim platform, and a crew comfortable hosting children of your ages.",
+    advice: "Start with an all-inclusive crewed yacht. Ask about cabin layouts, easy swim access, and what works for your children’s ages.",
     fit: "families",
     link: "View family-friendly yachts",
     image: "/images/crewed-charter-catamaran.webp",

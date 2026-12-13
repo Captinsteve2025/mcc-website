@@ -60,7 +60,16 @@ test("charter-fit results link to verified yachts with the reason they match", a
     expect(html).toContain('name="robots" content="noindex, follow"');
     expect(html).not.toContain('/charter-yachts/720000000000000000000004'); // captain-only
     expect(html).not.toContain('/charter-yachts/720000000000000000000005'); // Antigua
-    if (fit === "families") expect(html).not.toContain('/charter-yachts/720000000000000000000003'); // children excluded
+    if (fit === "families") {
+      const unconfirmed = '/charter-yachts/720000000000000000000002';
+      const lowerRate = '/charter-yachts/720000000000000000000009';
+      expect(html).toContain(unconfirmed);
+      expect(html).toContain(lowerRate);
+      expect(html).toContain('Confirm children’s age suitability with the crew.');
+      expect(html.indexOf(`/charter-yachts/${id}`)).toBeLessThan(html.indexOf(lowerRate));
+      expect(html.indexOf(lowerRate)).toBeLessThan(html.indexOf(unconfirmed));
+      expect(html).not.toContain('/charter-yachts/720000000000000000000003'); // children excluded
+    }
     if (fit === "divers") expect(html).toContain("Rendezvous scuba diving listed");
     await response.dispose();
   }
