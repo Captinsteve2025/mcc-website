@@ -100,7 +100,7 @@ const catalogue = [
   { ...catalogueYacht, id: "720000000000000000000006", yachtName: "Fixture Crewed Catamaran Six", length: 79, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
   { ...catalogueYacht, id: "720000000000000000000007", yachtName: "Fixture Crewed Catamaran Seven", length: 78, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
   { ...catalogueYacht, id: "720000000000000000000008", yachtName: "Fixture Crewed Catamaran Eight", length: 77, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
-  { ...catalogueYacht, id: "720000000000000000000009", yachtName: "Fixture Value Catamaran", length: 45, crewDetails: featuredCrew, prices: [{ paxes: 4, price: 15000 }] },
+  { ...catalogueYacht, id: "720000000000000000000009", yachtName: "Fixture Value Catamaran", length: 45, pax: 6, crewDetails: featuredCrew, prices: [{ paxes: 4, price: 15000 }] },
   ...[
     ["Alpha"], ["Bravo"], ["Charlie"], ["Delta"], ["Broker"], ["Expired"], ["Upcoming"],
     ["Bahamas", ["Bahamas"]], ["Open End", ["Caribbean Leewards"]],
