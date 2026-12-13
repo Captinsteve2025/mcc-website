@@ -36,6 +36,8 @@ import { YachtRecommendations } from "@/components/yacht/YachtRecommendations";
 import { ManagedYachtPreview } from "@/components/yacht/ManagedYachtPreview";
 import { CyaApiError, getYachtDetail, withYachtPagePriority, yachtSeasonAreaNames } from "@/lib/cya";
 import { mccFleetRegister } from "@/lib/mcc-fleet-register";
+import { canonicalUrl, MCC_ORGANIZATION_ID } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { loadYachtRecommendations, subjectFromDetail } from "@/lib/similar-yachts";
 import { getYachtCrew, getYachtAvailability, mergeCrewProfiles } from "@/lib/yacht-content";
 import {
@@ -73,9 +75,18 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { id } = await params;
   if (!CYA_YACHT_ID.test(id)) return {};
   try {
-    return cyaYachtSocialMetadata(id, await loadDetail(id));
-  } catch {
-    return { title: "Charter Yacht | My Caribbean Charters" };
+    const yacht = await loadDetail(id);
+    const metadata = cyaYachtSocialMetadata(id, yacht);
+    return yacht.viewyacht_show === false ? { ...metadata, robots: { index: false, follow: true } } : metadata;
+  } catch (error) {
+    if (error instanceof CyaApiError && error.status === 404) notFound();
+    // Keep the existing proposal/offer fallback usable during an upstream
+    // outage. A fallback response must never replace the real yacht in search.
+    const name = mccFleetRegister.find(entry => entry.cyaId === id)?.name;
+    return {
+      title: name ? `${name} | My Caribbean Charters` : "Charter Yacht | My Caribbean Charters",
+      alternates: { canonical: canonicalUrl(`/charter-yachts/${id}`) },
+    };
   }
 }
 
@@ -136,6 +147,7 @@ export default async function YachtDetailPage({
     if (error instanceof CyaApiError && error.status === 404) notFound();
     const managed = mccFleetRegister.find(entry => entry.cyaId === id);
     const offers = await specialOffers;
+    if (!managed && offers.length === 0) throw error;
     return (
       <>
         <ManagedYachtPreview id={id} name={managed?.name ?? offers[0]?.yacht_name} />
@@ -150,13 +162,9 @@ export default async function YachtDetailPage({
 
   if (!yacht) notFound();
 
-  // Resolve the listing before sending a loading shell so a definite miss
-  // can set the HTTP status. Valid listings can still stream their details.
-  return (
-    <Suspense fallback={<ManagedYachtPreview id={id} name={str(yacht.yachtName) ?? undefined} pending />}>
-      <YachtDetailContent id={id} yacht={yacht} query={await searchParams} specialOffers={specialOffers} />
-    </Suspense>
-  );
+  // Keep the primary yacht content outside streaming fallbacks. Independent
+  // widgets below can still stream without inserting a second heading.
+  return <YachtDetailContent id={id} yacht={yacht} query={await searchParams} specialOffers={specialOffers} />;
 }
 
 async function YachtDetailContent({ id, yacht, query, specialOffers }: {
@@ -195,6 +203,16 @@ async function YachtDetailContent({ id, yacht, query, specialOffers }: {
 
   const name = str(yacht.yachtName) ?? "Unnamed yacht";
   const gallery = collectGallery(yacht);
+  const listingUrl = canonicalUrl(`/charter-yachts/${id}`);
+  const serviceSchema = str(yacht.yachtName) && yacht.viewyacht_show !== false ? {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${listingUrl}#charter`,
+    url: listingUrl,
+    name: `${name} yacht charter`,
+    serviceType: "Yacht charter",
+    provider: { "@id": MCC_ORGANIZATION_ID },
+  } : null;
   const accommodation = parseAccommodation(yacht);
   const hasAccommodationFacts = accommodation.pax !== null || accommodation.cabins !== null || Boolean(accommodation.bathrooms);
   const hasAccommodation = hasAccommodationFacts || Boolean(accommodation.configLine || accommodation.description || accommodation.otherFields.length);
@@ -296,6 +314,7 @@ async function YachtDetailContent({ id, yacht, query, specialOffers }: {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f8f7f4]">
+      {serviceSchema && <JsonLd data={serviceSchema} />}
       <Header compact />
 
       <main className="flex-1">

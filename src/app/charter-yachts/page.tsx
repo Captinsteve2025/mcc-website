@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Users, BedDouble, Ruler, SlidersHorizontal, CalendarDays, TriangleAlert } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -14,9 +15,9 @@ import {
   type Yacht,
 } from "@/lib/cya";
 
-export const metadata: Metadata = {
+const catalogueMetadata: Metadata = {
   title: "Charter Yachts | Live Listings from My Caribbean Charters",
-  alternates: { canonical: "https://www.mycaribbeancharters.com/charter-yachts" },
+  alternates: { canonical: canonicalUrl("/charter-yachts") },
   description:
     "Search live crewed and bareboat charter yacht listings from Central Yacht Agent by destination, yacht type and guest count, with indicative starting rates.",
 };
@@ -54,6 +55,18 @@ function readFilters(searchParams: Record<string, string | string[] | undefined>
     guests: one("guests").slice(0, 3).replace(/\D/g, ""),
     name: one("name").slice(0, 60),
   };
+}
+
+type CatalogueQuery = Record<string, string | string[] | undefined>;
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<CatalogueQuery> }): Promise<Metadata> {
+  const query = await searchParams;
+  const filters = readFilters(query);
+  const page = Array.isArray(query.page) ? query.page[0] : query.page;
+  if (Object.values(filters).some(Boolean) || Number.parseInt(page ?? "", 10) > 1) {
+    return { ...catalogueMetadata, alternates: undefined, robots: { index: false, follow: true } };
+  }
+  return catalogueMetadata;
 }
 
 function yachtAreaLabel(yacht: Yacht): string | null {

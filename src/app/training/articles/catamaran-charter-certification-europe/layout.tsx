@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     title: "How to Get Certified to Charter a Catamaran in Europe",
     description:
       "Complete guide to catamaran charter certification for European waters. ICC, SLC, and NauticEd requirements for Mediterranean sailing.",
-    url: "https://services.virginislandsyachtbroker.com/training/articles/catamaran-charter-certification-europe",
+    url: canonicalUrl("/training/articles/catamaran-charter-certification-europe"),
     siteName: "Virgin Islands Yacht Broker",
     images: [
       {
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     images: ["https://services.virginislandsyachtbroker.com/bali/5-4/5-4-01.jpg"],
   },
   alternates: {
-    canonical: "https://services.virginislandsyachtbroker.com/training/articles/catamaran-charter-certification-europe",
+    canonical: canonicalUrl("/training/articles/catamaran-charter-certification-europe"),
   },
 };
 

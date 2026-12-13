@@ -147,6 +147,8 @@ const managedFleetListings = [
   ["6a873c1014a03f6e63589afd", "ATHENA", "Lagoon"],
   ["6af35196bf0715879cfe009e", "ESCAPADE", "Lagoon"],
   ["6a082e23ce6b8709506e0234", "AD ASTRA", "Bali Catamarans"],
+  ["69f83bfe8ae166becdd09e45", "ATLAS", "Bali Catamarans"],
+  ["6a885b2c7c04d5d8b0e5fe8c", "SAINT SOPHIE", "Fountaine Pajot"],
   ["69f83c328ae166becdd09e57", "AQUATIC ODYSSEY", "Bali Catamarans"],
   ["6a947ca05e5fe48061ee4ea5", "SEA MONKEYS", "Fountaine Pajot"],
   ["6adbaed870f70e55ebea68cc", "LYRA", "Bali Catamarans"],
@@ -239,6 +241,11 @@ globalThis.fetch = (input, init) => {
       ];
       return Promise.resolve(Response.json({ yachts, totalYachts: yachts.length }));
     }
+    if (limit === 100 && !Object.keys(filters ?? {}).length && !JSON.parse(init?.body ?? "{}").searchTerm) {
+      const hidden = { ...catalogue[0], id: "bbbbbbbbbbbbbbbbbbbbbbbb", viewyacht_show: false };
+      const records = [...catalogue, catalogue[0], hidden, { id: "invalid", yachtName: "Invalid listing" }];
+      return Promise.resolve(Response.json({ yachts: records, totalYachts: records.length }));
+    }
     const pageSize = limit === 200 ? 12 : 2;
     const offset = (page - 1) * pageSize;
     return Promise.resolve(Response.json({ yachts: catalogue.slice(offset, offset + pageSize), totalYachts: catalogue.length }));
@@ -249,6 +256,9 @@ globalThis.fetch = (input, init) => {
   if (url.pathname === "/yachts_get/69f34bbdb5a1600bf7858714") {
     const id = "69f34bbdb5a1600bf7858714";
     return Promise.resolve(Response.json({ ...yacht, id, _id: id, yachtName: "Adeona" }));
+  }
+  if (url.pathname === "/yachts_get/999999999999999999999999") {
+    return Promise.resolve(Response.json({ message: "Fixture upstream outage" }, { status: 503 }));
   }
   if (url.pathname.startsWith("/yachts_get/")) {
     const fleetDetail = managedFleetDetail(url.pathname.split("/").at(-1), yacht);

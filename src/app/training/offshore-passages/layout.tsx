@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Offshore Passage Training | Ocean Sailing | VIYB",
     description: "Master offshore sailing with professional passage training. Ocean navigation, weather routing, and passage planning.",
-    url: "https://services.virginislandsyachtbroker.com/training/offshore-passages",
+    url: canonicalUrl("/training/offshore-passages"),
     siteName: "Virgin Islands Yacht Broker",
     images: [
       {
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     images: ["https://services.virginislandsyachtbroker.com/hero/bali-52-sailing.jpg"],
   },
   alternates: {
-    canonical: "https://services.virginislandsyachtbroker.com/training/offshore-passages",
+    canonical: canonicalUrl("/training/offshore-passages"),
   },
 };
 

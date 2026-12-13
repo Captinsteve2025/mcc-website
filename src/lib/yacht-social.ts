@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { yachtSeasonAreaNames, type Yacht } from "@/lib/cya";
-import { MCC_SITE_URL } from "@/lib/managed-yachts";
+import { canonicalUrl } from "@/lib/seo";
 import { cleanText, guestAgeRestriction, lengthWithUnit, parseAccommodation, parseSeasons, str } from "@/lib/yacht-detail";
 
 export const SOCIAL_IMAGE_WIDTH = 1200;
@@ -35,13 +35,13 @@ function cruisingArea(yacht: Yacht) {
 export function buildYachtSocialMetadata(
   title: string,
   description: string,
-  listingPath: string,
+  listingPath: `/${string}`,
   imageId: string,
   imageAlt: string,
 ): Metadata {
-  const url = new URL(listingPath, YACHT_SITE_ORIGIN).href;
+  const url = canonicalUrl(listingPath);
   const image = {
-    url: new URL(`/api/yacht-social-image/${encodeURIComponent(imageId)}`, YACHT_SITE_ORIGIN).href,
+    url: canonicalUrl(`/api/yacht-social-image/${encodeURIComponent(imageId)}`),
     width: SOCIAL_IMAGE_WIDTH,
     height: SOCIAL_IMAGE_HEIGHT,
     type: "image/jpeg",
@@ -50,7 +50,7 @@ export function buildYachtSocialMetadata(
   return {
     title,
     description,
-    alternates: { canonical: new URL(listingPath, MCC_SITE_URL).href },
+    alternates: { canonical: url },
     openGraph: { type: "website", siteName, locale: "en_US", title, description, url, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
@@ -80,7 +80,7 @@ export function cyaYachtSocialMetadata(id: string, yacht: Yacht): Metadata {
   const guestSummary = guestCount && guestCount > 0
     ? ` for up to ${guestCount} ${ageRestriction ? "adults" : guestCount === 1 ? "guest" : "guests"}` : "";
   const article = /^[aeiou]/i.test(vessel) || /^(8\d|11|18)-/.test(vessel) ? "an" : "a";
-  const lead = area.lead === "Charter" ? `Charter ${name}, ` : `${area.lead} `;
+  const lead = area.lead === "Charter" ? `Charter ${name}, ` : `${area.lead} ${name}, `;
   const description = `${lead}${article} ${vessel}${cabinSummary}${guestSummary}.`;
 
   return buildYachtSocialMetadata(

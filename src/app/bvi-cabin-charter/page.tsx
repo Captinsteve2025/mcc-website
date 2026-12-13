@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,8 +21,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "https://www.mycaribbeancharters.com/bvi-cabin-charter" },
-  openGraph: { title, description, type: "website", siteName: "My Caribbean Charters" },
+  alternates: { canonical: canonicalUrl("/bvi-cabin-charter") },
+  openGraph: { title, description, url: canonicalUrl("/bvi-cabin-charter"), type: "website", siteName: "My Caribbean Charters" },
 };
 
 const experience = [

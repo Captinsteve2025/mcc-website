@@ -13,7 +13,6 @@ export type FeaturedStay = {
   fit: string;
 };
 
-const mcc = "https://www.mycaribbeancharters.com";
 const images = "/images/sail-stay";
 
 export const featuredYachts: readonly FeaturedStay[] = [
@@ -21,7 +20,7 @@ export const featuredYachts: readonly FeaturedStay[] = [
     id: "songbird",
     name: "Songbird",
     kind: "yacht",
-    href: `${mcc}/?mc_sail_stay=songbird`,
+    href: "/sail-stay-bvi/songbird",
     photos: [
       { src: `${images}/songbird.webp`, label: "Exterior", alt: "Songbird catamaran at anchor in turquoise water" },
       { src: `${images}/quick-view/songbird-flybridge.webp`, label: "Flybridge", alt: "Open seating and deck space on Songbird’s flybridge" },
@@ -36,7 +35,7 @@ export const featuredYachts: readonly FeaturedStay[] = [
     id: "ad-astra-5-4",
     name: "AD ASTRA 5.4",
     kind: "yacht",
-    href: `${mcc}/managed-yachts/ad-astra-5-4/`,
+    href: "/charter-yachts/6a082e23ce6b8709506e0234",
     photos: [
       { src: `${images}/ad-astra.webp`, label: "Exterior", alt: "AD ASTRA 5.4 sailing with black sails in the British Virgin Islands" },
       { src: `${images}/quick-view/ad-astra-flybridge.webp`, label: "Flybridge", alt: "Seating on the open upper deck of AD ASTRA 5.4" },
@@ -69,7 +68,7 @@ export const featuredVillas: readonly FeaturedStay[] = [
     id: "nanny-cay-condo",
     name: "Nanny Cay Condo",
     kind: "villa",
-    href: `${mcc}/?mc_sail_stay=nanny-cay-condo`,
+    href: "/sail-stay-bvi/nanny-cay-condo",
     photos: [
       { src: `${images}/nanny-cay.webp`, label: "Nanny Cay Marina", alt: "Aerial view of Nanny Cay Marina and its beaches on Tortola" },
       { src: `${images}/quick-view/nanny-cay-living.webp`, label: "Living room", alt: "Living room at Nanny Cay Condo" },
@@ -84,7 +83,7 @@ export const featuredVillas: readonly FeaturedStay[] = [
     id: "frenchmans-paradise",
     name: "Frenchmans Paradise",
     kind: "villa",
-    href: `${mcc}/?mc_sail_stay=frenchmans-paradise`,
+    href: "/sail-stay-bvi/frenchmans-paradise",
     photos: [
       { src: `${images}/frenchmans.webp`, label: "Villa exterior", alt: "Frenchmans Paradise villa above the coast on Frenchman’s Cay" },
       { src: `${images}/quick-view/frenchmans-pool.webp`, label: "Infinity pool", alt: "Infinity pool overlooking the water at Frenchmans Paradise" },
@@ -99,7 +98,7 @@ export const featuredVillas: readonly FeaturedStay[] = [
     id: "island-spice",
     name: "Island Spice",
     kind: "villa",
-    href: `${mcc}/?mc_sail_stay=island-spice`,
+    href: "/sail-stay-bvi/island-spice",
     photos: [
       { src: `${images}/island-spice.webp`, label: "Villa exterior", alt: "Island Spice villa and its ocean view in Virgin Gorda" },
       { src: `${images}/quick-view/island-spice-pool.webp`, label: "Pool", alt: "Island Spice pool surrounded by tropical gardens" },

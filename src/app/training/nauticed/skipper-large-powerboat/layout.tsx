@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Skipper Large Powerboat Course | NauticEd | My Caribbean Charters",
     description: "Learn to skipper large powerboats and power catamarans. Engine handling, docking, and navigation training.",
-    url: "https://mycaribbeancharters.com/training/nauticed/skipper-large-powerboat",
+    url: canonicalUrl("/training/nauticed/skipper-large-powerboat"),
     siteName: "My Caribbean Charters",
     images: [
       {
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     images: ["https://mycaribbeancharters.com/hero/bali-52-sailing.jpg"],
   },
   alternates: {
-    canonical: "https://mycaribbeancharters.com/training/nauticed/skipper-large-powerboat",
+    canonical: canonicalUrl("/training/nauticed/skipper-large-powerboat"),
   },
 };
 

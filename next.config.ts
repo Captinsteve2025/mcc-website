@@ -1,13 +1,24 @@
 import type { NextConfig } from "next";
 import { legacyRedirects } from "./legacy-redirects";
 
+const aliasPaths = legacyRedirects
+  .map(({ source }) => source.slice(1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+  .join("|");
+
 const nextConfig: NextConfig = {
+  // Emit metadata in the original head for every user agent. Page content can
+  // still stream through Suspense after the metadata is ready.
+  htmlLimitedBots: /.*/,
   // Match legacy aliases before applying the default slashless URL policy.
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [
       ...legacyRedirects.flatMap((rule) => [rule, { ...rule, source: `${rule.source}/` }]),
-      { source: "/:path+/", destination: "/:path+", permanent: true },
+      {
+        source: `/:path((?!(?:${aliasPaths})/$)(?:[^/]+/)*[^/]+)/`,
+        destination: "/:path",
+        permanent: true,
+      },
     ];
   },
   async headers() {
@@ -39,6 +50,10 @@ const nextConfig: NextConfig = {
         ],
         headers: [{ key: "Vercel-CDN-Cache-Control", value: "public, max-age=60" }],
       },
+      { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      ...(process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development" ? [
+        { source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      ] : []),
       ...privatePageHeaders,
     ];
   },

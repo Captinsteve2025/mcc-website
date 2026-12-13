@@ -7,7 +7,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { CharterAttribution } from "@/components/CharterAttribution";
-import { OrganizationSchema, WebSiteSchema, LocalBusinessSchema } from "@/components/StructuredData";
+import { MCC_ORIGIN } from "@/lib/seo";
+import { OrganizationSchema, WebSiteSchema } from "@/components/StructuredData";
 
 const gtmId = "GTM-W8SLH2F";
 const gtmBootstrap = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -26,10 +27,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(MCC_ORIGIN),
   title: "My Caribbean Charters | Luxury Yacht Charters in the Caribbean",
   description: "Discover the Caribbean's finest yacht charters. Crewed, bareboat, and cabin charters in the British Virgin Islands, US Virgin Islands, St Martin, Grenadines, and Bahamas.",
   keywords: "yacht charter, caribbean sailing, BVI charter, luxury yacht, crewed charter, bareboat",
-  robots: "index, follow",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -66,7 +67,6 @@ export default function RootLayout({
         {/* Global Structured Data for SEO */}
         <OrganizationSchema />
         <WebSiteSchema />
-        <LocalBusinessSchema />
 
         <CharterAttribution />
 

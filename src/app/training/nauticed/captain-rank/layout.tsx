@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Captain Rank Certification | NauticEd Advanced | My Caribbean Charters",
     description: "Achieve NauticEd's highest certification level. Advanced sailing skills and leadership for experienced sailors.",
-    url: "https://mycaribbeancharters.com/training/nauticed/captain-rank",
+    url: canonicalUrl("/training/nauticed/captain-rank"),
     siteName: "My Caribbean Charters",
     images: [
       {
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     images: ["https://mycaribbeancharters.com/hero/day-skipper.jpg"],
   },
   alternates: {
-    canonical: "https://mycaribbeancharters.com/training/nauticed/captain-rank",
+    canonical: canonicalUrl("/training/nauticed/captain-rank"),
   },
 };
 
