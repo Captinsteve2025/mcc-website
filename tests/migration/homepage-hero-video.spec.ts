@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 for (const width of [1440, 768, 390, 320]) {
-  test(`the homepage loads one sailboat video and lets visitors pause it at ${width}px`, async ({ page, isMobile }) => {
+  test(`the homepage loads one hero video and lets visitors pause it at ${width}px`, async ({ page, isMobile }) => {
     test.skip(Boolean(isMobile) !== (width < 768), "Run at the matching device profile");
     await page.setViewportSize({ width, height: 900 });
     const requestedVideos = new Set<string>();
@@ -13,7 +13,7 @@ for (const width of [1440, 768, 390, 320]) {
     await page.goto("/");
     const video = page.locator("video");
     const resolution = width < 768 ? 480 : 720;
-    const source = `/images/homepage/sailboat-at-anchor-${resolution}p.mp4`;
+    const source = `/images/homepage/caribbean-charter-${resolution}p.mp4`;
     await expect(video).toHaveAttribute("src", source);
     await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
     expect(await video.evaluate((element: HTMLVideoElement) => element.videoHeight)).toBe(resolution);
@@ -23,10 +23,12 @@ for (const width of [1440, 768, 390, 320]) {
   });
 }
 
-test("the homepage shows the hero poster when reduced motion is preferred", async ({ page }) => {
+test("the homepage shows the matching hero poster when reduced motion is preferred", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const poster = page.locator('img[src*="sailboat-at-anchor-poster.webp"]');
+  const poster = page.locator('picture img[src*="caribbean-charter-desktop-poster.webp"]');
+  const expectedPoster = `caribbean-charter-${isMobile ? "mobile" : "desktop"}-poster.webp`;
   await expect.poll(() => poster.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+  expect(await poster.evaluate((element: HTMLImageElement) => element.currentSrc)).toContain(expectedPoster);
   await expect(page.locator("video")).toHaveCount(0);
 });

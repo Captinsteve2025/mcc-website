@@ -10,9 +10,10 @@ const heroPoster = assetDirectory + "hero-poster.webp";
 
 export function CharterBackdrop({
   poster = heroPoster,
+  mobilePoster,
   videoSrc = assetDirectory + "tortola-hero.mp4",
   mobileVideoSrc,
-}: { poster?: string; videoSrc?: string; mobileVideoSrc?: string } = {}) {
+}: { poster?: string; mobilePoster?: string; videoSrc?: string; mobileVideoSrc?: string } = {}) {
   const video = useRef<HTMLVideoElement>(null);
   const [selectedSource, setSelectedSource] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -41,7 +42,14 @@ export function CharterBackdrop({
 
   return (
     <>
-      <Image src={poster} alt="" fill priority sizes="100vw" className="object-cover" />
+      {mobilePoster ? (
+        <picture className="absolute inset-0">
+          <source media="(width < 768px)" srcSet={mobilePoster} />
+          <Image src={poster} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="object-cover" />
+        </picture>
+      ) : (
+        <Image src={poster} alt="" fill priority sizes="100vw" className="object-cover" />
+      )}
       {selectedSource && !failed && (
         <video
           ref={video}
@@ -50,7 +58,7 @@ export function CharterBackdrop({
           loop
           playsInline
           preload="metadata"
-          poster={poster}
+          poster={mobilePoster ? undefined : poster}
           src={selectedSource}
           aria-hidden="true"
           onPlaying={() => { setReady(true); setPlaying(true); }}

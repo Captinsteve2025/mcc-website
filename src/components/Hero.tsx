@@ -53,9 +53,10 @@ export function Hero() {
     <section className="relative min-h-[640px] md:min-h-[700px] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 bg-[#061625]">
         <CharterBackdrop
-          poster="/images/homepage/sailboat-at-anchor-poster.webp"
-          videoSrc="/images/homepage/sailboat-at-anchor-720p.mp4"
-          mobileVideoSrc="/images/homepage/sailboat-at-anchor-480p.mp4"
+          poster="/images/homepage/caribbean-charter-desktop-poster.webp"
+          mobilePoster="/images/homepage/caribbean-charter-mobile-poster.webp"
+          videoSrc="/images/homepage/caribbean-charter-720p.mp4"
+          mobileVideoSrc="/images/homepage/caribbean-charter-480p.mp4"
         />
       </div>
 

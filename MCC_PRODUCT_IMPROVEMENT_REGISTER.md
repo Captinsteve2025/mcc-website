@@ -36,9 +36,9 @@ The shared Next.js layout installs Google Tag Manager. The general charter enqui
 
 The BVI anchorages article links to Aquanimity, ATLAS and Athena. The all-inclusive guide uses a fleet-focused search title and links to Athena and Adeona with the inclusions and terms published on their listings. The Antigua landing links to Adeona, whose published charter terms explicitly include delivery to Antigua. Dates, final terms and delivery fees are confirmed by enquiry. The three existing canonicals remain in use. Preview and commercial review are pending.
 
-### Homepage hero video (Implemented for review)
+### Homepage hero video (Approved for production)
 
-The homepage preview restores Steve’s original sailboat-at-anchor footage from `BP-clipped-1080.mp4`. It loads the compressed 720p MP4 at viewport widths of 768 px and above and the 480p MP4 on narrower screens. A still frame from the clip displays while the video loads, when playback fails, or when reduced motion is preferred. The pause control remains available during playback.
+The homepage uses the approved 13.6-second Caribbean charter cut. The silent 720p desktop MP4 (2.07 MB) opens with the yacht aerial. At widths below 768 px, the silent 480p mobile MP4 (0.97 MB) opens with the overhead shot. Each layout has a matching still while the video loads, when playback fails, or when reduced motion is preferred. The pause control remains available during playback. Cold-cache mobile testing confirmed delivery of only the 480p MP4 and a 61% reduction in video transfer size compared with the previous clip.
 
 ### St Martin featured yacht listings (Implemented)
 
