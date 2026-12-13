@@ -77,12 +77,19 @@ export function BreadcrumbSchema({ items }: { items: BreadcrumbItem[] }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
+    itemListElement: items.map(({ name, url }, index) => {
+      const target = new URL(url);
+      const breadcrumbUrl = target.hostname === "mycaribbeancharters.com" ||
+        target.hostname === "www.mycaribbeancharters.com"
+        ? canonicalUrl(`/${target.pathname.slice(1)}`)
+        : url;
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name,
+        item: breadcrumbUrl,
+      };
+    }),
   };
 
   return <JsonLd data={schema} />;
