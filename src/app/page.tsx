@@ -19,7 +19,12 @@ import { CharterConcierge } from "@/components/concierge/CharterConcierge";
 export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
   const canonical = canonicalUrl("/");
   const { openGraph } = await parent;
-  return { metadataBase: null, alternates: { canonical }, openGraph: { ...openGraph, url: canonical } };
+  return {
+    metadataBase: null,
+    alternates: { canonical },
+    openGraph: { ...openGraph, url: canonical },
+    robots: "index, follow",
+  };
 }
 
 export default function Home() {

@@ -60,8 +60,11 @@ export function checkMigrationPage(spec: MigrationPage) {
       await expect(page).toHaveTitle(spec.title);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", spec.description);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", spec.canonical);
-      const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+      const robots = await page.locator('meta[name="robots"], meta[name="googlebot"]').evaluateAll(
+        tags => tags.map(tag => tag.getAttribute("content") ?? "").join(", "),
+      );
       expect(robots).not.toMatch(/\bnoindex\b/i);
+      expect(response?.headers()["x-robots-tag"] ?? "").not.toMatch(/\bnoindex\b/i);
 
       const content = page.locator(spec.content);
       const links = await content.locator("a[href]").evaluateAll((elements) =>

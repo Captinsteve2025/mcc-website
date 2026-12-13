@@ -112,9 +112,9 @@ test("crawlers can read exclusions, and HTTP distinguishes missing, retired and 
 });
 
 
-test("a temporary yacht error keeps a usable proposal link after hydration", async ({ page, isMobile }) => {
+test("a temporary yacht error keeps a usable proposal link after hydration", async ({ page, baseURL, isMobile }) => {
   test.skip(Boolean(isMobile), "Check the error boundary once");
-  await page.route(url => url.origin !== "http://127.0.0.1:3170", route => route.abort());
+  await page.route(url => url.origin !== baseURL, route => route.abort());
   const result = await page.goto("/charter-yachts/999999999999999999999999");
   expect(result?.status()).toBe(500);
   await expect(page.getByRole("link", { name: "Request a charter proposal" }))
