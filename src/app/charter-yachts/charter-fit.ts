@@ -22,9 +22,13 @@ function hasCaptainAndChef(yacht: Yacht) {
   return crew.length >= 2 && crew.some(({ role }) => /\bcaptain\b/i.test(role)) && crew.some(({ role }) => /\bchef\b/i.test(role));
 }
 
+function childPolicy(yacht: Yacht) {
+  return yacht.ChildrenAllowed ?? yacht.children_allowed ?? yacht.kids_allowed;
+}
+
 function matchYacht(yacht: Yacht, fit: CharterFit, allInclusive: boolean): string | null {
   if (fit === "families") {
-    const allowed = yacht.ChildrenAllowed ?? yacht.children_allowed ?? yacht.kids_allowed;
+    const allowed = childPolicy(yacht);
     return allowed === true || /^(?:yes|true)$/i.test(str(allowed) ?? "") ? "Children welcome. Ask about age limits." : null;
   }
   if (fit === "first-time") return allInclusive ? "All-inclusive option with a captain and chef." : null;
@@ -70,13 +74,25 @@ export async function getCharterFitYachts(fit: CharterFit) {
       && (allInclusiveTerms.test(charterType ?? "") || /^plus expenses$/i.test(charterType ?? "")));
     if (!seasons.length) return null;
     const allInclusive = seasons.some(({ charterType }) => allInclusiveTerms.test(charterType ?? ""));
-    const reason = matchYacht(yacht, fit, allInclusive);
-    return reason ? { yacht: { ...yacht, id, image: collectGallery(yacht).find(({ src }) => src.startsWith("https://"))?.src }, reason, priority } : null;
+    const confirmedReason = matchYacht(yacht, fit, allInclusive);
+    let reason = confirmedReason;
+    if (fit === "families" && !reason) {
+      const policy = childPolicy(yacht);
+      const excludesChildren = policy === false || /^(?:no\b|false\b|0$|adults?[\s-]+only\b|(?:children|kids)\s+(?:are\s+)?not\s+(?:allowed|permitted|welcome)\b)/i.test(String(policy ?? "").trim());
+      const { pax, cabins } = parseAccommodation(yacht);
+      if (!excludesChildren && (pax ?? 0) >= 4 && (cabins ?? 0) >= 3) {
+        reason = `${cabins} guest cabins. Confirm children’s age suitability with the crew.`;
+      }
+    }
+    return reason ? {
+      yacht: { ...yacht, id, image: collectGallery(yacht).find(({ src }) => src.startsWith("https://"))?.src },
+      reason, priority, confirmed: Boolean(confirmedReason),
+    } : null;
   }));
 
   return {
     matches: verified.flatMap((result) => result.status === "fulfilled" && result.value ? [result.value] : [])
-      .sort((a, b) => b.priority - a.priority).slice(0, 6),
+      .sort((a, b) => Number(b.confirmed) - Number(a.confirmed) || b.priority - a.priority).slice(0, 6),
     incomplete: verified.some((result) => result.status === "rejected"),
   };
 }
