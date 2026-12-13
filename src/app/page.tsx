@@ -7,6 +7,7 @@ import { Hero } from "@/components/Hero";
 import { AuthoritySection } from "@/components/AuthoritySection";
 import { CharterStyles } from "@/components/CharterStyles";
 import { CrewedSpecialOffers } from "./charters/CrewedSpecialOffers";
+import { CharterFit } from "./_charter-fit/CharterFit";
 import { ManagedFleetSection } from "./_managed-fleet/ManagedFleetSection";
 import { Destinations } from "@/components/Destinations";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -50,6 +51,7 @@ export default function Home() {
       <Header />
       <CharterConcierge>
         <Hero />
+        <CharterFit />
         <CharterStyles />
         <CrewedSpecialOffers homepage />
         <AuthoritySection />
