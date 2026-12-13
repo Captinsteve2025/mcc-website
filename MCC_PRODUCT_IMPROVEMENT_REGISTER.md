@@ -406,7 +406,7 @@ The destination hub serves pre-sized, lazy-loaded JPEG copies of its six existin
 
 ### MCC AI Charter Concierge (Implemented for review)
 
-Get Expert Advice, Let our experts guide you, and Start Planning open the same concierge conversation on the homepage. Start Planning also opens the concierge on supported destination pages. Search uses the existing CYA catalogue and the MCC fleet register. Guests can refine matches before sharing an email and can request availability or a broker-reviewed courtesy hold. Shortlists use guest-only notifications through the existing private enquiry outbox. Preview acceptance, commercial review and the production release remain separate milestones.
+Find my perfect Yacht, Let our experts guide you, and Start Planning open the same concierge conversation on the homepage. Start Planning also opens the concierge on supported destination pages. Search uses the existing CYA catalogue and the MCC fleet register. Guests can refine matches before sharing an email and can request availability or a broker-reviewed courtesy hold. Each match shows a verified reason it fits the trip. When CYA supplies a weekly rate for the party size, the card shows the yacht total and an equivalent per-guest, per-night estimate, with published terms and fees where available. Shortlists use guest-only notifications through the existing private enquiry outbox. Preview acceptance, commercial review and the production release remain separate milestones.
 
 ### Managed yacht navigation (Implemented)
 

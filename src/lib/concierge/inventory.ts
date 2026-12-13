@@ -181,10 +181,26 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
   ].filter(Boolean);
 
   const priority = managedPriority(id);
+  const requirement = trip.requirements[0];
+  const preferenceReason = diveFit ? "Onboard diving is listed"
+    : sportFit ? "Watersports equipment is listed"
+    : foodFit || relaxFit ? "A chef is listed in the crew profile"
+    : childFit ? "The yacht welcomes families"
+    : null;
+  const fit = requirement ? `Matches your ${requirement.toLowerCase()} requirement`
+    : preferenceReason ?? `Fits ${trip.guests} guests${cabins ? ` in ${cabins} ${cabins === 1 ? "cabin" : "cabins"}` : ""}`;
+  const fitReason = [fit, priority > 0 && "managed by our BVI team", restrictedCapacity && "age restrictions may apply"]
+    .filter(Boolean).join(" · ");
+  const rateTerms = rate?.basis && selected ? {
+    apa: selected.season.apa,
+    notes: [...new Set([selected.season.terms, selected.season.additionalRateDetails].filter(
+      (note): note is string => Boolean(note)
+    ))],
+  } : undefined;
   return {
     id, name, image: collectGallery(yacht).find(image => image.src.startsWith("https://"))?.src ?? null,
     rate: rate?.rate ?? (holidayQuote ? "Holiday rate on request" : "Rate on request"), amount: rate?.amount ?? null, basis: rate?.basis ?? null,
-    reason: features.join(" · "), managed: priority > 0, priority,
+    rateTerms, reason: features.join(" · "), fitReason, managed: priority > 0, priority,
     fit: [childFit, diveFit, sportFit, foodFit, groupFit, relaxFit].filter(Boolean).length, ageUnknown,
     turnaround: selected?.season.turnaroundHours ?? 0,
     availability: "Availability to be confirmed by MCC",
@@ -291,8 +307,8 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch) {
     : candidates;
 
   const matches: Match[] = selectCandidates(eligible, price).map(
-    ({ id, name, image, rate, amount, basis, reason, managed, availability }) =>
-      ({ id, name, image, rate, amount, basis, reason, managed, availability }));
+    ({ id, name, image, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }) =>
+      ({ id, name, image, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }));
   const region = trip.destination && trip.destination !== "any" ? DESTINATION_AREA_MAPPING[trip.destination] : undefined;
   return {
     matches,

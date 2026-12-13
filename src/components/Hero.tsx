@@ -62,13 +62,11 @@ export function Hero() {
       {/* Content */}
       <div className="relative z-10 w-full container mx-auto px-4 py-24 text-center text-white">
         <p className="text-xs md:text-base uppercase tracking-[0.3em] mb-3 text-white/80 font-medium">Caribbean Yacht Charters</p>
-        <h1 className="font-display text-4xl md:text-5xl lg:text-7xl font-normal italic mb-4 leading-tight">Sail Into Luxury</h1>
-        {/* Short mobile paragraph, full paragraph from md up */}
-        <p className="hidden md:block text-lg text-white/90 max-w-2xl mx-auto mb-10">
-          Discover the ultimate Caribbean yacht experience. Crewed charters, bareboat adventures, and cabin cruises in the British Virgin Islands, Grenadines, St Martin, and beyond.
-        </p>
-        <p className="md:hidden text-sm text-white/90 max-w-md mx-auto mb-8">
-          Crewed charters, bareboat adventures and cabin cruises across the Caribbean.
+        <h1 className="mx-auto mb-4 max-w-6xl text-balance font-display text-4xl font-normal italic leading-tight md:text-5xl lg:text-7xl">
+          Your Caribbean Yacht Charter Starts Here
+        </h1>
+        <p className="mx-auto mb-8 max-w-md text-sm text-white/90 md:mb-10 md:max-w-2xl md:text-lg">
+          Discover private crewed yachts, exceptional crews and unforgettable destinations with a locally based Caribbean charter team that knows the boats personally.
         </p>
 
         {/* Search form — labels sit above their fields in a responsive grid */}
@@ -205,9 +203,9 @@ export function Hero() {
         {/* Secondary action only — the search button above is the primary CTA */}
         <div className="flex justify-center">
           <ConciergeTrigger
-            className="rounded-full border border-white/50 px-8 py-3 text-base text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EE9739]"
+            className="rounded-full border border-[#EE9739] bg-[#EE9739] px-8 py-3 text-base font-semibold text-[#061625] transition-colors hover:bg-[#EA6F33] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EE9739]"
           >
-            Get Expert Advice
+            Find my perfect Yacht
           </ConciergeTrigger>
         </div>
       </div>

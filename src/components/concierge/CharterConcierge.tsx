@@ -8,8 +8,9 @@ import { createContext, useContext, useEffect, useRef, useState, type FormEvent,
 import { trackEvent } from "@/lib/analytics";
 import { pushMccEvent, tripGroupType, type TrackingFields } from "@/lib/mcc-tracking";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
+import { money } from "@/lib/yacht-pricing";
 import { interpretLocally, nextQuestion, type Interpretation, type Question } from "@/lib/concierge/conversation";
-import { destinations, displayDates, emptyTrip, preferences, yachtHref, type Destination, type Match, type PriceSearch, type Trip } from "@/lib/concierge/trip";
+import { destinations, displayDates, emptyTrip, preferences, validNumber, yachtHref, type Destination, type Match, type PriceSearch, type Trip } from "@/lib/concierge/trip";
 import { action, chip, control, Panel, textLink } from "./Panel";
 import { RequestForm, type RequestTarget } from "./RequestForm";
 import { readSession, updateSession } from "./session";
@@ -26,6 +27,40 @@ const prompts: Record<Question, string> = {
 
 function groupPreferencesKey(trip: Trip) {
   return JSON.stringify([tripGroupType(trip), trip.cabins, [...trip.preferences].sort(), [...trip.requirements].sort()]);
+}
+
+function MatchPricing({ match }: { match: Match }) {
+  const { amount, basis, rate, rateTerms, availability } = match;
+  const [currency, duration, guestCount, terms] = basis?.split("|") ?? [];
+  const guests = Number(guestCount);
+  const weekly = amount !== null && Number.isFinite(amount) && amount > 0 && /^[A-Z]{3}$/.test(currency)
+    && duration === "7" && validNumber(guests) && Boolean(terms);
+
+  return (
+    <>
+      <p className="text-sm font-semibold">{weekly ? `${currency} ${money(amount, currency)} per week` : rate}</p>
+      {weekly && (
+        <div className="text-[#061625]/85">
+          <p className="text-sm">About {money(amount / (guests * 7), currency)} per guest per night</p>
+          <p className="text-xs">Based on {guests} {guests === 1 ? "guest" : "guests"} and 7 nights</p>
+        </div>
+      )}
+      <p className="text-xs text-[#061625]/75">
+        {weekly && `${terms} · `}Indicative rate · {availability}
+      </p>
+      {rateTerms?.apa != null && (
+        <p className="text-xs text-[#061625]/85">Plus {rateTerms.apa}% advance provisioning allowance (APA)</p>
+      )}
+      {Boolean(rateTerms?.notes.length) && (
+        <details className="text-xs text-[#061625]/85">
+          <summary className={textLink + " cursor-pointer"}>Published rate terms</summary>
+          {rateTerms?.notes.map(note => (
+            <p key={note} className="mt-2 whitespace-pre-line break-words">{note}</p>
+          ))}
+        </details>
+      )}
+    </>
+  );
 }
 
 const ActiveTrigger = createContext<MutableRefObject<HTMLButtonElement | null> | null>(null);
@@ -310,9 +345,8 @@ export function CharterConcierge({ destination, children, crewed = false }: {
                     <div className="flex flex-1 flex-col gap-2 p-3">
                       <h4 className="break-words font-display text-lg italic">{match.name}</h4>
                       {match.managed && <span className="self-start rounded-full bg-[#EE9739]/25 px-2 py-0.5 text-xs font-semibold">MCC Managed</span>}
-                      <p className="text-sm font-semibold">{match.rate}</p>
-                      <p className="text-xs text-[#061625]/75">Indicative rate · {match.availability}</p>
-                      <p className="mb-1 text-sm text-[#061625]/85">{match.reason}</p>
+                      <MatchPricing match={match} />
+                      <p className="mb-1 text-sm text-[#061625]/85">{match.fitReason ?? match.reason}</p>
                       <div className="mt-auto flex flex-col items-start gap-1.5 text-sm">
                         <Link className={textLink + " inline-flex min-h-9 items-center"} href={yachtHref(match.id, trip)} onClick={() => {
                           selectYacht(match);

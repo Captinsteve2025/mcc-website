@@ -20,7 +20,7 @@ for (const width of [1440, 768, 390, 320]) {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle("My Caribbean Charters | Luxury Yacht Charters in the Caribbean");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sail Into Luxury");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your Caribbean Yacht Charter Starts Here");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^Discover the Caribbean's finest yacht charters/);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
 
