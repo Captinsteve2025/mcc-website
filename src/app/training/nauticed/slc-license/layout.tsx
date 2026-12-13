@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SLC International Sailing License | NauticEd | My Caribbean Charters",
     description: "Obtain the internationally recognized SLC for bareboat chartering. Official documentation accepted worldwide.",
-    url: "https://mycaribbeancharters.com/training/nauticed/slc-license",
+    url: canonicalUrl("/training/nauticed/slc-license"),
     siteName: "My Caribbean Charters",
     images: [
       {
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     images: ["https://mycaribbeancharters.com/hero/day-skipper.jpg"],
   },
   alternates: {
-    canonical: "https://mycaribbeancharters.com/training/nauticed/slc-license",
+    canonical: canonicalUrl("/training/nauticed/slc-license"),
   },
 };
 

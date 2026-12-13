@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     title: "What Charter Companies Look for in Skipper Certification",
     description:
       "Understand exactly what credentials charter companies require before approving bareboat charters. Your complete guide to charter approval.",
-    url: "https://services.virginislandsyachtbroker.com/training/articles/skipper-certification-requirements",
+    url: canonicalUrl("/training/articles/skipper-certification-requirements"),
     siteName: "Virgin Islands Yacht Broker",
     images: [
       {
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     images: ["https://services.virginislandsyachtbroker.com/bali/5-4/5-4-01.jpg"],
   },
   alternates: {
-    canonical: "https://services.virginislandsyachtbroker.com/training/articles/skipper-certification-requirements",
+    canonical: canonicalUrl("/training/articles/skipper-certification-requirements"),
   },
 };
 

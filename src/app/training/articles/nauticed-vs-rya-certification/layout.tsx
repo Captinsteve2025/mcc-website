@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     title: "NauticEd vs RYA for Catamaran Charter Certification",
     description:
       "Compare NauticEd SLC and RYA certifications for bareboat catamaran chartering. Find the right sailing license for your charter goals.",
-    url: "https://services.virginislandsyachtbroker.com/training/articles/nauticed-vs-rya-certification",
+    url: canonicalUrl("/training/articles/nauticed-vs-rya-certification"),
     siteName: "Virgin Islands Yacht Broker",
     images: [
       {
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     images: ["https://services.virginislandsyachtbroker.com/bali/5-4/5-4-01.jpg"],
   },
   alternates: {
-    canonical: "https://services.virginislandsyachtbroker.com/training/articles/nauticed-vs-rya-certification",
+    canonical: canonicalUrl("/training/articles/nauticed-vs-rya-certification"),
   },
 };
 

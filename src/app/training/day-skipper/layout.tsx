@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Bareboat Charter Master Course | Learn to Sail in the BVI | VIYB",
     description: "Earn your Bareboat Charter Master certification in the British Virgin Islands. Hands-on instruction in world-class cruising grounds.",
-    url: "https://services.virginislandsyachtbroker.com/training/day-skipper",
+    url: canonicalUrl("/training/day-skipper"),
     siteName: "Virgin Islands Yacht Broker",
     images: [
       {
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     images: ["https://services.virginislandsyachtbroker.com/hero/day-skipper.jpg"],
   },
   alternates: {
-    canonical: "https://services.virginislandsyachtbroker.com/training/day-skipper",
+    canonical: canonicalUrl("/training/day-skipper"),
   },
 };
 

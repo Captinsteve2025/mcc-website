@@ -1,20 +1,21 @@
 import { JsonLd } from "./JsonLd";
+import { canonicalUrl, MCC_ORGANIZATION_ID } from "@/lib/seo";
 
 export function OrganizationSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "@id": "https://mycaribbeancharters.com/#organization",
+    "@id": MCC_ORGANIZATION_ID,
     name: "My Caribbean Charters",
     alternateName: "MCC",
-    url: "https://mycaribbeancharters.com",
+    url: canonicalUrl("/"),
     logo: {
       "@type": "ImageObject",
-      url: "https://mycaribbeancharters.com/images/brand/mcc-logo-primary.png",
+      url: canonicalUrl("/images/brand/mcc-logo-primary.png"),
       width: 3000,
       height: 1825,
     },
-    image: "https://mycaribbeancharters.com/images/brand/mcc-logo-primary.png",
+    image: canonicalUrl("/images/brand/mcc-logo-primary.png"),
     description: "Premier yacht charter services in the Caribbean. Crewed charters, bareboat rentals, and sailing training in the British Virgin Islands, St. Martin, and beyond.",
     foundingDate: "2020",
     areaServed: [
@@ -55,59 +56,12 @@ export function WebSiteSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://mycaribbeancharters.com/#website",
-    url: "https://mycaribbeancharters.com",
+    "@id": `${canonicalUrl("/")}#website`,
+    url: canonicalUrl("/"),
     name: "My Caribbean Charters",
     description: "Luxury yacht charters and sailing training in the Caribbean",
     publisher: {
-      "@id": "https://mycaribbeancharters.com/#organization",
-    },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: "https://mycaribbeancharters.com/search?q={search_term_string}",
-      },
-      "query-input": "required name=search_term_string",
-    },
-  };
-
-  return <JsonLd data={schema} />;
-}
-
-export function LocalBusinessSchema() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    "@id": "https://mycaribbeancharters.com/#localbusiness",
-    name: "My Caribbean Charters",
-    image: "https://mycaribbeancharters.com/images/brand/mcc-logo-primary.png",
-    url: "https://mycaribbeancharters.com",
-    telephone: "+1-786-520-1558",
-    email: "bookings@mycaribbeancharters.com",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Tortola",
-      addressRegion: "British Virgin Islands",
-      addressCountry: "VG",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 18.4207,
-      longitude: -64.6399,
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "08:00",
-      closes: "18:00",
-    },
-    priceRange: "$$$",
-    servesCuisine: "Yacht Charter Services",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "47",
+      "@id": MCC_ORGANIZATION_ID,
     },
   };
 
@@ -123,12 +77,19 @@ export function BreadcrumbSchema({ items }: { items: BreadcrumbItem[] }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
+    itemListElement: items.map(({ name, url }, index) => {
+      const target = new URL(url);
+      const breadcrumbUrl = target.hostname === "mycaribbeancharters.com" ||
+        target.hostname === "www.mycaribbeancharters.com"
+        ? canonicalUrl(`/${target.pathname.slice(1)}`)
+        : url;
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name,
+        item: breadcrumbUrl,
+      };
+    }),
   };
 
   return <JsonLd data={schema} />;
@@ -139,16 +100,15 @@ interface ServiceSchemaProps {
   description: string;
   url: string;
   image?: string;
-  priceRange?: string;
 }
 
-export function ServiceSchema({ name, description, url, image, priceRange = "$$$" }: ServiceSchemaProps) {
+export function ServiceSchema({ name, description, url, image }: ServiceSchemaProps) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
     serviceType: "Yacht Charter",
     provider: {
-      "@id": "https://mycaribbeancharters.com/#organization",
+      "@id": MCC_ORGANIZATION_ID,
     },
     name,
     description,
@@ -158,7 +118,6 @@ export function ServiceSchema({ name, description, url, image, priceRange = "$$$
       "@type": "Place",
       name: "Caribbean",
     },
-    priceRange,
   };
 
   return <JsonLd data={schema} />;
@@ -206,7 +165,7 @@ export function CourseSchema({ name, description, url, duration, price, location
     provider: {
       "@type": "Organization",
       name: "My Caribbean Charters",
-      url: "https://mycaribbeancharters.com",
+      url: canonicalUrl("/"),
     },
     courseMode: "onsite",
     courseWorkload: duration,

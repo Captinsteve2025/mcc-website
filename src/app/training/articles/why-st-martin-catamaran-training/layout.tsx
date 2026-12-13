@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     title: "Why St Martin Is Ideal for Advanced Catamaran Training",
     description:
       "Trade winds, multi-island passages, and international waters make St Martin the Caribbean's premier destination for serious catamaran sailing education.",
-    url: "https://services.virginislandsyachtbroker.com/training/articles/why-st-martin-catamaran-training",
+    url: canonicalUrl("/training/articles/why-st-martin-catamaran-training"),
     siteName: "Virgin Islands Yacht Broker",
     images: [
       {
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     images: ["https://services.virginislandsyachtbroker.com/bali/5-4/5-4-01.jpg"],
   },
   alternates: {
-    canonical: "https://services.virginislandsyachtbroker.com/training/articles/why-st-martin-catamaran-training",
+    canonical: canonicalUrl("/training/articles/why-st-martin-catamaran-training"),
   },
 };
 

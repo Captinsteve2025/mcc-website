@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     title: "St Martin Catamaran Sailing Course | NauticEd Charter Certification",
     description:
       "Advanced St Martin catamaran sailing course with NauticEd certification. Charter-ready training for Caribbean and European catamaran charters. 15% off courses before April 2026.",
-    url: "https://mycaribbeancharters.com/training/day-skipper-st-martin",
+    url: canonicalUrl("/training/day-skipper-st-martin"),
     siteName: "My Caribbean Charters",
     images: [
       {
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
     ],
   },
   alternates: {
-    canonical: "https://mycaribbeancharters.com/training/day-skipper-st-martin",
+    canonical: canonicalUrl("/training/day-skipper-st-martin"),
   },
   robots: {
     index: true,

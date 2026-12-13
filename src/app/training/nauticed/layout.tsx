@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "NauticEd Sailing Courses | Professional Certifications | My Caribbean Charters",
     description: "NauticEd sailing certifications in the BVI. Internationally recognized credentials from Bareboat Charter Master to Captain rank.",
-    url: "https://mycaribbeancharters.com/training/nauticed",
+    url: canonicalUrl("/training/nauticed"),
     siteName: "My Caribbean Charters",
     images: [
       {
@@ -34,9 +35,6 @@ export const metadata: Metadata = {
     title: "NauticEd Courses | BVI Sailing Certifications",
     description: "Professional NauticEd sailing certifications in the Caribbean.",
     images: ["https://mycaribbeancharters.com/hero/day-skipper.jpg"],
-  },
-  alternates: {
-    canonical: "https://mycaribbeancharters.com/training/nauticed",
   },
 };
 

@@ -1,8 +1,10 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+  alternates: { canonical: canonicalUrl("/training/nauticed-prerequisites") },
   title: "NauticEd Prerequisites Checklist | Bareboat Charter Master St. Martin | VIYB",
   description:
     "Complete checklist of required NauticEd online courses before your 6-day practical training in St. Martin. Skipper, Coastal Navigation, Sail Trim, COLREGs, and Anchoring courses required.",
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
     title: "NauticEd Prerequisites Checklist | Bareboat Charter Master St. Martin",
     description:
       "Required NauticEd online courses before your practical training. Skipper, Coastal Navigation, Sail Trim, COLREGs, and Anchoring.",
-    url: "https://services.virginislandsyachtbroker.com/training/nauticed-prerequisites",
+    url: canonicalUrl("/training/nauticed-prerequisites"),
     siteName: "Virgin Islands Yacht Broker",
     locale: "en_US",
     type: "website",

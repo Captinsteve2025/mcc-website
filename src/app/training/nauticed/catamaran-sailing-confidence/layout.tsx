@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Catamaran Sailing Confidence | NauticEd Course | My Caribbean Charters",
     description: "Build confidence sailing catamarans. Learn handling, docking, and multihull sailing characteristics.",
-    url: "https://mycaribbeancharters.com/training/nauticed/catamaran-sailing-confidence",
+    url: canonicalUrl("/training/nauticed/catamaran-sailing-confidence"),
     siteName: "My Caribbean Charters",
     images: [
       {
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     images: ["https://mycaribbeancharters.com/hero/bali-hero.jpg"],
   },
   alternates: {
-    canonical: "https://mycaribbeancharters.com/training/nauticed/catamaran-sailing-confidence",
+    canonical: canonicalUrl("/training/nauticed/catamaran-sailing-confidence"),
   },
 };
 

@@ -1,3 +1,4 @@
+import { canonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "New Owner Training Program | Catamaran Training | VIYB",
     description: "Comprehensive training for new catamaran owners. Learn your boat's systems and Caribbean cruising essentials.",
-    url: "https://services.virginislandsyachtbroker.com/training/owner-program",
+    url: canonicalUrl("/training/owner-program"),
     siteName: "Virgin Islands Yacht Broker",
     images: [
       {
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     images: ["https://services.virginislandsyachtbroker.com/hero/day-skipper.jpg"],
   },
   alternates: {
-    canonical: "https://services.virginislandsyachtbroker.com/training/owner-program",
+    canonical: canonicalUrl("/training/owner-program"),
   },
 };
 

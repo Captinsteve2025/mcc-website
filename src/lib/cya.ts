@@ -245,12 +245,13 @@ export async function getOperatingAreasRaw(): Promise<unknown> {
 export type YachtSearchResponse = Record<string, unknown>;
 export type Yacht = Record<string, unknown>;
 
-export function searchYachts(body: Record<string, unknown>): Promise<YachtSearchResponse> {
+export function searchYachts(body: Record<string, unknown>, signal?: AbortSignal): Promise<YachtSearchResponse> {
   return cyaFetch<YachtSearchResponse>("/yachts_search", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
     revalidate: 300,
+    signal,
   });
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonicalUrl } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Compass, House, Sailboat, Wallet } from "lucide-react";
@@ -13,17 +14,16 @@ import { FeaturedStayCard } from "./FeaturedStayCard";
 import { featuredVillas, featuredYachts, type FeaturedStay } from "./featured-stays";
 import styles from "./sail-stay.module.css";
 
-const mcc = "https://www.mycaribbeancharters.com";
 const photos = "/images/sail-stay";
-const canonical = `${mcc}/sail-stay-bvi`;
+const canonical = canonicalUrl("/sail-stay-bvi");
 const title = "BVI Sail & Stay | Villa and Yacht Charter Holidays";
 const description = "Combine a British Virgin Islands villa stay with a private yacht charter. Explore BVI Sail & Stay holidays with personalized planning from My Caribbean Charters.";
 
 const socialImage = {
-  url: `${mcc}/wp-content/uploads/2025/02/328b237a-3c00-454c-abc3-a03b98676c8b-3_orig.webp`,
+  url: canonicalUrl("/images/sail-stay/hero.webp"),
   alt: "BVI Sail and Stay yacht and villa vacation",
-  width: 800,
-  height: 800,
+  width: 2100,
+  height: 1137,
 };
 
 export const metadata: Metadata = {
@@ -187,8 +187,8 @@ export default async function SailStayPage({ searchParams }: { searchParams: Pro
         <div className="bg-[#F8F7F4]">
           <div className={`${container} space-y-10 py-14 md:space-y-14 md:py-20`}>
             <FeaturedCollection headingId="featured-yachts" title="Featured BVI Yachts" items={featuredYachts} browseHref="/managed-yachts" browseLabel="Browse BVI yachts" />
-            <p className="text-sm leading-relaxed text-[#061625]/80">Yacht and villa combinations are subject to availability. This package excludes Christmas and New Year’s weeks. <a className={textLink} href={`${mcc}/booking-process/`}>See how booking works <ArrowUpRight className="size-4" aria-hidden="true" /></a></p>
-            <FeaturedCollection headingId="featured-villas" title="Featured BVI Villas" items={featuredVillas} browseHref="/sail-stay-bvi/bvi-villa" browseLabel="Browse BVI villas" />
+            <p className="text-sm leading-relaxed text-[#061625]/80">Yacht and villa combinations are subject to availability. This package excludes Christmas and New Year’s weeks. <a className={textLink} href={"/booking-process"}>See how booking works <ArrowUpRight className="size-4" aria-hidden="true" /></a></p>
+            <FeaturedCollection headingId="featured-villas" title="Featured BVI Villas" items={featuredVillas} browseHref="#featured-villas" browseLabel="Browse BVI villas" />
           </div>
         </div>
 

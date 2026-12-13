@@ -117,7 +117,7 @@ export const faqTopics: Topic[] = [
         question: "How do I book, and when are payments due?",
         answer: "Send your dates, group details and preferred destination so we can help you shortlist yachts. Once you choose, check the written agreement and invoice for what secures the reservation, the payment schedule and the cancellation terms. These depend on the yacht or operator.",
         link: {
-          href: "https://www.mycaribbeancharters.com/booking-process/",
+          href: "/booking-process",
           label: "Read the booking guide",
         },
       },

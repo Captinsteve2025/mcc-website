@@ -16,7 +16,9 @@ export default defineConfig({
   use: { baseURL, trace: "retain-on-failure" },
   webServer: {
     command: `node --require ./tests/fixtures/cya.cjs ./node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port ${port}`,
-    url: baseURL,
+    // Generate the cached sitemap while the isolated CYA request budget is
+    // still available. Later desktop cases share the same fixture server.
+    url: `${baseURL}/sitemap-yachts.xml`,
     reuseExistingServer: false,
     env: {
       // Next can retain fetch responses between runs of the same build.

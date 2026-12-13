@@ -92,9 +92,9 @@ const catalogue = [
   { ...catalogueYacht, id: "710000000000000000000005", yachtName: "Fixture Exactly 30.48 Metres", length: 30.48, units: "m" },
   { ...catalogueYacht, id: "710000000000000000000006", yachtName: "Fixture Unknown Units", length: 160, units: "" },
   { ...catalogueYacht, id: "710000000000000000000007", yachtName: "Fixture Mediterranean Yacht", length: 182, seasonAreas: ["Western Mediterranean"] },
-  { ...catalogueYacht, id: "720000000000000000000001", yachtName: "Fixture Crewed Power Cat", yachtType: "powercat", length: 86, crewDetails: featuredCrew },
-  { ...catalogueYacht, id: "720000000000000000000002", yachtName: "Fixture Crewed Sailing Cat", yachtType: "sailing catamaran", length: 26, units: "m", crewDetails: featuredCrew },
-  { ...catalogueYacht, id: "720000000000000000000003", yachtName: "Fixture Crewed Catamaran", length: 82, crewDetails: featuredCrew },
+  { ...catalogueYacht, id: "720000000000000000000001", yachtName: "Fixture Crewed Power Cat", yachtType: "powercat", length: 86, crewDetails: featuredCrew, ChildrenAllowed: "Yes" },
+  { ...catalogueYacht, id: "720000000000000000000002", yachtName: "Fixture Crewed Sailing Cat", yachtType: "sailing catamaran", length: 26, units: "m", crewDetails: featuredCrew, scubaDiving: { scuba_on_board: "Onboard Included" } },
+  { ...catalogueYacht, id: "720000000000000000000003", yachtName: "Fixture Crewed Catamaran", length: 82, crewDetails: featuredCrew, ChildrenAllowed: "No", scubaDiving: { scuba_on_board: "Rendezvous Included" } },
   { ...catalogueYacht, id: "720000000000000000000004", yachtName: "Fixture Captain Only", length: 98, crewDetails: featuredCrew.slice(0, 1) },
   { ...catalogueYacht, id: "720000000000000000000005", yachtName: "Fixture Crewed Catamaran Five", length: 81, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
   { ...catalogueYacht, id: "720000000000000000000006", yachtName: "Fixture Crewed Catamaran Six", length: 79, seasonAreas: ["Antigua"], crewDetails: featuredCrew },
@@ -147,6 +147,8 @@ const managedFleetListings = [
   ["6a873c1014a03f6e63589afd", "ATHENA", "Lagoon"],
   ["6af35196bf0715879cfe009e", "ESCAPADE", "Lagoon"],
   ["6a082e23ce6b8709506e0234", "AD ASTRA", "Bali Catamarans"],
+  ["69f83bfe8ae166becdd09e45", "ATLAS", "Bali Catamarans"],
+  ["6a885b2c7c04d5d8b0e5fe8c", "SAINT SOPHIE", "Fountaine Pajot"],
   ["69f83c328ae166becdd09e57", "AQUATIC ODYSSEY", "Bali Catamarans"],
   ["6a947ca05e5fe48061ee4ea5", "SEA MONKEYS", "Fountaine Pajot"],
   ["6adbaed870f70e55ebea68cc", "LYRA", "Bali Catamarans"],
@@ -239,6 +241,11 @@ globalThis.fetch = (input, init) => {
       ];
       return Promise.resolve(Response.json({ yachts, totalYachts: yachts.length }));
     }
+    if (limit === 100 && !Object.keys(filters ?? {}).length && !JSON.parse(init?.body ?? "{}").searchTerm) {
+      const hidden = { ...catalogue[0], id: "bbbbbbbbbbbbbbbbbbbbbbbb", viewyacht_show: false };
+      const records = [...catalogue, catalogue[0], hidden, { id: "invalid", yachtName: "Invalid listing" }];
+      return Promise.resolve(Response.json({ yachts: records, totalYachts: records.length }));
+    }
     const pageSize = limit === 200 ? 12 : 2;
     const offset = (page - 1) * pageSize;
     return Promise.resolve(Response.json({ yachts: catalogue.slice(offset, offset + pageSize), totalYachts: catalogue.length }));
@@ -249,6 +256,9 @@ globalThis.fetch = (input, init) => {
   if (url.pathname === "/yachts_get/69f34bbdb5a1600bf7858714") {
     const id = "69f34bbdb5a1600bf7858714";
     return Promise.resolve(Response.json({ ...yacht, id, _id: id, yachtName: "Adeona" }));
+  }
+  if (url.pathname === "/yachts_get/999999999999999999999999") {
+    return Promise.resolve(Response.json({ message: "Fixture upstream outage" }, { status: 503 }));
   }
   if (url.pathname.startsWith("/yachts_get/")) {
     const fleetDetail = managedFleetDetail(url.pathname.split("/").at(-1), yacht);
