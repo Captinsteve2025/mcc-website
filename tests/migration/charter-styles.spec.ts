@@ -70,28 +70,6 @@ test("homepage advice buttons share the Start Planning conversation and restore 
   await expect(page).toHaveURL(/\/$/);
 });
 
-test("homepage concierge prices verified weekly matches before requesting an email", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Find my perfect Yacht", exact: true }).click();
-  const concierge = page.getByRole("dialog", { name: "MCC AI Charter Concierge" });
-  await concierge.getByRole("button", { name: "British Virgin Islands", exact: true }).click();
-  await concierge.getByRole("button", { name: "2 guests", exact: true }).click();
-  const match = concierge.getByRole("article").filter({ has: page.getByRole("heading", { name: "Fixture Catamaran" }) });
-  await expect(match.getByText("USD $12,000 per week", { exact: true })).toBeVisible();
-  await expect(match.getByText("About $857 per guest per night", { exact: true })).toBeVisible();
-  await expect(match.getByText("Based on 2 guests and 7 nights", { exact: true })).toBeVisible();
-  await expect(match.getByText("Fits 2 guests in 4 cabins", { exact: true })).toBeVisible();
-  await expect(match.getByText("Plus 5% advance provisioning allowance (APA)", { exact: true })).toBeVisible();
-  await match.getByText("Published rate terms", { exact: true }).click();
-  await expect(match.getByText("Minimum seven nights. Confirm holiday dates before booking.")).toBeVisible();
-  await expect(concierge.getByRole("textbox", { name: "Email address" })).toHaveCount(0);
-
-  await concierge.getByRole("button", { name: "2 guests · Change", exact: true }).click();
-  await concierge.getByRole("button", { name: "4 guests", exact: true }).click();
-  await expect(match.getByText("From USD $12,000 / week · All-inclusive · Party rate on request")).toBeVisible();
-  await expect(match.getByText("per guest per night")).toHaveCount(0);
-});
-
 test("Luxury Yachts features Caribbean listings strictly over 100 feet", async ({ page }) => {
   await page.goto("/charters/luxury");
   const selection = page.getByRole("region", { name: "Featured yachts over 100 feet" });

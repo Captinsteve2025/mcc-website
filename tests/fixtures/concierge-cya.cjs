@@ -11,6 +11,7 @@ const make = (id, yachtName, price, area = bvi, more = {}) => ({
     title: "Fixture season", start_date: "2000-01-01", end_date: "2099-12-31",
     currency: "USD", base_price: price, charter_type: "Inclusive", location_areas: [area],
     prices: [{ paxes: 6, price }, { paxes: 2, price: price - 1000 }],
+    ...(id === atlasId ? { has_apa: true, apa: 5, terms: "Crew gratuity is excluded." } : {}),
   }],
   ...more,
 });
