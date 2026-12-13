@@ -9,9 +9,22 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  verify:
+    name: Verify ${{ matrix.suite }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: desktop
+            browser: chromium
+          - suite: mobile
+            browser: chromium
+          - suite: mobile-webkit
+            browser: webkit
+          - suite: enquiry
+            browser: chromium
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,26 +33,41 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+        if: matrix.suite == 'desktop'
       - run: npm run lint
-      - id: build
-        run: npm run build
-      - id: install-browsers
-        run: npm exec -- playwright install --with-deps chromium webkit
-      - run: npm run test:browser
+        if: matrix.suite == 'desktop'
+      - run: npm run build
+      - run: npm exec -- playwright install --with-deps "$MCC_TEST_BROWSER"
+        env:
+          MCC_TEST_BROWSER: ${{ matrix.browser }}
+      - run: npm run test:browser -- --project="$MCC_BROWSER_PROJECT"
+        if: matrix.suite != 'enquiry'
+        env:
+          MCC_BROWSER_PROJECT: ${{ matrix.suite }}
       - name: Test isolated charter enquiry intake
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.install-browsers.outcome == 'success' }}
+        if: matrix.suite == 'enquiry'
         run: npm run test:enquiry
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: failure() && matrix.suite != 'enquiry'
         with:
-          name: fixture-browser-report
+          name: fixture-browser-report-${{ matrix.suite }}
           path: .playwright/fixture-report
           include-hidden-files: true
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: failure() && matrix.suite == 'enquiry'
         with:
           name: enquiry-browser-traces
           path: .playwright/enquiry-results
           include-hidden-files: true
           retention-days: 14
+
+  validate:
+    # Keep a single release check that requires every browser and enquiry job.
+    if: ${{ always() }}
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$MCC_VERIFICATION_RESULT" = success
+        env:
+          MCC_VERIFICATION_RESULT: ${{ needs.verify.result }}

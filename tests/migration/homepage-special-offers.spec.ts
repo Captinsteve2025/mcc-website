@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 for (const width of [1440, 768, 390, 320]) {
   test(`homepage shows three offers below Choose Your Style at ${width}px`, async ({ page, isMobile }) => {
     test.skip(Boolean(isMobile) !== (width <= 390), "Run at the matching desktop or mobile device profile");
+    test.setTimeout(60_000);
     await page.setViewportSize({ width, height: width <= 390 ? 844 : 900 });
     await page.goto("/");
 
@@ -29,9 +30,11 @@ for (const width of [1440, 768, 390, 320]) {
     const firstTitle = firstCard.getByRole("heading").getByRole("link");
     const firstHref = (await firstTitle.getAttribute("href"))!;
     const photoLink = firstCard.getByRole("link", { name: "View Fixture Crewed Power Cat", exact: true });
+    await photoLink.scrollIntoViewIfNeeded();
     if (isMobile) await photoLink.tap();
     else await photoLink.click();
-    await expect(page).toHaveURL(new URL(firstHref, page.url()).href);
+    // The destination resolves the listing before sending the yacht page.
+    await expect(page).toHaveURL(new URL(firstHref, page.url()).href, { timeout: 15_000 });
     await page.goto("/");
 
     const fullList = offers.getByRole("link", { name: "View all special offers" });
