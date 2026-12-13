@@ -1,8 +1,13 @@
 import type { NextConfig } from "next";
 import { legacyRedirects } from "./legacy-redirects";
+import { retiredPages } from "./src/lib/legacy-retired-pages";
 
 const aliasPaths = legacyRedirects
   .map(({ source }) => source.slice(1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+  .join("|");
+
+const retiredArchivePaths = Object.entries(retiredPages)
+  .map(([category, pages]) => `product-category/${category}/page/(?:${pages.join("|")})`)
   .join("|");
 
 const nextConfig: NextConfig = {
@@ -15,7 +20,7 @@ const nextConfig: NextConfig = {
     return [
       ...legacyRedirects.flatMap((rule) => [rule, { ...rule, source: `${rule.source}/` }]),
       {
-        source: `/:path((?!(?:${aliasPaths})/$)(?:[^/]+/)*[^/]+)/`,
+        source: `/:path((?!(?:${aliasPaths}|${retiredArchivePaths})/$)(?:[^/]+/)*[^/]+)/`,
         destination: "/:path",
         permanent: true,
       },

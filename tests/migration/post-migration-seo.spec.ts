@@ -102,8 +102,10 @@ test("crawlers can read exclusions, and HTTP distinguishes missing, retired and 
     expect(html).not.toContain('rel="canonical"');
     expect(html).toContain('name="robots" content="noindex"');
   }
-  const retired = await request.get("/product-category/catamaran/page/3");
-  expect(retired.status()).toBe(410);
+  for (const path of ["/product-category/catamaran/page/3", "/product-category/catamaran/page/3/"]) {
+    const retired = await request.get(path, { maxRedirects: 0 });
+    expect(retired.status(), path).toBe(410);
+  }
   const outage = await request.get("/charter-yachts/999999999999999999999999", { maxRedirects: 0 });
   expect(outage.status()).toBeGreaterThanOrEqual(500);
   expect(headOf(await outage.text())).toContain('name="robots" content="noindex"');
