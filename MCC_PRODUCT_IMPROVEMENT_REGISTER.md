@@ -398,6 +398,8 @@ The [legacy yacht URL audit](docs/migration/legacy-yacht-redirects.md) identifie
 
 ### Homepage to Managed Yachts navigation (Implemented for review)
 
+The homepage fleet section uses “Best BVI crewed charters” as its heading.
+
 The Managed Yachts link opens a page that shows its heading and an accessible loading message while the directory checks the fleet feed.
 
 ### Managed Yachts roster additions (Implemented)

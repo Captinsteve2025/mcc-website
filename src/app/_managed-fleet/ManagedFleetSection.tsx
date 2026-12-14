@@ -25,7 +25,7 @@ export function ManagedFleetSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 px-4 text-center md:mb-10">
           <h2 id="featured-yachts-heading" className="font-display text-3xl font-normal italic text-[#061625] md:text-4xl lg:text-5xl">
-            Best Crewed Charter Yachts in the Virgin Islands
+            Best BVI crewed charters
           </h2>
           <div aria-hidden="true" className="mx-auto mt-5 h-px w-16 bg-[#EE9739]" />
         </div>

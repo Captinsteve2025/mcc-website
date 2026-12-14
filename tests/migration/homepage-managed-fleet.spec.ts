@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const title = "Best Crewed Charter Yachts in the Virgin Islands";
+const title = "Best BVI crewed charters";
 const brochureRoot = "https://cya.sfo3.cdn.digitaloceanspaces.com/yachts";
 const yachts = [
   { name: "AQUANIMITY", id: "6a02975bce6b8709506dffee", specs: "48.23 ft · 8 guests · 4 cabins",
@@ -30,6 +30,7 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
 
     const section = page.getByRole("region", { name: title });
+    await expect(section.getByRole("heading", { name: title, level: 2, exact: true })).toBeVisible();
     const list = section.getByRole("list", { name: "Featured yachts" });
     const links = list.getByRole("link");
     await expect(list.getByRole("heading", { level: 3 })).toHaveText(yachts.map(({ name }) => name));
