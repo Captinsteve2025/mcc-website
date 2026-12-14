@@ -32,6 +32,10 @@ The compact advertising prompt is implemented for tagged paid Meta arrivals. Vis
 
 The shared Next.js layout installs Google Tag Manager. The general charter enquiry emits a lead event after the API confirms the save. The concierge records structured trip choices, displayed matches, yacht selection, and confirmed shortlist, availability and courtesy-hold requests. Tag Assistant verification and release approval are pending.
 
+### BVI charter links in planning articles (Implemented for review)
+
+BVI Hidden Gems links to Crewed Charters and points its destination button directly to the BVI guide. Secluded Anchorages links to the BVI-filtered charter fleet alongside its three existing yacht listings. The seven-day family itinerary links to the BVI Families shortlist from its planning advice. Preview and production verification are tracked separately.
+
 ### Crewed yacht links on three existing pages (Implemented for review)
 
 The BVI anchorages article links to Aquanimity, ATLAS and Athena. The all-inclusive guide uses a fleet-focused search title and links to Athena and Adeona with the inclusions and terms published on their listings. The Antigua landing links to Adeona, whose published charter terms explicitly include delivery to Antigua. Dates, final terms and delivery fees are confirmed by enquiry. The three existing canonicals remain in use. Preview and commercial review are pending.

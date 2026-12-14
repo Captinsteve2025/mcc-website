@@ -151,11 +151,15 @@ export default function HiddenGemsPage() {
             <section id="enquire" aria-labelledby="hidden-gems-charter" className={`${styles.stop} grid overflow-hidden rounded-3xl bg-[#061625] text-white md:grid-cols-[1.1fr_1fr]`}>
               <div className="p-6 sm:p-8 lg:p-10">
                 <h2 id="hidden-gems-charter" className={heading}>Plan your BVI yacht charter</h2>
-                <p className="mt-4 max-w-lg leading-relaxed text-white/90">Tell us which stops you’d like to visit. We’ll help you find a crewed or bareboat charter for your dates and build a route around them.</p>
+                <p className="mt-4 max-w-lg leading-relaxed text-white/90">
+                  Tell us which stops you’d like to visit. We’ll help you find a{" "}
+                  <Link href="/charters/crewed" className="font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE9739]">crewed yacht charter</Link>
+                  {" "}or a bareboat for your dates and build a route around them.
+                </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button asChild className="min-h-11 rounded-full text-[#061625]"><Link href="/#enquire">Enquire Now <ArrowRight aria-hidden="true" /></Link></Button>
                   <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal rounded-full border-white/60 bg-transparent py-2 text-white hover:bg-white/15 hover:text-white">
-                    <Link href="/destinations/british-virgin-islands">Explore the BVI</Link>
+                    <Link href="/the-british-virgin-islands">Explore the BVI</Link>
                   </Button>
                 </div>
               </div>
