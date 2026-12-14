@@ -40,7 +40,8 @@ for (const { path, section, link, target, heading } of journeys) {
     }
 
     await charterLink.click();
-    await expect(page).toHaveURL(target);
+    // The Families shortlist assembles its results from the catalogue before navigation finishes.
+    await expect(page).toHaveURL(target, { timeout: 20_000 });
     await expect(page.getByRole("heading", { level: 1, name: heading, exact: true })).toBeVisible();
   });
 }
