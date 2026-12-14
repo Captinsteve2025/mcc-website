@@ -161,7 +161,7 @@ export default function SevenDayBviItineraryPage() {
               <h3 className="font-display text-xl">Tell the crew who’s coming</h3>
               <p className="mt-2 leading-relaxed">
                 Share children’s ages, swimming confidence, dietary needs and any mobility concerns before choosing a yacht. Confirm child-sized life jackets, cabin layouts and boarding arrangements.{" "}
-                <a href="/charter-yachts?fit=families" className="font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#061625]">Browse BVI yachts for families</a>
+                <Link prefetch={false} href="/charter-yachts?fit=families" className="font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#061625]">Browse BVI yachts for families</Link>
                 {" "}to compare options for your group.
               </p>
             </div>
