@@ -17,12 +17,15 @@ const catalogueFields = [
 type Yacht = Record<string, unknown>;
 type FixtureMode = "warm" | "timeout" | "uncached" | null;
 const FIXTURE_ID = "aaaaaaaaaaaaaaaaaaaaaaaa";
+const GRENADINES_TEST_ID = "69f33f20b5a1600bf78586e5";
 
 function fixtureMode(id: string, requested: unknown): FixtureMode {
-  if (process.env.VERCEL_ENV !== "preview" || process.env.CYA_CACHE_PREVIEW_FIXTURE !== "1" || id !== FIXTURE_ID) {
+  if (process.env.VERCEL_ENV !== "preview" || process.env.CYA_CACHE_PREVIEW_FIXTURE !== "1") {
     return null;
   }
-  return requested === "warm" || requested === "uncached" ? requested : "timeout";
+  if (id === FIXTURE_ID) return requested === "warm" || requested === "uncached" ? requested : "timeout";
+  if (id === GRENADINES_TEST_ID && (requested === "timeout" || requested === "uncached")) return requested;
+  return null;
 }
 
 function previewDatabase() {
