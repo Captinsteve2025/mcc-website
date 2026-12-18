@@ -6,6 +6,10 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### CYA yacht detail cache (Preview only)
+
+The preview can render previously verified yacht details and original photo URLs from an isolated Supabase database during a CYA timeout. Cached catalogue data excludes rates, bookings, and offers. Production approval and validation remain pending.
+
 ### Homepage CDN pilot (Implemented for preview)
 
 The public homepage document can be cached at Vercel's edge for 60 seconds. The rule excludes authorized requests, React Server Component requests and the legacy Sail & Stay redirect. The preview review compares fresh mobile visits with the uncached release and exercises the concierge and charter enquiry. Production approval follows the preview results.

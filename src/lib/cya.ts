@@ -159,7 +159,7 @@ export async function cyaFetch<T>(
   const priority = cyaRequestPriority.getStore() ?? "background";
   const cacheKey = `${normalizedPath}:${JSON.stringify(init?.body ?? "")}`;
 
-  const hit = memoryCache.get(cacheKey);
+  const hit = revalidate > 0 ? memoryCache.get(cacheKey) : undefined;
   if (hit && hit.expiresAt > Date.now()) {
     if (timings) timings.memoryHits++;
     return hit.data as T;
@@ -214,7 +214,7 @@ export async function cyaFetch<T>(
   if (!response.ok) throw await parseErrorResponse(response);
 
   const data = (await response.json()) as T;
-  memoryCache.set(cacheKey, { data, expiresAt: Date.now() + revalidate * 1000 });
+  if (revalidate > 0) memoryCache.set(cacheKey, { data, expiresAt: Date.now() + revalidate * 1000 });
   if (memoryCache.size > 50) {
     const now = Date.now();
     for (const [k, v] of memoryCache) if (v.expiresAt <= now) memoryCache.delete(k);
@@ -870,9 +870,9 @@ export function yachtSeasonAreaNames(yacht: Yacht): string[] {
 /* The documented detail endpoint is GET /yachts_get/{yacht_id}. Live
  * verification confirmed it works and returns the full field set, so the
  * include-parameter and legacy-path variants are no longer probed. */
-export function getYachtDetail(id: string, signal?: AbortSignal): Promise<Record<string, unknown>> {
+export function getYachtDetail(id: string, signal?: AbortSignal, { fresh = false } = {}): Promise<Record<string, unknown>> {
   return cyaFetch<Record<string, unknown>>(`/yachts_get/${encodeURIComponent(id)}`, {
-    revalidate: 300,
+    revalidate: fresh ? 0 : 300,
     signal,
   });
 }

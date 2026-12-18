@@ -34,7 +34,7 @@ import { YachtDiningSection } from "@/components/yacht/YachtDiningSection";
 import { YachtCtaButtons } from "@/components/yacht/YachtCtaButtons";
 import { YachtRecommendations } from "@/components/yacht/YachtRecommendations";
 import { ManagedYachtPreview } from "@/components/yacht/ManagedYachtPreview";
-import { CyaApiError, getYachtDetail, withYachtPagePriority, yachtSeasonAreaNames } from "@/lib/cya";
+import { CyaApiError, withYachtPagePriority, yachtSeasonAreaNames } from "@/lib/cya";
 import { mccFleetRegister } from "@/lib/mcc-fleet-register";
 import { canonicalUrl, MCC_ORGANIZATION_ID } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -62,6 +62,7 @@ import {
 import { CYA_YACHT_ID, cyaYachtSocialMetadata } from "@/lib/yacht-social";
 import { summarizePricing } from "@/lib/yacht-pricing";
 import { getYachtPublicSpecialOffers } from "@/lib/public-special-offers";
+import { loadPreviewYachtDetail } from "@/lib/cya-detail-cache";
 import { YachtPublicSpecialOffers } from "./YachtPublicSpecialOffers";
 
 export const dynamic = "force-dynamic";
@@ -69,7 +70,7 @@ export const dynamic = "force-dynamic";
 const RECOMMENDATIONS_TIMEOUT_MS = 3_000;
 
 type Params = Promise<{ id: string }>;
-const loadDetail = cache((id: string) => withYachtPagePriority(() => getYachtDetail(id, AbortSignal.timeout(7_000))));
+const loadDetail = cache(loadPreviewYachtDetail);
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { id } = await params;
