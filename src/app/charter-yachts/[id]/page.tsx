@@ -70,13 +70,15 @@ export const dynamic = "force-dynamic";
 const RECOMMENDATIONS_TIMEOUT_MS = 3_000;
 
 type Params = Promise<{ id: string }>;
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+const cacheFixture = (query: Awaited<SearchParams>) => typeof query.cache_fixture === "string" ? query.cache_fixture : undefined;
 const loadDetail = cache(loadPreviewYachtDetail);
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: { params: Params; searchParams: SearchParams }): Promise<Metadata> {
   const { id } = await params;
   if (!CYA_YACHT_ID.test(id)) return {};
   try {
-    const yacht = await loadDetail(id);
+    const yacht = await loadDetail(id, cacheFixture(await searchParams));
     const metadata = cyaYachtSocialMetadata(id, yacht);
     return yacht.viewyacht_show === false ? { ...metadata, robots: { index: false, follow: true } } : metadata;
   } catch (error) {
@@ -134,16 +136,17 @@ export default async function YachtDetailPage({
   searchParams,
 }: {
   params: Params;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  searchParams: SearchParams;
 }) {
   const { id } = await params;
   if (!CYA_YACHT_ID.test(id)) notFound();
 
   const specialOffers = getYachtPublicSpecialOffers(id.toLowerCase());
 
+  const query = await searchParams;
   let yacht: Record<string, unknown> | null = null;
   try {
-    yacht = await loadDetail(id);
+    yacht = await loadDetail(id, cacheFixture(query));
   } catch (error) {
     if (error instanceof CyaApiError && error.status === 404) notFound();
     const managed = mccFleetRegister.find(entry => entry.cyaId === id);
@@ -165,7 +168,7 @@ export default async function YachtDetailPage({
 
   // Keep the primary yacht content outside streaming fallbacks. Independent
   // widgets below can still stream without inserting a second heading.
-  return <YachtDetailContent id={id} yacht={yacht} query={await searchParams} specialOffers={specialOffers} />;
+  return <YachtDetailContent id={id} yacht={yacht} query={query} specialOffers={specialOffers} />;
 }
 
 async function YachtDetailContent({ id, yacht, query, specialOffers }: {
