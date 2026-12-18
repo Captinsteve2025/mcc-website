@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "next dev -H 0.0.0.0 --turbopack",
+    "prebuild": "node scripts/check-looma-gateway.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit --incremental false",
