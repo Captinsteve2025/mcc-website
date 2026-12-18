@@ -10,6 +10,8 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 The preview can render previously verified yacht details and original photo URLs from an isolated Supabase database during a CYA timeout. Cached catalogue data excludes rates, bookings, and offers. Production approval and validation remain pending.
 
+The LOOMA production candidate keeps live pricing and availability on their existing paths. It can use the isolated catalogue snapshot during a temporary error on the yacht detail request. The production switch defaults to off. A cold timeout still requires upstream recovery, so the release procedure requires verifying a fresh LOOMA record before activation.
+
 ### Homepage CDN pilot (Implemented for preview)
 
 The public homepage document can be cached at Vercel's edge for 60 seconds. The rule excludes authorized requests, React Server Component requests and the legacy Sail & Stay redirect. The preview review compares fresh mobile visits with the uncached release and exercises the concierge and charter enquiry. Production approval follows the preview results.

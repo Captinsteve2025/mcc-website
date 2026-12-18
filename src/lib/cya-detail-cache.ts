@@ -17,14 +17,14 @@ const catalogueFields = [
 type Yacht = Record<string, unknown>;
 type FixtureMode = "warm" | "timeout" | "uncached" | null;
 const FIXTURE_ID = "aaaaaaaaaaaaaaaaaaaaaaaa";
-const GRENADINES_TEST_ID = "69f33f20b5a1600bf78586e5";
+const LOOMA_ID = "69f33f20b5a1600bf78586e5";
 
 function fixtureMode(id: string, requested: unknown): FixtureMode {
   if (process.env.VERCEL_ENV !== "preview" || process.env.CYA_CACHE_PREVIEW_FIXTURE !== "1") {
     return null;
   }
   if (id === FIXTURE_ID) return requested === "warm" || requested === "uncached" ? requested : "timeout";
-  if (id === GRENADINES_TEST_ID && (requested === "timeout" || requested === "uncached")) return requested;
+  if (id === LOOMA_ID && (requested === "timeout" || requested === "uncached")) return requested;
   return null;
 }
 
@@ -35,15 +35,30 @@ function previewDatabase() {
   const key = process.env.CYA_CACHE_SUPABASE_KEY;
   if (!preview || process.env.CYA_DETAIL_CACHE_ENABLED !== "1" || !url || !key) return null;
 
-  const useGateway = process.env.VERCEL_ENV === "preview" && process.env.CYA_CACHE_EDGE_GATEWAY === "1";
+  const gateway = process.env.VERCEL_ENV === "preview" && process.env.CYA_CACHE_EDGE_GATEWAY === "1"
+    ? "cya-preview-cache" : undefined;
+  return cacheDatabase(url, key, gateway);
+}
+
+function productionDatabase(id: string) {
+  if (process.env.VERCEL_ENV !== "production" || process.env.CYA_LOOMA_CACHE_ENABLED !== "1" || id !== LOOMA_ID) {
+    return null;
+  }
+
+  const url = process.env.CYA_LOOMA_CACHE_URL;
+  const key = process.env.CYA_LOOMA_CACHE_TOKEN;
+  return url && key ? cacheDatabase(url, key, "cya-looma-cache") : null;
+}
+
+function cacheDatabase(url: string, key: string, gateway?: string) {
   return createClient(url, key, {
     auth: { autoRefreshToken: false, persistSession: false },
     global: {
       fetch: (input, init) => {
         const options = { ...init, cache: "no-store" as const, signal: AbortSignal.timeout(3_000) };
-        if (!useGateway) return fetch(input, options);
+        if (!gateway) return fetch(input, options);
         const request = new URL(typeof input === "string" || input instanceof URL ? input : input.url);
-        const endpoint = new URL("/functions/v1/cya-preview-cache" + request.pathname.slice("/rest/v1".length), url);
+        const endpoint = new URL(`/functions/v1/${gateway}${request.pathname.slice("/rest/v1".length)}`, url);
         endpoint.search = request.search;
         return fetch(endpoint, {
           ...options,
@@ -54,7 +69,7 @@ function previewDatabase() {
   });
 }
 
-type Database = NonNullable<ReturnType<typeof previewDatabase>>;
+type Database = ReturnType<typeof cacheDatabase>;
 
 async function liveDetail(id: string, fresh = false, fixture: FixtureMode = null): Promise<Yacht> {
   const signal = AbortSignal.timeout(7_000);
@@ -112,6 +127,8 @@ async function refresh(db: Database, id: string, fixture: FixtureMode, backgroun
 export async function loadPreviewYachtDetail(id: string, fixtureRequest?: string): Promise<Yacht> {
   const fixture = fixtureMode(id, fixtureRequest);
   if (fixture === "uncached") return liveDetail(id, false, fixture);
+  const production = productionDatabase(id.toLowerCase());
+  if (production) return loadLoomaDetail(production, id.toLowerCase());
   const db = previewDatabase();
   if (!db) return liveDetail(id, false, fixture);
   const yachtId = id.toLowerCase();
@@ -124,18 +141,79 @@ export async function loadPreviewYachtDetail(id: string, fixtureRequest?: string
 
   const age = data?.verified_at ? Date.now() - Date.parse(data.verified_at) : Infinity;
   if (age < MAX_AGE_MS && (data?.payload || data?.withdrawn)) {
-    if (age >= REFRESH_AFTER_MS) {
-      after(async () => {
-        try {
-          await refresh(db, yachtId, fixture, true);
-        } catch (error) {
-          if (error instanceof CyaApiError && (error.status === 404 || error.code === "refresh_pending")) return;
-          logFailure(yachtId, "refresh", error);
-        }
-      });
-    }
+    if (age >= REFRESH_AFTER_MS) scheduleRefresh(db, yachtId, fixture);
     if (data?.withdrawn) throw new CyaApiError("Yacht not found.", 404, "yacht_not_found");
     return data?.payload;
   }
   return refresh(db, yachtId, fixture);
+}
+
+function scheduleRefresh(db: Database, id: string, fixture: FixtureMode = null) {
+  after(async () => {
+    try {
+      await refresh(db, id, fixture, true);
+    } catch (error) {
+      if (error instanceof CyaApiError && (error.status === 404 || error.code === "refresh_pending")) return;
+      logFailure(id, "refresh", error);
+    }
+  });
+}
+
+async function loadLoomaDetail(db: Database, id: string): Promise<Yacht> {
+  const snapshot = db.from("cya_yacht_detail_cache")
+    .select("payload,verified_at,withdrawn").eq("cya_id", id).maybeSingle().then(result => {
+      if (result.error) logFailure(id, "pilot_read", result.error);
+      return result.data;
+    });
+
+  let yacht: Yacht;
+  try {
+    yacht = await liveDetail(id);
+  } catch (error) {
+    if (error instanceof CyaApiError && error.status === 404) {
+      await recordWithdrawal(db, id);
+      throw error;
+    }
+
+    const temporary = error instanceof CyaApiError
+      ? error.status === 429 || error.status >= 500
+      : error instanceof TypeError || (error instanceof Error && ["AbortError", "TimeoutError"].includes(error.name));
+    if (!temporary) throw error;
+
+    const data = await snapshot;
+    const age = data?.verified_at ? Date.now() - Date.parse(data.verified_at) : Infinity;
+    if (age < MAX_AGE_MS && data?.withdrawn) {
+      throw new CyaApiError("Yacht not found.", 404, "yacht_not_found");
+    }
+    if (age >= 0 && age < MAX_AGE_MS && data?.payload?.viewyacht_show === true) {
+      logFailure(id, "pilot_stale_served", error);
+      return data.payload;
+    }
+    logFailure(id, "pilot_no_fallback", error);
+    throw error;
+  }
+
+  if (yacht.viewyacht_show === false) {
+    await recordWithdrawal(db, id);
+    throw new CyaApiError("Yacht not found.", 404, "yacht_not_found");
+  }
+
+  after(async () => {
+    const data = await snapshot;
+    if (!data?.verified_at || Date.now() - Date.parse(data.verified_at) >= REFRESH_AFTER_MS) {
+      // Refresh from CYA directly so a Next fetch-cache hit cannot advance verification time.
+      try {
+        await refresh(db, id, null, true);
+      } catch (error) {
+        if (error instanceof CyaApiError && (error.status === 404 || error.code === "refresh_pending")) return;
+        logFailure(id, "pilot_refresh", error);
+      }
+    }
+  });
+  return yacht;
+}
+
+async function recordWithdrawal(db: Database, id: string) {
+  const { error } = await db.rpc("record_cya_detail_withdrawal", { yacht_id: id });
+  if (error) logFailure(id, "pilot_withdrawal", error);
 }
