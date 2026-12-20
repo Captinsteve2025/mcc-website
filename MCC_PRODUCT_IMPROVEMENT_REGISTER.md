@@ -6,9 +6,15 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
-### BVI Charter Advisor and Favourites (Implemented for review)
+### BVI Charter Advisor and Favourites (Shipped · Verified in production)
 
-The [Advisor](/src/app/bvi-charter-advisor/page.tsx) opens the existing charter concierge with BVI and crewed defaults. Anonymous visitors can save, compare, share and enquire about selected yachts. The landing page uses the approved Lagoon 51 photograph and the complete homepage footer. On 20 December 2026 a local build matched 24 recommendations to live CYA data across eight searches. The [review guide](docs/ops/bvi-charter-advisor.md) records partial coverage, observed timings and the limited rollout checklist. The hosted Preview still uses labelled examples. HubSpot remains off. Commercial acceptance and production verification are pending.
+On 20 December 2026 [#92](https://github.com/Captinsteve2025/mcc-website/pull/92) released the [Advisor](https://www.mycaribbeancharters.com/bvi-charter-advisor) with live CYA inventory, the Lagoon 51 photograph and the complete homepage footer. The www domain served `33029ff`. The authenticated LOOMA check passed without changing caching settings.
+
+Production checks at 320, 390, 768 and 1440 px covered the landing page and expert form. Desktop and phone checks covered live search, comparison and selected enquiry preparation. A fresh browser opened a shared two-yacht list. Six guests in the BVI with a USD 30,000 budget returned three partial matches for 6–13 March 2027. Brokers must confirm availability. The catalogue timed out once and returned ten listings on retry. Check external yacht photos on a connected phone and reconcile a separately authorized enquiry before wider promotion. No test email, hold or booking was sent.
+
+### BVI Advisor live chat (In progress)
+
+MCC reported publishing the existing HubSpot Live Chat flow after the initial release. The website connection gives visitors a choice of live chat, form, email and phone. Only the Advisor on the www domain may launch chat. The [verification guide](docs/ops/bvi-charter-advisor.md#advisor-live-chat) separates the browser tests from a real Inbox reply. No new CRM handover or transfer of Advisor answers is enabled.
 
 ### CYA yacht detail cache (Preview only)
 

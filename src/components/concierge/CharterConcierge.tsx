@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { tryHumanChat } from "@/lib/concierge/human-chat";
 import { charterTypes } from "@/lib/charter-enquiry-fields";
 import { FavouriteCount, FavouriteHeart, useFavourites } from "./FavouriteControls";
 import { AdvisorOptions } from "./AdvisorOptions";
@@ -201,10 +200,6 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
   function switchView(next: View) {
     if (next === "expert") {
       pushMccEvent("mcc_advisor_human_requested", { entryPoint }, crypto.randomUUID());
-      if (tryHumanChat()) {
-        setOpen(false);
-        return false;
-      }
       pushMccEvent("mcc_advisor_enquiry_started", { entryPoint }, crypto.randomUUID());
     }
     if (next === "favourites") pushMccEvent("mcc_advisor_favourites_viewed", { entryPoint }, crypto.randomUUID());
@@ -215,7 +210,6 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
     }
     if (open && view !== next) navigation.current?.focus();
     setView(next);
-    return true;
   }
 
   function changeOpen(value: boolean) {
@@ -232,7 +226,7 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
         launched.current = true;
       }
       const view = activeTrigger.current?.dataset.view;
-      if (!switchView(view === "expert" || view === "favourites" ? view : "advisor")) return;
+      switchView(view === "expert" || view === "favourites" ? view : "advisor");
     }
     setOpen(value);
   }
@@ -339,7 +333,8 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
         </div>
         {preview && <p className="bg-[#EE9739]/20 px-4 py-1 text-xs">{examples ? "Preview · Four MCC sample listings from December 2026. Limited areas and seasons. No live calendar, enquiries, holds or email. Use test details only." : "Preview only. Email and courtesy holds are disabled. Enquiries require an isolated test database."}</p>}
         {view !== "advisor" ? <div key={view} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
-          {view === "favourites" ? <Favourites trip={trip.destination ? trip : { ...trip, destination: "any" }} entryPoint={entryPoint} onTrip={changeTrip} onBack={() => switchView("advisor")} /> : <AdvisorEnquiry trip={trip} />}
+          {view === "favourites" ? <Favourites trip={trip.destination ? trip : { ...trip, destination: "any" }} entryPoint={entryPoint} onTrip={changeTrip} onBack={() => switchView("advisor")} />
+            : <AdvisorEnquiry trip={trip} onExternalChat={advisor ? () => setOpen(false) : undefined} />}
         </div> : <>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           <div className="space-y-4">

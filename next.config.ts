@@ -16,6 +16,20 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   // Match legacy aliases before applying the default slashless URL policy.
   skipTrailingSlashRedirect: true,
+  // The opt-in chat frame needs the Advisor URL for HubSpot targeting, but
+  // should never render the site layout, tracking tags or enquiry fields.
+  async rewrites() {
+    return {
+      beforeFiles: [{
+        source: "/bvi-charter-advisor",
+        has: [
+          { type: "query" as const, key: "mcc_chat", value: "1" },
+          { type: "header" as const, key: "sec-fetch-dest", value: "iframe" },
+        ],
+        destination: "/api/advisor-chat",
+      }],
+    };
+  },
   async redirects() {
     return [
       ...legacyRedirects.flatMap((rule) => [rule, { ...rule, source: `${rule.source}/` }]),
