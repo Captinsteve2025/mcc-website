@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { isIP } from "node:net";
 import { CyaApiError, getYachtDetail, type Yacht } from "@/lib/cya";
-import { parseSeasons, str } from "@/lib/yacht-detail";
+import { guestAgeRestriction, parseAccommodation, parseSeasons, str } from "@/lib/yacht-detail";
 import { money } from "@/lib/yacht-pricing";
 import { readConciergeJson } from "@/lib/concierge/http";
 import { favouriteIds } from "@/lib/concierge/favourites";
 import { labelForTerms, managedPriority, yachtFacts } from "@/lib/concierge/inventory";
 import { readSharedFavourites, shareFavourites, signShortlist } from "@/lib/concierge/shortlist";
+import { advisorFixtureMode, advisorFixtures } from "@/lib/concierge/preview";
 import { isDate, readTrip, type Match, type Trip } from "@/lib/concierge/trip";
 
 const headers = { "Cache-Control": "private, no-store" };
@@ -38,13 +39,15 @@ function describe(id: string, yacht: Yacht, trip: Trip): Match | null {
     s.currency && /^[A-Z]{3}$/.test(s.currency) && (!trip.start || (s.startDate <= trip.start && s.endDate >= (trip.end ?? trip.start)))
   ).sort((a, b) => a.startDate!.localeCompare(b.startDate!));
   const partyRate = seasons.find(s => s.guestRates.some(r => r.guests === trip.guests));
-  const season = partyRate ?? seasons.find(s => s.price && !/^(?:[A-Z]{3} )?[$€£]?(?:0 |[-])/.test(s.price));
+  const season = partyRate ?? seasons.find(s => s.basePrice);
   const guestRate = partyRate?.guestRates.find(r => r.guests === trip.guests);
   const price = guestRate && season ? money(guestRate.amount, season.currency) + " / week · " + trip.guests + " guests"
     : season?.price ? "From " + season.price : null;
+  const restriction = guestAgeRestriction(parseAccommodation(yacht));
   const reason = [
     facts.capacity && (trip.guests && trip.guests > facts.capacity ? "Below your guest count" : "Sleeps up to " + facts.capacity),
     facts.cabins && (trip.cabins && trip.cabins > facts.cabins ? "Fewer cabins than requested" : facts.cabins + " guest cabins"),
+    restriction && `Above ${restriction.adults} guests, age limits and prior approval apply`,
     managedPriority(id) > 0 && "MCC managed",
   ].filter(Boolean).join(" · ");
   return {
@@ -64,11 +67,12 @@ export async function POST(request: Request) {
   if (!allowReads(request, ids.length)) return NextResponse.json({ error: "Please wait a minute and try again." },
     { status: 429, headers: { ...headers, "Retry-After": "60" } });
   const trip = readTrip(shared ? null : body?.trip);
+  const fixture = advisorFixtureMode() ? advisorFixtures() : null;
   const signal = AbortSignal.timeout(9000);
   const rows = await Promise.all(ids.map(async id => {
     try {
-      const yacht = await getYachtDetail(id, signal);
-      return { id, yacht: describe(id, yacht, trip) };
+      const yacht = fixture ? fixture.yachts.find(entry => entry.id === id) : await getYachtDetail(id, signal);
+      return { id, yacht: yacht ? describe(id, yacht, trip) : null };
     } catch (error) {
       return { id, yacht: null, unavailable: !(error instanceof CyaApiError && error.status === 404) };
     }

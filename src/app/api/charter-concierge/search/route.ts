@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { searchConcierge } from "@/lib/concierge/inventory";
 import { readConciergeJson } from "@/lib/concierge/http";
+import { advisorFixtureMode } from "@/lib/concierge/preview";
 import { signShortlist } from "@/lib/concierge/shortlist";
 import { readTrip, yachtIdPattern, type PriceSearch } from "@/lib/concierge/trip";
 
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Select a yacht rate to compare." }, { status: 400 });
   }
   try {
-    const result = await searchConcierge(trip, price);
+    const result = await searchConcierge(trip, price, body?.advisor === true && advisorFixtureMode());
     return NextResponse.json({ ...result, shortlist: signShortlist(result.matches) }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return NextResponse.json({ error: "The yacht catalogue is temporarily unavailable. Please try again." }, { status: 503 });

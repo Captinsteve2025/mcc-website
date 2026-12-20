@@ -186,6 +186,7 @@ export type SeasonRate = {
   startDate: string | null;
   endDate: string | null;
   price: string | null;
+  basePrice?: number | null;
   currency: string | null;
   guestRates: Array<{ guests: number; amount: number }>;
   apa: number | null;
@@ -256,6 +257,7 @@ export function parseSeasons(detail: Yacht): SeasonRate[] {
       dates: start || end ? [start, end].filter(Boolean).join(" \u2013 ") : null,
       startDate: start,
       endDate: end,
+      basePrice: rawPrice !== null && rawPrice > 0 ? rawPrice : null,
       price: rawPrice !== null ? `${formatMoney(rawPrice, currency)} / week` : null,
       currency,
       guestRates: [...guestRates].sort(([a], [b]) => a - b).map(([guests, amount]) => ({ guests, amount })),

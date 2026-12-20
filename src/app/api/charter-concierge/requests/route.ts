@@ -106,11 +106,14 @@ export async function POST(request: Request) {
         item.availability,
         new URL(yachtHref(item.id), YACHT_SITE_ORIGIN).href,
       ].join("\n")).join("\n\n");
+      const introduction = body.favourites === true
+        ? "Your saved MCC yachts · Check dates, cruising area and inclusions with MCC."
+        : `Your yacht shortlist for ${destinations[trip.destination]} · ${trip.guests} guests`;
       const guest: Email = {
         ...MCC_BOOKINGS_ENVELOPE, to: [email],
         subject: kind === "shortlist" ? "Your MCC yacht shortlist" : `MCC received your ${kind === "hold" ? "courtesy hold" : "availability"} request`,
         text: kind === "shortlist"
-          ? `Your yacht shortlist for ${destinations[trip.destination]} · ${trip.guests} guests\n\n${shortlistText}\n\nReply if you’d like help planning your charter.\n\nMy Caribbean Charters`
+          ? `${introduction}\n\n${shortlistText}\n\nReply if you’d like help planning your charter.\n\nMy Caribbean Charters`
           : `We received your request for ${name}, ${dates}. MCC will email you when ${kind === "hold" ? "the hold is confirmed" : "we have checked availability"}.\n\nReference: ${reference}\n\nMy Caribbean Charters`,
       };
       const { data: saved, error: saveError } = await services.db.rpc("submit_charter_enquiry", {

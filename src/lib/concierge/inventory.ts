@@ -4,6 +4,8 @@ import { DESTINATION_AREA_MAPPING, getOperatingAreas, getYachtDetail, resolveDes
 import { mccFleetRegister } from "@/lib/mcc-fleet-register";
 import { getYachtAvailability } from "@/lib/yacht-content";
 import { collectGallery, guestAgeRestriction, parseAccommodation, parseCrew, parseSeasons, parseWatersports, str, type SeasonRate } from "@/lib/yacht-detail";
+import { classifyYachtType, customerClassLabel } from "@/lib/similar-yachts";
+import { advisorFixtures } from "./preview";
 import { money } from "@/lib/yacht-pricing";
 import { isDate, yachtIdPattern, type Match, type PriceSearch, type Trip } from "./trip";
 
@@ -103,8 +105,10 @@ function seasonRate(yacht: Yacht, season: SeasonRate, index: number, trip: Trip)
 type Candidate = Match & { priority: number; fit: number; turnaround: number; ageUnknown: boolean };
 export function yachtFacts(yacht: Yacht) {
   const { pax, cabins } = parseAccommodation(yacht);
+  const id = recordId(yacht) ?? undefined;
+  const yachtType = classifyYachtType(yacht.yachtType, id) ? customerClassLabel(yacht.yachtType, id) : str(yacht.yachtType);
   return {
-    capacity: pax, cabins, yachtType: str(yacht.yachtType),
+    capacity: pax && pax > 0 ? pax : null, cabins: cabins && cabins > 0 ? cabins : null, yachtType,
     areas: [...new Set([...yachtSeasonAreaNames(yacht), ...parseSeasons(yacht).flatMap(s => s.areas)])],
     image: collectGallery(yacht).find(image => image.src.startsWith("https://"))?.src ?? null,
   };
@@ -261,12 +265,21 @@ export function selectCandidates(candidates: Candidate[], price?: PriceSearch) {
   return [...chosen, ...remaining].slice(0, 3).sort((a, b) => a.amount! - b.amount!);
 }
 
-export async function searchConcierge(trip: Trip, price?: PriceSearch) {
-  const areas = await getOperatingAreas();
+export async function searchConcierge(trip: Trip, price?: PriceSearch, preview = false) {
+  const fixture = preview ? advisorFixtures() : null;
+  const areas = fixture?.areas ?? await getOperatingAreas();
   const supported = Object.keys(DESTINATION_AREA_MAPPING);
   const mapping = trip.destination === "any" ? supported : [trip.destination!];
   const resolved = mapping.flatMap(dest => resolveDestinationAreas(areas, dest));
   const areaNames = new Set(resolved.map(area => normalizeArea(area.name)));
+  const today = new Date().toISOString().slice(0, 10);
+  if (fixture) {
+    const candidates = fixture.yachts.flatMap(yacht => {
+      const candidate = buildCandidate(yacht, trip, areaNames, today);
+      return candidate ? [candidate] : [];
+    });
+    return presentMatches(candidates, trip, price, true);
+  }
   if (!areaNames.size) throw new Error("Missing CYA areas");
   const session = await startYachtSearchSession({
     areaIds: [...new Set(resolved.map(area => area.id))],
@@ -301,7 +314,6 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch) {
   const ids = [...managed, ...nearby, ...(spread.length <= remainingSlots ? spread : Array.from({ length: remainingSlots },
     (_, index) => spread[Math.round(index * (spread.length - 1) / Math.max(1, remainingSlots - 1))]))];
   const settled = await Promise.allSettled(ids.map(id => getYachtDetail(id)));
-  const today = new Date().toISOString().slice(0, 10);
   let failed = false;
   const candidates = settled.flatMap(result => {
     if (result.status === "rejected") {
@@ -325,13 +337,17 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch) {
     }))).filter(candidate => candidate !== null)
     : candidates;
 
+  return presentMatches(eligible, trip, price, failed || unique.size > cap || !!session.localResultsIncomplete);
+}
+
+function presentMatches(eligible: Candidate[], trip: Trip, price: PriceSearch | undefined, partial: boolean) {
   const matches: Match[] = selectCandidates(eligible, price).map(
     ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }) =>
       ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }));
   const region = trip.destination && trip.destination !== "any" ? DESTINATION_AREA_MAPPING[trip.destination] : undefined;
   return {
     matches,
-    partial: failed || unique.size > cap || session.localResultsIncomplete,
+    partial,
     regionNote: region?.regionNote,
     clarifyAge: matches.some(match => eligible.find(candidate => candidate.id === match.id)?.ageUnknown),
   };
