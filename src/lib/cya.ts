@@ -101,6 +101,13 @@ const YACHT_PAGE_RESERVED_REQUESTS = 8;
 const requestTimestamps: number[] = [];
 type CyaRequestPriority = "background" | "yacht-page";
 const cyaRequestPriority = new AsyncLocalStorage<CyaRequestPriority>();
+const readSignal = new AsyncLocalStorage<AbortSignal>();
+
+// A caller may stop waiting for its own queued reads. All cache lifetimes,
+// priority reservations and provider limits remain shared and unchanged.
+export function withCyaReadSignal<T>(signal: AbortSignal, load: () => Promise<T>): Promise<T> {
+  return readSignal.run(signal, load);
+}
 
 export function withYachtPagePriority<T>(load: () => Promise<T>): Promise<T> {
   return cyaRequestPriority.run("yacht-page", load);
@@ -154,7 +161,8 @@ export async function cyaFetch<T>(
   const { baseUrl, origin, key } = getCyaConfig();
   const normalizedPath = joinCyaPath(path);
   const timings = getOfferFetchTimings(normalizedPath);
-  const signal = init?.signal ?? undefined;
+  const signal = init?.signal ?? readSignal.getStore();
+  signal?.throwIfAborted();
   const revalidate = init?.revalidate ?? 300;
   const priority = cyaRequestPriority.getStore() ?? "background";
   const cacheKey = `${normalizedPath}:${JSON.stringify(init?.body ?? "")}`;

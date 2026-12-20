@@ -20,7 +20,7 @@ export default function ShortlistPage() {
     </header>
     <section className="mx-auto max-w-6xl space-y-5 px-4 py-10">
       <h1 className="font-display text-4xl italic">Shared yacht shortlist</h1>
-      <p>This is a read-only view. You can explore each yacht without changing the sender’s Favourites.</p>
+      <p>This read-only list shows published starting rates. The sender’s trip details stay private, so the rates here may differ from those shown for their group.</p>
       {advisorFixtureMode() && <p>Preview only. These December 2026 examples have no live pricing or calendar.</p>}
       <SharedShortlist />
     </section>

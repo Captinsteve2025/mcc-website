@@ -41,8 +41,8 @@ function describe(id: string, yacht: Yacht, trip: Trip): Match | null {
   const partyRate = seasons.find(s => s.guestRates.some(r => r.guests === trip.guests));
   const season = partyRate ?? seasons.find(s => s.basePrice);
   const guestRate = partyRate?.guestRates.find(r => r.guests === trip.guests);
-  const price = guestRate && season ? money(guestRate.amount, season.currency) + " / week · " + trip.guests + " guests"
-    : season?.price ? "From " + season.price : null;
+  const price = guestRate && season ? season.currency + " " + money(guestRate.amount, season.currency) + " / week · " + trip.guests + " guests"
+    : season?.basePrice ? "From " + season.currency + " " + money(season.basePrice, season.currency) + " / week" : null;
   const restriction = guestAgeRestriction(parseAccommodation(yacht));
   const reason = [
     facts.capacity && (trip.guests && trip.guests > facts.capacity ? "Below your guest count" : "Sleeps up to " + facts.capacity),
@@ -52,7 +52,7 @@ function describe(id: string, yacht: Yacht, trip: Trip): Match | null {
   ].filter(Boolean).join(" · ");
   return {
     id, name, ...facts, managed: managedPriority(id) > 0,
-    rate: price && season ? [season.currency + " " + price, labelForTerms(season), season.dates].join(" · ") : "Rate on request",
+    rate: price && season ? [price, labelForTerms(season), season.dates].join(" · ") : "Rate on request",
     rateTerms: season ? { apa: season.apa, notes: [season.terms, season.additionalRateDetails].filter((n): n is string => !!n) } : undefined,
     amount: null, basis: null, reason: reason || "Ask MCC to confirm the accommodation",
     availability: "Availability to be confirmed by MCC",

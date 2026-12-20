@@ -396,7 +396,7 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
               </div>}
               {loading && <p role="status" className="text-sm">Checking yacht matches…</p>}
               {searchError && <div className="flex flex-wrap items-center gap-2"><p role="alert" className="text-sm">{searchError}</p><button className={chip} onClick={() => setRetry(value => value + 1)}>Try again</button></div>}
-              {trip.budget && <p className="text-xs">Budget applies to comparable USD rates for your party and duration. Other rates need a quote. Extras may apply.</p>}
+              {trip.budget && <p className="text-xs">{advisor ? "A USD budget hides rates in other currencies. For a week, we exclude higher group or starting rates. Other durations need a quote. Extras may apply." : "We compare your budget with published USD totals for your group and duration. Other rates need a quote."}</p>}
               {!loading && !searchError && results?.regionNote && <p className="text-sm text-[#061625]/75">{results.regionNote}</p>}
               {!loading && !searchError && results?.partial && <p className="text-sm text-[#061625]/75">{examples ? "Only four example yachts are in this preview. Try the British Virgin Islands with six guests." : "Some listings couldn’t be checked for this search."}</p>}
               {!loading && !searchError && results?.matches.length === 0 &&

@@ -51,6 +51,8 @@ export default defineConfig({
     sample,
     server(3171),
     server(3174, undefined, true),
+    // Give the synthetic latency and calendar cases an independent CYA request window.
+    server(3176, undefined, true),
     server(3172, "https://abababababababababab.supabase.co"),
     server(3173, "https://namxtdeusrcwrwffqxte.supabase.co"),
   ],

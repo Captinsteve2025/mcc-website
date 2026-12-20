@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { requestBrokerChat } from "../src/lib/concierge/human-chat";
 
 const base = "http://127.0.0.1:3174";
+const edgeSearch = "http://127.0.0.1:3176/api/charter-concierge/search";
 const path = "/bvi-charter-advisor";
 const endpoint = base + "/api/charter-concierge/favourites";
 const preview = "http://127.0.0.1:3172";
@@ -243,6 +244,42 @@ test("only a reviewed, loaded, production widget could receive an open command",
   expect(requestBrokerChat(undefined, true, "www.mycaribbeancharters.com")).toBe(false);
   expect(requestBrokerChat(sdk, true, "www.mycaribbeancharters.com")).toBe(true);
   expect(opens).toBe(1);
+});
+
+test("a weekly USD budget rules out higher starting prices when no party rate is published", async ({ request }) => {
+  const browse = async (nights: number, budget: number | null = 30000) => (await request.post(edgeSearch, {
+    data: { advisor: true, trip: { guests: 4, destination: "bahamas", budget, nights } },
+  })).json();
+  expect((await browse(7, null)).matches.map((m: { name: string }) => m.name).sort()).toEqual(["Bahamas One", "Euro yacht"]);
+  expect((await browse(7)).matches).toEqual([]);
+  expect((await browse(7, 40000)).matches).toMatchObject([{ name: "Bahamas One" }]);
+  const short = await browse(5);
+  expect(short.matches[0].rate).toContain("From USD $32,000 / week");
+  expect(short.matches[0].amount).toBeNull();
+});
+
+test("dated Advisor checks selected calendars and every replacement, without reading every yacht", async ({ request }) => {
+  const response = await request.post(edgeSearch, {
+    data: { advisor: true, trip: { ...trip, destination: "antigua", start: "2098-04-02", end: "2098-04-09" } },
+  });
+  const { matches } = await response.json();
+  expect(matches).toHaveLength(3);
+  const reads = readFileSync(process.env.ENQUIRY_FIXTURE_EMAIL_LOG + ".calendars", "utf8").trim().split("\n");
+  expect(reads).toHaveLength(4);
+  expect(reads).toContain("400000000000000000000001");
+  for (const yacht of matches) {
+    expect(yacht.name).not.toBe("Leewards 1");
+    expect(reads).toContain(yacht.id);
+    expect(yacht.availability).toContain("to be confirmed");
+  }
+});
+
+test("a stalled Advisor read times out with a retry and expert option, not a false empty result", async ({ request }) => {
+  const response = await request.post(edgeSearch, {
+    data: { advisor: true, trip: { guests: 6, destination: "grenadines" } }, timeout: 12000,
+  });
+  expect(response.status()).toBe(503);
+  expect((await response.json()).error).toContain("MCC expert");
 });
 
 test("feature Preview without CYA or a database supports review and refuses intake", async ({ page, request, context }) => {
