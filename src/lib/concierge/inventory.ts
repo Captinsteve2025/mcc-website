@@ -26,7 +26,7 @@ export function managedPriority(id: string) {
   return management.get(id) === "management-lite" ? 1 : 0;
 }
 
-function labelForTerms(season: SeasonRate) {
+export function labelForTerms(season: SeasonRate) {
   const value = season.charterType?.toLowerCase().trim();
   if (value && /^(?:all[ -]?)?inclusive$/.test(value)) return "All-inclusive";
   if (value === "plus expenses") return "Plus expenses";
@@ -101,6 +101,15 @@ function seasonRate(yacht: Yacht, season: SeasonRate, index: number, trip: Trip)
 }
 
 type Candidate = Match & { priority: number; fit: number; turnaround: number; ageUnknown: boolean };
+export function yachtFacts(yacht: Yacht) {
+  const { pax, cabins } = parseAccommodation(yacht);
+  return {
+    capacity: pax, cabins, yachtType: str(yacht.yachtType),
+    areas: [...new Set([...yachtSeasonAreaNames(yacht), ...parseSeasons(yacht).flatMap(s => s.areas)])],
+    image: collectGallery(yacht).find(image => image.src.startsWith("https://"))?.src ?? null,
+  };
+}
+
 function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today: string): Candidate | null {
   const id = recordId(yacht);
   const name = str(yacht.yachtName);
@@ -160,11 +169,21 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
       || Number(b.season.startDate! <= today) - Number(a.season.startDate! <= today)
       || a.season.startDate!.localeCompare(b.season.startDate!);
   });
-  const selected = ordered[0];
+  const selected = ordered.find(({ season }) => {
+    if (!trip.style) return true;
+    const terms = labelForTerms(season);
+    if (trip.style === "bareboat") return terms === "Bareboat";
+    if (trip.style === "captain-only") return terms === "Captain only";
+    return terms === "All-inclusive" || terms === "Plus expenses" ||
+      (terms === "Terms to confirm" && (privateChef || /^crewed$/i.test(season.charterType ?? "")));
+  });
+  if (trip.style && !selected) return null;
   if (trip.start && trip.end && matchedSeasons.length && !selected) return null;
   const holidayQuote = guideDay && /christmas|new year/i.test(trip.timing ?? "")
     && !holidays.test(`${selected?.season.title ?? ""} ${selected?.season.category ?? ""}`);
   const rate = selected && !holidayQuote ? seasonRate(yacht, selected.season, selected.index, trip) : null;
+  // Only compare a USD budget against a published total for this party and duration.
+  if (trip.budget && rate?.basis?.startsWith("USD|") && rate.amount != null && rate.amount > trip.budget) return null;
   const childFit = trip.preferences.includes("Family") && verified["Child-friendly yacht"];
   const diveFit = trip.preferences.includes("Scuba diving") && onboard;
   const sportFit = trip.preferences.some(p => p === "Watersports" || p === "Active & adventurous") && amenities.length > 0;
@@ -198,7 +217,7 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
     ))],
   } : undefined;
   return {
-    id, name, image: collectGallery(yacht).find(image => image.src.startsWith("https://"))?.src ?? null,
+    id, name, ...yachtFacts(yacht),
     rate: rate?.rate ?? (holidayQuote ? "Holiday rate on request" : "Rate on request"), amount: rate?.amount ?? null, basis: rate?.basis ?? null,
     rateTerms, reason: features.join(" · "), fitReason, managed: priority > 0, priority,
     fit: [childFit, diveFit, sportFit, foodFit, groupFit, relaxFit].filter(Boolean).length, ageUnknown,
@@ -307,8 +326,8 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch) {
     : candidates;
 
   const matches: Match[] = selectCandidates(eligible, price).map(
-    ({ id, name, image, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }) =>
-      ({ id, name, image, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }));
+    ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }) =>
+      ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }));
   const region = trip.destination && trip.destination !== "any" ? DESTINATION_AREA_MAPPING[trip.destination] : undefined;
   return {
     matches,

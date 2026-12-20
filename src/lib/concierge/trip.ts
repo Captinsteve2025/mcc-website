@@ -17,7 +17,10 @@ export const requirements = ["Onboard diving", "Watersports equipment", "Private
 export type Destination = keyof typeof destinations;
 export type Preference = typeof preferences[number];
 export type Requirement = typeof requirements[number];
+export const styles = ["crewed", "captain-only", "bareboat"] as const;
 export type Trip = {
+  budget?: number;
+  style?: typeof styles[number];
   destination?: Destination;
   guests?: number;
   children?: number;
@@ -36,6 +39,10 @@ export type Match = {
   id: string;
   name: string;
   image: string | null;
+  capacity: number | null;
+  cabins: number | null;
+  yachtType: string | null;
+  areas: string[];
   rate: string;
   amount: number | null;
   basis: string | null;
@@ -66,6 +73,8 @@ export function readTrip(value: unknown): Trip {
   const start = isDate(t.start) ? t.start : undefined;
   return {
     destination: asDestination(t.destination),
+    budget: validNumber(t.budget, 1, 100_000_000) ? t.budget : undefined,
+    style: styles.find(value => value === t.style),
     guests,
     children: validNumber(t.children, 0, guests ?? 100) ? t.children : undefined,
     youngest: validNumber(t.youngest, 0, 17) ? t.youngest : undefined,

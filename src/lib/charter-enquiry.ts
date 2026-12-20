@@ -7,6 +7,7 @@ import { guestRequestReceipt } from "@/lib/guest-request-email";
 import { MCC_BOOKINGS_EMAIL } from "./bookings-contact";
 import { MCC_BOOKINGS_ENVELOPE, approvedBookingsEnvelope, isRetiredBookingsAddress } from "./bookings-email";
 import { isIsolatedPreviewDatabase, isNonProductionVercel } from "./enquiry-environment";
+import { readShortlist } from "./concierge/shortlist";
 import { resolveEnquiryYacht } from "./enquiry-yacht";
 import { cabinRequestTypes, campaignAttribution, charterTypes, cruisingAreas, enquiryPage, isCabinRequest, isCharterType, isCruisingArea, validGuestBreakdown } from "./charter-enquiry-fields";
 import { sendResendEmail, type Email } from "./resend-email";
@@ -33,7 +34,12 @@ export function validateEnquiry(body: Record<string, unknown>) {
   const dates = field("preferred_dates") || (general ? "Flexible dates" : "");
   const phone = field("phone");
   const occasion = field("special_occasion");
-  const notes = field("additional_requests");
+  const selection = body.favourites === undefined ? null : readShortlist(body.favourites, true);
+  if (body.favourites !== undefined && (!general || !selection?.length || field("preferred_yacht_id") || field("preferred_yacht"))) return null;
+  const notes = [
+    selection && "Please check availability for my Favourites:\n" + selection.map(item => "- " + item.name + " (CYA " + item.id + ")").join("\n"),
+    field("additional_requests"),
+  ].filter(Boolean).join("\n\n");
   const guests = body.guest_count;
   const budget = body.budget_usd ?? null;
   const area = body.cruising_area;

@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { isIP } from "node:net";
 import { NextResponse } from "next/server";
+import { campaignAttribution, enquiryPage, isCruisingArea } from "@/lib/charter-enquiry-fields";
+import { isNonProductionVercel } from "@/lib/enquiry-environment";
 import { prepareMetaLead } from "@/lib/meta-server";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 import { MCC_BOOKINGS_ENVELOPE, isRetiredBookingsAddress } from "@/lib/bookings-email";
@@ -24,6 +26,9 @@ export async function POST(request: Request) {
   const body = await readConciergeJson(request);
   if (!body) return replyError("Please check the request and try again.", 400);
   const { kind, reference, yachtId } = body;
+  if (kind === "hold" && isNonProductionVercel()) {
+    return replyError("Preview only. Courtesy hold submission is disabled. No request was placed.", 503);
+  }
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const trip = readTrip(body.trip);
   if ((kind !== "shortlist" && kind !== "availability" && kind !== "hold")
@@ -33,7 +38,7 @@ export async function POST(request: Request) {
     || (kind !== "shortlist" && (typeof yachtId !== "string" || !yachtIdPattern.test(yachtId)))) {
     return replyError("Please check your trip details and email address.", 400);
   }
-  const shortlist = kind === "shortlist" ? readShortlist(body.shortlist) : null;
+  const shortlist = kind === "shortlist" ? readShortlist(body.shortlist, body.favourites === true) : null;
   if (kind === "shortlist" && !shortlist?.length) return replyError("Please refresh your yacht matches before emailing the shortlist.", 400);
   const exactDates = trip.start && trip.end ? displayDates(trip.start, trip.end) : null;
   if (kind === "hold" && (!exactDates || trip.flexible)) return replyError("Choose the exact start and end dates for the hold.", 400);
@@ -74,6 +79,8 @@ export async function POST(request: Request) {
         `Guests: ${trip.guests}${trip.children ? ` (including ${trip.children} children)` : ""}`,
         trip.youngest !== undefined && `Youngest child: ${trip.youngest}`,
         trip.cabins && `Minimum cabins: ${trip.cabins}`,
+        trip.budget && `Indicative budget: USD ${trip.budget}`,
+        trip.style && `Charter style: ${trip.style}`,
         trip.nights && `Preferred nights: ${trip.nights}`,
         trip.timing && exactDates && `Timing note: ${trip.timing}`,
         trip.preferences.length && `Preferences: ${trip.preferences.join(", ")}`,
@@ -123,7 +130,12 @@ export async function POST(request: Request) {
           privacy_consent: true,
           lead_source: "MCC Charter Concierge",
           cruising_area: trip.destination === "any" ? "undecided" : trip.destination,
-          utm_params: {},
+          utm_params: campaignAttribution(body.utm_params),
+          originating_page: enquiryPage(body.originating_page),
+          submission_page: enquiryPage(body.submission_page),
+          marketing_destination: isCruisingArea(body.marketing_destination) ? body.marketing_destination : null,
+          budget_usd: trip.budget,
+          charter_type: trip.style,
         },
         p_requester_hash: services.requesterHash(ip),
         p_payload_hash: hash,

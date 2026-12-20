@@ -43,6 +43,14 @@ export function interpretLocally(text: string, prior: Trip, answering?: Question
     patch.children = validNumber(kids, 0, total) ? kids : adults !== undefined ? 0 : undefined;
     if (patch.children === 0) patch.youngest = undefined;
   } else if (validNumber(kids, 0, prior.guests ?? 100)) patch.children = kids;
+  const budget = /(?:\b(?:budget(?: of| is)?|usd|us\$)\s*\$?|\$)\s*(\d[\d,]*(?:\.\d+)?)\s*(k\b)?/i.exec(text);
+  if (budget && !/\b(?:eur|gbp|cad|aud)\b/i.test(text)) {
+    const amount = Number(budget[1].replaceAll(",", "")) * (budget[2] ? 1000 : 1);
+    if (validNumber(amount, 1, 100_000_000)) patch.budget = amount;
+  }
+  if (/\bcrewed\b/i.test(text)) patch.style = "crewed";
+  else if (/\bcaptain[ -]only\b/i.test(text)) patch.style = "captain-only";
+  else if (/\bbareboat\b/i.test(text)) patch.style = "bareboat";
   const cabins = extract(text, "cabins?|staterooms?") ?? (answering === "cabins" ? plain : undefined);
   if (validNumber(cabins)) patch.cabins = cabins;
   if (answering === "youngest" && validNumber(plain, 0, 17)) patch.youngest = plain;
@@ -58,7 +66,7 @@ export function interpretLocally(text: string, prior: Trip, answering?: Question
   if (/\b(?:must|essential|required|need|non.negotiable)\b/i.test(text)) {
     const known = requirements.filter((_, index) => requirementPatterns[index]?.test(text) && (index !== 0 || /div(?:e|ing|ers)|scuba/i.test(text)));
     if (known.length) patch.requirements = [...new Set([...prior.requirements, ...known])];
-    else if (!cabins && !total) patch.requirements = [...new Set([...prior.requirements, "Other must-have" as const])];
+    else if (!cabins && !total && !patch.style && !patch.budget) patch.requirements = [...new Set([...prior.requirements, "Other must-have" as const])];
   }
   const trip = readTrip({ ...prior, ...patch });
   return { trip, next: nextQuestion(trip), understood: Object.keys(patch).length > 0 };
