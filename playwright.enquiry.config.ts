@@ -33,14 +33,22 @@ function server(port: number, previewUrl?: string, concierge = false) {
   };
 }
 
+const sample = server(3175, "https://abababababababababab.supabase.co");
+Object.assign(sample.env, {
+  VERCEL_GIT_COMMIT_REF: "codex/bvi-ai-charter-funnel",
+  CYA_API_BASE: "", CYA_API_KEY: "", MCC_CONCIERGE_SIGNING_KEY: randomUUID(),
+  PREVIEW_ENQUIRY_SUPABASE_URL: "", PREVIEW_ENQUIRY_SUPABASE_SERVICE_ROLE_KEY: "",
+});
+
 export default defineConfig({
   testDir: "./tests",
-  testMatch: ["charter-enquiry.spec.ts", "charter-concierge.spec.ts"],
+  testMatch: ["charter-enquiry.spec.ts", "charter-concierge.spec.ts", "charter-advisor.spec.ts"],
   workers: 1,
   outputDir: ".playwright/enquiry-results",
   reporter: "list",
   use: { baseURL, launchOptions: chromium ? { executablePath: chromium } : undefined, trace: "retain-on-failure" },
   webServer: [
+    sample,
     server(3171),
     server(3174, undefined, true),
     server(3172, "https://abababababababababab.supabase.co"),

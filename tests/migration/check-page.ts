@@ -9,6 +9,7 @@ type MigrationPage = {
   canonical: string;
   callsToAction: { name: string; href: string }[];
   linkCheckTimeout?: number;
+  expectNoIndex?: boolean;
 };
 
 export function checkMigrationPage(spec: MigrationPage) {
@@ -63,7 +64,8 @@ export function checkMigrationPage(spec: MigrationPage) {
       const robots = await page.locator('meta[name="robots"], meta[name="googlebot"]').evaluateAll(
         tags => tags.map(tag => tag.getAttribute("content") ?? "").join(", "),
       );
-      expect(robots).not.toMatch(/\bnoindex\b/i);
+      if (spec.expectNoIndex) expect(robots).toMatch(/\bnoindex\b/i);
+      else expect(robots).not.toMatch(/\bnoindex\b/i);
       expect(response?.headers()["x-robots-tag"] ?? "").not.toMatch(/\bnoindex\b/i);
 
       const content = page.locator(spec.content);
