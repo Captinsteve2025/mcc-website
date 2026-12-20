@@ -70,8 +70,12 @@ test("tracks concierge matches and counts a saved shortlist once across an email
     matches: [{ id: "aaaaaaaaaaaaaaaaaaaaaaaa", name: "Fixture yacht", image: null, rate: "Rates on request", availability: "To be confirmed", reason: "Fixture match" }],
     shortlist: "fixture-shortlist", partial: false, clarifyAge: false,
   } }));
-  let submissions = 0;
-  await page.route("**/api/charter-concierge/requests", route => route.fulfill({ json: { saved: true, emailPending: ++submissions === 1 } }));
+  const references: string[] = [];
+  await page.route("**/api/charter-concierge/requests", route => {
+    const { reference } = route.request().postDataJSON();
+    references.push(reference);
+    return route.fulfill({ json: { saved: true, reference, emailPending: references.length === 1 } });
+  });
   await page.goto("/");
   await page.getByRole("button", { name: "Start Planning", exact: true }).click();
   const panel = page.getByRole("dialog");
@@ -83,6 +87,8 @@ test("tracks concierge matches and counts a saved shortlist once across an email
   await panel.getByRole("button", { name: "Send shortlist" }).click();
   await panel.getByRole("button", { name: "Retry email delivery" }).click();
   await expect(panel.getByText("Your shortlist is on its way.")).toBeVisible();
+  expect(references[0]).toMatch(/^[a-f0-9-]{36}$/);
+  expect(references).toEqual([references[0], references[0]]);
   const recorded = await events(page);
   expect(recorded.filter(event => event.name.startsWith("concierge_"))).toEqual([
     { name: "concierge_opened", data: { source: "site" } },

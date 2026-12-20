@@ -65,7 +65,8 @@ export function RequestForm({ target, initialTrip: trip, entryPoint, onClose, on
     setPending(true);
     setError("");
     const details = {
-      kind, favourites: target.kind === "shortlist" && target.favourites, yachtId: target.kind !== "shortlist" ? target.id : undefined,
+      kind, favourites: target.kind === "shortlist" ? target.favourites : undefined,
+      yachtId: target.kind !== "shortlist" ? target.id : undefined,
       email: email.trim().toLowerCase(), trip, marketing,
     };
     const shortlist = target.kind === "shortlist" ? target.token : undefined;
@@ -85,7 +86,7 @@ export function RequestForm({ target, initialTrip: trip, entryPoint, onClose, on
         setError(body.error ?? "We couldn’t confirm receipt. Please try again.");
         return;
       }
-      if (body.saved === true && body.reference === reference && (kind !== "shortlist" || body.emailPending === false)) {
+      if (kind !== "shortlist" || body.emailPending === false) {
         if (kind !== "shortlist") trackMetaLead(body.metaEventId);
         pushMccEvent(`mcc_concierge_${kind}_submitted`, {
           entryPoint, destination: trip.destination, guests: trip.guests, groupType: tripGroupType(trip),
