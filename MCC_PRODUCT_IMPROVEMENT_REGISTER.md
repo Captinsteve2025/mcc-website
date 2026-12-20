@@ -12,9 +12,9 @@ On 20 December 2026 [#92](https://github.com/Captinsteve2025/mcc-website/pull/92
 
 Production checks at 320, 390, 768 and 1440 px covered the landing page and expert form. Desktop and phone checks covered live search, comparison and selected enquiry preparation. A fresh browser opened a shared two-yacht list. Six guests in the BVI with a USD 30,000 budget returned three partial matches for 6–13 March 2027. Brokers must confirm availability. The catalogue timed out once and returned ten listings on retry. Check external yacht photos on a connected phone and reconcile a separately authorized enquiry before wider promotion. No test email, hold or booking was sent.
 
-### BVI Advisor live chat (In progress)
+### BVI Advisor live chat (Shipped · Inbox verification pending)
 
-MCC reported publishing the existing HubSpot Live Chat flow after the initial release. The website connection gives visitors a choice of live chat, form, email and phone. Only the Advisor on the www domain may launch chat. The [verification guide](docs/ops/bvi-charter-advisor.md#advisor-live-chat) separates the browser tests from a real Inbox reply. No new CRM handover or transfer of Advisor answers is enabled.
+[PR #93](https://github.com/Captinsteve2025/mcc-website/pull/93) connected the existing HubSpot Live Chat after visitor consent on the www Advisor. MCC confirmed the branded widget loaded. Its nested frame initially used the browser default of 300 × 150 px, clipping the privacy notice. The sizing check now covers the nested widget at 320, 390, 768 and 1440 px. Verify the notice, a real Inbox message and the broker reply on a connected device using the [verification guide](docs/ops/bvi-charter-advisor.md#advisor-live-chat). The form, phone and email remain available. No new CRM sync or transfer of Advisor answers is enabled.
 
 ### CYA yacht detail cache (Preview only)
 

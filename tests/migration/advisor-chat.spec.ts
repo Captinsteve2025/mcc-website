@@ -10,7 +10,18 @@ const simulatedSdk = `
   window.HubSpotConversations = { widget: {
     load({widgetOpen}) {
       if (widgetOpen && !window.hsConversationsSettings.loadImmediately) {
-        slot.append(document.createElement('iframe'));
+        // HubSpot supplies the nested iframe without an intrinsic chat size.
+        // An unstyled iframe uses the browser default of 300 by 150 pixels.
+        const wrapper = document.createElement('div');
+        wrapper.className = 'hs-conversations-inline';
+        const widget = document.createElement('iframe');
+        widget.title = 'Fixture conversation';
+        widget.srcdoc = '<body style="margin:0;display:flex;flex-direction:column;height:100vh">' +
+          '<header style="background:#165766;color:white;padding:22px">Test conversation</header>' +
+          '<p style="padding:20px;flex:1;min-height:110px">Review the chat privacy notice before continuing.</p>' +
+          '<button style="min-height:44px">Continue to chat</button></body>';
+        wrapper.append(widget);
+        slot.append(wrapper);
       }
     },
     status: () => ({loaded: !!slot.querySelector('iframe')}),
@@ -67,6 +78,17 @@ test("the chat frame runs only after consent, excludes trip data and closes with
   await expect(page.locator(frame)).toHaveAttribute("src", path + "?mcc_chat=1");
   await expect(page.locator(frame)).toHaveAttribute("aria-hidden", "false");
   await expect(page.locator(frame)).toBeInViewport();
+  for (const width of isMobile ? [320, 390] : [768, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    const nested = chat.locator("#broker iframe");
+    await expect.poll(async () => nested.evaluate(node => {
+      const box = node.getBoundingClientRect();
+      return Math.max(Math.abs(innerWidth - box.width), Math.abs(innerHeight - box.height));
+    })).toBeLessThanOrEqual(1); // Fractional viewport pixels can round differently across engines.
+    const proceed = chat.frameLocator("#broker iframe").getByRole("button", { name: "Continue to chat" });
+    await proceed.scrollIntoViewIfNeeded();
+    await expect(proceed).toBeInViewport({ ratio: 0.95 });
+  }
   await expect(chat.locator("form, input, #mcc-gtm")).toHaveCount(0);
   await expect(page.locator('script[src*="hs-scripts"]')).toHaveCount(0);
   expect(requests).toEqual([loader]);

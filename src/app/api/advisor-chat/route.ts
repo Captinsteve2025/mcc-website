@@ -14,7 +14,24 @@ export function GET(request: Request) {
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Live chat with MCC</title>
-    <style>html,body,#broker,.hs-conversations-inline{margin:0;width:100%;height:100%}iframe{border:0}</style>
+    <style>
+      html, body, #broker, .hs-conversations-inline {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+      }
+      /* Fill this dedicated document, including when the SDK inserts a wrapper.
+         The host panel controls the dimensions on both phones and desktops. */
+      #broker iframe, .hs-conversations-inline iframe, #hubspot-conversations-iframe {
+        display: block;
+        box-sizing: border-box;
+        border: 0;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: none !important;
+        max-height: none !important;
+      }
+    </style>
     </head><body><div id="broker"></div></body></html>`, {
     headers: { ...headers, "Content-Type": "text/html; charset=utf-8" },
   });
