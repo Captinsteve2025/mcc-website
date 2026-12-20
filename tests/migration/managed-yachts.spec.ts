@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { browserOrigins } from "../fixtures/browser-origins";
+
+test.use({ baseURL: browserOrigins.fleet });
 
 const yachts = [
   { name: "AQUANIMITY", id: "6a02975bce6b8709506dffee", href: "/managed-yachts/aquanimity" },

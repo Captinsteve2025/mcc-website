@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { checkMigrationPage } from "./check-page";
+import { browserOrigins } from "../fixtures/browser-origins";
+
+test.use({ baseURL: browserOrigins.navigation });
 
 const path = "/the-ultimate-7-night-bahamas-yacht-charter-itinerary";
 const canonical = `https://www.mycaribbeancharters.com${path}`;

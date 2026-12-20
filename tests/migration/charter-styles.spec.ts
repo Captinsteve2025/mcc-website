@@ -2,6 +2,9 @@ import { expect, test } from "@playwright/test";
 import { charterStyleHref, charterStyles } from "../../src/lib/charter-styles";
 import { checkMigrationPage } from "./check-page";
 import { selectFeaturedCandidates } from "../../src/app/charters/featured-yachts";
+import { browserOrigins } from "../fixtures/browser-origins";
+
+test.use({ baseURL: browserOrigins.fleet });
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://fixture-images.invalid/**", (route) => route.fulfill({

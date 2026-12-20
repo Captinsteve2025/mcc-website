@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { browserOrigins } from "../fixtures/browser-origins";
+
+test.use({ baseURL: browserOrigins.crawl });
 
 const origin = "https://www.mycaribbeancharters.com";
 const yachtPath = "/charter-yachts/aaaaaaaaaaaaaaaaaaaaaaaa";

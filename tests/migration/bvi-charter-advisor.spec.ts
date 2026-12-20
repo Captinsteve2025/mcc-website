@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { checkMigrationPage } from "./check-page";
+import { browserOrigins } from "../fixtures/browser-origins";
+
+test.use({ baseURL: browserOrigins.crawl });
 
 const path = "/bvi-charter-advisor";
 const hero = "/images/cabin-charter/lagoon-51-hero.webp";
@@ -10,6 +13,9 @@ checkMigrationPage({
   description: "Discover luxury crewed catamarans in the BVI with MCC's AI Charter Advisor. Compare yachts, save your favourites and speak with local charter experts.",
   canonical: "https://www.mycaribbeancharters.com" + path,
   expectNoIndex: true,
+  // The homepage footer crawl loads 16 routes, including all the catalogue
+  // sections. Allow a full fixture request window for the complete crawl.
+  linkCheckTimeout: 120_000,
   callsToAction: [
     { name: "Privacy Policy", href: "/privacy-policy" },
     { name: "Guest Reviews", href: "/reviews" },
