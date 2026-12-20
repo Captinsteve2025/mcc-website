@@ -21,6 +21,7 @@ import {
 import { Header } from "@/components/Header";
 import { CatalogueYachtAttribution } from "@/components/CharterAttribution";
 import { Footer } from "@/components/Footer";
+import { YachtFavourites } from "@/components/concierge/FavouriteControls";
 import { CourtesyHold } from "@/components/concierge/CourtesyHold";
 import { asDestination, isDate, validNumber, yachtIdPattern } from "@/lib/concierge/trip";
 import { YachtEnquiryForm } from "@/components/yacht/YachtEnquiryForm";
@@ -345,6 +346,7 @@ async function YachtDetailContent({ id, yacht, query, specialOffers }: {
                 )}
                 <p className="mt-2 font-display text-2xl italic text-[#EE9739]">{heroPrice}</p>
                 <p className="mt-1 text-xs text-white/60">Indicative weekly rate — subject to confirmation</p>
+                {yacht.viewyacht_show !== false && <YachtFavourites id={id} name={name} />}
               </div>
               <Suspense fallback={<YachtCtaButtons yachtId={id} />}>
                 <YachtAvailabilityButtons yachtId={id} availability={availability} />

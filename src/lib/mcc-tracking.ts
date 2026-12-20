@@ -3,7 +3,9 @@ import { asDestination, validNumber, yachtIdPattern, type Trip } from "@/lib/con
 
 type ConciergeAction = "opened" | "destination_selected" | "guest_count_selected" | "group_preferences_selected"
   | "matches_viewed" | "yacht_selected" | "shortlist_submitted" | "availability_submitted" | "hold_submitted";
-type MccEvent = "mcc_enquiry_submitted" | `mcc_concierge_${ConciergeAction}`;
+type AdvisorAction = "landing_viewed" | "detail_opened" | "favourite_added" | "favourite_removed" |
+  "favourites_viewed" | "comparison_viewed" | "shortlist_shared" | "email_started" | "enquiry_started" | "human_requested";
+type MccEvent = `mcc_advisor_${AdvisorAction}` | "mcc_enquiry_submitted" | `mcc_concierge_${ConciergeAction}`;
 export type TrackingEntry = typeof entryPoints[number];
 
 export type TrackingFields = {
@@ -18,7 +20,7 @@ export type TrackingFields = {
 };
 
 const sent = new Set<string>();
-const entryPoints = ["homepage", "destination", "crewed_charters", "proposal", "yacht_detail"] as const;
+const entryPoints = ["advisor", "catalogue", "homepage", "destination", "crewed_charters", "proposal", "yacht_detail"] as const;
 const groupTypes = ["family", "friends", "mixed", "adults_only"];
 
 export function tripGroupType(trip: Trip) {

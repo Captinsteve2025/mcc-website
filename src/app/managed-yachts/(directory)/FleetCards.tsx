@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FavouriteHeart } from "@/components/concierge/FavouriteControls";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
 import { aquanimity, atlas } from "@/lib/managed-yachts";
 import { mccFleetRegister } from "@/lib/mcc-fleet-register";
@@ -29,7 +30,8 @@ export function FleetCards({ yachts }: { yachts: FleetYacht[] }) {
   return (
     <ul role="list" aria-label="MCC full-management fleet" className="grid gap-6 md:grid-cols-2">
       {yachts.map(({ cyaId, name, builder, href, image }) => (
-        <li key={cyaId} className="min-w-0">
+        <li key={cyaId} className="relative min-w-0">
+          <FavouriteHeart id={cyaId} name={name} overlay />
           <Link href={href} prefetch={false} className="group block h-full overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D85F2D]">
             <div className="aspect-[4/3] overflow-hidden bg-[#061625]/10 motion-reduce:[&_img]:transition-none">
               {image ? <YachtPhoto key={image} src={image} alt={`${name} yacht`} /> : (

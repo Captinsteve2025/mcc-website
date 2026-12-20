@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { YachtFavourites } from "@/components/concierge/FavouriteControls";
+import { advisorFixtureMode } from "@/lib/concierge/preview";
+import { holdNotice } from "@/lib/concierge/favourites";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
 import { managedYachtPreviews } from "@/lib/managed-yacht-previews";
 
@@ -17,6 +20,10 @@ export function ManagedYachtPreview({ id, name, pending = false }: { id: string;
       <p className="my-4" role="status">
         {pending ? "Loading live yacht details…" : "Live rates and availability are temporarily unavailable."}
       </p>
+      {!pending && yacht && <div className="mb-5">
+        <YachtFavourites id={id} name={yacht.name} />
+        {advisorFixtureMode() && <p className="mt-4 text-sm"><strong>Preview only. Courtesy holds are disabled.</strong> {holdNotice}</p>}
+      </div>}
       <Link href="/request-my-yacht-proposal#enquire" className="mb-6 inline-flex min-h-11 items-center rounded-full bg-[#EE9739] px-5 font-semibold">
         Request a charter proposal
       </Link>

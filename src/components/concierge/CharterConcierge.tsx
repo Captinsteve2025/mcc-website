@@ -1,5 +1,10 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { tryHumanChat } from "@/lib/concierge/human-chat";
+import { charterTypes } from "@/lib/charter-enquiry-fields";
+import { FavouriteCount, FavouriteHeart, useFavourites } from "./FavouriteControls";
+import { AdvisorOptions } from "./AdvisorOptions";
 import * as Dialog from "@radix-ui/react-dialog";
 import { track } from "@vercel/analytics";
 import { ArrowRight, Ship } from "lucide-react";
@@ -15,6 +20,10 @@ import { action, chip, control, Panel, textLink } from "./Panel";
 import { RequestForm, type RequestTarget } from "./RequestForm";
 import { readSession, updateSession } from "./session";
 import styles from "./concierge.module.css";
+
+const Favourites = dynamic(() => import("./Favourites"), { loading: () => <p role="status">Opening Favourites…</p> });
+const AdvisorEnquiry = dynamic(() => import("./AdvisorEnquiry"), { loading: () => <p role="status">Opening enquiry…</p> });
+type View = "advisor" | "favourites" | "expert";
 
 type Results = { matches: Match[]; shortlist: string | null; partial: boolean; regionNote?: string; clarifyAge: boolean };
 const prompts: Record<Question, string> = {
@@ -65,13 +74,25 @@ function MatchPricing({ match }: { match: Match }) {
 
 const ActiveTrigger = createContext<MutableRefObject<HTMLButtonElement | null> | null>(null);
 
-export function ConciergeTrigger({ className, children }: { className: string; children: ReactNode }) {
+export function ConciergeTrigger({ className, children, view = "advisor" }: { className: string; children: ReactNode; view?: View }) {
   const activeTrigger = useContext(ActiveTrigger);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (view !== "favourites") return;
+    function openFromCatalogue() {
+      if (window.location.hash !== "#favourites") return;
+      history.replaceState(history.state, "", window.location.pathname + window.location.search);
+      button.current?.click();
+    }
+    openFromCatalogue();
+    window.addEventListener("hashchange", openFromCatalogue);
+    return () => window.removeEventListener("hashchange", openFromCatalogue);
+  }, [view]);
   return (
     <Dialog.Trigger asChild onClick={event => {
       if (activeTrigger) activeTrigger.current = event.currentTarget;
     }}>
-      <button type="button" className={className}>{children}</button>
+      <button ref={button} data-view={view} type="button" className={className}>{children}</button>
     </Dialog.Trigger>
   );
 }
@@ -89,11 +110,13 @@ export function StartPlanningTrigger() {
   );
 }
 
-export function CharterConcierge({ destination, children, crewed = false }: {
-  destination?: Destination; children?: ReactNode; crewed?: boolean;
+export function CharterConcierge({ destination, children, crewed = false, advisor = false, preview = false, examples = false }: {
+  destination?: Destination; children?: ReactNode; crewed?: boolean; advisor?: boolean; preview?: boolean; examples?: boolean;
 }) {
-  const entryPoint = destination ? "destination" : crewed ? "crewed_charters" : "homepage";
-  const entryKey = destination ?? entryPoint;
+  const [view, setView] = useState<View>("advisor");
+  const saved = useFavourites();
+  const entryPoint = advisor ? "advisor" : destination ? "destination" : crewed ? "crewed_charters" : "homepage";
+  const entryKey = advisor ? "advisor" : destination ?? entryPoint;
   const [open, setOpen] = useState(false);
   const activeTrigger = useRef<HTMLButtonElement | null>(null);
   const [trip, setTrip] = useState<Trip>(emptyTrip);
@@ -110,11 +133,15 @@ export function CharterConcierge({ destination, children, crewed = false }: {
   const [priceName, setPriceName] = useState("");
   const [retry, setRetry] = useState(0);
   const [target, setTarget] = useState<RequestTarget>();
+  const navigation = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (saved.length) setTarget(current => current?.kind === "shortlist" ? undefined : current);
+  }, [saved.length]);
   const resultsRef = useRef<HTMLElement>(null);
   const requestRef = useRef<HTMLDivElement>(null);
   const firstMatches = useRef(false);
   const launched = useRef(false);
-  const searchingKey = trip.destination && trip.guests ? JSON.stringify({ trip, price, retry }) : "";
+  const searchingKey = view === "advisor" && trip.destination && trip.guests ? JSON.stringify({ trip, price, retry, advisor }) : "";
   const loading = !!searchingKey && searchingKey !== resolvedKey;
   const activeQuestion = editor ?? nextQuestion(trip, question ?? (results?.clarifyAge ? "youngest" : undefined));
 
@@ -167,23 +194,51 @@ export function CharterConcierge({ destination, children, crewed = false }: {
     }, `${entryKey}:${trip.destination}:${trip.guests}:${yachts}`);
   }, [open, searchingKey, loading, searchError, results, trip, entryPoint, entryKey]);
 
+  useEffect(() => {
+    if (advisor) pushMccEvent("mcc_advisor_landing_viewed", { entryPoint: "advisor" }, "bvi");
+  }, [advisor]);
+
+  function switchView(next: View) {
+    if (next === "expert") {
+      pushMccEvent("mcc_advisor_human_requested", { entryPoint }, crypto.randomUUID());
+      if (tryHumanChat()) {
+        setOpen(false);
+        return false;
+      }
+      pushMccEvent("mcc_advisor_enquiry_started", { entryPoint }, crypto.randomUUID());
+    }
+    if (next === "favourites") pushMccEvent("mcc_advisor_favourites_viewed", { entryPoint }, crypto.randomUUID());
+    if (next === "advisor") {
+      pushMccEvent("mcc_concierge_opened", { entryPoint, destination }, entryKey);
+      trackEvent("concierge_open", { source: entryPoint });
+      track("concierge_opened", { source: advisor ? "advisor" : destination ? "destination" : "site" });
+    }
+    if (open && view !== next) navigation.current?.focus();
+    setView(next);
+    return true;
+  }
+
   function changeOpen(value: boolean) {
     if (value) {
       if (!launched.current) {
         const session = readSession();
-        const initial = { ...session.trip, destination: destination ?? session.trip.destination };
+        const initial = {
+          ...session.trip,
+          style: session.trip.style ?? (advisor ? "crewed" as const : undefined),
+          destination: advisor && session.advisorDestination ? session.advisorDestination : destination ?? session.trip.destination,
+        };
         setTrip(initial);
         updateSession({ trip: initial });
         launched.current = true;
       }
-      pushMccEvent("mcc_concierge_opened", { entryPoint, destination }, entryKey);
-      trackEvent("concierge_open", { source: destination ? "destination" : "homepage" });
-      track("concierge_opened", { source: destination ? "destination" : "site" });
+      const view = activeTrigger.current?.dataset.view;
+      if (!switchView(view === "expert" || view === "favourites" ? view : "advisor")) return;
     }
     setOpen(value);
   }
 
   function changeTrip(next: Trip) {
+    if (target?.kind === "shortlist") setTarget(undefined);
     const fields: TrackingFields = { entryPoint, destination: next.destination, guests: next.guests, groupType: tripGroupType(next) };
     if (next.destination && next.destination !== trip.destination) {
       pushMccEvent("mcc_concierge_destination_selected", fields, `${entryKey}:${next.destination}`);
@@ -198,7 +253,7 @@ export function CharterConcierge({ destination, children, crewed = false }: {
     interpretation.current++;
     setInterpreting(false);
     setTrip(next);
-    updateSession({ trip: next });
+    updateSession({ trip: next, ...(advisor && { advisorDestination: next.destination }) });
     setEditor(undefined);
     setQuestion(undefined);
     setNotice("");
@@ -238,7 +293,9 @@ export function CharterConcierge({ destination, children, crewed = false }: {
   }
 
   function selectGuests(guests: number) {
-    changeTrip({ ...trip, guests, children: undefined, youngest: undefined });
+    changeTrip(trip.children !== undefined && trip.children > guests
+      ? { ...trip, guests, children: undefined, youngest: undefined }
+      : { ...trip, guests });
   }
 
   function selectYacht(match: Match) {
@@ -266,8 +323,8 @@ export function CharterConcierge({ destination, children, crewed = false }: {
       </ActiveTrigger.Provider>
 
       <Panel
-        title="MCC AI Charter Concierge"
-        description="Tell us a little about your trip and explore yachts that fit."
+        title={view === "favourites" ? "Favourites" : view === "expert" ? "Talk to a Charter Expert" : "MCC AI Charter Concierge"}
+        description={view === "favourites" ? "Compare, share or ask MCC to check your dates." : view === "expert" ? "Get personal help from our charter brokers." : "Tell us a little about your trip and explore yachts that fit."}
         onCloseAutoFocus={event => {
           if (activeTrigger.current?.isConnected) {
             event.preventDefault();
@@ -275,6 +332,15 @@ export function CharterConcierge({ destination, children, crewed = false }: {
           }
         }}
       >
+        <div ref={navigation} tabIndex={-1} className="flex shrink-0 flex-wrap items-center gap-2 border-b border-[#061625]/10 bg-white px-3 py-2 sm:px-6">
+          {view !== "advisor" && <button type="button" className={chip} onClick={() => switchView("advisor")}>Back to Advisor</button>}
+          {view !== "favourites" && <button type="button" className={chip + " inline-flex items-center gap-2"} onClick={() => switchView("favourites")}><FavouriteCount /></button>}
+          {advisor && view !== "expert" && <button type="button" className={textLink + " min-h-10 text-sm"} onClick={() => switchView("expert")}>Talk to an expert</button>}
+        </div>
+        {preview && <p className="bg-[#EE9739]/20 px-4 py-1 text-xs">{examples ? "Preview · Four MCC sample listings from December 2026. Limited areas and seasons. No live calendar, enquiries, holds or email. Use test details only." : "Preview only. Email and courtesy holds are disabled. Enquiries require an isolated test database."}</p>}
+        {view !== "advisor" ? <div key={view} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
+          {view === "favourites" ? <Favourites trip={trip.destination ? trip : { ...trip, destination: "any" }} entryPoint={entryPoint} onTrip={changeTrip} onBack={() => switchView("advisor")} /> : <AdvisorEnquiry trip={trip} />}
+        </div> : <>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           <div className="space-y-4">
             {target && (
@@ -285,6 +351,8 @@ export function CharterConcierge({ destination, children, crewed = false }: {
             <div className="flex flex-wrap items-center gap-2 text-sm">
               {trip.destination && <button type="button" className={chip} onClick={() => setEditor("destination")}>{destinations[trip.destination]} · Change</button>}
               {trip.guests && <button type="button" className={chip} onClick={() => setEditor("guests")}>{trip.guests} guests{trip.children ? ` · ${trip.children} children` : ""} · Change</button>}
+              {trip.style && <button type="button" className={chip} onClick={() => changeTrip({ ...trip, style: undefined })}>{charterTypes[trip.style]} · Remove</button>}
+              {trip.budget && <button type="button" className={chip} onClick={() => changeTrip({ ...trip, budget: undefined })}>{money(trip.budget, "USD")} budget · Remove</button>}
               {trip.cabins && <button type="button" className={chip} onClick={() => changeTrip({ ...trip, cabins: undefined })}>{trip.cabins}+ cabins · Remove</button>}
               {trip.youngest !== undefined && <button type="button" className={chip} onClick={() => setEditor("youngest")}>Youngest child {trip.youngest} · Change</button>}
               {trip.nights && <button type="button" className={chip} onClick={() => changeTrip({ ...trip, nights: undefined })}>{trip.nights} nights · Remove</button>}
@@ -316,6 +384,7 @@ export function CharterConcierge({ destination, children, crewed = false }: {
                 </div>
               </section>
             )}
+            {advisor && !target && <AdvisorOptions trip={trip} onTrip={changeTrip} />}
             {!!searchingKey && <section aria-label="Yacht matches" ref={resultsRef} tabIndex={-1} className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-2xl italic">{price ? `Other yachts around ${priceName}’s rate` : "Yachts for your trip"}</h3>
@@ -327,34 +396,43 @@ export function CharterConcierge({ destination, children, crewed = false }: {
               </div>}
               {loading && <p role="status" className="text-sm">Checking yacht matches…</p>}
               {searchError && <div className="flex flex-wrap items-center gap-2"><p role="alert" className="text-sm">{searchError}</p><button className={chip} onClick={() => setRetry(value => value + 1)}>Try again</button></div>}
-              {results?.regionNote && <p className="text-sm text-[#061625]/75">{results.regionNote}</p>}
-              {results?.partial && <p className="text-sm text-[#061625]/75">Some listings couldn’t be checked for this search.</p>}
+              {trip.budget && <p className="text-xs">Budget applies to comparable USD rates for your party and duration. Other rates need a quote. Extras may apply.</p>}
+              {!loading && !searchError && results?.regionNote && <p className="text-sm text-[#061625]/75">{results.regionNote}</p>}
+              {!loading && !searchError && results?.partial && <p className="text-sm text-[#061625]/75">{examples ? "Only four example yachts are in this preview. Try the British Virgin Islands with six guests." : "Some listings couldn’t be checked for this search."}</p>}
               {!loading && !searchError && results?.matches.length === 0 &&
                 <p role="status" className="rounded-lg bg-white p-3 text-sm">{price
                   ? "No other yacht in this price range matched your trip. Try another price direction."
-                  : trip.requirements.length ? "No verified match for these requirements. You can remove a requirement above or change your destination."
+                  : trip.budget || trip.style ? "No verified match. Try adjusting your budget, charter style or other preferences."
+                    : trip.requirements.length ? "No verified match for these requirements. You can remove a requirement above or change your destination."
                     : trip.cabins ? "No match with that cabin count. Try fewer cabins or a different destination."
                       : trip.start || trip.timing ? "No match found for this trip. Try different dates or a different destination."
                         : "No yacht matched this destination and party size. Try another destination or adjust guest count."}</p>}
               <div className="grid gap-3 sm:grid-cols-3">
-                {results?.matches.map(match => (
+                {!loading && !searchError && results?.matches.map(match => (
                   <article key={match.id} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#061625]/15 bg-white">
-                    <div className="aspect-[16/9] bg-[#061625]/10">{match.image
+                    <div className="relative aspect-[16/9] bg-[#061625]/10">
+                      <FavouriteHeart id={match.id} name={match.name} overlay entryPoint={entryPoint} />
+                      {match.image
                       ? <YachtPhoto src={match.image} alt={match.name} />
                       : <div className="grid h-full place-items-center text-sm text-[#061625]/75"><Ship aria-hidden="true" className="size-6" /><span>Photo unavailable</span></div>}</div>
                     <div className="flex flex-1 flex-col gap-2 p-3">
                       <h4 className="break-words font-display text-lg italic">{match.name}</h4>
                       {match.managed && <span className="self-start rounded-full bg-[#EE9739]/25 px-2 py-0.5 text-xs font-semibold">MCC Managed</span>}
+                      <p className="text-xs text-[#061625]/80">
+                        {[match.yachtType ?? "Type to confirm", match.capacity ? match.capacity + " guests" : "Capacity to confirm",
+                          match.cabins ? match.cabins + " cabins" : "Cabins to confirm"].join(" · ")}
+                      </p>
                       <MatchPricing match={match} />
                       <p className="mb-1 text-sm text-[#061625]/85">{match.fitReason ?? match.reason}</p>
                       <div className="mt-auto flex flex-col items-start gap-1.5 text-sm">
-                        <Link className={textLink + " inline-flex min-h-9 items-center"} href={yachtHref(match.id, trip)} onClick={() => {
+                        <Link className={textLink + " inline-flex min-h-9 items-center"} prefetch={false} href={yachtHref(match.id, trip)} onClick={() => {
                           selectYacht(match);
                           track("concierge_yacht_clicked");
                         }}>Explore yacht<span className="sr-only"> {match.name}</span></Link>
                         {match.basis && <button type="button" className={textLink + " min-h-9 text-left disabled:opacity-50"} disabled={loading || !!searchError} onClick={() => compare(match)}>More around this price<span className="sr-only"> for {match.name}</span></button>}
                         <button type="button" className={action + " w-full"} disabled={loading || !!searchError} onClick={() => {
                           selectYacht(match);
+                          pushMccEvent("mcc_advisor_enquiry_started", { entryPoint, yachtId: match.id }, crypto.randomUUID());
                           setTarget({ kind: "availability", id: match.id, name: match.name, managed: match.managed });
                         }}>Check availability<span className="sr-only"> for {match.name}</span></button>
                       </div>
@@ -362,7 +440,11 @@ export function CharterConcierge({ destination, children, crewed = false }: {
                   </article>
                 ))}
               </div>
-              {results?.shortlist && <button type="button" className={chip} disabled={loading || !!searchError} onClick={() => setTarget({ kind: "shortlist", token: results.shortlist!, matches: results.matches })}>Email my shortlist</button>}
+              {saved.length ? <button type="button" className={chip} onClick={() => switchView("favourites")}>Compare or email Favourites</button>
+                : results?.shortlist && <button type="button" className={chip} disabled={loading || !!searchError} onClick={() => {
+                  pushMccEvent("mcc_advisor_email_started", { entryPoint }, crypto.randomUUID());
+                  setTarget({ kind: "shortlist", token: results.shortlist!, matches: results.matches });
+                }}>{advisor ? "Email all matches" : "Email my shortlist"}</button>}
             </section>}
             {trip.guests && trip.destination && <fieldset>
               <legend className="mb-2 text-sm font-medium">What would make this trip yours?</legend>
@@ -387,6 +469,7 @@ export function CharterConcierge({ destination, children, crewed = false }: {
           </div>
           {notice && <p role="status" className="mt-2 text-sm">{notice}</p>}
         </form>
+        </>}
       </Panel>
     </Dialog.Root>
   );

@@ -5,6 +5,8 @@ import { trackMetaLead } from "@/lib/meta-browser";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { useFormAnalytics } from "@/lib/form-analytics";
+import { holdNotice } from "@/lib/concierge/favourites";
+import { pushMccEvent } from "@/lib/mcc-tracking";
 import { formatHoldDate, HOLD_BOOKINGS_EMAIL, holdGuestLimit, holdRequestToday, type CharterDateSelection } from "@/lib/hold-request";
 
 type HoldRequest = {
@@ -65,7 +67,10 @@ export function YachtHoldRequestForm({ yachtId, yachtName, dates, maxGuests }: P
         return;
       }
       if (typeof result.reference !== "string" || typeof result.emailsAccepted !== "boolean") throw new Error();
-      if (result.reference === payload.id) trackMetaLead(result.metaEventId);
+      if (result.reference === payload.id) {
+        trackMetaLead(result.metaEventId);
+        pushMccEvent("mcc_concierge_hold_submitted", { entryPoint: "yacht_detail", yachtId, guests: payload.guests }, payload.id);
+      }
       if (isNewRequest) analytics.record("accepted");
       setCanRetryEmail(false);
       setReceipt({ reference: result.reference, emailsAccepted: result.emailsAccepted });
@@ -139,6 +144,7 @@ export function YachtHoldRequestForm({ yachtId, yachtName, dates, maxGuests }: P
       onSubmit={handleSubmit}
       className="mt-4 space-y-3 rounded-xl bg-white p-4 text-sm text-[#061625]"
     >
+      <p>{holdNotice}</p>
       {!dates && (
         <div className="grid grid-cols-2 gap-3">
           <label className="min-w-0">

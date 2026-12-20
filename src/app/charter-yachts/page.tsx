@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Users, BedDouble, Ruler, SlidersHorizontal, CalendarDays, TriangleAlert } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { FavouriteHeart, FavouritesLink } from "@/components/concierge/FavouriteControls";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
 import { YachtNameSearch } from "@/components/yacht/YachtNameSearch";
 import { CharterConcierge, ConciergeTrigger } from "@/components/concierge/CharterConcierge";
@@ -101,9 +102,11 @@ function YachtCard({ yacht, detailHref, matchReason }: { yacht: Yacht; detailHre
   const area = yachtAreaLabel(yacht);
   const price = yachtPrice(yacht);
   const name = typeof yacht.yachtName === "string" ? yacht.yachtName : "Unnamed yacht";
-  const href = detailHref(typeof yacht.id === "string" ? yacht.id : "");
+  const id = yacht._id ?? yacht.id;
+  const href = detailHref(typeof id === "string" ? id : "");
   return (
-    <li className="group flex flex-col overflow-hidden rounded-lg bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <li className="group relative flex flex-col overflow-hidden rounded-lg bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <FavouriteHeart id={id} name={name} overlay />
       <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-[#061625]/10" aria-label={`View ${name}`}>
         {image ? (
           <YachtPhoto src={image} alt={name} />
@@ -257,6 +260,7 @@ async function CharterFitCatalogue({ fit }: { fit: CharterFit }) {
         <section className="bg-[#061625] px-4 pb-16 pt-36 text-center text-white md:pb-24 md:pt-44">
           <h1 className="mx-auto max-w-3xl font-display text-5xl font-normal italic leading-tight md:text-6xl">{charterFitTitles[fit]}</h1>
           <p className="mt-6 text-white/80">A shortlist of crewed yachts. Ask the concierge to check your dates and group needs.</p>
+          <div className="mt-5"><FavouritesLink /></div>
         </section>
         <section aria-label="Matching yachts" className="container mx-auto px-4 py-12 md:py-16">
           {shortlist.matches.length > 0 ? (
@@ -397,6 +401,7 @@ export default async function CharterYachtsPage({
                 ? `${effectiveTotal} ${effectiveTotal === 1 ? "yacht" : "yachts"} matching your search`
                 : "Live charter yachts from Central Yacht Agent"}
         </p>
+        <div className="mt-5"><FavouritesLink /></div>
         {regionNote && (
           <p className="mx-auto mt-3 max-w-xl rounded-md bg-white/10 p-3 text-sm text-white/90">{regionNote}</p>
         )}
