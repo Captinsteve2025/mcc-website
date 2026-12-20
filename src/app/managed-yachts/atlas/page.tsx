@@ -9,6 +9,7 @@ import { YachtFeatures } from "@/components/yacht/YachtFeatures";
 import { YachtFinalCta } from "@/components/yacht/YachtFinalCta";
 import { YachtHeroGallery } from "@/components/yacht/YachtHeroGallery";
 import { YachtIntro } from "@/components/yacht/YachtIntro";
+import { YachtFavourites } from "@/components/concierge/FavouriteControls";
 import { YachtPageView } from "@/components/yacht/YachtPageView";
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
 import { YachtPricing } from "@/components/yacht/YachtPricing";
@@ -52,6 +53,7 @@ export default function AtlasPage() {
         {cyaId && (
           <section id="gallery" aria-labelledby="atlas-gallery-title" className="bg-white py-16 md:py-24">
             <div className="container mx-auto px-4">
+              <div className="mb-5 text-[#061625]"><YachtFavourites id={cyaId} name={atlas.name} /></div>
               <h2 id="atlas-gallery-title" className="mb-8 text-center font-display text-3xl font-normal italic text-[#061625] md:text-4xl">
                 ATLAS Photo Gallery
               </h2>

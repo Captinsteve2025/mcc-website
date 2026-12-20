@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FavouritesLink } from "@/components/concierge/FavouriteControls";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
@@ -22,6 +23,7 @@ export default function ManagedYachtsLayout({ children }: { children: ReactNode 
               Yachts whose maintenance, clearing and charter administration we handle end to end — so ownership stays
               effortless and every charter runs smoothly.
             </p>
+            <div className="mt-4"><FavouritesLink /></div>
           </div>
         </section>
 

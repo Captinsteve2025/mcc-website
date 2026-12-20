@@ -2,6 +2,7 @@ import { customerClassLabel, type ScoredCandidate } from "@/lib/similar-yachts";
 import { money } from "@/lib/yacht-pricing";
 import { ArrowRight, BedDouble, MapPin, Users } from "lucide-react";
 import Link from "next/link";
+import { FavouriteHeart } from "@/components/concierge/FavouriteControls";
 import { YachtPhoto } from "./YachtPhoto";
 
 type Props = {
@@ -84,7 +85,8 @@ export function YachtRecommendations({ strictMatches, broaderMatches, searchQuer
       </p>
       <ul className={`mt-6 grid grid-cols-1 gap-6 ${matches.length > 1 ? "md:grid-cols-2" : "max-w-md"} ${matches.length > 2 ? "lg:grid-cols-3" : ""}`}>
         {matches.map(({ match, broader }) => (
-          <li key={match.candidate.id} className="min-w-0">
+          <li key={match.candidate.id} className="relative min-w-0">
+            <FavouriteHeart id={match.candidate.id} name={match.candidate.name} overlay />
             <RecommendationCard match={match} broader={broader} searchQuery={searchQuery} />
           </li>
         ))}

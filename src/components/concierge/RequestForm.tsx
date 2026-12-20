@@ -1,5 +1,7 @@
 "use client";
 
+import { charterSubmissionContext } from "@/lib/charter-attribution";
+import { holdNotice } from "@/lib/concierge/favourites";
 import { trackMetaLead } from "@/lib/meta-browser";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -13,7 +15,7 @@ import { action, chip, control, textLink } from "./Panel";
 import { readSession, referenceFor, updateSession } from "./session";
 
 export type RequestTarget =
-  | { kind: "shortlist"; token: string; matches: Match[] }
+  | { kind: "shortlist"; token: string; matches: Match[]; favourites?: boolean }
   | { kind: "availability" | "hold"; id: string; name: string; managed?: boolean };
 
 export function RequestForm({ target, initialTrip: trip, entryPoint, onClose, onTrip }: {
@@ -63,7 +65,8 @@ export function RequestForm({ target, initialTrip: trip, entryPoint, onClose, on
     setPending(true);
     setError("");
     const details = {
-      kind, yachtId: target.kind !== "shortlist" ? target.id : undefined,
+      kind, favourites: target.kind === "shortlist" ? target.favourites : undefined,
+      yachtId: target.kind !== "shortlist" ? target.id : undefined,
       email: email.trim().toLowerCase(), trip, marketing,
     };
     const shortlist = target.kind === "shortlist" ? target.token : undefined;
@@ -75,21 +78,21 @@ export function RequestForm({ target, initialTrip: trip, entryPoint, onClose, on
     try {
       const response = await fetch("/api/charter-concierge/requests", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...details, shortlist, reference }),
+        body: JSON.stringify({ ...charterSubmissionContext(), ...details, shortlist, reference }),
       });
       const body = await response.json();
-      if (!response.ok || !body.saved) {
+      if (!response.ok || body.saved !== true || body.reference !== reference) {
         if (!success) analytics.record("failed");
         setError(body.error ?? "We couldn’t confirm receipt. Please try again.");
         return;
       }
-      if (body.saved === true && body.reference === reference && (kind !== "shortlist" || body.emailPending === false)) {
+      if (kind !== "shortlist" || body.emailPending === false) {
         if (kind !== "shortlist") trackMetaLead(body.metaEventId);
         pushMccEvent(`mcc_concierge_${kind}_submitted`, {
           entryPoint, destination: trip.destination, guests: trip.guests, groupType: tripGroupType(trip),
           yachtId: target.kind === "shortlist" ? undefined : target.id,
           managed: target.kind === "shortlist" ? undefined : target.managed,
-          charterType: "crewed",
+          charterType: trip.style ?? "crewed", budget: trip.budget,
         }, reference);
       }
       if (!success) {
@@ -142,6 +145,7 @@ export function RequestForm({ target, initialTrip: trip, entryPoint, onClose, on
         <h3 className="font-display text-xl italic">{title}</h3>
         {onClose && <button type="button" className={textLink + " text-sm"} onClick={onClose}>Back to yachts</button>}
       </div>
+      {kind === "hold" && <p className="mb-3 text-sm">{holdNotice}</p>}
       {success ? (
         <div className="space-y-3">
           <h4 tabIndex={-1} ref={heading} className="text-sm font-medium">{success}</h4>

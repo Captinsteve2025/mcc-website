@@ -4,6 +4,8 @@ import { DESTINATION_AREA_MAPPING, getOperatingAreas, getYachtDetail, resolveDes
 import { mccFleetRegister } from "@/lib/mcc-fleet-register";
 import { getYachtAvailability } from "@/lib/yacht-content";
 import { collectGallery, guestAgeRestriction, parseAccommodation, parseCrew, parseSeasons, parseWatersports, str, type SeasonRate } from "@/lib/yacht-detail";
+import { classifyYachtType, customerClassLabel } from "@/lib/similar-yachts";
+import { advisorFixtureMode, advisorFixtures } from "./preview";
 import { money } from "@/lib/yacht-pricing";
 import { isDate, yachtIdPattern, type Match, type PriceSearch, type Trip } from "./trip";
 
@@ -26,7 +28,7 @@ export function managedPriority(id: string) {
   return management.get(id) === "management-lite" ? 1 : 0;
 }
 
-function labelForTerms(season: SeasonRate) {
+export function labelForTerms(season: SeasonRate) {
   const value = season.charterType?.toLowerCase().trim();
   if (value && /^(?:all[ -]?)?inclusive$/.test(value)) return "All-inclusive";
   if (value === "plus expenses") return "Plus expenses";
@@ -101,7 +103,18 @@ function seasonRate(yacht: Yacht, season: SeasonRate, index: number, trip: Trip)
 }
 
 type Candidate = Match & { priority: number; fit: number; turnaround: number; ageUnknown: boolean };
-function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today: string): Candidate | null {
+export function yachtFacts(yacht: Yacht) {
+  const { pax, cabins } = parseAccommodation(yacht);
+  const id = recordId(yacht) ?? undefined;
+  const yachtType = classifyYachtType(yacht.yachtType, id) ? customerClassLabel(yacht.yachtType, id) : str(yacht.yachtType);
+  return {
+    capacity: pax && pax > 0 ? pax : null, cabins: cabins && cabins > 0 ? cabins : null, yachtType,
+    areas: [...new Set([...yachtSeasonAreaNames(yacht), ...parseSeasons(yacht).flatMap(s => s.areas)])],
+    image: collectGallery(yacht).find(image => image.src.startsWith("https://"))?.src ?? null,
+  };
+}
+
+function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today: string, advisor: boolean): Candidate | null {
   const id = recordId(yacht);
   const name = str(yacht.yachtName);
   if (!id || !name || yacht.viewyacht_show === false) return null;
@@ -126,7 +139,7 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
     || /^(?:on[ -]?board|on[ -]?board scuba diving)(?:[ -]+(?:included|not included|at (?:extra|additional) cost))?$/i.test(diveProgram)
     || /^(?:diving |scuba )?(?:included|at (?:extra|additional) cost)$/i.test(diveProgram)
   );
-  const rendezvous = /^rendezvous/i.test(diveProgram);
+  const rendezvous = /^rendezvous\b/i.test(diveProgram);
   const kids = yacht.ChildrenAllowed ?? yacht.children_allowed ?? yacht.kids_allowed;
   if ((trip.children ?? 0) > 0 && (kids === false || /^(?:no|false)$/i.test(str(kids) ?? ""))) return null;
   const verified = {
@@ -160,11 +173,26 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
       || Number(b.season.startDate! <= today) - Number(a.season.startDate! <= today)
       || a.season.startDate!.localeCompare(b.season.startDate!);
   });
-  const selected = ordered[0];
+  const selected = ordered.find(({ season }) => {
+    if (!trip.style) return true;
+    const terms = labelForTerms(season);
+    if (trip.style === "bareboat") return terms === "Bareboat";
+    if (trip.style === "captain-only") return terms === "Captain only";
+    return terms === "All-inclusive" || terms === "Plus expenses" ||
+      (terms === "Terms to confirm" && (privateChef || /^crewed$/i.test(season.charterType ?? "")));
+  });
+  if (trip.style && !selected) return null;
   if (trip.start && trip.end && matchedSeasons.length && !selected) return null;
   const holidayQuote = guideDay && /christmas|new year/i.test(trip.timing ?? "")
     && !holidays.test(`${selected?.season.title ?? ""} ${selected?.season.category ?? ""}`);
   const rate = selected && !holidayQuote ? seasonRate(yacht, selected.season, selected.index, trip) : null;
+  // Prefer the party rate. A published weekly starting price can also rule
+  // a yacht out, but it cannot establish a party quote or be prorated.
+  if (advisor && trip.budget && rate && selected?.season.currency !== "USD") return null;
+  if (trip.budget && rate && selected?.season.currency === "USD" && tripNights(trip) === 7) {
+    const weekly = rate.amount ?? (advisor ? selected.season.basePrice : null);
+    if (weekly != null && weekly > trip.budget) return null;
+  }
   const childFit = trip.preferences.includes("Family") && verified["Child-friendly yacht"];
   const diveFit = trip.preferences.includes("Scuba diving") && onboard;
   const sportFit = trip.preferences.some(p => p === "Watersports" || p === "Active & adventurous") && amenities.length > 0;
@@ -198,7 +226,7 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
     ))],
   } : undefined;
   return {
-    id, name, image: collectGallery(yacht).find(image => image.src.startsWith("https://"))?.src ?? null,
+    id, name, ...yachtFacts(yacht),
     rate: rate?.rate ?? (holidayQuote ? "Holiday rate on request" : "Rate on request"), amount: rate?.amount ?? null, basis: rate?.basis ?? null,
     rateTerms, reason: features.join(" · "), fitReason, managed: priority > 0, priority,
     fit: [childFit, diveFit, sportFit, foodFit, groupFit, relaxFit].filter(Boolean).length, ageUnknown,
@@ -242,12 +270,21 @@ export function selectCandidates(candidates: Candidate[], price?: PriceSearch) {
   return [...chosen, ...remaining].slice(0, 3).sort((a, b) => a.amount! - b.amount!);
 }
 
-export async function searchConcierge(trip: Trip, price?: PriceSearch) {
-  const areas = await getOperatingAreas();
+export async function searchConcierge(trip: Trip, price?: PriceSearch, advisorSignal?: AbortSignal) {
+  const fixture = advisorSignal && advisorFixtureMode() ? advisorFixtures() : null;
+  const areas = fixture?.areas ?? await getOperatingAreas();
   const supported = Object.keys(DESTINATION_AREA_MAPPING);
   const mapping = trip.destination === "any" ? supported : [trip.destination!];
   const resolved = mapping.flatMap(dest => resolveDestinationAreas(areas, dest));
   const areaNames = new Set(resolved.map(area => normalizeArea(area.name)));
+  const today = new Date().toISOString().slice(0, 10);
+  if (fixture) {
+    const candidates = fixture.yachts.flatMap(yacht => {
+      const candidate = buildCandidate(yacht, trip, areaNames, today, true);
+      return candidate ? [candidate] : [];
+    });
+    return presentMatches(candidates, trip, price, true);
+  }
   if (!areaNames.size) throw new Error("Missing CYA areas");
   const session = await startYachtSearchSession({
     areaIds: [...new Set(resolved.map(area => area.id))],
@@ -258,6 +295,7 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch) {
   const total = session.localTotal ?? session.localMatchCount ?? session.serverTotal ?? pageSize;
   const listings = (await Promise.all(Array.from({ length: Math.max(1, Math.ceil(total / pageSize)) },
     (_, index) => session.getPage(index + 1, pageSize)))).flat();
+  advisorSignal?.throwIfAborted();
   const unique = new Map<string, Yacht>();
   for (const yacht of listings) {
     const id = recordId(yacht);
@@ -271,7 +309,9 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch) {
   const others = [...unique.keys()].filter(id => !managed.includes(id)).sort((a, b) =>
     (positive(unique.get(a)?.min_price_usd ?? unique.get(a)?.min_price) ?? Infinity)
     - (positive(unique.get(b)?.min_price_usd ?? unique.get(b)?.min_price) ?? Infinity) || a.localeCompare(b));
-  const cap = trip.start && trip.end ? datedDetailLimit : detailLimit;
+  // Reuse the same sample when an Advisor visitor adds dates. Otherwise
+  // adjusting a single preference can cause a second sweep of the fleet.
+  const cap = advisorSignal || (trip.start && trip.end) ? datedDetailLimit : detailLimit;
   const slots = Math.max(1, cap - managed.length);
   const slotsForPrice = Math.floor(slots / 2);
   const estimate = (id: string) => positive(unique.get(id)?.min_price_usd ?? unique.get(id)?.min_price) ?? Infinity;
@@ -281,38 +321,64 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch) {
   const remainingSlots = slots - nearby.length;
   const ids = [...managed, ...nearby, ...(spread.length <= remainingSlots ? spread : Array.from({ length: remainingSlots },
     (_, index) => spread[Math.round(index * (spread.length - 1) / Math.max(1, remainingSlots - 1))]))];
-  const settled = await Promise.allSettled(ids.map(id => getYachtDetail(id)));
-  const today = new Date().toISOString().slice(0, 10);
+  const selectedIds = advisorSignal ? ids.slice(0, cap) : ids;
+  const settled = await Promise.allSettled(selectedIds.map(id => getYachtDetail(id)));
   let failed = false;
   const candidates = settled.flatMap(result => {
     if (result.status === "rejected") {
       failed = true;
       return [];
     }
-    const candidate = buildCandidate(result.value, trip, areaNames, today);
+    const candidate = buildCandidate(result.value, trip, areaNames, today, !!advisorSignal);
     return candidate ? [candidate] : [];
   });
 
-  // Inspect exact dates before selecting price bands. Empty and errored
-  // calendars remain unconfirmed even when there are no visible overlaps.
-  const eligible = trip.start && trip.end
-    ? (await Promise.all(candidates.map(async candidate => {
-      const calendar = await getYachtAvailability(candidate.id).catch(() => null);
-      const buffer = candidate.turnaround * 3_600_000;
-      const conflict = calendar?.ranges.some(range => range.status !== "available" &&
-        Date.parse(range.startDate) - buffer < Date.parse(trip.end!) &&
-        Date.parse(range.endDate) + buffer >= Date.parse(trip.start!));
-      return conflict ? null : candidate;
-    }))).filter(candidate => candidate !== null)
-    : candidates;
+  if (advisorSignal && (failed || advisorSignal.aborted) && !candidates.length) throw new Error("Could not verify candidate details");
+  let eligible = candidates;
+  if (trip.start && trip.end) {
+    const start = Date.parse(trip.start);
+    const end = Date.parse(trip.end);
+    // Check the proposed shortlist first. When a conflict changes the
+    // price bands, check every replacement before it can be displayed.
+    // Other concierge entry points retain their full calendar pass.
+    const checked = new Set<string>();
+    while (eligible.length) {
+      const ranked = advisorSignal ? selectCandidates(eligible, price) : eligible;
+      const pending = ranked.filter(candidate => !checked.has(candidate.id));
+      if (!pending.length) break;
+      advisorSignal?.throwIfAborted();
+      const conflicts = new Set<string>();
+      await Promise.all(pending.map(async candidate => {
+        const calendar = await getYachtAvailability(candidate.id).catch(() => null);
+        const buffer = candidate.turnaround * 3_600_000;
+        if (calendar?.ranges.some(range => range.status !== "available" &&
+          Date.parse(range.startDate) - buffer < end && Date.parse(range.endDate) + buffer >= start)) {
+          conflicts.add(candidate.id);
+        }
+        if (advisorSignal && (!calendar || calendar.liveError)) {
+          failed = true;
+          candidate.availability = "Calendar unavailable · MCC must check your dates";
+        }
+        checked.add(candidate.id);
+      }));
+      advisorSignal?.throwIfAborted();
+      if (!conflicts.size) break;
+      eligible = eligible.filter(candidate => !conflicts.has(candidate.id));
+      if (!advisorSignal) break;
+    }
+  }
 
+  return presentMatches(eligible, trip, price, failed || unique.size > cap || !!session.localResultsIncomplete);
+}
+
+function presentMatches(eligible: Candidate[], trip: Trip, price: PriceSearch | undefined, partial: boolean) {
   const matches: Match[] = selectCandidates(eligible, price).map(
-    ({ id, name, image, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }) =>
-      ({ id, name, image, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }));
+    ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }) =>
+      ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }));
   const region = trip.destination && trip.destination !== "any" ? DESTINATION_AREA_MAPPING[trip.destination] : undefined;
   return {
     matches,
-    partial: failed || unique.size > cap || session.localResultsIncomplete,
+    partial,
     regionNote: region?.regionNote,
     clarifyAge: matches.some(match => eligible.find(candidate => candidate.id === match.id)?.ageUnknown),
   };

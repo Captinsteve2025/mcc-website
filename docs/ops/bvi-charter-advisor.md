@@ -1,0 +1,94 @@
+# BVI Charter Advisor review
+
+## Review the Preview
+
+Use the deployment for the exact PR head. Visit `/bvi-charter-advisor?utm_source=facebook&utm_medium=community&utm_campaign=bvi&utm_content=group&utm_term=sailing`. Use test data only. This review does not authorize a production release, chat activation or a real enquiry.
+
+1. On a clean browser, open **Find My Perfect Yacht**. BVI and crewed are preselected. Choose six guests. Leave dates blank for the widest example set. Review the rate basis and the availability warning. Set the weekly trip budget to USD 30,000 to narrow the examples to AQUANIMITY. Remove the budget to see more.
+2. Save two or three yachts. Open a yacht, reload, then use **Favourites**. Change the destination and return. Changes to filters should leave the hearts intact. Check empty results for the Bahamas in the example set.
+3. Select two names, compare, copy a link and open it in another authorized browser. Preview access rules still apply. Only selected yachts should appear. Removing a heart on the comparison removes it from this browser.
+4. Prepare **Enquire about selected yachts**. Verify names, trip details and editable dates. **Talk to a Charter Expert** opens the existing MCC form with telephone and email alternatives while chat is off. The branch Preview has no isolated database. Stop before sending. Submissions fail closed and no email is delivered.
+5. Compare the footer with the homepage. Check the reviews, social links, charter styles, destinations, contact details, memberships, privacy policy and login.
+6. Explore a yacht. The managed fallback shows verified roster details and a hold warning when the live catalogue is unavailable. With CYA configured, the existing detail-page hold action asks for a specific yacht and exact dates. Preview blocks both hold endpoints. A request never reserves inventory.
+
+### Data boundaries
+
+- The branch Preview lacks CYA access. Only this Git branch on Vercel Preview with both catalogue settings absent can show the four labelled examples. These use the public MCC roster, original CYA photo URLs, areas, guest schedules and season windows checked on 20 December 2026 for AQUANIMITY, ATLAS, ATHENA and ESCAPADE. No live calendar is implied. Date, style or amenity filters can return no matches. Ordinary catalogue searches still use their normal unavailable state.
+- The same concierge candidate, ranking and price code handles the examples. The regular search still uses CYA, its detail limits and calendar checks. With a USD budget, the Advisor hides published prices in other currencies. For seven nights it uses the published group rate first, then excludes higher USD starting prices if the group rate is missing. A lower starting rate cannot confirm the group price. No currency conversion or nightly proration is applied. Other durations and missing rates require a quote. A partial search cannot establish availability. The existing local interpreter works without the optional model.
+- Six distinct `cya:` IDs fit in browser storage. The MCC-managed pages use their verified CYA mapping. Disabled storage falls back to memory. An invalid, hidden or removed listing cannot be signed. A temporary outage is retryable. Refreshing or changing the selection obtains current details through the existing client, with a 4 KiB request cap, a nine-second read timeout and a per-instance limit of 48 listing reads per minute per Vercel client address. This supplements the shared CYA controls.
+- Public links carry an expiring, signed ID list in the URL fragment. The server verifies it, re-resolves the records and returns a read-only view. Anyone who holds the link and can access the site can see these yacht choices for seven days. No personal details, UTM values, trip text, customer references or mail payloads are included. Private 24-hour signatures for selected yachts are distinct from both shared links and legacy full-result signatures. Refresh Favourites to renew an expired selection.
+- The existing general enquiry writes the validated selection into `additional_requests`, including names and canonical IDs. Broker notifications use that saved summary. Attribution, explicit privacy consent, idempotency, rate limits, confirmation after persistence and delivery retry stay on the existing path. No new table or migration is required. Favourites email uses the guest-only shortlist workflow.
+- Use `npm run build`, `npm run typecheck`, `npm run lint`, `npm run test:enquiry` and `npm run test:browser -- tests/migration/bvi-charter-advisor.spec.ts`. The enquiry harness uses disposable local PostgreSQL, PostgREST and intercepted mail. The branch-only example test runs a server without a catalogue or intake database. No test needs a live write. See [screenshots](../../qa-evidence/bvi-charter-advisor) for local visual review.
+
+## Live inventory check on 20 December 2026
+
+A local production build in Preview mode used read-only access to CYA. The test permitted catalogue, yacht and calendar reads, blocked unrelated outbound services and disabled enquiry intake. The hosted Preview still shows examples. No live Supabase availability overrides, real email delivery, CRM actions or hold requests were tested.
+
+Eight searches returned three recommendations each across 14 distinct yachts. All 24 matched published CYA names, capacities, cabins and cruising areas. Twenty-three had a matching USD price for the party. One had only a published starting price. All searches identified their coverage as partial. These are individual observations from a single instance. Times include waiting for the existing CYA limits.
+
+| Crewed trip | Elapsed | New CYA calls | Result checked |
+| --- | ---: | ---: | --- |
+| BVI, six guests, cold start | 2.74 s | 21 | 398 search records, 14 detail reads and three matches |
+| BVI, six guests, USD 30,000 | 0.02 s | 0 | AQUATIC ODYSSEY, AQUANIMITY and LYRA at USD 17,000, 26,000 and 27,000 per week |
+| BVI, six guests, 6–13 March 2027 | 0.32 s | 3 | All three proposed yachts had calendars with no conflicting CYA entries for the dates checked. MCC must confirm availability. |
+| BVI, eight guests including two children, four cabins, USD 40,000 | 0.45 s | 3 | Three group rates from USD 27,400 to 35,000. A broker still needs to verify child restrictions. |
+| BVI, nine guests, five cabins, immediately afterwards | 9.03 s | 5 | Queued reads reached the deadline. Three verified results remained, with a partial search notice. |
+| Bahamas, six guests | 2.06 s | 18 | Three matches with published group rates |
+| Bahamas, six guests, USD 30,000 | 0.02 s | 0 | Two group rates of USD 26,500 and one USD starting price with a group quote required |
+| USVI, six guests | 1.75 s | 8 | AQUANIMITY, ATLAS and OMAKASE |
+
+Before tuning, the first BVI search made 27 calls and the subsequent date check took 44.16 s. Repeating both checks with the full homepage footer took 3.11 s and 0.30 s respectively. The Advisor now samples up to 14 details, checks proposed calendars first and checks each replacement after a conflict. When CYA is slow, a nine-second deadline cancels the Advisor’s outstanding CYA reads. A failed search without verified results offers a retry and expert help. The existing request limits and yacht-page capacity remain intact.
+
+At 320, 390, 768 and 1440 px, touch checks covered three hearts, a two-yacht comparison, the selected names in a fresh browser, enquiry preparation, reload and offline help. A 390 px live ATLAS visit retained the guest count and heart on return. CYA image URLs were present. The remote image host was outside the test browser’s allowed network, so review photo rendering on a connected device. The landing page uses the shared homepage footer with all 30 links and 12 images.
+
+## Limited rollout checklist
+
+- [ ] Obtain operator, visual and release approval. Confirm the quoting basis, age restrictions, holds and broker response coverage. Review a real phone on a normal network, including social in-app browsing, photo loading and sharing.
+- [ ] Recheck the production commit and the approved PR head. Use the ordinary production build with live CYA access after approval. Never promote the sample Preview. The existing LOOMA prebuild must authenticate and verify a published, non-withdrawn snapshot under 24 hours old. Stop if it fails and leave caching settings unchanged.
+- [ ] Confirm the live route has no example notice, the canonical points to the www Advisor URL and the shared page stays noindex. Check the homepage, catalogue, one yacht detail, a dated search, two Favourites and the broker contact path. Keep HubSpot off. Confirm attribution and consent before inviting visitors.
+- [ ] With separate authorization for a controlled test enquiry, reconcile one saved reference, the broker’s selected names and guest communication. Verify recovery using isolated fixtures. Never request a live hold for a test.
+- [ ] Start with a small, staffed group using the tagged URL above. Limit distribution until enquiries reconcile. Watch CYA throttling, search failures, time to results, saved selections and broker follow-up. This release includes shared site changes, so limiting invitations alone does not restrict access to the page.
+- [ ] Pause distribution for repeated timeouts, incorrect prices or dates, missing enquiries, privacy issues or regressions on existing routes. Retain enquiry references for recovery. Use the release rollback process below if needed.
+
+### Configuration inventory
+
+| Purpose | Variable names | Review status |
+| --- | --- | --- |
+| Signed selections | `MCC_CONCIERGE_SIGNING_KEY` | New sensitive setting restricted to the feature branch Preview. The existing production signing fallback is unchanged. Review a dedicated production key separately since rotation invalidates outstanding links and signed mail selections. |
+| Catalogue | `CYA_API_BASE`, `CYA_API_KEY` | Existing production settings only. Never copy these into Preview. |
+| Optional interpretation | `MCC_CONCIERGE_OPENAI_API_KEY`, `MCC_CONCIERGE_OPENAI_MODEL` | Local parser remains available without a model. |
+| Isolated review intake | `PREVIEW_ENQUIRY_SUPABASE_URL`, `PREVIEW_ENQUIRY_SUPABASE_SERVICE_ROLE_KEY` | Absent on this branch. Only an approved, separate fixture project may be connected. Delivery stays suppressed. |
+| Existing live services | `SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `HOLD_REQUESTS_ENABLED`, `CHARTER_ENQUIRY_INTAKE_PAUSED` | Existing safeguards retained. No changes for this review. |
+
+## HubSpot handover after review
+
+MCC supplied the account, Live Chat flow, Inbox, manual test result, OFF state and www landing-page target. The connected HubSpot account is 46237393. No direct HubSpot embed was found in source or the initial HTML of the public reference pages. The current production target returns 404. Audit consent-dependent GTM tags and network requests in a signed-off production browser before adding any script. The connected app could inspect contact properties and contact/note capabilities. Its channel metadata request lacked `conversations.read`. No inbox delivery, installed widget, visitor identification entitlement or chatflow state was independently established. No CRM records or settings were changed.
+
+1. Confirm the account tier, permissions and routing with the portal owner. Keep the existing flow off until separately approved. The production hostname rule excludes the Preview. Test the stub on Preview and use an authorized sandbox for live integration tests. Do not redirect Preview traffic or broaden the live rule.
+2. Review the [Conversations widget SDK](https://developers.hubspot.com/docs/api-reference/conversations-chat-widget-sdk/guide). After consent, use the approved single embed and wait for SDK readiness. The inactive adapter checks the www host and `HubSpotConversations.widget.status().loaded` before `widget.open()`. A successful open command does not prove that a broker is online. Verify widget readiness, agent availability, a real Inbox thread, a human reply, return from chat, blocked scripts, withdrawal of consent and offline fallback before enabling the adapter. Keep the form accessible on all paths.
+3. For authenticated, consented visitors only, confirm [Visitor Identification](https://developers.hubspot.com/docs/api-reference/conversations-visitor-identification-v3/guide), the required Professional or Enterprise entitlement and `conversations.visitor_identification.tokens.create`. The SDK contract uses a server request to `POST /visitor-identification/v3/tokens/create` with verified email and optional name, then the supported identification settings before widget load. An anonymous visitor typing an email does not prove identity. Never send a private token to a browser.
+4. Approve a server-side integration identity separately. Check contact read/write and note creation/association permissions, retention and lawful basis. After an accepted enquiry and explicit transfer consent, retrieve its saved, validated record by internal reference. Deduplicate by reference. Resolve the verified contact and associate a note containing only authorized details. Restrict links back to the enquiry to authenticated staff. Keep CRM failures out of the customer receipt and retry under an idempotent reference. Never post the conversation or use a public share token as proof of identity.
+5. Inspect the existing property definitions again before mapping. `charter_destination`, `charter_type`, `approximate_charter_budget` and `inquiry_type` are enumerations. Use their actual option values, withhold ambiguous conversions and avoid overwriting established contact data. `preferred_start_date` requires a specific date. `yacht_of_interest` and `charter_notes` are strings. A linked note can preserve multiple verified IDs and names, the date window, flexibility, guest count, preference labels, a concise factual fit summary, landing path and approved campaign codes. Keep the original MCC enquiry authoritative. Do not assume an arbitrary AI transcript can be pushed into the Inbox.
+
+## Measurement and further work
+
+The existing 30-minute journey captures validated `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` and `utm_term`. Use consistent public campaign codes. Never put contact details into URLs. The MCC data layer limits fields and deduplicates by event and action. Existing Meta consent and server/browser event IDs remain in force. No tag or campaign was published.
+
+| Stage | Events for review |
+| --- | --- |
+| Visit, opening and results | `mcc_advisor_landing_viewed`, `mcc_concierge_opened`, existing `concierge_first_matches` and `mcc_concierge_matches_viewed` |
+| Exploration | `mcc_advisor_detail_opened`, `mcc_advisor_favourite_added`, `mcc_advisor_favourite_removed`, `mcc_advisor_favourites_viewed`, `mcc_advisor_comparison_viewed` |
+| Distribution | `mcc_advisor_shortlist_shared`, `mcc_advisor_email_started`, `mcc_concierge_shortlist_submitted` |
+| Contact and requests | `mcc_advisor_human_requested`, `mcc_advisor_enquiry_started`, `mcc_enquiry_submitted`, `mcc_concierge_availability_submitted`, `mcc_concierge_hold_submitted` |
+
+- After separate approval, map existing events in GTM and HubSpot and verify consent, no duplicate leads, attribution retention and reconciliation against unique saved enquiries. Count the first match once per journey. Keep chat clicks separate from verified replies.
+- Assign an Inbox and sales owner, define response targets, record qualification and quote outcomes, and retry failed deliveries. Have a broker verify dates and operator terms before confirming any hold. Track requested, accepted, declined, expired or released and booked as distinct outcomes. Only an authorized operator can supply expiry and confirmation.
+- Report weekly by community, campaign and device. Compare landing visits, first results, saved yachts, enquiries, broker-qualified leads and verified bookings. Use observed drop-off to prioritize copy and mobile experiments. A submitted enquiry or hold is never a booking.
+
+## Baseline, impact and rollback
+
+On 20 December 2026, the production www alias and `origin/collaborate` both pointed to `97ec47a6ad2ab9c9b5e8f1281ed87a13f7d58d86`. The proposed path returned 404 with the generic site title, no route canonical and no existing inbound link found in the repository. No alias, migration or redirect is needed. The homepage, BVI destination and Bahamas destination each returned 200 with their own www canonical. Their headings were “Your Caribbean Yacht Charter Starts Here”, “British Virgin Islands” and “Bahamas Yacht Charter”. Their destination metadata and social images are unchanged. The new page uses MCC’s exact 1920 × 1438 Lagoon 51 asset at `public/images/cabin-charter/lagoon-51-hero.webp`, a single slashless canonical, and route-specific social metadata. The read-only page is always noindex. Non-production landing pages are noindex. Sitemap, robots, redirects and global styling are untouched.
+
+Shared effects include hearts on the live catalogue card implementation, managed pages, related yachts and yacht details, plus the existing concierge entry points and optional enquiry context. The unused sample `YachtCard.tsx` does not carry trusted CYA IDs. The existing recommendation endpoint accepts two optional filters. Opening Favourites adds bounded detail reads. The CYA client accepts an optional cancellation signal for Advisor reads. Existing catalogue cache lifetimes, shared quota, availability service, LOOMA prebuild and production caching rules remain unchanged. The shared footer is reused without changing the homepage. See the limited rollout checklist above.
+
+To abandon the review, close the draft, retire its Preview and remove the branch-only signing setting. No schema rollback is needed. Should an independently authorized release later require rollback, use a reviewed revert on the release branch and retain existing enquiry records. Browser IDs are inert without these controls. Previously shared URLs will stop resolving if their route or signing key is removed.

@@ -1,7 +1,9 @@
 // Isolated browser/intake test inventory. No CYA, Supabase or mail credentials.
 const upstream = globalThis.fetch;
 const bvi = "Caribbean Virgin Islands (BVI)";
-const areas = [{ id: 13, label: bvi }, { id: 15, label: "Caribbean Virgin Islands (US/BVI)" }, { id: 6, label: "Bahamas" }];
+const leewards = "Caribbean Leewards";
+const windwards = "Caribbean Windwards";
+const areas = [{ id: 12, label: leewards }, { id: 16, label: windwards }, { id: 13, label: bvi }, { id: 15, label: "Caribbean Virgin Islands (US/BVI)" }, { id: 6, label: "Bahamas" }];
 const atlasId = "6ad1205f98bf0985e90c6763";
 const songbirdId = "6ab6870ed2f6223ab118f2ff";
 const standard = { pax: 6, cabins: 3, yachtType: "catamaran", length: 55, lenght: 55, units: "ft", image: "https://fixture-images.invalid/yacht.png", main_image: "https://fixture-images.invalid/yacht.png" };
@@ -15,7 +17,17 @@ const make = (id, yachtName, price, area = bvi, more = {}) => ({
   }],
   ...more,
 });
+const delayed = "400000000000000000000000";
+const edgeCases = [
+  make(delayed, "Slow listing", 20000, windwards),
+  ...[18000, 20000, 26000, 28000, 34000].map((price, i) =>
+    make("40000000000000000000000" + (i + 1), "Leewards " + (i + 1), price, leewards)),
+  make("400000000000000000000006", "Euro yacht", 50000, "Bahamas", {
+    seasons: [{ ...make("", "", 50000, "Bahamas").seasons[0], currency: "EUR" }],
+  }),
+];
 const fleet = [
+  ...(process.env.CYA_ALLOWED_ORIGIN === "http://127.0.0.1:3176" ? edgeCases : []),
   make(atlasId, "ATLAS", 25000, bvi, { builder_name: "Aquila", scubaDiving: { scuba_on_board: "Rendezvous Included" } }),
   make(songbirdId, "SONGBIRD", 42000, bvi, { scubaDiving: { scuba_on_board: "Rendezvous Included" } }),
   make("300000000000000000000001", "Low Rate", 24000),
@@ -36,11 +48,22 @@ globalThis.fetch = (input, init) => {
     return Promise.resolve(Response.json({ yachts: results.slice((page - 1) * limit, page * limit), totalYachts: results.length }));
   }
   if (url.pathname.startsWith("/yachts_get/")) {
+    if (url.pathname.endsWith("/" + delayed)) {
+      // A queued catalogue read must cancel before the provider replies.
+      const signal = init?.signal ?? input.signal;
+      return new Promise((resolve, reject) => {
+        const fallback = setTimeout(() => resolve(Response.json(fleet[0])), 13000);
+        signal?.addEventListener("abort", () => { clearTimeout(fallback); reject(signal.reason); }, { once: true });
+      });
+    }
     const detail = fleet.find(yacht => url.pathname.endsWith("/" + yacht.id));
     if (detail) return Promise.resolve(Response.json(detail));
   }
   if (url.pathname === "/bookings" && fleet.some(yacht => yacht.id === url.searchParams.get("yacht_id"))) {
-    const bookings = url.searchParams.get("yacht_id") === atlasId
+    const id = url.searchParams.get("yacht_id");
+    const trace = process.env.ENQUIRY_FIXTURE_EMAIL_LOG;
+    if (trace && id.startsWith("4")) process.getBuiltinModule("node:fs").appendFileSync(trace + ".calendars", id + "\n");
+    const bookings = id === atlasId || id === "400000000000000000000001"
       ? [{ _id: "fixture-booking", category: "Booked", event_start_date: "2098-04-01", event_end_date: "2098-04-08" }]
       : [];
     return Promise.resolve(Response.json({ bookings }));

@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { checkMigrationPage } from "./check-page";
+import { browserOrigins } from "../fixtures/browser-origins";
+
+test.use({ baseURL: browserOrigins.navigation });
 
 const path = "/captain-only-yacht-charters-bvi";
 const proposalHref = "/request-my-yacht-proposal?destination=british-virgin-islands&origin=%2Fcaptain-only-yacht-charters-bvi%2F#enquire";

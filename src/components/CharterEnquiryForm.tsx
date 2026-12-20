@@ -1,5 +1,6 @@
 "use client";
 
+import { displayDates, type Trip } from "@/lib/concierge/trip";
 import { trackMetaLead } from "@/lib/meta-browser";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -20,10 +21,28 @@ const noReceipt = "We couldn’t confirm receipt. Your details are still here. P
 
 type YachtPreference = { id: string; name: string };
 
-export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?: CruisingArea; initialYacht?: YachtPreference }) {
+type AdvisorContext = {
+  trip: Trip;
+  email?: string;
+  favourites?: { token: string; names: string[] };
+};
+
+export function CharterEnquiryForm({ initialArea, initialYacht, advisor }: {
+  initialArea?: CruisingArea; initialYacht?: YachtPreference; advisor?: AdvisorContext;
+}) {
+  const trip = advisor?.trip;
+  const dates = trip?.start && trip.end ? displayDates(trip.start, trip.end) : trip?.start ?? trip?.timing;
+  const preferences = trip ? [
+    trip.cabins && "Minimum guest cabins: " + trip.cabins,
+    trip.nights && "Preferred nights: " + trip.nights,
+    trip.youngest !== undefined && "Youngest child: " + trip.youngest,
+    trip.preferences.length && "Preferences: " + trip.preferences.join(", "),
+    trip.requirements.length && "Requirements: " + trip.requirements.join(", "),
+  ].filter(Boolean).join("\n") : "";
+  const selection = advisor?.favourites;
   const privacyId = useId();
   const analytics = useFormAnalytics("charter_enquiry");
-  const [area, setArea] = useState<string>(initialArea ?? "");
+  const [area, setArea] = useState<string>(initialArea ?? (trip?.destination === "any" ? "undecided" : trip?.destination) ?? "");
   const [prefillYacht, setPrefillYacht] = useState(initialYacht);
   const [yacht, setYacht] = useState(initialYacht?.name ?? "");
   const [busy, setBusy] = useState(false);
@@ -38,11 +57,11 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
   useEffect(() => {
     const context = charterAttribution();
     if (isCruisingArea(context.cruising_area)) setArea(value => value || context.cruising_area || "");
-    if (!initialYacht && context.preferredYacht) {
+    if (!advisor && !initialYacht && context.preferredYacht) {
       setPrefillYacht(context.preferredYacht);
       setYacht(value => value || context.preferredYacht?.name || "");
     }
-  }, [initialYacht]);
+  }, [initialYacht, advisor]);
 
   useEffect(() => {
     if (receipt) confirmed.current?.focus();
@@ -86,6 +105,7 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
         guest_count: guests,
         adult_count: adults,
         child_count: children,
+        favourites: selection?.token,
         preferred_yacht: yacht.trim() || null,
         preferred_yacht_id: yachtId,
         special_occasion: text("occasion") || null,
@@ -99,7 +119,7 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
         body,
         reference,
         tracking: {
-          entryPoint: window.location.pathname === "/" ? "homepage" : "proposal",
+          entryPoint: advisor ? "advisor" : window.location.pathname === "/" ? "homepage" : "proposal",
           destination, guests, yachtId, charterType, budget: budgetUsd,
           groupType: children === null ? undefined : children > 0 ? "family" : "adults_only",
         },
@@ -162,6 +182,9 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
       <fieldset disabled={busy || locked} className="min-w-0">
         <legend className="mb-4 font-display text-2xl italic">Your charter plans</legend>
         <div className="grid gap-4 sm:grid-cols-2">
+          {selection && <div className="rounded-lg bg-[#F8F7F4] p-3 text-sm sm:col-span-2">
+            <strong>Check availability for</strong> {selection.names.join(", ")}
+          </div>}
           <label className={field}>Cruising area
             <select className={select} name="area" value={area} onChange={event => setArea(event.target.value)} required>
               <option value="">Select a cruising area</option>
@@ -169,29 +192,29 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
             </select>
           </label>
           <label className={field}>Charter type
-            <select className={select} name="charter" defaultValue="" required>
+            <select className={select} name="charter" defaultValue={trip?.style ?? (advisor ? "crewed" : "")} required>
               <option value="">Select a charter type</option>
               {Object.entries(charterTypes).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>
           <label className={field}>Preferred dates (optional)
-            <Input className={control} name="dates" placeholder="e.g. February or March" maxLength={200} />
+            <Input className={control} name="dates" defaultValue={dates} placeholder="e.g. February or March" maxLength={200} />
           </label>
           <label className={field}>Number of guests
-            <Input className={control} name="guests" type="number" inputMode="numeric" min={1} max={100} required />
+            <Input className={control} name="guests" defaultValue={trip?.guests} type="number" inputMode="numeric" min={1} max={100} required />
           </label>
           <label className="flex items-center gap-2 text-sm text-[#061625] sm:col-span-2">
-            <input className="size-4 accent-[#061625]" name="flexible" type="checkbox" />
+            <input className="size-4 accent-[#061625]" name="flexible" defaultChecked={trip?.flexible} type="checkbox" />
             My dates are flexible
           </label>
-          <label className={field}>Preferred yacht (optional)
+          {!selection && <label className={field}>Preferred yacht (optional)
             <Input className={control} name="yacht" value={yacht} onChange={event => setYacht(event.target.value)} maxLength={100} />
-          </label>
+          </label>}
           <label className={field}>Total charter budget in USD (optional)
-            <Input className={control} name="budget" type="number" inputMode="numeric" min={1} max={100000000} />
+            <Input className={control} name="budget" defaultValue={trip?.budget} type="number" inputMode="numeric" min={1} max={100000000} />
           </label>
           <label className={`${field} sm:col-span-2`}>Trip preferences (optional)
-            <Textarea className={control} name="preferences" rows={3} maxLength={2000} placeholder="Tell us about your group and what you’d like to do." />
+            <Textarea className={control} name="preferences" defaultValue={preferences} rows={3} maxLength={selection ? 1100 : 2000} placeholder="Tell us about your group and what you’d like to do." />
           </label>
         </div>
         <details className="mt-4">
@@ -201,7 +224,7 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
               <Input className={control} name="adults" type="number" inputMode="numeric" min={0} max={100} />
             </label>
             <label className={field}>Number of children
-              <Input className={control} name="children" type="number" inputMode="numeric" min={0} max={100} />
+              <Input className={control} name="children" defaultValue={trip?.children} type="number" inputMode="numeric" min={0} max={100} />
             </label>
             <label className={`${field} sm:col-span-2`}>Special occasion
               <Input className={control} name="occasion" maxLength={200} />
@@ -216,7 +239,7 @@ export function CharterEnquiryForm({ initialArea, initialYacht }: { initialArea?
             <Input className={control} name="name" autoComplete="name" maxLength={120} required />
           </label>
           <label className={field}>Email address
-            <Input className={control} name="email" type="email" autoComplete="email" maxLength={254} required />
+            <Input className={control} name="email" defaultValue={advisor?.email} type="email" autoComplete="email" maxLength={254} required />
           </label>
           <label className={`${field} sm:col-span-2`}>Phone or WhatsApp (optional)
             <Input className={control} name="phone" type="tel" autoComplete="tel" minLength={5} maxLength={40} />

@@ -1,12 +1,12 @@
-import { emptyTrip, readTrip, type Trip } from "@/lib/concierge/trip";
+import { asDestination, emptyTrip, readTrip, type Trip } from "@/lib/concierge/trip";
 
 const key = "mcc-charter-concierge-v1";
-type Session = { trip: Trip; email?: string; references?: Record<string, string> };
+type Session = { trip: Trip; advisorDestination?: Trip["destination"]; email?: string; references?: Record<string, string> };
 
 export function readSession(): Session {
   try {
     const data = JSON.parse(sessionStorage.getItem(key) ?? "null");
-    if (data) return { ...data, trip: readTrip(data.trip) };
+    if (data) return { ...data, advisorDestination: asDestination(data.advisorDestination), trip: readTrip(data.trip) };
   } catch {
     // Some browsers block storage. The open panel still works in memory.
   }

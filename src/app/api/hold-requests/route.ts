@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
+import { isNonProductionVercel } from "@/lib/enquiry-environment";
 import { prepareMetaLead } from "@/lib/meta-server";
 import { CYA_YACHT_ID_PATTERN, HOLD_GUEST_LIMIT, holdRequestToday, MANAGED_YACHT_HOLD_PREFIX } from "@/lib/hold-request";
 import { deliverHoldEmails, getHoldDatabase, getYachtForHold, holdRequestsEnabled } from "@/lib/hold-request-server";
@@ -15,7 +16,7 @@ function isIsoDate(value: unknown): value is string {
 
 export async function POST(request: Request) {
   if (!holdRequestsEnabled()) {
-    return NextResponse.json({ error: "Hold requests are currently unavailable." }, { status: 503 });
+    return NextResponse.json({ error: isNonProductionVercel() ? "Preview only. Courtesy hold submission is disabled. No request was placed." : "Hold requests are currently unavailable." }, { status: 503 });
   }
 
   if (request.headers.get("sec-fetch-site") === "cross-site") {
