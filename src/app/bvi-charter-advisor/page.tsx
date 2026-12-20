@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Heart, MessageCircle, MessagesSquare, Phone, Sailboat, SlidersHorizontal } from "lucide-react";
+import { Footer } from "@/components/Footer";
 import { Logo } from "@/components/Logo";
 import { CharterConcierge, ConciergeTrigger } from "@/components/concierge/CharterConcierge";
 import { FavouriteCount } from "@/components/concierge/FavouriteControls";
 import { advisorFixtureMode } from "@/lib/concierge/preview";
 import { advisorPath } from "@/lib/concierge/favourites";
-import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 import { canonicalUrl } from "@/lib/seo";
 import styles from "./advisor.module.css";
 
@@ -97,14 +97,7 @@ export default function AdvisorPage() {
           </ConciergeTrigger>
         </div>
       </section>
-      <footer className="bg-[#061625] px-5 py-8 text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm">
-          <p>My Caribbean Charters · Tortola, BVI</p>
-          <a className="inline-flex items-center break-all hover:underline" href={"mailto:" + MCC_BOOKINGS_EMAIL}>{MCC_BOOKINGS_EMAIL}</a>
-          <a className="inline-flex items-center hover:underline" href="tel:+17865201558">+1 786 520 1558</a>
-          <Link className="inline-flex items-center hover:underline" href="/privacy-policy">Privacy Policy</Link>
-        </div>
-      </footer>
+      <Footer showLogin />
     </div>
   </CharterConcierge>;
 }

@@ -10,7 +10,25 @@ checkMigrationPage({
   description: "Discover luxury crewed catamarans in the BVI with MCC's AI Charter Advisor. Compare yachts, save your favourites and speak with local charter experts.",
   canonical: "https://www.mycaribbeancharters.com" + path,
   expectNoIndex: true,
-  callsToAction: [{ name: "Privacy Policy", href: "/privacy-policy" }],
+  callsToAction: [
+    { name: "Privacy Policy", href: "/privacy-policy" },
+    { name: "Guest Reviews", href: "/reviews" },
+    { name: "Log in", href: "/login" },
+  ],
+});
+
+test("shows the complete homepage footer, including contact links and accreditations", async ({ page }) => {
+  const footer = page.locator("footer");
+  const contents = () => footer.evaluate((element: HTMLElement) => ({
+    text: element.innerText.replace(/\s+/g, " ").trim(),
+    links: Array.from(element.querySelectorAll("a"), link => [link.getAttribute("href"), link.getAttribute("aria-label")]),
+    images: Array.from(element.querySelectorAll("img"), image => [image.getAttribute("src"), image.alt]),
+  }));
+  await page.goto("/");
+  const expected = await contents();
+  await page.goto(path);
+  await expect(footer).toHaveCount(1);
+  expect(await contents()).toEqual(expected);
 });
 
 test("uses the approved photo, keeps the vessel in frame and restores focus", async ({ page, isMobile }) => {
