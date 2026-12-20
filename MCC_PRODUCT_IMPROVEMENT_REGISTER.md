@@ -8,7 +8,7 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ### BVI Charter Advisor and Favourites (Implemented for review)
 
-The [Advisor](/src/app/bvi-charter-advisor/page.tsx) opens the existing charter concierge with BVI and crewed defaults. Anonymous visitors can save, compare, share and enquire about selected yachts. The approved Lagoon 51 photograph, mobile layout, catalogue hearts and broker fallback are part of this review. The [review guide](docs/ops/bvi-charter-advisor.md) records Preview limits, HubSpot dependencies and release checks. Commercial acceptance and production verification are pending.
+The [Advisor](/src/app/bvi-charter-advisor/page.tsx) opens the existing charter concierge with BVI and crewed defaults. Anonymous visitors can save, compare, share and enquire about selected yachts. The landing page uses the approved Lagoon 51 photograph and the complete homepage footer. On 20 December 2026 a local build matched 24 recommendations to live CYA data across eight searches. The [review guide](docs/ops/bvi-charter-advisor.md) records partial coverage, observed timings and the limited rollout checklist. The hosted Preview still uses labelled examples. HubSpot remains off. Commercial acceptance and production verification are pending.
 
 ### CYA yacht detail cache (Preview only)
 
