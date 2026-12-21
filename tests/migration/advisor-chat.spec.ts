@@ -119,13 +119,37 @@ test("the chat frame runs only after consent, excludes trip data and closes with
 });
 
 test("an inactive chatflow times out without a blank panel or delayed takeover", async ({ page }) => {
+  await page.clock.install();
   const requests = await expert(page, "/* No matching chatflow */");
   await page.getByRole("button", { name: "Start a live chat" }).click();
-  await expect(page.getByText(/Connecting to live chat/)).toBeVisible();
+  await expect(page.getByText(/Connecting you to our charter team/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Request a charter proposal" })).toBeVisible();
-  await expect(page.getByText(/Live chat is unavailable/)).toBeVisible({ timeout: 14_000 });
+  await expect.poll(() => requests.length).toBe(1);
+  await page.clock.fastForward(16_000);
+  await expect(page.getByRole("button", { name: "Restart connection" })).toBeVisible();
+  await page.clock.fastForward(15_000);
+  await expect(page.getByText(/Live chat is unavailable/)).toBeVisible();
   await expect(page.locator(frame)).toHaveCount(0);
   expect(requests).toEqual([loader]);
+});
+
+test("a slow connection can restart with a fresh frame and full time budget", async ({ page }) => {
+  await page.clock.install();
+  const requests = await expert(page, "/* Waiting for the SDK */");
+  await page.getByRole("button", { name: "Start a live chat" }).click();
+  await expect.poll(() => requests.length).toBe(1);
+  await page.clock.fastForward(16_000);
+  await page.route(loader, route => route.fulfill({
+    contentType: "application/javascript", body: "document.getElementById('broker').dataset.waiting = 'yes'; setTimeout(() => {" + simulatedSdk + "}, 17000);",
+  }));
+  await page.getByRole("button", { name: "Restart connection" }).click();
+  await expect(page.locator(frame)).toHaveCount(1);
+  await expect(page.frameLocator(frame).locator("#broker")).toHaveAttribute("data-waiting", "yes");
+  await page.clock.fastForward(16_000);
+  await expect(page.getByText(/Connecting you to our charter team/)).toBeVisible();
+  await page.clock.fastForward(2000);
+  await expect(page.frameLocator(frame).locator("#broker")).toHaveAttribute("data-opened", "yes");
+  await expect(page.locator(frame)).toHaveCount(1);
 });
 
 test("blocked chat leaves the form, phone and email usable", async ({ page }) => {

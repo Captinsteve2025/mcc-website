@@ -16,6 +16,8 @@ const outline = "inline-flex min-h-11 w-full items-center justify-center gap-2 r
 
 function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
   const [state, setState] = useState<"idle" | "loading" | "open" | "offline">("idle");
+  const [attemptNumber, setAttemptNumber] = useState(0);
+  const [slow, setSlow] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
   const consentId = useId();
   const active = state === "loading" || state === "open";
@@ -23,15 +25,23 @@ function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
 
   useEffect(() => {
     if (state !== "loading") return;
-    const timer = window.setTimeout(() => setState("offline"), 10_000);
-    return () => window.clearTimeout(timer);
-  }, [state]);
+    const hint = window.setTimeout(() => setSlow(true), 15_000);
+    const timer = window.setTimeout(() => setState(s => s === "loading" ? "offline" : s), 30_000);
+    return () => {
+      window.clearTimeout(hint);
+      window.clearTimeout(timer);
+    };
+  }, [state, attemptNumber]);
 
   function start() {
     if (!permitted) return;
     pushMccEvent("mcc_advisor_chat_clicked", { entryPoint: "advisor" }, crypto.randomUUID());
     const existing = existingChat();
     if (existing === "opened") return onExternalChat();
+    // A visitor retry replaces the frame and resets both timers. Old callbacks
+    // are guarded by frame identity, including after closing the drawer.
+    setSlow(false);
+    setAttemptNumber(n => n + 1);
     setState(existing === "blocked" ? "offline" : "loading");
   }
 
@@ -63,10 +73,13 @@ function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
     </p>}
     {!permitted && <p className="text-xs">Live chat is offline on this preview. You can review the proposal option below.</p>}
     <p role="status" className="text-sm empty:hidden">
-      {state === "loading" && "Connecting to live chat…"}
+      {state === "loading" && "Connecting you to our charter team…"}
       {state === "offline" && "Live chat is unavailable. You can request a proposal or give us a call instead."}
     </p>
-    {active && <iframe ref={frame} title="Live chat with MCC" src={chatFrameUrl} referrerPolicy="no-referrer"
+    {state === "loading" && slow && <button type="button" className={outline} onClick={start}>
+      Restart connection
+    </button>}
+    {active && <iframe key={attemptNumber} ref={frame} title="Live chat with MCC" src={chatFrameUrl} referrerPolicy="no-referrer"
       className={"block h-[min(60dvh,520px)] min-h-80 w-full border-0 " +
         (state === "open" ? "" : "absolute left-0 top-0 pointer-events-none opacity-0")}
       tabIndex={state === "open" ? 0 : -1} aria-hidden={state !== "open"}
