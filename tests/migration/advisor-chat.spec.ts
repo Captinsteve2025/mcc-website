@@ -57,7 +57,8 @@ async function expert(page: Page, script = simulatedSdk) {
   await page.getByRole("button", { name: "Talk to a Charter Expert" }).click();
   await expect(page.getByRole("form", { name: "Charter enquiry" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Request a charter proposal" })).toBeVisible();
-  await expect(page.getByText("Steve Varrow")).toBeVisible();
+  await expect(page.getByText("Andrea Gonzalez", { exact: true })).toBeVisible();
+  await expect(page.getByText("CYBA Charter broker, Co Founder MCC", { exact: true })).toBeVisible();
   await expect(page.locator(frame)).toHaveCount(0);
   expect(requests).toHaveLength(0);
   return requests;

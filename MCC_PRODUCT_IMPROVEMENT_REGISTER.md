@@ -18,7 +18,7 @@ Production checks at 320, 390, 768 and 1440 px covered the landing page and expe
 
 ### Advisor expert contact choice (Implemented on review branch · verification pending)
 
-The expert drawer uses the existing navy, orange and ivory styling, leads with a broker introduction and separates live chat from the unchanged proposal form. Draft fields remain mounted while switching contact options. Chat remains production-origin-only and consent-gated. Steve's actual approved portrait and reliable individual availability are outstanding; initials and neutral wording are used until verified. Chat click, embedded open, and optional conversation-start events are distinct from a saved enquiry. Preview and fixture checks, commercial review and a controlled Inbox check remain pending; no production release is authorised.
+The expert drawer uses the existing navy, orange and ivory styling, leads with a broker introduction and separates live chat from the unchanged proposal form. Draft fields remain mounted while switching contact options. Chat remains production-origin-only and consent-gated. The introduction names Andrea Gonzalez (CYBA Charter broker, Co Founder MCC). Her supplied portrait awaits explicit permission to upload to the repository; Andrea’s initials remain temporarily. Reliable individual availability is outstanding, so neutral wording is used. Chat click, embedded open, and optional conversation-start events are distinct from a saved enquiry. Preview and fixture checks, commercial review and a controlled Inbox check remain pending; no production release is authorised.
 
 ### CYA yacht detail cache (Preview only)
 
