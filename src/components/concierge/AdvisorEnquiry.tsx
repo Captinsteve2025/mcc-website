@@ -35,19 +35,21 @@ function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
     setState(existing === "blocked" ? "offline" : "loading");
   }
 
-  return <section aria-label="Live chat" className="relative space-y-3 rounded-2xl border border-[#061625]/15 bg-white p-4 sm:p-6">
+  return <section aria-label="Live chat" className="relative space-y-1.5 rounded-2xl border border-[#061625]/15 bg-white p-3 sm:space-y-3 sm:p-6">
     {!active && <>
       <div className="flex items-center gap-3">
-        <Image src="/images/advisor/andrea-gonzalez.webp" alt="" width={64} height={64} unoptimized
-          className="size-14 shrink-0 rounded-full object-cover object-[center_20%] sm:size-16" />
+        <span className="block size-[76px] shrink-0 overflow-hidden rounded-full sm:size-24">
+          <Image src="/images/advisor/andrea-gonzalez.webp" alt="" width={96} height={96} unoptimized
+            className="size-full origin-top scale-150 object-cover object-top" />
+        </span>
         <div className="min-w-0">
           <p className="font-semibold">Andrea Gonzalez</p>
-          <p className="text-sm">CYBA Charter broker, Co Founder MCC</p>
+          <p className="text-sm">CYBA Charter Broker | Co-Founder, MCC</p>
           <p className="text-sm text-[#061625]/75">Tortola, British Virgin Islands</p>
         </div>
       </div>
       <h3 className="font-display text-xl italic sm:text-2xl">Speak to a local charter expert</h3>
-      <p className="text-sm">Planning a yacht charter in the British Virgin Islands? Whether you have questions about yachts, itineraries, availability or charter costs, we're here to help.</p>
+      <p className="text-sm leading-[1.35] sm:leading-5">Planning a yacht charter in the British Virgin Islands? Whether you have questions about yachts, itineraries, availability or charter costs, we're here to help.</p>
     </>}
     <button type="button" aria-describedby={!active ? consentId : undefined} disabled={!permitted}
       className={active ? outline : action + " w-full gap-2"}
@@ -55,7 +57,7 @@ function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
       {!active && <MessageCircle className="size-4 shrink-0" aria-hidden="true" />}
       {active ? "Close chat" : state === "offline" ? "Try chat again" : "Start a live chat"}
     </button>
-    {!active && <p id={consentId} className="text-xs leading-relaxed text-[#061625]/80">
+    {!active && <p id={consentId} className="text-xs leading-4 sm:leading-relaxed text-[#061625]/80">
       Starting a chat allows HubSpot to use chat cookies and process your messages and browser information.{" "}
       <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer" className={textLink}>View our Privacy Policy<span className="sr-only"> (opens in a new tab)</span></Link>.
     </p>}
@@ -119,10 +121,10 @@ export default function AdvisorEnquiry({ trip, favourites, onExternalChat }: {
     <p className="break-words text-center text-sm">You can also email <a className={textLink} href={"mailto:" + MCC_BOOKINGS_EMAIL}>{MCC_BOOKINGS_EMAIL}</a>.</p>
   </div>;
 
-  return <div className="space-y-3">
+  return <div className="space-y-2 sm:space-y-3">
     {contactChoice && !proposal && <>
       <BrokerChat onExternalChat={onExternalChat} />
-      <section aria-label="Charter proposal" className="space-y-3 border-t border-[#061625]/15 pt-4">
+      <section aria-label="Charter proposal" className="space-y-1.5 border-t border-[#061625]/15 pt-2 sm:space-y-3 sm:pt-4">
         <h3 className="font-display text-xl italic sm:text-2xl">Prefer a personalised charter proposal?</h3>
         <p className="text-sm">Tell us a little about your plans and our charter team will recommend suitable yachts for your vacation.</p>
         <button ref={proposalButton} type="button" className={outline} onClick={openProposal}>Request a charter proposal</button>

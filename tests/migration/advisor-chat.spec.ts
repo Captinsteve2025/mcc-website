@@ -61,7 +61,7 @@ async function expert(page: Page, script = simulatedSdk) {
   const portrait = page.locator('img[src="/images/advisor/andrea-gonzalez.webp"]');
   await expect(portrait).toBeVisible();
   await expect.poll(() => portrait.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  await expect(page.getByText("CYBA Charter broker, Co Founder MCC", { exact: true })).toBeVisible();
+  await expect(page.getByText("CYBA Charter Broker | Co-Founder, MCC", { exact: true })).toBeVisible();
   await expect(page.locator(frame)).toHaveCount(0);
   expect(requests).toHaveLength(0);
   return requests;
