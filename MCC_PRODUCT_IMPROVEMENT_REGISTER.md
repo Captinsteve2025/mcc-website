@@ -16,6 +16,10 @@ Production checks at 320, 390, 768 and 1440 px covered the landing page and expe
 
 [PR #93](https://github.com/Captinsteve2025/mcc-website/pull/93) connected the existing HubSpot Live Chat after visitor consent on the www Advisor. MCC confirmed the branded widget loaded. Its nested frame initially used the browser default of 300 × 150 px, clipping the privacy notice. The sizing check now covers the nested widget at 320, 390, 768 and 1440 px. Verify the notice, a real Inbox message and the broker reply on a connected device using the [verification guide](docs/ops/bvi-charter-advisor.md#advisor-live-chat). The form, phone and email remain available. No new CRM sync or transfer of Advisor answers is enabled.
 
+### Advisor expert contact choice (Implemented on review branch · verification pending)
+
+The expert drawer uses the existing navy, orange and ivory styling, leads with a broker introduction and separates live chat from the unchanged proposal form. Draft fields remain mounted while switching contact options. Chat remains production-origin-only and consent-gated. Steve's actual approved portrait and reliable individual availability are outstanding; initials and neutral wording are used until verified. Chat click, embedded open, and optional conversation-start events are distinct from a saved enquiry. Preview and fixture checks, commercial review and a controlled Inbox check remain pending; no production release is authorised.
+
 ### CYA yacht detail cache (Preview only)
 
 The preview can render previously verified yacht details and original photo URLs from an isolated Supabase database during a CYA timeout. Cached catalogue data excludes rates, bookings, and offers. Production approval and validation remain pending.

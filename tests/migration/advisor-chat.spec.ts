@@ -7,7 +7,8 @@ const loader = "https://js.hs-scripts.com/46237393.js";
 const frame = 'iframe[title="Live chat with MCC"]';
 const simulatedSdk = `
   const slot = document.querySelector(window.hsConversationsSettings.inlineEmbedSelector);
-  window.HubSpotConversations = { widget: {
+  const listeners = {};
+  window.HubSpotConversations = { on(name, callback) { listeners[name] = callback; }, widget: {
     load({widgetOpen}) {
       if (widgetOpen && !window.hsConversationsSettings.loadImmediately) {
         // HubSpot supplies the nested iframe without an intrinsic chat size.
@@ -54,7 +55,9 @@ async function expert(page: Page, script = simulatedSdk) {
   });
   await page.goto(MCC_ORIGIN + path + "?utm_source=facebook&utm_campaign=sailing");
   await page.getByRole("button", { name: "Talk to a Charter Expert" }).click();
-  await expect(page.getByRole("form", { name: "Charter enquiry" })).toBeVisible();
+  await expect(page.getByRole("form", { name: "Charter enquiry" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Request a charter proposal" })).toBeVisible();
+  await expect(page.getByText("Steve Varrow")).toBeVisible();
   await expect(page.locator(frame)).toHaveCount(0);
   expect(requests).toHaveLength(0);
   return requests;
@@ -65,18 +68,26 @@ test("the chat frame runs only after consent, excludes trip data and closes with
   for (const width of isMobile ? [320, 390] : [1440, 768]) {
     await page.setViewportSize({ width, height: 844 });
     const dialog = page.getByRole("dialog");
-    const open = dialog.getByRole("button", { name: "Allow and open chat" });
+    const open = dialog.getByRole("button", { name: "Start a live chat" });
     await expect(open).toBeInViewport();
     expect(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
     await testInfo.attach("chat-choice-" + width, { body: await page.screenshot({ scale: "css" }), contentType: "image/png" });
   }
+  await page.getByRole("button", { name: "Request a charter proposal" }).click();
   const name = page.getByLabel("Full name");
   await name.fill("Fixture Guest");
-  await page.getByRole("button", { name: "Allow and open chat" }).click();
+  await page.getByRole("button", { name: "Back to contact options" }).click();
+  await expect(page.getByRole("form", { name: "Charter enquiry" })).toHaveCount(0);
+  expect(requests).toHaveLength(0);
+  await page.getByRole("button", { name: "Start a live chat" }).click();
   const chat = page.frameLocator(frame);
   await expect(chat.locator("#broker")).toHaveAttribute("data-opened", "yes");
   await expect(page.locator(frame)).toHaveAttribute("src", path + "?mcc_chat=1");
   await expect(page.locator(frame)).toHaveAttribute("aria-hidden", "false");
+  const events = () => page.evaluate(() => (window as Window & { dataLayer?: { event?: string }[] }).dataLayer?.map(item => item.event) ?? []);
+  expect(await events()).toContain("mcc_advisor_chat_clicked");
+  expect(await events()).toContain("mcc_advisor_chat_opened");
+  expect(await events()).not.toContain("mcc_advisor_chat_started");
   await expect(page.locator(frame)).toBeInViewport();
   for (const width of isMobile ? [320, 390] : [768, 1440]) {
     await page.setViewportSize({ width, height: 844 });
@@ -92,10 +103,12 @@ test("the chat frame runs only after consent, excludes trip data and closes with
   await expect(chat.locator("form, input, #mcc-gtm")).toHaveCount(0);
   await expect(page.locator('script[src*="hs-scripts"]')).toHaveCount(0);
   expect(requests).toEqual([loader]);
-  await page.getByRole("button", { name: "Close chat and use form" }).click();
+  await page.getByRole("button", { name: "Close chat" }).click();
   await expect(page.locator(frame)).toHaveCount(0);
+  await page.getByRole("button", { name: "Request a charter proposal" }).click();
   await expect(name).toHaveValue("Fixture Guest");
-  await page.getByRole("button", { name: "Allow and open chat" }).click();
+  await page.getByRole("button", { name: "Back to contact options" }).click();
+  await page.getByRole("button", { name: "Start a live chat" }).click();
   await expect(chat.locator("#broker")).toHaveAttribute("data-opened", "yes");
   await page.getByRole("button", { name: "Back to Advisor" }).click();
   await expect(page.locator(frame)).toHaveCount(0);
@@ -103,9 +116,9 @@ test("the chat frame runs only after consent, excludes trip data and closes with
 
 test("an inactive chatflow times out without a blank panel or delayed takeover", async ({ page }) => {
   const requests = await expert(page, "/* No matching chatflow */");
-  await page.getByRole("button", { name: "Allow and open chat" }).click();
+  await page.getByRole("button", { name: "Start a live chat" }).click();
   await expect(page.getByText(/Connecting to live chat/)).toBeVisible();
-  await expect(page.getByRole("form", { name: "Charter enquiry" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Request a charter proposal" })).toBeVisible();
   await expect(page.getByText(/Live chat is unavailable/)).toBeVisible({ timeout: 14_000 });
   await expect(page.locator(frame)).toHaveCount(0);
   expect(requests).toEqual([loader]);
@@ -113,9 +126,10 @@ test("an inactive chatflow times out without a blank panel or delayed takeover",
 
 test("blocked chat leaves the form, phone and email usable", async ({ page }) => {
   const requests = await expert(page, "");
-  await page.getByRole("button", { name: "Allow and open chat" }).click();
+  await page.getByRole("button", { name: "Start a live chat" }).click();
   await expect(page.getByText(/Live chat is unavailable/)).toBeVisible();
   await expect(page.locator(frame)).toHaveCount(0);
+  await page.getByRole("button", { name: "Request a charter proposal" }).click();
   await expect(page.getByRole("form", { name: "Charter enquiry" })).toBeVisible();
   const dialog = page.getByRole("dialog");
   await expect(dialog.locator('a[href^="tel:"]').first()).toBeVisible();
@@ -135,7 +149,7 @@ test("an existing MCC loader is used once, an unrelated portal cannot receive th
       open: () => { document.title = "Existing chat opened"; },
     } } });
   });
-  await page.getByRole("button", { name: "Allow and open chat" }).click();
+  await page.getByRole("button", { name: "Start a live chat" }).click();
   await expect(page.getByText(/Live chat is unavailable/)).toBeVisible();
   await page.locator("#hubspot-messages-loader").evaluate(el => el.setAttribute("data-hsjs-portal", "46237393"));
   await page.getByRole("button", { name: "Try chat again" }).click();
@@ -149,6 +163,6 @@ test("the frame cannot be launched by a direct request or on Preview", async ({ 
   await page.goto(path + "?mcc_chat=1");
   await page.getByRole("button", { name: "Talk to a Charter Expert" }).click();
   await expect(page.getByText(/Live chat is offline/)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Allow and open chat" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Start a live chat" })).toBeDisabled();
   await expect(page.locator(frame)).toHaveCount(0);
 });

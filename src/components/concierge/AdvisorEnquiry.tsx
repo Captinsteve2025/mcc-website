@@ -1,17 +1,24 @@
 "use client";
 
 import { CharterEnquiryForm } from "@/components/CharterEnquiryForm";
-import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 import { chatFrameUrl, existingChat, loadChatFrame, onAdvisor } from "@/lib/concierge/human-chat";
+import { pushMccEvent } from "@/lib/mcc-tracking";
 import type { Trip } from "@/lib/concierge/trip";
 import { readSession } from "./session";
 import { action, textLink } from "./Panel";
 
+const outline = "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#061625]/40 bg-white px-4 py-2 text-sm font-semibold text-[#061625] hover:border-[#D85F2D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D85F2D]";
+
 function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
   const [state, setState] = useState<"idle" | "loading" | "open" | "offline">("idle");
   const frame = useRef<HTMLIFrameElement>(null);
+  const consentId = useId();
   const active = state === "loading" || state === "open";
+  const permitted = onAdvisor();
 
   useEffect(() => {
     if (state !== "loading") return;
@@ -20,24 +27,41 @@ function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
   }, [state]);
 
   function start() {
+    if (!permitted) return;
+    pushMccEvent("mcc_advisor_chat_clicked", { entryPoint: "advisor" }, crypto.randomUUID());
     const existing = existingChat();
     if (existing === "opened") return onExternalChat();
     setState(existing === "blocked" ? "offline" : "loading");
   }
 
-  return <div className="relative space-y-2 rounded-xl border border-[#061625]/15 bg-white p-3 text-sm">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <h3 className="font-semibold">Chat with our charter team</h3>
-      <button type="button" className={active ? textLink + " min-h-11" : action + " px-4"}
-        onClick={active ? () => setState("idle") : start}>
-        {active ? "Close chat and use form" : state === "offline" ? "Try chat again" : "Allow and open chat"}
-      </button>
-    </div>
-    {!active && <p>Opening chat lets HubSpot use cookies and process your messages and browser information.
-      Your Advisor answers and Favourites stay separate. You can also use the form below.</p>}
-    <p role="status" className="empty:hidden">
-      {state === "loading" && "Connecting to live chat… You can still use the form below."}
-      {state === "offline" && "Live chat is unavailable. Please use the form below or give us a call."}
+  return <section aria-label="Live chat" className="relative space-y-3 rounded-2xl border border-[#061625]/15 bg-white p-4 sm:p-6">
+    {!active && <>
+      <div className="flex items-center gap-3">
+        {/* Replace initials only with Steve's approved HubSpot portrait; no external lookup or substitute photo. */}
+        <div aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full bg-[#061625] text-lg font-medium text-white sm:size-16">SV</div>
+        <div className="min-w-0">
+          <p className="font-semibold">Steve Varrow</p>
+          <p className="text-sm">Sales Director, My Caribbean Charters</p>
+          <p className="text-sm text-[#061625]/75">Tortola, British Virgin Islands</p>
+        </div>
+      </div>
+      <h3 className="font-display text-xl italic sm:text-2xl">Speak to a local charter expert</h3>
+      <p className="text-sm">Planning a yacht charter in the British Virgin Islands? Whether you have questions about yachts, itineraries, availability or charter costs, we're here to help.</p>
+    </>}
+    <button type="button" aria-describedby={!active ? consentId : undefined} disabled={!permitted}
+      className={active ? outline : action + " w-full gap-2"}
+      onClick={active ? () => setState("idle") : start}>
+      {!active && <MessageCircle className="size-4 shrink-0" aria-hidden="true" />}
+      {active ? "Close chat" : state === "offline" ? "Try chat again" : "Start a live chat"}
+    </button>
+    {!active && <p id={consentId} className="text-xs leading-relaxed text-[#061625]/80">
+      Starting a chat allows HubSpot to use chat cookies and process your messages and browser information.{" "}
+      <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer" className={textLink}>View our Privacy Policy<span className="sr-only"> (opens in a new tab)</span></Link>.
+    </p>}
+    {!permitted && <p className="text-xs">Live chat is offline on this preview. You can review the proposal option below.</p>}
+    <p role="status" className="text-sm empty:hidden">
+      {state === "loading" && "Connecting to live chat…"}
+      {state === "offline" && "Live chat is unavailable. You can request a proposal or give us a call instead."}
     </p>
     {active && <iframe ref={frame} title="Live chat with MCC" src={chatFrameUrl} referrerPolicy="no-referrer"
       className={"block h-[min(60dvh,520px)] min-h-80 w-full border-0 " +
@@ -47,26 +71,61 @@ function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
         const current = event.currentTarget;
         const failed = () => { if (frame.current === current) setState("offline"); };
         if (state !== "loading") return;
+        const attempt = crypto.randomUUID();
         try {
           loadChatFrame(current, () => {
-            if (frame.current === current) setState("open");
-          }, failed);
+            if (frame.current === current) {
+              setState("open");
+              pushMccEvent("mcc_advisor_chat_opened", { entryPoint: "advisor" }, attempt);
+            }
+          }, failed, () => {
+            if (frame.current === current) pushMccEvent("mcc_advisor_chat_started", { entryPoint: "advisor" }, attempt);
+          });
         } catch {
           failed();
         }
       }} />}
-  </div>;
+  </section>;
 }
 
 export default function AdvisorEnquiry({ trip, favourites, onExternalChat }: {
   trip: Trip; favourites?: { token: string; names: string[] }; onExternalChat?: () => void;
 }) {
-  const chat = !favourites && onExternalChat && onAdvisor();
+  const [proposal, setProposal] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
+  const proposalButton = useRef<HTMLButtonElement>(null);
+  const backButton = useRef<HTMLButtonElement>(null);
+  const contactChoice = !favourites && !!onExternalChat;
+
+  function openProposal() {
+    setHasOpened(true);
+    setProposal(true);
+    pushMccEvent("mcc_advisor_enquiry_started", { entryPoint: "advisor" }, crypto.randomUUID());
+  }
+
+  useEffect(() => {
+    if (!hasOpened) return;
+    if (proposal) backButton.current?.focus();
+    else proposalButton.current?.focus();
+  }, [proposal, hasOpened]);
+
   return <div className="space-y-3">
-    {chat && <BrokerChat onExternalChat={onExternalChat} />}
-    {!favourites && <p className="text-sm">{!chat && "Live chat is offline. "}Send your plans to our charter team or call{" "}
+    {contactChoice && !proposal && <>
+      <BrokerChat onExternalChat={onExternalChat} />
+      <section aria-label="Charter proposal" className="space-y-3 border-t border-[#061625]/15 pt-4">
+        <h3 className="font-display text-xl italic sm:text-2xl">Prefer a personalised charter proposal?</h3>
+        <p className="text-sm">Tell us a little about your plans and our charter team will recommend suitable yachts for your vacation.</p>
+        <button ref={proposalButton} type="button" className={outline} onClick={openProposal}>Request a charter proposal</button>
+      </section>
+    </>}
+    {contactChoice && proposal && <button ref={backButton} type="button" className={textLink + " inline-flex min-h-11 items-center gap-2 text-sm"} onClick={() => setProposal(false)}>
+      <ArrowLeft aria-hidden="true" className="size-4" /> Back to contact options
+    </button>}
+    {(!contactChoice || hasOpened) && <div hidden={contactChoice && !proposal}>
+      <CharterEnquiryForm advisor={{ trip, email: readSession().email, favourites }} />
+    </div>}
+    {!favourites && <p className="text-sm">Call our charter team on{" "}
       <a className={textLink} href="tel:+17865201558">+1 786 520 1558</a>.</p>}
-    <CharterEnquiryForm advisor={{ trip, email: readSession().email, favourites }} />
-    <p className="break-words text-center text-sm">You can also email <a className={textLink} href={"mailto:" + MCC_BOOKINGS_EMAIL}>{MCC_BOOKINGS_EMAIL}</a>.</p>
+    <p className="break-words text-sm">You can also email <a className={textLink} href={"mailto:" + MCC_BOOKINGS_EMAIL}>{MCC_BOOKINGS_EMAIL}</a>.</p>
   </div>;
 }
