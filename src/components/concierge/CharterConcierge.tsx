@@ -200,7 +200,7 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
   function switchView(next: View) {
     if (next === "expert") {
       pushMccEvent("mcc_advisor_human_requested", { entryPoint }, crypto.randomUUID());
-      pushMccEvent("mcc_advisor_enquiry_started", { entryPoint }, crypto.randomUUID());
+      if (!advisor) pushMccEvent("mcc_advisor_enquiry_started", { entryPoint }, crypto.randomUUID());
     }
     if (next === "favourites") pushMccEvent("mcc_advisor_favourites_viewed", { entryPoint }, crypto.randomUUID());
     if (next === "advisor") {

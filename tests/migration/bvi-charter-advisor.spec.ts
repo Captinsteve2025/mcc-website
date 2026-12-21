@@ -60,6 +60,9 @@ test("uses the approved photo, keeps the vessel in frame and restores focus", as
   const expert = page.getByRole("button", { name: "Talk to a Charter Expert" });
   await expert.click();
   await expect(dialog.getByText(/Live chat is offline/)).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Start a live chat" })).toBeDisabled();
+  await expect(dialog.getByRole("form", { name: "Charter enquiry" })).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Request a charter proposal" }).click();
   await expect(dialog.getByRole("form", { name: "Charter enquiry" })).toBeVisible();
   await expect(page.locator('script[src*="hs-scripts"], iframe[src*="hubspot"]')).toHaveCount(0);
   await page.keyboard.press("Escape");

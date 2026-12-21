@@ -6,6 +6,7 @@ export const chatFrameUrl = advisorPath + "?mcc_chat=1";
 const scriptUrl = "https://js.hs-scripts.com/" + portal + ".js";
 
 type Conversations = {
+  on?(event: "conversationStarted", callback: () => void): void;
   widget: { status(): { loaded: boolean }; open(): void; load?(options: { widgetOpen: true }): void };
 };
 
@@ -47,7 +48,7 @@ export function existingChat() {
 
 // Called only after a visitor requests HubSpot. Removing the frame disposes
 // the SDK, so it cannot keep running on subsequent client-side navigations.
-export function loadChatFrame(frame: HTMLIFrameElement, ready: () => void, failed: () => void) {
+export function loadChatFrame(frame: HTMLIFrameElement, ready: () => void, failed: () => void, started?: () => void) {
   const target = frame.contentWindow as ChatWindow | null;
   if (!onAdvisor() || !target || target.location.href !== MCC_ORIGIN + chatFrameUrl ||
     !target.document.getElementById("broker") || target.hsConversationsSettings) return failed();
@@ -58,6 +59,8 @@ export function loadChatFrame(frame: HTMLIFrameElement, ready: () => void, faile
     try {
       const sdk = target.HubSpotConversations;
       if (!sdk?.widget.load) return failed();
+      // Optional SDK event: record only a genuine conversation start, never the payload.
+      try { sdk.on?.("conversationStarted", () => { if (frame.isConnected && onAdvisor()) started?.(); }); } catch { /* Analytics must not prevent chat. */ }
       sdk.widget.load({ widgetOpen: true });
       const poll = target.setInterval(() => {
         if (!frame.isConnected || !onAdvisor()) return target.clearInterval(poll);

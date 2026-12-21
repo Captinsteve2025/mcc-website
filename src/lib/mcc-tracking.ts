@@ -4,7 +4,7 @@ import { asDestination, validNumber, yachtIdPattern, type Trip } from "@/lib/con
 type ConciergeAction = "opened" | "destination_selected" | "guest_count_selected" | "group_preferences_selected"
   | "matches_viewed" | "yacht_selected" | "shortlist_submitted" | "availability_submitted" | "hold_submitted";
 type AdvisorAction = "landing_viewed" | "detail_opened" | "favourite_added" | "favourite_removed" |
-  "favourites_viewed" | "comparison_viewed" | "shortlist_shared" | "email_started" | "enquiry_started" | "human_requested";
+  "favourites_viewed" | "comparison_viewed" | "shortlist_shared" | "email_started" | "enquiry_started" | "human_requested" | "chat_clicked" | "chat_opened" | "chat_started";
 type MccEvent = `mcc_advisor_${AdvisorAction}` | "mcc_enquiry_submitted" | `mcc_concierge_${ConciergeAction}`;
 export type TrackingEntry = typeof entryPoints[number];
 
