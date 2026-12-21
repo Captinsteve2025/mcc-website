@@ -109,6 +109,15 @@ export default function AdvisorEnquiry({ trip, favourites, onExternalChat }: {
     else proposalButton.current?.focus();
   }, [proposal, hasOpened]);
 
+  // Only the standalone BVI Advisor gets the redesigned contact choices;
+  // leave other concierge and selected Favourites enquiry flows as before.
+  if (!contactChoice) return <div className="space-y-3">
+    {!favourites && <p className="text-sm">Live chat is offline. Send your plans to our charter team or call{" "}
+      <a className={textLink} href="tel:+17865201558">+1 786 520 1558</a>.</p>}
+    <CharterEnquiryForm advisor={{ trip, email: readSession().email, favourites }} />
+    <p className="break-words text-center text-sm">You can also email <a className={textLink} href={"mailto:" + MCC_BOOKINGS_EMAIL}>{MCC_BOOKINGS_EMAIL}</a>.</p>
+  </div>;
+
   return <div className="space-y-3">
     {contactChoice && !proposal && <>
       <BrokerChat onExternalChat={onExternalChat} />
