@@ -48,7 +48,7 @@ export function existingChat() {
 
 // Called only after a visitor requests HubSpot. Removing the frame disposes
 // the SDK, so it cannot keep running on subsequent client-side navigations.
-export function loadChatFrame(frame: HTMLIFrameElement, ready: () => void, failed: () => void, started?: () => void) {
+export function loadChatFrame(frame: HTMLIFrameElement, ready: () => void, failed: () => void, started?: () => void, progress?: () => void) {
   const target = frame.contentWindow as ChatWindow | null;
   if (!onAdvisor() || !target || target.location.href !== MCC_ORIGIN + chatFrameUrl ||
     !target.document.getElementById("broker") || target.hsConversationsSettings) return failed();
@@ -61,10 +61,18 @@ export function loadChatFrame(frame: HTMLIFrameElement, ready: () => void, faile
       if (!sdk?.widget.load) return failed();
       // Optional SDK event: record only a genuine conversation start, never the payload.
       try { sdk.on?.("conversationStarted", () => { if (frame.isConnected && onAdvisor()) started?.(); }); } catch { /* Analytics must not prevent chat. */ }
+      progress?.();
       sdk.widget.load({ widgetOpen: true });
+      let foundWidget = false;
       const poll = target.setInterval(() => {
         if (!frame.isConnected || !onAdvisor()) return target.clearInterval(poll);
-        if (!target.document.querySelector("#broker iframe, #hubspot-messages-iframe-container iframe")) return;
+        if (!foundWidget) {
+          const widget = target.document.querySelector("#broker iframe, #hubspot-messages-iframe-container iframe");
+          if (!widget) return;
+          foundWidget = true;
+          progress?.();
+          widget.addEventListener("load", () => progress?.(), { once: true });
+        }
         if (requestBrokerChat(sdk, true, location.hostname)) {
           target.clearInterval(poll);
           ready();

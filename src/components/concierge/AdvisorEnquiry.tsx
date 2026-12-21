@@ -17,6 +17,7 @@ const outline = "inline-flex min-h-11 w-full items-center justify-center gap-2 r
 function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
   const [state, setState] = useState<"idle" | "loading" | "open" | "offline">("idle");
   const [attemptNumber, setAttemptNumber] = useState(0);
+  const [progress, setProgress] = useState(0);
   const [slow, setSlow] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
   const consentId = useId();
@@ -26,12 +27,19 @@ function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
   useEffect(() => {
     if (state !== "loading") return;
     const hint = window.setTimeout(() => setSlow(true), 15_000);
-    const timer = window.setTimeout(() => setState(s => s === "loading" ? "offline" : s), 30_000);
+    const timer = window.setTimeout(() => setState(s => s === "loading" ? "offline" : s), 90_000);
     return () => {
       window.clearTimeout(hint);
       window.clearTimeout(timer);
     };
   }, [state, attemptNumber]);
+
+  // A slow network can take more than 30s across multiple successful stages.
+  useEffect(() => {
+    if (state !== "loading") return;
+    const idle = window.setTimeout(() => setState(s => s === "loading" ? "offline" : s), 30_000);
+    return () => window.clearTimeout(idle);
+  }, [state, attemptNumber, progress]);
 
   function start() {
     if (!permitted) return;
@@ -96,6 +104,8 @@ function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
             }
           }, failed, () => {
             if (frame.current === current) pushMccEvent("mcc_advisor_chat_started", { entryPoint: "advisor" }, attempt);
+          }, () => {
+            if (frame.current === current) setProgress(n => n + 1);
           });
         } catch {
           failed();

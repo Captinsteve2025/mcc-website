@@ -152,6 +152,18 @@ test("a slow connection can restart with a fresh frame and full time budget", as
   await expect(page.locator(frame)).toHaveCount(1);
 });
 
+test("progress keeps a slow widget alive past 30 seconds", async ({ page }) => {
+  test.setTimeout(75_000);
+  const staged = simulatedSdk.replace("for (const callback", `
+    const widget = window.HubSpotConversations.widget;
+    const load = widget.load;
+    widget.load = options => setTimeout(() => load(options), 18000);
+    for (const callback`);
+  await expert(page, "setTimeout(() => {" + staged + "}, 18000);");
+  await page.getByRole("button", { name: "Start a live chat" }).click();
+  await expect(page.frameLocator(frame).locator("#broker")).toHaveAttribute("data-opened", "yes", { timeout: 55_000 });
+});
+
 test("blocked chat leaves the form, phone and email usable", async ({ page }) => {
   const requests = await expert(page, "");
   await page.getByRole("button", { name: "Start a live chat" }).click();
