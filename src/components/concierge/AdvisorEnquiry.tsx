@@ -2,6 +2,7 @@
 
 import { CharterEnquiryForm } from "@/components/CharterEnquiryForm";
 import { ArrowLeft, MessageCircle } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
@@ -37,8 +38,8 @@ function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
   return <section aria-label="Live chat" className="relative space-y-3 rounded-2xl border border-[#061625]/15 bg-white p-4 sm:p-6">
     {!active && <>
       <div className="flex items-center gap-3">
-        {/* Andrea's supplied portrait awaits authorisation to upload to this repository; no substitute photo. */}
-        <div aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full bg-[#061625] text-lg font-medium text-white sm:size-16">AG</div>
+        <Image src="/images/advisor/andrea-gonzalez.webp" alt="" width={64} height={64} unoptimized
+          className="size-14 shrink-0 rounded-full object-cover object-[center_20%] sm:size-16" />
         <div className="min-w-0">
           <p className="font-semibold">Andrea Gonzalez</p>
           <p className="text-sm">CYBA Charter broker, Co Founder MCC</p>
