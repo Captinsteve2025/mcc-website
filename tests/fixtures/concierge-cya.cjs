@@ -18,6 +18,21 @@ const make = (id, yachtName, price, area = bvi, more = {}) => ({
   ...more,
 });
 const delayed = "400000000000000000000000";
+// Isolated eight-guest BVI pool. Only independent boats offer onboard diving.
+const managedIds = [
+  "6a02975bce6b8709506dffee", "6a873c1014a03f6e63589afd", "6af35196bf0715879cfe009e",
+  "6a082e23ce6b8709506e0234", "6adbaed870f70e55ebea68cc", "6adbb8a5d6082c218ce06a71",
+  "6adbba11d6082c218ce06a77", "6adbb8d57ba3c3e2b41959c5", "6a947ca05e5fe48061ee4ea5",
+];
+const balanceCases = [
+  ...Array.from({ length: 22 }, (_, i) => {
+    const id = managedIds[i] ?? String(i).padStart(24, "5");
+    const yacht = make(id, "BVI fixture " + i, 30000, bvi, { pax: 8, cabins: 4 });
+    yacht.seasons[0].prices.push({ paxes: 8, price: 30000 });
+    if (!managedIds[i]) yacht.scubaDiving = { scuba_on_board: "Onboard Included" };
+    return yacht;
+  }),
+];
 const edgeCases = [
   make(delayed, "Slow listing", 20000, windwards),
   ...[18000, 20000, 26000, 28000, 34000].map((price, i) =>
@@ -27,6 +42,7 @@ const edgeCases = [
   }),
 ];
 const fleet = [
+  ...(process.env.CYA_ALLOWED_ORIGIN === "http://127.0.0.1:3177" ? balanceCases : []),
   ...(process.env.CYA_ALLOWED_ORIGIN === "http://127.0.0.1:3176" ? edgeCases : []),
   make(atlasId, "ATLAS", 25000, bvi, { builder_name: "Aquila", scubaDiving: { scuba_on_board: "Rendezvous Included" } }),
   make(songbirdId, "SONGBIRD", 42000, bvi, { scubaDiving: { scuba_on_board: "Rendezvous Included" } }),
