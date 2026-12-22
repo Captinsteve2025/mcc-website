@@ -258,16 +258,17 @@ test("a weekly USD budget rules out higher starting prices when no party rate is
   expect(short.matches[0].amount).toBeNull();
 });
 
-test("dated Advisor checks selected calendars and every replacement, without reading every yacht", async ({ request }) => {
+test("dated Advisor checks every displayed result including additional matches", async ({ request }) => {
   const response = await request.post(edgeSearch, {
     data: { advisor: true, trip: { ...trip, destination: "antigua", start: "2098-04-02", end: "2098-04-09" } },
   });
-  const { matches } = await response.json();
+  const { matches, additional } = await response.json();
   expect(matches).toHaveLength(3);
+  expect(additional).toHaveLength(1);
   const reads = readFileSync(process.env.ENQUIRY_FIXTURE_EMAIL_LOG + ".calendars", "utf8").trim().split("\n");
-  expect(reads).toHaveLength(4);
+  expect(reads).toHaveLength(5);
   expect(reads).toContain("400000000000000000000001");
-  for (const yacht of matches) {
+  for (const yacht of [...matches, ...additional]) {
     expect(yacht.name).not.toBe("Leewards 1");
     expect(reads).toContain(yacht.id);
     expect(yacht.availability).toContain("to be confirmed");
@@ -324,7 +325,7 @@ test("feature Preview without CYA or a database supports review and refuses inta
 
 test("eight-guest BVI Advisor balances the sample and rewards a closer fit", async ({ request }) => {
   const search = async (preferences: string[]) => {
-    const response = await request.post(edgeSearch, {
+    const response = await request.post("http://127.0.0.1:3177/api/charter-concierge/search", {
       data: { advisor: true, trip: { destination: "british-virgin-islands", guests: 8, preferences } },
     });
     expect(response.ok()).toBeTruthy();
