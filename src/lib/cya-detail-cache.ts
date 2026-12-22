@@ -3,7 +3,7 @@ import "server-only";
 import { setTimeout as delay } from "node:timers/promises";
 import { after } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { CyaApiError, getYachtDetail, withYachtPagePriority, yachtSeasonAreaNames } from "@/lib/cya";
+import { CyaApiError, getYachtDetail, withYachtPagePriority } from "@/lib/cya";
 import { isBviPilotYacht, LOOMA_CYA_ID } from "@/lib/cya-pilot-yachts";
 
 const REFRESH_AFTER_MS = 5 * 60_000;
@@ -137,11 +137,12 @@ async function refresh(db: Database, id: string, fixture: FixtureMode, backgroun
 }
 
 function bviPilotEligible(yacht: Yacht): boolean {
+  // Membership was confirmed from CYA's destination-filtered BVI catalogue
+  // when the fixed 20 IDs were selected. The individual detail endpoint does
+  // not consistently include that catalogue-area label; rejecting absent
+  // seasonAreas here breaks a legitimate published yacht detail page.
   const type = typeof yacht.yachtType === "string" ? yacht.yachtType.trim().toLowerCase() : "";
-  const areas = yachtSeasonAreaNames(yacht);
-  return type === "catamaran" && areas.some(area =>
-    /British Virgin Islands|Virgin Islands \(BVI\)|\bBVI\b/i.test(area)
-  );
+  return type === "catamaran";
 }
 
 // Scheduler-only entrypoint. All refreshes claim a slot, fetch uncached CYA
@@ -218,7 +219,11 @@ async function loadBviPilotDetail(db: Database, id: string): Promise<Yacht> {
   try {
     return await refresh(db, id, null);
   } catch (err) {
-    if (err instanceof CyaApiError && (err.status === 404 || err.code === "pilot_ineligible" || err.code === "invalid_yacht")) throw err;
+    if (err instanceof CyaApiError && err.code === "pilot_ineligible") {
+      // Keep the yacht detail page usable if its type changes; do not cache it.
+      return liveDetail(id);
+    }
+    if (err instanceof CyaApiError && (err.status === 404 || err.code === "invalid_yacht")) throw err;
     if (age >= 0 && age < MAX_AGE_MS && data?.payload?.viewyacht_show === true &&
         bviPilotEligible(data.payload)) {
       logFailure(id, "bvi_pilot_stale_served", err);
