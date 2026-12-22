@@ -6,7 +6,7 @@ import type { Yacht } from "@/lib/cya";
 // Only the advisor PR preview without a configured catalogue uses these examples.
 export function advisorFixtureMode() {
   return process.env.VERCEL_ENV === "preview" && process.env.VERCEL_TARGET_ENV !== "production"
-    && process.env.VERCEL_GIT_COMMIT_REF === "codex/bvi-ai-charter-funnel"
+    && ["codex/bvi-ai-charter-funnel", "codex/advisor-discovery"].includes(process.env.VERCEL_GIT_COMMIT_REF ?? "")
     && !process.env.CYA_API_KEY && !process.env.CYA_API_BASE;
 }
 

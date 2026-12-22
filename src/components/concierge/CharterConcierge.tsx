@@ -1,5 +1,6 @@
 "use client";
 
+import { Discovery } from "./Discovery";
 import dynamic from "next/dynamic";
 import { charterTypes } from "@/lib/charter-enquiry-fields";
 import { FavouriteCount, FavouriteHeart, useFavourites } from "./FavouriteControls";
@@ -24,7 +25,7 @@ const Favourites = dynamic(() => import("./Favourites"), { loading: () => <p rol
 const AdvisorEnquiry = dynamic(() => import("./AdvisorEnquiry"), { loading: () => <p role="status">Opening enquiry…</p> });
 type View = "advisor" | "favourites" | "expert";
 
-type Results = { matches: Match[]; shortlist: string | null; partial: boolean; regionNote?: string; clarifyAge: boolean };
+type Results = { additional?: Match[]; matches: Match[]; shortlist: string | null; partial: boolean; regionNote?: string; clarifyAge: boolean };
 const prompts: Record<Question, string> = {
   destination: "Where would you like to sail?",
   guests: "How many guests are coming?",
@@ -157,6 +158,7 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
         if (controller.signal.aborted) return;
         if (response.ok) {
           setResults(data);
+          track("concierge_initial_results_viewed", { count: data.matches.length, partial: !!data.partial });
           track("concierge_search_finished", { outcome: data.matches.length ? "matches" : "no_matches" });
           if (data.matches.length && !firstMatches.current) {
             firstMatches.current = true;
@@ -380,9 +382,9 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
               </section>
             )}
             {advisor && !target && <AdvisorOptions trip={trip} onTrip={changeTrip} />}
-            {!!searchingKey && <section aria-label="Yacht matches" ref={resultsRef} tabIndex={-1} className="space-y-3">
+            {!!searchingKey && <section aria-label="Yacht matches" ref={resultsRef} tabIndex={-1} className="scroll-mt-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-2xl italic">{price ? `Other yachts around ${priceName}’s rate` : "Yachts for your trip"}</h3>
+                <h3 className="font-display text-2xl italic">{price ? `Other yachts around ${priceName}’s rate` : "Your personalised yacht recommendations"}</h3>
                 {price && <button type="button" className={textLink + " text-sm"} onClick={() => setPrice(undefined)}>Back to first matches</button>}
               </div>
               {price && <div className="flex flex-wrap gap-2">
@@ -393,7 +395,6 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
               {searchError && <div className="flex flex-wrap items-center gap-2"><p role="alert" className="text-sm">{searchError}</p><button className={chip} onClick={() => setRetry(value => value + 1)}>Try again</button></div>}
               {trip.budget && <p className="text-xs">{advisor ? "A USD budget hides rates in other currencies. For a week, we exclude higher group or starting rates. Other durations need a quote. Extras may apply." : "We compare your budget with published USD totals for your group and duration. Other rates need a quote."}</p>}
               {!loading && !searchError && results?.regionNote && <p className="text-sm text-[#061625]/75">{results.regionNote}</p>}
-              {!loading && !searchError && results?.partial && <p className="text-sm text-[#061625]/75">{examples ? "Only four example yachts are in this preview. Try the British Virgin Islands with six guests." : "Some listings couldn’t be checked for this search."}</p>}
               {!loading && !searchError && results?.matches.length === 0 &&
                 <p role="status" className="rounded-lg bg-white p-3 text-sm">{price
                   ? "No other yacht in this price range matched your trip. Try another price direction."
@@ -402,8 +403,12 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
                     : trip.cabins ? "No match with that cabin count. Try fewer cabins or a different destination."
                       : trip.start || trip.timing ? "No match found for this trip. Try different dates or a different destination."
                         : "No yacht matched this destination and party size. Try another destination or adjust guest count."}</p>}
-              <div className="grid gap-3 sm:grid-cols-3">
-                {!loading && !searchError && results?.matches.map(match => (
+              {!loading && !searchError && results && results.matches.length > 0 && <Discovery key={resolvedKey}
+                items={[...results.matches, ...(results.additional ?? [])]} trip={trip} saved={saved} partial={results.partial}
+                expert={() => switchView("expert")} favourites={() => switchView("favourites")}
+                adjust={() => { setEditor("destination"); resultsRef.current?.parentElement?.parentElement?.scrollTo({ top: 0 }); }}
+                expand={() => changeTrip({ ...trip, budget: undefined })}
+                card={(match, position) => (
                   <article key={match.id} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#061625]/15 bg-white">
                     <div className="relative aspect-[16/9] bg-[#061625]/10">
                       <FavouriteHeart id={match.id} name={match.name} overlay entryPoint={entryPoint} />
@@ -412,6 +417,7 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
                       : <div className="grid h-full place-items-center text-sm text-[#061625]/75"><Ship aria-hidden="true" className="size-6" /><span>Photo unavailable</span></div>}</div>
                     <div className="flex flex-1 flex-col gap-2 p-3">
                       <h4 className="break-words font-display text-lg italic">{match.name}</h4>
+                      {match.highlights?.length ? <span className="text-xs font-semibold text-[#061625]/85">{match.highlights.includes("Families welcome") && trip.preferences.includes("Family") ? "Families welcome" : match.highlights.includes("Watersports") && trip.preferences.includes("Watersports") ? "Watersports onboard" : match.highlights.slice(0, 2).join(" · ")}</span> : null}
                       {match.managed && <span className="self-start rounded-full bg-[#EE9739]/25 px-2 py-0.5 text-xs font-semibold">MCC Managed</span>}
                       <p className="text-xs text-[#061625]/80">
                         {[match.yachtType ?? "Type to confirm", match.capacity ? match.capacity + " guests" : "Capacity to confirm",
@@ -422,24 +428,29 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
                       <div className="mt-auto flex flex-col items-start gap-1.5 text-sm">
                         <Link className={textLink + " inline-flex min-h-9 items-center"} prefetch={false} href={yachtHref(match.id, trip)} onClick={() => {
                           selectYacht(match);
-                          track("concierge_yacht_clicked");
+                          track("concierge_yacht_clicked", { position, managed: match.managed, yacht: match.id });
                         }}>Explore yacht<span className="sr-only"> {match.name}</span></Link>
                         {match.basis && <button type="button" className={textLink + " min-h-9 text-left disabled:opacity-50"} disabled={loading || !!searchError} onClick={() => compare(match)}>More around this price<span className="sr-only"> for {match.name}</span></button>}
                         <button type="button" className={action + " w-full"} disabled={loading || !!searchError} onClick={() => {
                           selectYacht(match);
                           pushMccEvent("mcc_advisor_enquiry_started", { entryPoint, yachtId: match.id }, crypto.randomUUID());
+                          track("concierge_availability_clicked", { position, managed: match.managed, yacht: match.id });
                           setTarget({ kind: "availability", id: match.id, name: match.name, managed: match.managed });
                         }}>Check availability<span className="sr-only"> for {match.name}</span></button>
                       </div>
                     </div>
                   </article>
-                ))}
-              </div>
+                )} />}
+              {!loading && !searchError && results?.partial && <p className="text-xs text-[#061625]/75">
+                {examples ? "Limited sample inventory." : "We couldn’t check every listing. Our charter team can help you explore additional options."}{" "}
+                <button className={textLink} onClick={() => switchView("expert")}>Ask Andrea</button>
+                {!results.matches.length && <button className={chip} onClick={() => setRetry(value => value + 1)}>Try again</button>}
+              </p>}
               {saved.length ? <button type="button" className={chip} onClick={() => switchView("favourites")}>Compare or email Favourites</button>
                 : results?.shortlist && <button type="button" className={chip} disabled={loading || !!searchError} onClick={() => {
                   pushMccEvent("mcc_advisor_email_started", { entryPoint }, crypto.randomUUID());
                   setTarget({ kind: "shortlist", token: results.shortlist!, matches: results.matches });
-                }}>{advisor ? "Email all matches" : "Email my shortlist"}</button>}
+                }}>Email initial recommendations</button>}
             </section>}
             {trip.guests && trip.destination && <fieldset>
               <legend className="mb-2 text-sm font-medium">What would make this trip yours?</legend>
@@ -469,3 +480,4 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
     </Dialog.Root>
   );
 }
+
