@@ -140,7 +140,7 @@ function bviPilotEligible(yacht: Yacht): boolean {
   const type = typeof yacht.yachtType === "string" ? yacht.yachtType.trim().toLowerCase() : "";
   const areas = yachtSeasonAreaNames(yacht);
   return type === "catamaran" && areas.some(area =>
-    /British Virgin Islands|Virgin Islands \\(BVI\\)|\\bBVI\\b/i.test(area)
+    /British Virgin Islands|Virgin Islands \(BVI\)|\bBVI\b/i.test(area)
   );
 }
 
@@ -218,7 +218,7 @@ async function loadBviPilotDetail(db: Database, id: string): Promise<Yacht> {
   try {
     return await refresh(db, id, null);
   } catch (err) {
-    if (err instanceof CyaApiError && err.status === 404) throw err;
+    if (err instanceof CyaApiError && (err.status === 404 || err.code === "pilot_ineligible" || err.code === "invalid_yacht")) throw err;
     if (age >= 0 && age < MAX_AGE_MS && data?.payload?.viewyacht_show === true &&
         bviPilotEligible(data.payload)) {
       logFailure(id, "bvi_pilot_stale_served", err);
