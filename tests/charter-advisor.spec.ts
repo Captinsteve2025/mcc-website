@@ -321,3 +321,20 @@ test("feature Preview without CYA or a database supports review and refuses inta
   await expect(page.getByText(/Courtesy holds are disabled/)).toBeVisible();
   await expect(page.getByText(/A request for MCC to check and arrange a provisional courtesy hold, subject to confirmation./)).toBeVisible();
 });
+
+test("eight-guest BVI Advisor balances the sample and rewards a closer fit", async ({ request }) => {
+  const search = async (preferences: string[]) => {
+    const response = await request.post(edgeSearch, {
+      data: { advisor: true, trip: { destination: "british-virgin-islands", guests: 8, preferences } },
+    });
+    expect(response.ok()).toBeTruthy();
+    const { matches, additional } = await response.json();
+    return [...matches, ...additional];
+  };
+  const results = await search([]);
+  expect(new Set(results.map(item => item.id)).size).toBe(14);
+  expect(results.slice(0, 12).filter(item => item.managed)).toHaveLength(5);
+  expect(results.slice(0, 3).filter(item => item.managed)).toHaveLength(2);
+  const divers = await search(["Scuba diving"]);
+  expect(divers.slice(0, 3).filter(item => !item.managed)).toHaveLength(3);
+});

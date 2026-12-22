@@ -6,6 +6,12 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Charter Advisor ranking (In progress)
+
+The Advisor samples up to five managed yachts among 14 detail reads when at least nine independent boats qualify. Spare slots remain available to either group. Within comparable price bands, the score awards up to 40 points for preferences, 30 for relative value, 12 for cabins, eight for listed amenities and 10 for full management or five for management lite. Existing eligibility and weekly budget checks still apply. A comparable independent option can replace one of three managed winners within a ten-point gap.
+
+An undated eight-guest BVI search returned nine managed boats in the first 12 on production. Replaying 22 unique results from Advisor and concierge searches locally yielded nine under the old logic and five under the new logic. This replay used returned party rates as indicative prices and already screened candidates. Production verification is pending.
+
 ### BVI Charter Advisor and Favourites (Shipped · Verified in production)
 
 On 20 December 2026 [#92](https://github.com/Captinsteve2025/mcc-website/pull/92) released the [Advisor](https://www.mycaribbeancharters.com/bvi-charter-advisor) with live CYA inventory, the Lagoon 51 photograph and the complete homepage footer. The www domain served `33029ff`. The authenticated LOOMA check passed without changing caching settings.

@@ -244,9 +244,26 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
   };
 }
 
-const quality = (a: Candidate, b: Candidate) => b.priority - a.priority || b.fit - a.fit || a.id.localeCompare(b.id);
+const legacyQuality = (a: Candidate, b: Candidate) => b.priority - a.priority || b.fit - a.fit || a.id.localeCompare(b.id);
 
-export function selectCandidates(candidates: Candidate[], price?: PriceSearch) {
+// Compare rates only within a common currency, duration, party and terms.
+function advisorScore(item: Candidate, trip: Trip, peers: Candidate[]) {
+  const preferences = new Set(trip.preferences.map(p =>
+    p === "Active & adventurous" ? "Watersports" : p === "Mixed group" ? "Friends" : p));
+  const suitability = preferences.size ? 40 * item.fit / preferences.size : 40;
+  const cabins = 12 * Math.min(1, (item.cabins ?? 0) / Math.max(trip.cabins ?? 0, Math.ceil(trip.guests! / 2)));
+  const amenities = Math.min(8, (item.highlights?.length ?? 0) * 2);
+  const rates = peers.filter(p => p.basis === item.basis && p.amount != null).map(p => p.amount!);
+  const reference = Math.min(...rates);
+  const value = item.amount && item.basis
+    ? 30 * reference / item.amount : 0;
+  return suitability + cabins + amenities + value + 5 * item.priority;
+}
+
+export function selectCandidates(candidates: Candidate[], price?: PriceSearch, trip?: Trip) {
+  const scores = new Map(candidates.map(item => [item, trip ? advisorScore(item, trip, candidates) : 0]));
+  const quality = trip ? (a: Candidate, b: Candidate) =>
+    scores.get(b)! - scores.get(a)! || a.id.localeCompare(b.id) : legacyQuality;
   if (price) return candidates.filter(c => c.id !== price.id && c.basis === price.basis && c.amount !== null &&
     Math.abs(c.amount - price.amount) <= price.amount * 0.25 &&
     (price.direction === "near" || (price.direction === "less" ? c.amount < price.amount : c.amount > price.amount)))
@@ -269,10 +286,33 @@ export function selectCandidates(candidates: Candidate[], price?: PriceSearch) {
 
   // Rank by thirds so a single outlier cannot define the luxury band.
   const bands: Candidate[][] = [[], [], []];
-  sorted.forEach((candidate, index) => bands[Math.floor(index * 3 / sorted.length)].push(candidate));
+  // Equal prices should never force a weaker match into a separate tier.
+  let first = 0;
+  sorted.forEach((candidate, index) => {
+    if (!trip || candidate.amount !== sorted[first].amount) first = index;
+    bands[Math.floor(first * 3 / sorted.length)].push(candidate);
+  });
   const chosen = bands.flatMap(band => band.sort(quality).slice(0, 1));
   const remaining = sorted.filter(item => !chosen.includes(item)).sort(quality);
-  return [...chosen, ...remaining].slice(0, 3).sort((a, b) => a.amount! - b.amount!);
+  while (chosen.length < 3) chosen.push(remaining.shift()!);
+  // Keep a comparable independent option in the trio unless the managed
+  // winner leads by more than the maximum management bonus.
+  if (trip && chosen.length === 3 && chosen.every(item => item.managed)) {
+    let gap = 10;
+    let replacement: { index: number; item: Candidate } | undefined;
+    for (const [index, winner] of chosen.entries()) {
+      const band = bands.find(group => group.includes(winner))!;
+      const item = band.find(candidate => !candidate.managed && !chosen.includes(candidate));
+      if (!item) continue;
+      const difference = scores.get(chosen[index])! - scores.get(item)!;
+      if (difference <= gap) {
+        gap = difference;
+        replacement = { index, item };
+      }
+    }
+    if (replacement) chosen[replacement.index] = replacement.item;
+  }
+  return chosen.sort((a, b) => a.amount! - b.amount!);
 }
 
 export async function searchConcierge(trip: Trip, price?: PriceSearch, advisorSignal?: AbortSignal) {
@@ -288,7 +328,7 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch, advisorSi
       const candidate = buildCandidate(yacht, trip, areaNames, today, true);
       return candidate ? [candidate] : [];
     });
-    return presentMatches(candidates, trip, price, true);
+    return presentMatches(candidates, trip, price, true, true);
   }
   if (!areaNames.size) throw new Error("Missing CYA areas");
   const session = await startYachtSearchSession({
@@ -317,14 +357,20 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch, advisorSi
   // Reuse the same sample when an Advisor visitor adds dates. Otherwise
   // adjusting a single preference can cause a second sweep of the fleet.
   const cap = advisorSignal || (trip.start && trip.end) ? datedDetailLimit : detailLimit;
-  const slots = Math.max(1, cap - managed.length);
+  // Reserve nine of fourteen reads for independent boats when available.
+  // Spread both groups across indicative prices and reuse any spare slots.
+  const managedSlots = advisorSignal ? Math.max(5, cap - others.length) : managed.length;
+  const slots = Math.max(1, cap - Math.min(managedSlots, managed.length));
   const slotsForPrice = Math.floor(slots / 2);
   const estimate = (id: string) => positive(unique.get(id)?.min_price_usd ?? unique.get(id)?.min_price) ?? Infinity;
   const nearby = price?.basis.startsWith("USD|") ? others.slice().sort((a, b) =>
     Math.abs(estimate(a) - price.amount) - Math.abs(estimate(b) - price.amount)).slice(0, slotsForPrice) : [];
   const spread = others.filter(id => !nearby.includes(id));
   const remainingSlots = slots - nearby.length;
-  const ids = [...managed, ...nearby, ...(spread.length <= remainingSlots ? spread : Array.from({ length: remainingSlots },
+  const orderedManaged = managed.slice().sort((a, b) => estimate(a) - estimate(b) || a.localeCompare(b));
+  const sampled = managed.length <= managedSlots ? managed : Array.from({ length: managedSlots },
+    (_, i) => orderedManaged[Math.round(i * (managed.length - 1) / (managedSlots - 1))]);
+  const ids = [...sampled, ...nearby, ...(spread.length <= remainingSlots ? spread : Array.from({ length: remainingSlots },
     (_, index) => spread[Math.round(index * (spread.length - 1) / Math.max(1, remainingSlots - 1))]))];
   const selectedIds = advisorSignal ? ids.slice(0, cap) : ids;
   const settled = await Promise.allSettled(selectedIds.map(id => getYachtDetail(id)));
@@ -346,7 +392,7 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch, advisorSi
     // Keep the first three calendar checks first. A slow later batch
     // must never suppress already checked matches or expose unchecked dates.
     const checked = new Set<string>();
-    for (const pending of batches(eligible, price)) {
+    for (const pending of batches(eligible, price, advisorSignal ? trip : undefined)) {
       if (advisorSignal?.aborted) { failed = true; break; }
       const conflicts = new Set<string>();
       await Promise.all(pending.map(async candidate => {
@@ -368,14 +414,14 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch, advisorSi
     eligible = eligible.filter(c => checked.has(c.id));
   }
 
-  return presentMatches(eligible, trip, price, failed || unique.size > cap || !!session.localResultsIncomplete);
+  return presentMatches(eligible, trip, price, failed || unique.size > cap || !!session.localResultsIncomplete, !!advisorSignal);
 }
 
-function batches(input: Candidate[], price?: PriceSearch) {
+function batches(input: Candidate[], price?: PriceSearch, trip?: Trip) {
   let pool = Array.from(new Map(input.map(item => [item.id.toLowerCase(), item])).values());
   const groups: Candidate[][] = [];
   while (pool.length) {
-    const group = selectCandidates(pool, price);
+    const group = selectCandidates(pool, price, trip);
     if (!group.length) break;
     groups.push(group);
     pool = pool.filter(item => !group.includes(item));
@@ -383,8 +429,8 @@ function batches(input: Candidate[], price?: PriceSearch) {
   return groups;
 }
 
-function presentMatches(eligible: Candidate[], trip: Trip, price: PriceSearch | undefined, partial: boolean) {
-  const ordered: Match[] = batches(eligible, price).flat().map(
+function presentMatches(eligible: Candidate[], trip: Trip, price: PriceSearch | undefined, partial: boolean, advisor: boolean) {
+  const ordered: Match[] = batches(eligible, price, advisor ? trip : undefined).flat().map(
     ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability, highlights }) =>
       ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability, highlights }));
   const region = trip.destination && trip.destination !== "any" ? DESTINATION_AREA_MAPPING[trip.destination] : undefined;
