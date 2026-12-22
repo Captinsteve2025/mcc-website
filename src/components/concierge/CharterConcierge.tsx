@@ -139,6 +139,8 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
   }, [saved.length]);
   const resultsRef = useRef<HTMLElement>(null);
   const requestRef = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(3);
+  const [discussion, setDiscussion] = useState<Match[]>([]);
   const firstMatches = useRef(false);
   const launched = useRef(false);
   const searchingKey = view === "advisor" && trip.destination && trip.guests ? JSON.stringify({ trip, price, retry, advisor }) : "";
@@ -157,6 +159,7 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
         const data = await response.json();
         if (controller.signal.aborted) return;
         if (response.ok) {
+          setShown(3);
           setResults(data);
           track("concierge_initial_results_viewed", { count: data.matches.length, partial: !!data.partial });
           track("concierge_search_finished", { outcome: data.matches.length ? "matches" : "no_matches" });
@@ -200,6 +203,7 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
   }, [advisor]);
 
   function switchView(next: View) {
+    setDiscussion([]);
     if (next === "expert") {
       pushMccEvent("mcc_advisor_human_requested", { entryPoint }, crypto.randomUUID());
       if (!advisor) pushMccEvent("mcc_advisor_enquiry_started", { entryPoint }, crypto.randomUUID());
@@ -336,7 +340,7 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
         {preview && <p className="bg-[#EE9739]/20 px-4 py-1 text-xs">{examples ? "Preview · Four MCC sample listings from December 2026. Limited areas and seasons. No live calendar, enquiries, holds or email. Use test details only." : "Preview only. Email and courtesy holds are disabled. Enquiries require an isolated test database."}</p>}
         {view !== "advisor" ? <div key={view} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           {view === "favourites" ? <Favourites trip={trip.destination ? trip : { ...trip, destination: "any" }} entryPoint={entryPoint} onTrip={changeTrip} onBack={() => switchView("advisor")} />
-            : <AdvisorEnquiry trip={trip} onExternalChat={advisor ? () => setOpen(false) : undefined} />}
+            : <AdvisorEnquiry trip={trip} discussion={discussion} onExternalChat={advisor ? () => setOpen(false) : undefined} />}
         </div> : <>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           <div className="space-y-4">
@@ -404,6 +408,7 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
                       : trip.start || trip.timing ? "No match found for this trip. Try different dates or a different destination."
                         : "No yacht matched this destination and party size. Try another destination or adjust guest count."}</p>}
               {!loading && !searchError && results && results.matches.length > 0 && <Discovery key={resolvedKey}
+                initial={shown} onLimit={setShown} discuss={choices => { switchView("expert"); setDiscussion(choices); }}
                 items={[...results.matches, ...(results.additional ?? [])]} trip={trip} saved={saved} partial={results.partial}
                 expert={() => switchView("expert")} favourites={() => switchView("favourites")}
                 adjust={() => { setEditor("destination"); resultsRef.current?.parentElement?.parentElement?.scrollTo({ top: 0 }); }}

@@ -9,6 +9,7 @@ type Mode = "all" | "less" | "luxury";
 type Props = {
   items: Match[]; saved: string[]; partial: boolean; trip: Trip;
   card: (match: Match, position: number) => ReactNode;
+  initial: number; onLimit: (value: number) => void; discuss: (items: Match[]) => void;
   expert: () => void; adjust: () => void; favourites: () => void;
   expand: () => void;
 };
@@ -17,8 +18,8 @@ function comforts(m: Match) {
   return (m.highlights ?? []).filter(h => h !== "Families welcome");
 }
 
-export function Discovery({ items, saved, partial, trip, card, expert, adjust, favourites, expand }: Props) {
-  const [limit, setLimit] = useState(3);
+export function Discovery({ initial, onLimit, discuss, items, saved, partial, trip, card, expert, adjust, favourites, expand }: Props) {
+  const [limit, setLimit] = useState(initial);
   const [alternate, setAlternate] = useState(3);
   const [mode, setMode] = useState<Mode>("all");
   const [compare, setCompare] = useState(false);
@@ -27,8 +28,9 @@ export function Discovery({ items, saved, partial, trip, card, expert, adjust, f
   const root = useRef<HTMLDivElement>(null);
   const lock = useRef(false);
   const selected = items.filter(m => saved.includes("cya:" + m.id.toLowerCase()));
-  const initial = items.slice(0, limit).filter(m => m.basis && m.amount);
-  const reference = anchor ?? selected.find(m => m.amount && m.basis) ?? initial[Math.floor(initial.length / 2)];
+  const displayed = items.slice(0, limit).filter(m => m.basis && m.amount);
+  const priced = displayed.sort((a,b) => a.amount! - b.amount!);
+  const reference = anchor ?? selected.find(m => m.amount && m.basis) ?? priced[Math.floor(priced.length / 2)];
   const pool = mode === "all" ? items : mode === "less"
     ? items.filter(m => reference?.amount && m.basis === reference.basis && m.amount && m.amount < reference.amount)
         .sort((a,b) => b.amount! - a.amount!)
@@ -39,6 +41,9 @@ export function Discovery({ items, saved, partial, trip, card, expert, adjust, f
   const more = Math.min(3, pool.length - count);
   const last = count ? Math.floor((count - 1) / 3) * 3 : 0;
   const choices = selected.length >= 2 && selected.length <= 3 ? selected : visible.slice(last);
+  const [picked, setPicked] = useState<string[]>([]);
+  const picking = selected.length > 3;
+  const comparison = picking ? selected.filter(m => picked.includes(m.id)) : choices;
   const complete = !partial && !more && mode === "all";
   useEffect(() => {
     if (offset === null) return;
@@ -64,7 +69,10 @@ export function Discovery({ items, saved, partial, trip, card, expert, adjust, f
     lock.current = true;
     setCompare(false);
     setOffset(count);
-    (mode === "all" ? setLimit : setAlternate)(count + more);
+    if (mode === "all") {
+      setLimit(count + more);
+      onLimit(count + more);
+    } else setAlternate(count + more);
     track("concierge_show_more_clicked", { mode, count, partial });
     track("concierge_additional_results_viewed", { mode, count: count + more, batch: count / 3 + 1, partial });
   }
@@ -90,14 +98,20 @@ export function Discovery({ items, saved, partial, trip, card, expert, adjust, f
         {mode !== "luxury" && <button className={chip} onClick={() => refine("luxury")}>Something more luxurious</button>}
         {!!count && <button className={chip} aria-expanded={compare} onClick={() => {
           track("concierge_compare_clicked", { count });
-          if (saved.length > 3 || selected.length < saved.length && saved.length >= 2) favourites();
+          if (selected.length < saved.length && saved.length >= 2) favourites();
           else setCompare(!compare);
         }}>Help me choose</button>}
         {!more && <><button className={chip} onClick={expert}>Talk to Andrea</button><button className={chip} onClick={adjust}>Adjust my preferences</button></>}
       </div>
       {compare && <div className="space-y-3 text-left text-sm">
         <h4 className="font-display text-xl italic">Compare your yachts</h4>
-        {choices.map(m => <div key={m.id} className="border-t pt-3">
+        {picking && <fieldset><legend>Choose up to three favourites</legend>
+          {selected.map(m => <label key={m.id} className="block py-2">
+            <input type="checkbox" checked={picked.includes(m.id)} disabled={comparison.length >= 3 && !picked.includes(m.id)}
+              onChange={e => setPicked(e.target.checked ? [...picked, m.id] : picked.filter(id => id !== m.id))} /> {m.name}
+          </label>)}
+        </fieldset>}
+        {comparison.map(m => <div key={m.id} className="border-t pt-3">
           <strong>{m.name}</strong>
           <p>{m.capacity} guests · {m.cabins ?? "Unconfirmed"} cabins</p>
           <p>{m.rate}</p>
@@ -105,9 +119,9 @@ export function Discovery({ items, saved, partial, trip, card, expert, adjust, f
           <p>{m.highlights?.join(" · ")}</p>
           <p>{m.fitReason ?? m.reason}</p>
         </div>)}
-        {choices.length > 1 && choices.every(m => m.amount && m.basis === choices[0].basis) &&
-          <p>For the lowest published rate in this group, consider {choices.reduce((a,b) => a.amount! <= b.amount! ? a : b).name}.</p>}
-        <button className={chip} onClick={expert}>Discuss these yachts with Andrea</button>
+        {comparison.length > 1 && comparison.every(m => m.amount && m.basis === comparison[0].basis) &&
+          <p>For the lowest published rate in this group, consider {comparison.reduce((a,b) => a.amount! <= b.amount! ? a : b).name}.</p>}
+        <button className={chip} disabled={!comparison.length} onClick={() => discuss(comparison)}>Discuss these yachts with Andrea</button>
         {!!saved.length && <button className={chip} onClick={favourites}>Send selected favourites for a proposal</button>}
       </div>}
     </div>
