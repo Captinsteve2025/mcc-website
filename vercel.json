@@ -3,6 +3,10 @@
     {
       "path": "/api/site-health",
       "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cya-cache-refresh",
+      "schedule": "5 */3 * * *"
     }
   ]
 }

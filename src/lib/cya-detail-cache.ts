@@ -3,7 +3,8 @@ import "server-only";
 import { setTimeout as delay } from "node:timers/promises";
 import { after } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { CyaApiError, getYachtDetail, withYachtPagePriority } from "@/lib/cya";
+import { CyaApiError, getYachtDetail, withYachtPagePriority, yachtSeasonAreaNames } from "@/lib/cya";
+import { isBviPilotYacht, LOOMA_CYA_ID } from "@/lib/cya-pilot-yachts";
 
 const REFRESH_AFTER_MS = 5 * 60_000;
 const MAX_AGE_MS = 24 * 60 * 60_000;
@@ -17,7 +18,7 @@ const catalogueFields = [
 type Yacht = Record<string, unknown>;
 type FixtureMode = "warm" | "timeout" | "uncached" | null;
 const FIXTURE_ID = "aaaaaaaaaaaaaaaaaaaaaaaa";
-const LOOMA_ID = "69f33f20b5a1600bf78586e5";
+const LOOMA_ID = LOOMA_CYA_ID;
 
 function fixtureMode(id: string, requested: unknown): FixtureMode {
   if (process.env.VERCEL_ENV !== "preview" || process.env.CYA_CACHE_PREVIEW_FIXTURE !== "1") {
@@ -41,13 +42,14 @@ function previewDatabase() {
 }
 
 function productionDatabase(id: string) {
-  if (process.env.VERCEL_ENV !== "production" || process.env.CYA_LOOMA_CACHE_ENABLED !== "1" || id !== LOOMA_ID) {
+  if (process.env.VERCEL_ENV !== "production" || process.env.CYA_LOOMA_CACHE_ENABLED !== "1" ||
+    (id !== LOOMA_ID && !(process.env.CYA_BVI20_CACHE_ENABLED === "1" && isBviPilotYacht(id)))) {
     return null;
   }
 
   const url = process.env.CYA_LOOMA_CACHE_URL;
-  const key = process.env.CYA_LOOMA_CACHE_TOKEN;
-  return url && key ? cacheDatabase(url, key, "cya-looma-cache") : null;
+  const key = id === LOOMA_ID ? process.env.CYA_LOOMA_CACHE_TOKEN : process.env.CYA_BVI20_CACHE_TOKEN;
+  return url && key ? cacheDatabase(url, key, id === LOOMA_ID ? "cya-looma-cache" : "cya-bvi20-cache") : null;
 }
 
 function cacheDatabase(url: string, key: string, gateway?: string) {
@@ -112,23 +114,60 @@ async function refresh(db: Database, id: string, fixture: FixtureMode, backgroun
 
   const withdrawn = !yacht || yacht.viewyacht_show === false;
   if (yacht && !withdrawn && (typeof yacht.yachtName !== "string" || !yacht.yachtName.trim()
-    || (yacht.id != null && yacht.id !== id) || (yacht._id != null && yacht._id !== id))) {
+    || (yacht.id != null && yacht.id !== id) || (yacht._id != null && yacht._id !== id)
+    || yacht.viewyacht_show !== true)) {
     throw new CyaApiError("CYA returned an unverified yacht record.", 502, "invalid_yacht");
   }
-  const payload = withdrawn || !yacht ? null : Object.fromEntries(catalogueFields.map(field => [field, yacht[field]]));
-  const { error } = await db.rpc("save_cya_detail_refresh", {
+  if (yacht && !withdrawn && isBviPilotYacht(id) && !bviPilotEligible(yacht)) {
+    throw new CyaApiError("BVI pilot record no longer meets the selected BVI catamaran criteria.", 502, "pilot_ineligible");
+  }
+  // The BVI pilot retains the complete public detail document; the existing
+  // LOOMA proof-of-concept keeps its smaller projected payload.
+  const payload = withdrawn || !yacht ? null : isBviPilotYacht(id) ? yacht :
+    Object.fromEntries(catalogueFields.map(field => [field, yacht[field]]));
+  const { data: written, error } = await db.rpc("save_cya_detail_refresh", {
     yacht_id: id, refresh_token: token, listing: payload, is_withdrawn: withdrawn,
   });
-  if (error) logFailure(id, "write", error);
+  if (error || written !== true) {
+    logFailure(id, "write", error ?? new Error("Refresh token expired before save"));
+    throw new CyaApiError("Verified yacht snapshot could not be saved.", 503, "refresh_write_failed");
+  }
   if (withdrawn || !yacht) throw new CyaApiError("Yacht not found.", 404, "yacht_not_found");
   return yacht;
+}
+
+function bviPilotEligible(yacht: Yacht): boolean {
+  const type = typeof yacht.yachtType === "string" ? yacht.yachtType.trim().toLowerCase() : "";
+  const areas = yachtSeasonAreaNames(yacht);
+  return type === "catamaran" && areas.some(area =>
+    /British Virgin Islands|Virgin Islands \(BVI\)|\bBVI\b/i.test(area)
+  );
+}
+
+// Scheduler-only entrypoint. All refreshes claim a slot, fetch uncached CYA
+// details, verify identity/publication/area and save with a matched lease token.
+export async function refreshProductionPilotYacht(id: string): Promise<{
+  id: string; status: "refreshed" | "withdrawn";
+}> {
+  const normalized = id.toLowerCase();
+  const db = productionDatabase(normalized);
+  if (!db) throw new CyaApiError("Production pilot cache is not enabled.", 503, "pilot_disabled");
+  try {
+    await refresh(db, normalized, null, true);
+    return { id: normalized, status: "refreshed" };
+  } catch (error) {
+    if (error instanceof CyaApiError && error.status === 404) return { id: normalized, status: "withdrawn" };
+    throw error;
+  }
 }
 
 export async function loadPreviewYachtDetail(id: string, fixtureRequest?: string): Promise<Yacht> {
   const fixture = fixtureMode(id, fixtureRequest);
   if (fixture === "uncached") return liveDetail(id, false, fixture);
   const production = productionDatabase(id.toLowerCase());
-  if (production) return loadLoomaDetail(production, id.toLowerCase());
+  if (production) return id.toLowerCase() === LOOMA_ID
+    ? loadLoomaDetail(production, id.toLowerCase())
+    : loadBviPilotDetail(production, id.toLowerCase());
   const db = previewDatabase();
   if (!db) return liveDetail(id, false, fixture);
   const yachtId = id.toLowerCase();
@@ -157,6 +196,38 @@ function scheduleRefresh(db: Database, id: string, fixture: FixtureMode = null) 
       logFailure(id, "refresh", error);
     }
   });
+}
+
+// Cache-first for the explicitly allowlisted BVI pilot, with a five-minute
+// fresh window. On a temporary upstream failure only, a verified listing
+// no older than 24 hours may be used as a last resort.
+async function loadBviPilotDetail(db: Database, id: string): Promise<Yacht> {
+  const { data, error } = await db.from("cya_yacht_detail_cache")
+    .select("payload,verified_at,withdrawn").eq("cya_id", id).maybeSingle();
+  if (error) {
+    logFailure(id, "bvi_pilot_read", error);
+    return liveDetail(id);
+  }
+  const age = data?.verified_at ? Date.now() - Date.parse(data.verified_at) : Infinity;
+  if (age >= 0 && age < MAX_AGE_MS && data?.withdrawn) {
+    throw new CyaApiError("Yacht not found.", 404, "yacht_not_found");
+  }
+  if (age >= 0 && age < REFRESH_AFTER_MS && data?.payload?.viewyacht_show === true &&
+      bviPilotEligible(data.payload)) return data.payload;
+
+  try {
+    return await refresh(db, id, null);
+  } catch (err) {
+    if (err instanceof CyaApiError && (err.status === 404 || err.code === "pilot_ineligible" || err.code === "invalid_yacht")) throw err;
+    if (age >= 0 && age < MAX_AGE_MS && data?.payload?.viewyacht_show === true &&
+        bviPilotEligible(data.payload)) {
+      logFailure(id, "bvi_pilot_stale_served", err);
+      return data.payload;
+    }
+    // No confirmed cached record is available. Let the established CYA path
+    // determine the actual page result rather than fabricate a catalogue row.
+    return liveDetail(id);
+  }
 }
 
 async function loadLoomaDetail(db: Database, id: string): Promise<Yacht> {
