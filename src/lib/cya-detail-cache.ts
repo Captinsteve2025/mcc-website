@@ -48,7 +48,7 @@ function productionDatabase(id: string) {
   }
 
   const url = process.env.CYA_LOOMA_CACHE_URL;
-  const key = process.env.CYA_LOOMA_CACHE_TOKEN;
+  const key = id === LOOMA_ID ? process.env.CYA_LOOMA_CACHE_TOKEN : process.env.CYA_BVI20_CACHE_TOKEN;
   return url && key ? cacheDatabase(url, key, id === LOOMA_ID ? "cya-looma-cache" : "cya-bvi20-cache") : null;
 }
 
