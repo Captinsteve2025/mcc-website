@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Heart, MessageCircle, MessagesSquare, Phone, Sailboat, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, Heart, MessageCircle, MessagesSquare, Phone, Quote, Sailboat, SlidersHorizontal } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Logo } from "@/components/Logo";
 import { CharterConcierge, ConciergeTrigger } from "@/components/concierge/CharterConcierge";
@@ -9,6 +9,7 @@ import { FavouriteCount } from "@/components/concierge/FavouriteControls";
 import { advisorFixtureMode } from "@/lib/concierge/preview";
 import { advisorPath } from "@/lib/concierge/favourites";
 import { canonicalUrl } from "@/lib/seo";
+import reviews from "../reviews/reviews.json";
 import styles from "./advisor.module.css";
 
 const title = "BVI Crewed Yacht Charter Advisor | My Caribbean Charters";
@@ -33,6 +34,11 @@ const steps = [
   { Icon: Sailboat, title: "Discover your matches", detail: "See which yachts fit your plans, why they suit you and what a week aboard could cost." },
   { Icon: Heart, title: "Save your Favourites", detail: "Compare yachts, share your shortlist and ask an MCC expert to check your dates." },
 ];
+
+const featuredReviews = ["Rickie Slate Anderson", "Betsy Bills Forbes", "Sheri Green Youn"].flatMap((author) => {
+  const review = reviews.find((entry) => entry.author === author);
+  return review ? [review] : [];
+});
 
 export default function AdvisorPage() {
   return <CharterConcierge advisor preview={preview} examples={advisorFixtureMode()} destination="british-virgin-islands">
@@ -95,6 +101,40 @@ export default function AdvisorPage() {
           <ConciergeTrigger view="expert" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-[#EE9739] px-5 text-sm font-semibold hover:bg-[#EA6F33]">
             <MessagesSquare aria-hidden="true" className="size-5" /> Contact an MCC broker
           </ConciergeTrigger>
+        </div>
+      </section>
+      <section aria-labelledby="advisor-reviews-title" className="bg-[#F8F7F4] px-6 py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 id="advisor-reviews-title" className="font-display text-3xl italic sm:text-4xl">What Our Guests Say</h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-[#061625]/75">
+              Real feedback from guests who trusted MCC to help plan their Caribbean charter.
+            </p>
+          </div>
+          <div className="mt-9 grid gap-5 md:grid-cols-3 md:gap-6">
+            {featuredReviews.map((review) => (
+              <figure key={review.author} className="flex h-full flex-col rounded-xl border border-[#061625]/10 bg-white p-6 shadow-sm sm:p-7">
+                <Quote aria-hidden="true" className="size-7 text-[#EE9739]" strokeWidth={1.5} />
+                <blockquote cite={review.source} className="mt-4 flex-1">
+                  <p className="line-clamp-6 text-[15px] leading-relaxed text-[#061625]/85">
+                    &ldquo;{review.paragraphs[0]}&rdquo;
+                  </p>
+                </blockquote>
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-[#061625]/10 pt-4">
+                  <Image src={review.photo} alt="" width={44} height={44} unoptimized className="size-11 shrink-0 rounded-full object-cover" />
+                  <div>
+                    <p className="text-sm font-semibold text-[#061625]">{review.author}</p>
+                    <p className="text-xs text-[#061625]/60">MCC charter guest</p>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="mt-9 text-center">
+            <Link href="/reviews" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#061625] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#102F49] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EE9739]">
+              Read More Reviews <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
         </div>
       </section>
       <Footer showLogin />
