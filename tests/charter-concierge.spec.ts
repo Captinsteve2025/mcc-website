@@ -55,7 +55,7 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(match.getByText("USD $25,000 per week", { exact: true })).toBeVisible({ timeout: 15_000 });
     await expect(match.getByText("About $595 per guest per night", { exact: true })).toBeVisible();
     await expect(match.getByText("Based on 6 guests and 7 nights", { exact: true })).toBeVisible();
-    await expect(match.getByText("Fits 6 guests in 3 cabins · managed by our BVI team", { exact: true })).toBeVisible();
+    await expect(match.getByText("With 3 guest cabins, ATLAS accommodates your group of 6. Our BVI team manages this yacht directly.", { exact: true })).toBeVisible();
     await expect(match.getByText("Plus 5% advance provisioning allowance (APA)", { exact: true })).toBeVisible();
     await match.getByText("Published rate terms", { exact: true }).click();
     await expect(match.getByText("Crew gratuity is excluded.", { exact: true })).toBeVisible();
@@ -116,7 +116,7 @@ for (const width of [1440, 768, 390, 320]) {
     await expect(panel.getByRole("button", { name: /6 guests · 2 children/ })).toBeVisible();
     if (width === 768 || width === 320) return;
 
-    await panel.getByRole("button", { name: "Email my shortlist" }).click();
+    await panel.getByRole("button", { name: "Email initial recommendations" }).click();
     await panel.getByRole("textbox", { name: "Email address" }).fill(email);
     await panel.getByRole("button", { name: "Continue" }).click();
     await panel.getByRole("button", { name: "Send shortlist" }).click();
