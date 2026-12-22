@@ -27,6 +27,51 @@ const schedules: Record<string, number[]> = {
   ESCAPADE: [32000, 32000, 32000, 32500, 33000, 33500, 34000],
 };
 
+// Preview-only BVI eight-guest rate examples captured 21 Dec 2026.
+// The dates below describe the fixture window, never live availability.
+const sampleRates = [
+  {
+    "id": "69ea68802e21268801ac8cb1",
+    "yachtName": "SEAHOME II",
+    "pax": 10,
+    "cabins": 5,
+    "main_image": "https://cya.sfo3.cdn.digitaloceanspaces.com/yachts/69ea68802e21268801ac8cb1/brochure1_20260608133003_162fb6ab.jpg",
+    "price": 67000
+  },
+  {
+    "id": "6ac94712715ca71bf8c1a0ab",
+    "yachtName": "IMLADRIS (Winter Season)",
+    "pax": 8,
+    "cabins": 4,
+    "main_image": "https://cya.sfo3.cdn.digitaloceanspaces.com/yachts/69f38cb93c03330912dce8c6/brochure1_20260528143503_61b9c9f8.jpg",
+    "price": 100000
+  },
+  {
+    "id": "6adbaed870f70e55ebea68cc",
+    "yachtName": "LYRA",
+    "pax": 8,
+    "cabins": 4,
+    "main_image": "https://cya.sfo3.cdn.digitaloceanspaces.com/yachts/6adbaed870f70e55ebea68cc/1795018229_6afdcdf5ae977_6adbaed870f70e55ebea68cc_main_image.jpg",
+    "price": 28000
+  },
+  {
+    "id": "6adbb8a5d6082c218ce06a71",
+    "yachtName": "MAIA",
+    "pax": 8,
+    "cabins": 4,
+    "main_image": "https://cya.sfo3.cdn.digitaloceanspaces.com/yachts/6adbb8a5d6082c218ce06a71/1794840386_6afb1742dbb70_6adbb8a5d6082c218ce06a71_main_image.jpg",
+    "price": 28000
+  },
+  {
+    "id": "69fb242efe20934fe4dc8aec",
+    "yachtName": "Elation",
+    "pax": 10,
+    "cabins": 5,
+    "main_image": "https://cya.sfo3.cdn.digitaloceanspaces.com/yachts/69fb242efe20934fe4dc8aec/brochure1_20260517155003_c2d17a3c.jpg",
+    "price": 26500
+  }
+];
+
 export function advisorFixtures() {
   if (!advisorFixtureMode()) throw new Error("Advisor fixtures are disabled");
   const yachts: Yacht[] = managedYachtPreviews.flatMap(({ id, name, guests, cabins, image }) => {
@@ -47,5 +92,16 @@ export function advisorFixtures() {
       })),
     }];
   });
+  if (process.env.VERCEL_GIT_COMMIT_REF === "codex/advisor-discovery") {
+    const seasonAreas = [areas[1].name, areas[3].name];
+    for (const { price, ...details } of sampleRates) {
+      yachts.push({
+        ...details, viewyacht_show: true, yachtType: "catamaran", seasonAreas,
+        seasons: [{ start_date: "2026-11-01", end_date: "2027-04-30",
+          prices: [{ paxes: 8, price }], location_areas: seasonAreas,
+          currency: "USD", charter_type: "Inclusive" }],
+      } as Yacht);
+    }
+  }
   return { areas, yachts };
 }

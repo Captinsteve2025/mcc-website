@@ -220,7 +220,9 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
   const highlights = [privateChef && "Chef", onboard && "Onboard diving", amenities.length && "Watersports",
     verified["Air conditioning"] && "Air conditioning", verified["Child-friendly yacht"] && "Families welcome"]
     .filter((value): value is string => typeof value === "string");
-  const layout = cabins ? `With ${cabins} guest ${cabins === 1 ? "cabin" : "cabins"}, ${name} accommodates your group of ${trip.guests}.`
+  const layout = cabins && cabins > Math.ceil(trip.guests! / 2)
+    ? `Your group of ${trip.guests} can spread out across ${cabins} guest cabins, giving you more flexibility with sleeping arrangements.`
+    : cabins ? `With ${cabins} guest ${cabins === 1 ? "cabin" : "cabins"}, ${name} accommodates your group of ${trip.guests}.`
     : `${name} accommodates your group of ${trip.guests}.`;
   const fitReason = [layout, (requirement || preferenceReason) && fit + ".",
     priority > 0 ? "Our BVI team manages this yacht directly." :
