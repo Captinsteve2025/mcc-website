@@ -8,7 +8,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 import { chatFrameUrl, existingChat, loadChatFrame, onAdvisor } from "@/lib/concierge/human-chat";
 import { pushMccEvent } from "@/lib/mcc-tracking";
-import type { Trip } from "@/lib/concierge/trip";
+import type { Match, Trip } from "@/lib/concierge/trip";
 import { readSession } from "./session";
 import { action, textLink } from "./Panel";
 
@@ -114,13 +114,34 @@ function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
   </section>;
 }
 
-export default function AdvisorEnquiry({ trip, favourites, onExternalChat }: {
-  trip: Trip; favourites?: { token: string; names: string[] }; onExternalChat?: () => void;
+export default function AdvisorEnquiry({ trip, favourites, onExternalChat, discussion, sample }: {
+  sample?: boolean; discussion?: Match[]; trip: Trip; favourites?: { token: string; names: string[] }; onExternalChat?: () => void;
 }) {
   const [proposal, setProposal] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const proposalButton = useRef<HTMLButtonElement>(null);
   const backButton = useRef<HTMLButtonElement>(null);
+  const [verified, setVerified] = useState<typeof favourites>();
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (sample || !discussion?.length) return;
+    const controller = new AbortController();
+    const ids = discussion.map(m => "cya:" + m.id.toLowerCase());
+    import("./Shortlist").then(({ loadSelection }) =>
+      loadSelection(JSON.stringify({ ids, trip }), controller.signal)
+    ).then(result => {
+      if (controller.signal.aborted) return;
+      if (!result.shortlist || result.rows.length !== ids.length ||
+        !result.rows.every((row,i) => row.yacht?.id === discussion[i].id)) throw new Error();
+      setVerified({ token: result.shortlist, names: discussion.map(m => m.name) });
+    }).catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    return () => controller.abort();
+  }, [discussion, trip, sample]);
+  const context = !!discussion?.length && <div className="rounded-lg bg-white p-3 text-sm">
+    <strong>Your selection</strong><p>{discussion.map(m => m.name).join(" · ")}</p>
+    <p>{sample ? "Preview only. Sample yachts cannot be submitted for a proposal." : verified ? "Included in your proposal request. For live chat, mention these names to Andrea." :
+      failed ? "We couldn’t attach these yachts. Please include their names in your message." : "Checking your selection…"}</p>
+  </div>;
   const contactChoice = !favourites && !!onExternalChat;
 
   function openProposal() {
@@ -137,14 +158,14 @@ export default function AdvisorEnquiry({ trip, favourites, onExternalChat }: {
 
   // Only the standalone BVI Advisor gets the redesigned contact choices;
   // leave other concierge and selected Favourites enquiry flows as before.
-  if (!contactChoice) return <div className="space-y-3">
+  if (!contactChoice) return <div className="space-y-3">{context}
     {!favourites && <p className="text-sm">Live chat is offline. Send your plans to our charter team or call{" "}
       <a className={textLink} href="tel:+17865201558">+1 786 520 1558</a>.</p>}
-    <CharterEnquiryForm advisor={{ trip, email: readSession().email, favourites }} />
+    <CharterEnquiryForm advisor={{ trip, email: readSession().email, favourites: favourites ?? verified }} />
     <p className="break-words text-center text-sm">You can also email <a className={textLink} href={"mailto:" + MCC_BOOKINGS_EMAIL}>{MCC_BOOKINGS_EMAIL}</a>.</p>
   </div>;
 
-  return <div className="space-y-2 sm:space-y-3">
+  return <div className="space-y-2 sm:space-y-3">{context}
     {contactChoice && !proposal && <>
       <BrokerChat onExternalChat={onExternalChat} />
       <section aria-label="Charter proposal" className="space-y-1.5 border-t border-[#061625]/15 pt-2 sm:space-y-3 sm:pt-4">
@@ -157,7 +178,7 @@ export default function AdvisorEnquiry({ trip, favourites, onExternalChat }: {
       <ArrowLeft aria-hidden="true" className="size-4" /> Back to contact options
     </button>}
     {(!contactChoice || hasOpened) && <div hidden={contactChoice && !proposal}>
-      <CharterEnquiryForm advisor={{ trip, email: readSession().email, favourites }} />
+      <CharterEnquiryForm advisor={{ trip, email: readSession().email, favourites: favourites ?? verified }} />
     </div>}
     {!favourites && <p className="text-sm">Call our charter team on{" "}
       <a className={textLink} href="tel:+17865201558">+1 786 520 1558</a>.</p>}

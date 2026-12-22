@@ -217,8 +217,17 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
     : null;
   const fit = requirement ? `Matches your ${requirement.toLowerCase()} requirement`
     : preferenceReason ?? `Fits ${trip.guests} guests${cabins ? ` in ${cabins} ${cabins === 1 ? "cabin" : "cabins"}` : ""}`;
-  const fitReason = [fit, priority > 0 && "managed by our BVI team", restrictedCapacity && "age restrictions may apply"]
-    .filter(Boolean).join(" · ");
+  const highlights = [privateChef && "Chef", onboard && "Onboard diving", amenities.length && "Watersports",
+    verified["Air conditioning"] && "Air conditioning", verified["Child-friendly yacht"] && "Families welcome"]
+    .filter((value): value is string => typeof value === "string");
+  const layout = cabins && cabins > Math.ceil(trip.guests! / 2)
+    ? `Your group of ${trip.guests} can spread out across ${cabins} guest cabins, giving you more flexibility with sleeping arrangements.`
+    : cabins ? `With ${cabins} guest ${cabins === 1 ? "cabin" : "cabins"}, ${name} accommodates your group of ${trip.guests}.`
+    : `${name} accommodates your group of ${trip.guests}.`;
+  const fitReason = [layout, (requirement || preferenceReason) && fit + ".",
+    priority > 0 ? "Our BVI team manages this yacht directly." :
+      !preferenceReason && !requirement && highlights.length ? "Listed features include " + highlights.slice(0, 2).join(" and ").toLowerCase() + "." : "",
+    restrictedCapacity && "Age restrictions may apply."].filter(Boolean).join(" ");
   const rateTerms = rate?.basis && selected ? {
     apa: selected.season.apa,
     notes: [...new Set([selected.season.terms, selected.season.additionalRateDetails].filter(
@@ -228,7 +237,7 @@ function buildCandidate(yacht: Yacht, trip: Trip, areaNames: Set<string>, today:
   return {
     id, name, ...yachtFacts(yacht),
     rate: rate?.rate ?? (holidayQuote ? "Holiday rate on request" : "Rate on request"), amount: rate?.amount ?? null, basis: rate?.basis ?? null,
-    rateTerms, reason: features.join(" · "), fitReason, managed: priority > 0, priority,
+    highlights, rateTerms, reason: features.join(" · "), fitReason, managed: priority > 0, priority,
     fit: [childFit, diveFit, sportFit, foodFit, groupFit, relaxFit].filter(Boolean).length, ageUnknown,
     turnaround: selected?.season.turnaroundHours ?? 0,
     availability: "Availability to be confirmed by MCC",
@@ -257,14 +266,10 @@ export function selectCandidates(candidates: Candidate[], price?: PriceSearch) {
     const onRequest = candidates.filter(c => !c.basis).sort(quality);
     return [...sorted, ...onRequest].slice(0, 3);
   }
-  const lower = sorted[0].amount!;
-  const upper = sorted[sorted.length - 1].amount!;
-  const bands = [[], [], []] as Candidate[][];
-  sorted.forEach((candidate, index) => {
-    const band = upper === lower ? Math.floor(index * 3 / sorted.length)
-      : Math.min(2, Math.floor((candidate.amount! - lower) * 3 / (upper - lower)));
-    bands[band].push(candidate);
-  });
+
+  // Rank by thirds so a single outlier cannot define the luxury band.
+  const bands: Candidate[][] = [[], [], []];
+  sorted.forEach((candidate, index) => bands[Math.floor(index * 3 / sorted.length)].push(candidate));
   const chosen = bands.flatMap(band => band.sort(quality).slice(0, 1));
   const remaining = sorted.filter(item => !chosen.includes(item)).sort(quality);
   return [...chosen, ...remaining].slice(0, 3).sort((a, b) => a.amount! - b.amount!);
@@ -338,15 +343,11 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch, advisorSi
   if (trip.start && trip.end) {
     const start = Date.parse(trip.start);
     const end = Date.parse(trip.end);
-    // Check the proposed shortlist first. When a conflict changes the
-    // price bands, check every replacement before it can be displayed.
-    // Other concierge entry points retain their full calendar pass.
+    // Keep the first three calendar checks first. A slow later batch
+    // must never suppress already checked matches or expose unchecked dates.
     const checked = new Set<string>();
-    while (eligible.length) {
-      const ranked = advisorSignal ? selectCandidates(eligible, price) : eligible;
-      const pending = ranked.filter(candidate => !checked.has(candidate.id));
-      if (!pending.length) break;
-      advisorSignal?.throwIfAborted();
+    for (const pending of batches(eligible, price)) {
+      if (advisorSignal?.aborted) { failed = true; break; }
       const conflicts = new Set<string>();
       await Promise.all(pending.map(async candidate => {
         const calendar = await getYachtAvailability(candidate.id).catch(() => null);
@@ -361,25 +362,37 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch, advisorSi
         }
         checked.add(candidate.id);
       }));
-      advisorSignal?.throwIfAborted();
-      if (!conflicts.size) break;
+
       eligible = eligible.filter(candidate => !conflicts.has(candidate.id));
-      if (!advisorSignal) break;
     }
+    eligible = eligible.filter(c => checked.has(c.id));
   }
 
   return presentMatches(eligible, trip, price, failed || unique.size > cap || !!session.localResultsIncomplete);
 }
 
+function batches(input: Candidate[], price?: PriceSearch) {
+  let pool = Array.from(new Map(input.map(item => [item.id.toLowerCase(), item])).values());
+  const groups: Candidate[][] = [];
+  while (pool.length) {
+    const group = selectCandidates(pool, price);
+    if (!group.length) break;
+    groups.push(group);
+    pool = pool.filter(item => !group.includes(item));
+  }
+  return groups;
+}
+
 function presentMatches(eligible: Candidate[], trip: Trip, price: PriceSearch | undefined, partial: boolean) {
-  const matches: Match[] = selectCandidates(eligible, price).map(
-    ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }) =>
-      ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability }));
+  const ordered: Match[] = batches(eligible, price).flat().map(
+    ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability, highlights }) =>
+      ({ id, name, image, capacity, cabins, yachtType, areas, rate, amount, basis, rateTerms, reason, fitReason, managed, availability, highlights }));
   const region = trip.destination && trip.destination !== "any" ? DESTINATION_AREA_MAPPING[trip.destination] : undefined;
   return {
-    matches,
+    matches: ordered.slice(0, 3),
+    additional: ordered.slice(3),
     partial,
     regionNote: region?.regionNote,
-    clarifyAge: matches.some(match => eligible.find(candidate => candidate.id === match.id)?.ageUnknown),
+    clarifyAge: ordered.some(match => eligible.find(candidate => candidate.id === match.id)?.ageUnknown),
   };
 }
