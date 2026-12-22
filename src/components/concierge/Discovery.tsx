@@ -49,7 +49,13 @@ export function Discovery({ initial, onLimit, discuss, items, saved, partial, tr
     if (offset === null) return;
     const focus = root.current?.querySelector<HTMLElement>('[data-row="' + offset + '"]') ?? root.current;
     focus?.focus({ preventScroll: true });
-    focus?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    const scroller = focus?.closest<HTMLElement>("[data-advisor-scroll]");
+    if (focus && scroller) {
+      scroller.scrollBy({
+        top: focus.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 12,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    }
     const timer = window.setTimeout(() => { lock.current = false; setOffset(null); }, 450);
     return () => { window.clearTimeout(timer); lock.current = false; };
   }, [offset]);

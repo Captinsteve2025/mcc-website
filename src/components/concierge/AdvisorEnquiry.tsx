@@ -114,8 +114,8 @@ function BrokerChat({ onExternalChat }: { onExternalChat: () => void }) {
   </section>;
 }
 
-export default function AdvisorEnquiry({ trip, favourites, onExternalChat, discussion }: {
-  discussion?: Match[]; trip: Trip; favourites?: { token: string; names: string[] }; onExternalChat?: () => void;
+export default function AdvisorEnquiry({ trip, favourites, onExternalChat, discussion, sample }: {
+  sample?: boolean; discussion?: Match[]; trip: Trip; favourites?: { token: string; names: string[] }; onExternalChat?: () => void;
 }) {
   const [proposal, setProposal] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
@@ -124,7 +124,7 @@ export default function AdvisorEnquiry({ trip, favourites, onExternalChat, discu
   const [verified, setVerified] = useState<typeof favourites>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
-    if (!discussion?.length) return;
+    if (sample || !discussion?.length) return;
     const controller = new AbortController();
     const ids = discussion.map(m => "cya:" + m.id.toLowerCase());
     import("./Shortlist").then(({ loadSelection }) =>
@@ -136,10 +136,10 @@ export default function AdvisorEnquiry({ trip, favourites, onExternalChat, discu
       setVerified({ token: result.shortlist, names: discussion.map(m => m.name) });
     }).catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
-  }, [discussion, trip]);
+  }, [discussion, trip, sample]);
   const context = !!discussion?.length && <div className="rounded-lg bg-white p-3 text-sm">
     <strong>Your selection</strong><p>{discussion.map(m => m.name).join(" · ")}</p>
-    <p>{verified ? "Included in your proposal request. For live chat, mention these names to Andrea." :
+    <p>{sample ? "Preview only. Sample yachts cannot be submitted for a proposal." : verified ? "Included in your proposal request. For live chat, mention these names to Andrea." :
       failed ? "We couldn’t attach these yachts. Please include their names in your message." : "Checking your selection…"}</p>
   </div>;
   const contactChoice = !favourites && !!onExternalChat;

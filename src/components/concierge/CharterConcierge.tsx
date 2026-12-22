@@ -340,9 +340,9 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
         {preview && <p className="bg-[#EE9739]/20 px-4 py-1 text-xs">{examples ? "Preview · Sample listings only. Try the BVI with 8 guests. No live calendar, enquiries, holds or email. Use test details only." : "Preview only. Email and courtesy holds are disabled. Enquiries require an isolated test database."}</p>}
         {view !== "advisor" ? <div key={view} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           {view === "favourites" ? <Favourites trip={trip.destination ? trip : { ...trip, destination: "any" }} entryPoint={entryPoint} onTrip={changeTrip} onBack={() => switchView("advisor")} />
-            : <AdvisorEnquiry trip={trip} discussion={discussion} onExternalChat={advisor ? () => setOpen(false) : undefined} />}
+            : <AdvisorEnquiry trip={trip} sample={examples} discussion={discussion} onExternalChat={advisor ? () => setOpen(false) : undefined} />}
         </div> : <>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
+        <div data-advisor-scroll className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           <div className="space-y-4">
             {target && (
               <div ref={requestRef}>
