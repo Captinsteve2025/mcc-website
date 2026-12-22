@@ -6,7 +6,7 @@ import { BVI_PILOT_IDS, LOOMA_CYA_ID } from "@/lib/cya-pilot-yachts";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 180;
+export const maxDuration = 90;
 
 // Vercel Cron sends Authorization: Bearer CRON_SECRET only on Production.
 // No user-facing trigger, no generic yacht IDs and no client-visible token.
@@ -30,9 +30,13 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "LOOMA pilot disabled" }, { status: 503 });
   }
 
-  // Always refresh LOOMA, even when the 20-boat pilot is disabled.
+  // Vercel cron runs every 3 hours. LOOMA is verified every run; each
+  // BVI pilot yacht is refreshed at least once per 12-hour rotation.
+  // Batches of five bound CYA traffic and keep the function under 90s.
+  const slot = Math.floor(Date.now() / (3 * 60 * 60_000)) % 4;
+  const batch = BVI_PILOT_IDS.slice(slot * 5, slot * 5 + 5);
   const ids = process.env.CYA_BVI20_CACHE_ENABLED === "1"
-    ? [LOOMA_CYA_ID, ...BVI_PILOT_IDS] : [LOOMA_CYA_ID];
+    ? [LOOMA_CYA_ID, ...batch] : [LOOMA_CYA_ID];
   const outcomes: Array<{ id: string; result: string }> = [];
   for (const [index, id] of ids.entries()) {
     if (index > 0) {
