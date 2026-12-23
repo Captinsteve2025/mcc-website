@@ -471,3 +471,7 @@ Preview candidate. Retry a transient detail read once within the same deadline, 
 ### CYA request queue (23 December 2026)
 
 Preview candidate. Move catalogue cache hits ahead of the rate gate, coalesce simultaneous yacht reads and reserve five of forty slots for primary details. The existing 20 BVI and LOOMA refresh paths remain separate. Verify queue behaviour, preview recovery and live data independently.
+
+### Mobile homepage performance (23 December 2026)
+
+Preview candidate for review. Use locally served Inter and Playfair Display, defer homepage mobile video until playback, load secondary Advisor panels on demand, and render static sections on the server. Preserve GTM, Meta consent, HubSpot and CYA integration code. Compare matched preview builds separately from production, where integrations differ. Production deployment and approval pending.

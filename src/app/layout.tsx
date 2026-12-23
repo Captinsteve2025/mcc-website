@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Playfair_Display } from "next/font/google";
 import { Suspense } from "react";
 import { MetaAdvertising } from "@/components/MetaAdvertising";
 import { metaEnabled } from "@/lib/meta-server";
@@ -9,6 +10,11 @@ import "./globals.css";
 import { CharterAttribution } from "@/components/CharterAttribution";
 import { MCC_ORIGIN } from "@/lib/seo";
 import { OrganizationSchema, WebSiteSchema } from "@/components/StructuredData";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const playfair = Playfair_Display({
+  subsets: ["latin"], variable: "--font-display", style: ["normal", "italic"], display: "swap",
+});
 
 const gtmId = "GTM-W8SLH2F";
 const gtmBootstrap = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -55,7 +61,7 @@ export default function RootLayout({
   const showMetaAdvertising = metaEnabled();
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <head>
         <script id="mcc-gtm" dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />
       </head>

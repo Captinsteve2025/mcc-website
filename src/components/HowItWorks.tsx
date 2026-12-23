@@ -1,5 +1,3 @@
-"use client";
-
 import { MessageSquare, Ship, Search, Shield, Anchor } from "lucide-react";
 import { bookingSteps } from "@/lib/data";
 import { Button } from "@/components/ui/button";
