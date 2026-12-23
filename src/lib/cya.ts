@@ -99,7 +99,8 @@ const memoryCache = new Map<string, { data: unknown; expiresAt: number }>();
 const INSTANCE_MAX_REQUESTS_PER_MINUTE = 40;
 const YACHT_PAGE_RESERVED_REQUESTS = 8;
 const requestTimestamps: number[] = [];
-type CyaRequestPriority = "background" | "yacht-page";
+type CyaRequestPriority = "background" | "yacht-page" | "detail";
+const DETAIL_RESERVED = 5;
 const cyaRequestPriority = new AsyncLocalStorage<CyaRequestPriority>();
 const readSignal = new AsyncLocalStorage<AbortSignal>();
 
@@ -114,9 +115,11 @@ export function withYachtPagePriority<T>(load: () => Promise<T>): Promise<T> {
 }
 
 async function waitForRateSlot(priority: CyaRequestPriority, timings?: OfferFetchTimings, signal?: AbortSignal): Promise<void> {
-  // Background work shares the same window but cannot use the reserved slots.
-  const limit = priority === "yacht-page" ? INSTANCE_MAX_REQUESTS_PER_MINUTE
-    : INSTANCE_MAX_REQUESTS_PER_MINUTE - YACHT_PAGE_RESERVED_REQUESTS;
+  // Preserve the 40/minute ceiling. Keep the last five slots for the
+  // primary detail, even when availability and recommendations are busy.
+  const limit = INSTANCE_MAX_REQUESTS_PER_MINUTE -
+    (priority === "detail" ? 0 : priority === "yacht-page" ? DETAIL_RESERVED : YACHT_PAGE_RESERVED_REQUESTS);
+  const queueBudget = priority === "detail" ? 3500 : priority === "yacht-page" ? 2500 : Infinity;
   let queuedAt: number | undefined;
   try {
     for (;;) {
@@ -129,10 +132,15 @@ async function waitForRateSlot(priority: CyaRequestPriority, timings?: OfferFetc
         requestTimestamps.push(now);
         return;
       }
-      if (timings) queuedAt ??= performance.now();
+      queuedAt ??= performance.now();
       const nextSlotAt = requestTimestamps[requestTimestamps.length - limit] + 60_000;
-      const waitMs = Math.min(nextSlotAt - now, 2_000);
-      await sleep(Math.max(waitMs, 50), undefined, { signal });
+      const remaining = queueBudget - (performance.now() - queuedAt);
+      if (nextSlotAt - now > remaining || remaining <= 0) {
+        console.warn("[cya-queue]", { priority, depth: requestTimestamps.length, waitMs: nextSlotAt - now });
+        throw new CyaApiError("Local CYA queue at capacity", 503, "queue_capacity",
+          Math.max(1, Math.ceil((nextSlotAt - now) / 1000)));
+      }
+      await sleep(Math.min(nextSlotAt - now, 2000), undefined, { signal });
     }
   } finally {
     if (timings && queuedAt !== undefined) {
@@ -164,7 +172,8 @@ export async function cyaFetch<T>(
   const signal = init?.signal ?? readSignal.getStore();
   signal?.throwIfAborted();
   const revalidate = init?.revalidate ?? 300;
-  const priority = cyaRequestPriority.getStore() ?? "background";
+  const context = cyaRequestPriority.getStore() ?? "background";
+  const priority = context === "yacht-page" && normalizedPath.startsWith("/yachts_get/") ? "detail" : context;
   const cacheKey = `${normalizedPath}:${JSON.stringify(init?.body ?? "")}`;
 
   const hit = revalidate > 0 ? memoryCache.get(cacheKey) : undefined;

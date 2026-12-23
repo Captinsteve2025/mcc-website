@@ -467,3 +467,7 @@ The Managed Yachts directory starts with verified photos for all 12 yachts in th
 ### Yacht detail recovery and BVI rotation reporting (23 December 2026)
 
 Preview candidate. Retry a transient detail read once within the same deadline, retain confirmed 404s and offer recovery links if no verified details are available. Log the BVI batch, fleet and successful IDs alongside LOOMA. Preview verified the offline recovery links and invalid ID response. Six transport checks passed. Four overlapping rotations each cover all 20 BVI yachts plus LOOMA. Production verification pending.
+
+### CYA request queue (23 December 2026)
+
+Preview candidate. Move catalogue cache hits ahead of the rate gate, coalesce simultaneous yacht reads and reserve five of forty slots for primary details. The existing 20 BVI and LOOMA refresh paths remain separate. Verify queue behaviour, preview recovery and live data independently.

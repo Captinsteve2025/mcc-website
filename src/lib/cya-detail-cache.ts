@@ -1,6 +1,7 @@
 import "server-only";
 
 import { setTimeout as delay } from "node:timers/promises";
+import { unstable_cache } from "next/cache";
 import { after } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { CyaApiError, getYachtDetail, withYachtPagePriority } from "@/lib/cya";
@@ -73,7 +74,7 @@ function cacheDatabase(url: string, key: string, gateway?: string) {
 
 type Database = ReturnType<typeof cacheDatabase>;
 
-async function liveDetail(id: string, fresh = false, fixture: FixtureMode = null): Promise<Yacht> {
+async function liveDetail(id: string, fresh = false, fixture: FixtureMode = null, outerCache = false): Promise<Yacht> {
   const signal = AbortSignal.timeout(7_000);
   if (fixture === "warm") {
     return { id, yachtName: "Fixture Catamaran", yachtType: "catamaran", lenght: 60, units: "ft", pax: 10, cabins: 4 };
@@ -93,7 +94,7 @@ async function liveDetail(id: string, fresh = false, fixture: FixtureMode = null
       if (++attempt === 1) throw new TypeError("fetch failed");
       return liveDetail(id, false, "warm");
     }
-    return withYachtPagePriority(() => getYachtDetail(id, signal, { fresh }));
+    return withYachtPagePriority(() => getYachtDetail(id, signal, { fresh: fresh || outerCache }));
   };
   try {
     return await read();
@@ -181,8 +182,44 @@ export async function refreshProductionPilotYacht(id: string): Promise<{
   }
 }
 
+// Shared page detail lookup before admission to the per-instance request queue.
+// A staggered bucket bounds freshness even if Next revalidates stale entries.
+const sharedDetail = unstable_cache(async (id: string, bucket: number, simulation: boolean) => {
+  if (simulation && process.env.VERCEL_ENV === "preview" && id === FIXTURE_ID) {
+    console.info("[cya-preview-queue] cache miss", { bucket });
+    return liveDetail(id, false, "warm");
+  }
+  const yacht = await liveDetail(id, false, null, true);
+  if (!yacht || yacht.viewyacht_show === false) {
+    throw new CyaApiError("Yacht not found.", 404, "yacht_not_found");
+  }
+  if (typeof yacht.yachtName !== "string" || !yacht.yachtName.trim() ||
+      (yacht.id != null && yacht.id !== id) || (yacht._id != null && yacht._id !== id)) {
+    throw new CyaApiError("Unverified yacht detail.", 502, "invalid_yacht");
+  }
+  return yacht;
+}, ["mcc-public-yacht-detail-v1"], { revalidate: 300 });
+
+const pending = new Map<string, Promise<Yacht>>();
+function readCatalogue(id: string, simulation = false): Promise<Yacht> {
+  const normalized = id.toLowerCase();
+  const offset = parseInt(normalized.slice(-6), 16) % REFRESH_AFTER_MS;
+  const bucket = Math.floor((Date.now() + offset) / REFRESH_AFTER_MS);
+  const key = normalized + ":" + bucket + ":" + simulation;
+  const inflight = pending.get(key);
+  if (inflight) return inflight;
+  const result = sharedDetail(normalized, bucket, simulation).finally(() => pending.delete(key));
+  pending.set(key, result);
+  return result;
+}
+
 export async function loadPreviewYachtDetail(id: string, fixtureRequest?: string): Promise<Yacht> {
   if (process.env.VERCEL_ENV === "preview" && id === FIXTURE_ID) {
+    if (fixtureRequest === "queue") {
+      const reads = Array.from({ length: 20 }, () => readCatalogue(id, true));
+      if (!reads.every(read => read === reads[0])) throw new Error("Detail reads were not shared");
+      return reads[0];
+    }
     if (fixtureRequest === "offline") throw new CyaApiError("Preview upstream unavailable", 503, "preview_offline");
     if (fixtureRequest === "gone") throw new CyaApiError("Yacht not found.", 404, "yacht_not_found");
     if (fixtureRequest === "retry") return liveDetail(id, false, "retry");
@@ -194,7 +231,7 @@ export async function loadPreviewYachtDetail(id: string, fixtureRequest?: string
     ? loadLoomaDetail(production, id.toLowerCase())
     : loadBviPilotDetail(production, id.toLowerCase());
   const db = previewDatabase();
-  if (!db) return liveDetail(id, false, fixture);
+  if (!db) return fixture ? liveDetail(id, false, fixture) : readCatalogue(id);
   const yachtId = id.toLowerCase();
   const { data, error } = await db.from("cya_yacht_detail_cache")
     .select("payload,verified_at,withdrawn").eq("cya_id", yachtId).maybeSingle();
