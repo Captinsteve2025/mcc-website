@@ -14,6 +14,9 @@ export function CyaSpecialsBrowser({ savedOffers, onChoose, onManual }: {
   onManual: () => void;
 }) {
   const [specials, setSpecials] = useState<CyaListedSpecial[] | null>(null);
+  const [areas, setAreas] = useState<string[]>([]);
+  const [busy, setBusy] = useState(true);
+  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [search, setSearch] = useState("");
@@ -24,26 +27,35 @@ export function CyaSpecialsBrowser({ savedOffers, onChoose, onManual }: {
     const controller = new AbortController();
     async function load() {
       try {
-        const response = await fetch(attempt ? "/api/admin/special-offers/cya?refresh=1" : "/api/admin/special-offers/cya", {
+        const response = await fetch(`/api/admin/special-offers/cya?includeAreas=1${attempt ? "&refresh=1" : ""}`, {
           cache: "no-store",
           signal: controller.signal,
         });
+        if (controller.signal.aborted) return;
         if (response.status === 403) {
+          setSpecials(null);
+          setAreas([]);
           setError("Staff access expired. Log in again to browse CYA specials.");
           return;
         }
         if (!response.ok) throw new Error();
-        const result: CyaListedSpecial[] = await response.json();
-        if (!controller.signal.aborted) setSpecials(result);
+        const result: { offers: CyaListedSpecial[]; areas: string[]; message: string } = await response.json();
+        if (controller.signal.aborted) return;
+        const options = [...new Set([...result.areas, ...result.offers.flatMap(item => item.areas)])].sort();
+        setAreas(options);
+        setArea(current => options.includes(current) ? current : "");
+        setSpecials(result.offers);
+        setMessage(result.message || (attempt ? "CYA specials and yacht catalogue refreshed." : ""));
       } catch {
         if (!controller.signal.aborted) setError("CYA specials could not be loaded. Try again or enter an offer manually.");
+      } finally {
+        if (!controller.signal.aborted) setBusy(false);
       }
     }
     void load();
     return () => controller.abort();
   }, [attempt]);
 
-  const areas = [...new Set(specials?.flatMap(special => special.areas))].sort((a, b) => a.localeCompare(b));
   const query = search.trim().toLowerCase();
   const visible = specials?.filter(special =>
     (!area || special.areas.includes(area))
@@ -56,40 +68,33 @@ export function CyaSpecialsBrowser({ savedOffers, onChoose, onManual }: {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold" id="cya-specials">CYA specials</h2>
         <div className="flex flex-wrap gap-2">
-          <Button type="button" disabled={!specials && !error} onClick={() => {
+          <Button type="button" disabled={busy} onClick={() => {
             setError("");
-            setSpecials(null);
-            setArea(""); setSearch(""); setTiming("");
+            setBusy(true);
             setAttempt(current => current + 1);
-          }}>Refresh from CYA</Button>
+          }}>{busy && attempt ? "Refreshing…" : "Refresh from CYA"}</Button>
           <Button type="button" variant="outline" onClick={onManual}>Enter manually</Button>
         </div>
       </div>
       <p className="mb-4 text-sm text-[#061625]/75">Refresh updates this list only. Select an offer to review its terms and dates before saving.</p>
-      <div className="sr-only" aria-live="polite">
-        {attempt > 0 && specials && "CYA list refreshed."}
-      </div>
-      {error ? (
-        <div className="space-y-3">
-          <p role="alert" className="text-sm">{error}</p>
-          <Button type="button" variant="outline" onClick={() => {
-            setError("");
-            setAttempt(current => current + 1);
-          }}>Retry CYA</Button>
-        </div>
-      ) : !visible ? <p role="status" className="text-sm">Loading CYA specials…</p> : (
+      {error && <p role="alert" className="mb-3 text-sm font-medium">
+        {error} {specials?.length ? "Showing the previous list. Refresh before selecting an offer." : ""}
+      </p>}
+      {!busy && !error && message && <p role="status" className="mb-3 text-sm">{message}</p>}
+      {busy && <p role="status" className="text-sm">Loading CYA specials…</p>}
+      {visible && (
         <>
           <div className="grid gap-3 text-sm font-medium sm:grid-cols-2 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
             <label className="min-w-0 sm:col-span-2 xl:col-span-1">Search specials
               <Input className="mt-1" type="search" placeholder="Yacht or offer name" value={search} onChange={event => setSearch(event.target.value)} />
             </label>
-            <div className="min-w-0">
+            {areas.length > 0 && <div className="min-w-0">
               <label htmlFor="cya-specials-area">Cruising area</label>
               <select id="cya-specials-area" className={filterClass} value={area} onChange={event => setArea(event.target.value)}>
                 <option value="">All cruising areas</option>
                 {areas.map(name => <option key={name}>{name}</option>)}
               </select>
-            </div>
+            </div>}
             <div className="min-w-0">
               <label htmlFor="cya-specials-timing">Timing</label>
               <select id="cya-specials-timing" className={filterClass} value={timing} onChange={event => setTiming(event.target.value)}>
@@ -99,9 +104,12 @@ export function CyaSpecialsBrowser({ savedOffers, onChoose, onManual }: {
               </select>
             </div>
           </div>
-          <p role="status" className="mt-4 text-sm text-[#061625]/75">
+          {!!specials?.length && <p role="status" className="mt-4 text-sm text-[#061625]/75">
             {visible.length ? `${visible.length} ${visible.length === 1 ? "special" : "specials"}` : "No specials match these filters."}
-          </p>
+            {!visible.length && <button type="button" className="ml-2 underline" onClick={() => {
+              setSearch(""); setArea(""); setTiming("");
+            }}>Clear filters</button>}
+          </p>}
           <ul className="mt-2 divide-y divide-[#061625]/10">
             {visible.map((special, index) => {
               const saved = special.id ? savedOffers.find(offer =>
@@ -128,6 +136,7 @@ export function CyaSpecialsBrowser({ savedOffers, onChoose, onManual }: {
                   </div>
                   <Button
                     type="button" variant="outline"
+                    disabled={busy || !!error}
                     aria-label={`${action} for ${special.yachtName}${special.title ? `, ${special.title}` : ""}, CYA start ${special.start}`}
                     onClick={() => {
                       if (!saved && similar && !window.confirm("A similar offer exists for this yacht. Start a separate draft?")) return;

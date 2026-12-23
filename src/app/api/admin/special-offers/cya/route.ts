@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { excludesCrewedCharter, isCaribbeanCruisingArea } from "@/app/charters/featured-yachts";
-import { cyaFetch, getYachtDetail, yachtSeasonAreaNames } from "@/lib/cya";
-import { candidateFromCatalogue, fetchFullCatalogue } from "@/lib/similar-yachts";
+import { cyaFetch, getOperatingAreas, getYachtDetail, yachtSeasonAreaNames } from "@/lib/cya";
+import { candidateFromCatalogue, extractAreaNames, fetchFullCatalogue, refreshSpecialsCatalogue } from "@/lib/similar-yachts";
 import { collectGallery, str } from "@/lib/yacht-detail";
 import { getSpecialOfferYachtId, type CyaListedSpecial, type CyaOfferSource } from "@/lib/special-offers";
 import { getSpecialOffersDatabase } from "@/lib/special-offers-server";
@@ -42,17 +42,29 @@ function isDate(value: string) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-async function listSpecials(fresh: boolean): Promise<CyaListedSpecial[]> {
+async function listSpecials(fresh: boolean) {
   const today = islandDate.format(new Date());
-  const specials = (await loadSpecials(fresh)).filter(({ start, end, title, details }) =>
+  const rows = await loadSpecials(true);
+  const specials = rows.filter(({ start, end, title, details }) =>
     isDate(start) && end !== null && (!end || (isDate(end) && end >= today && end >= start))
     && !adminTestTitle.test(title) && !brokerTerms.test(`${title} ${details}`),
   );
-  if (!specials.length) return [];
+  const catalogueAreas = new Set<string>();
+  if (!specials.length) {
+    return { offers: [], areas: [], message: rows.length
+      ? "No eligible active or upcoming specials in the CYA response."
+      : "CYA returned no readable specials. Try refreshing again." };
+  }
 
   const ids = new Set(specials.map(offer => offer.yachtId));
-  const yachts = new Map((await fetchFullCatalogue()).flatMap(record => {
+  const catalogue = await (fresh ? refreshSpecialsCatalogue() : fetchFullCatalogue());
+  let matched = 0;
+  const yachts = new Map(catalogue.flatMap(record => {
+    for (const area of extractAreaNames(record.seasonAreas)) {
+      if (isCaribbeanCruisingArea(area)) catalogueAreas.add(area);
+    }
     if (typeof record.id !== "string" || !ids.has(record.id.toLowerCase())) return [];
+    matched++;
     if (record.viewyacht_show === false || excludesCrewedCharter(record)) return [];
     const yacht = candidateFromCatalogue(record);
     const areas = yacht?.regions.filter(isCaribbeanCruisingArea);
@@ -75,11 +87,16 @@ async function listSpecials(fresh: boolean): Promise<CyaListedSpecial[]> {
       timing: offer.start > today ? "upcoming" : "active",
     }];
   });
-  return listed.sort((a, b) => {
+  console.info("[admin-cya-specials]", { fresh, rows: rows.length, eligible: specials.length,
+    catalogue: catalogue.length, matched, listed: listed.length });
+  listed.sort((a, b) => {
     if (a.timing !== b.timing) return a.timing === "active" ? -1 : 1;
     const byDate = a.timing === "active" ? b.start.localeCompare(a.start) : a.start.localeCompare(b.start);
     return byDate || a.yachtName.localeCompare(b.yachtName);
   });
+  return { offers: listed, areas: [...catalogueAreas], message: listed.length ? "" : matched
+    ? "No matched yachts qualified for Caribbean or Bahamas crewed specials."
+    : "CYA specials could not be matched to the yacht catalogue. Refresh to retry." };
 }
 
 export async function GET(request: NextRequest) {
@@ -90,7 +107,15 @@ export async function GET(request: NextRequest) {
   const yacht = request.nextUrl.searchParams.get("yacht");
   if (yacht === null) {
     try {
-      return NextResponse.json(await listSpecials(request.nextUrl.searchParams.get("refresh") === "1"), { headers: noStore });
+      const result = await listSpecials(request.nextUrl.searchParams.get("refresh") === "1");
+      if (!request.nextUrl.searchParams.has("includeAreas")) {
+        return NextResponse.json(result.offers, { headers: noStore });
+      }
+      if (!result.areas.length) {
+        const operating = await getOperatingAreas().catch(() => []);
+        result.areas = operating.map(area => area.name).filter(isCaribbeanCruisingArea);
+      }
+      return NextResponse.json(result, { headers: noStore });
     } catch {
       return NextResponse.json({ error: "CYA specials could not be loaded." }, { status: 503, headers: noStore });
     }
