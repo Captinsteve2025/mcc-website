@@ -1,3 +1,4 @@
+import { readSpecialsList } from "@/lib/parse-cya-specials";
 import { NextResponse, type NextRequest } from "next/server";
 import { excludesCrewedCharter, isCaribbeanCruisingArea } from "@/app/charters/featured-yachts";
 import { cyaFetch, getOperatingAreas, getYachtDetail, yachtSeasonAreaNames } from "@/lib/cya";
@@ -15,24 +16,11 @@ const islandDate = new Intl.DateTimeFormat("en-CA", {
 const brokerTerms = /\b(?:commissions?|broker[\s-]+(?:only|comms)|agents?[\s-]+only|fam(?:iliari[sz]ation)?[\s-]+trip)\b/i;
 const adminTestTitle = /^\s*(?:this is a )?test from admin[.!]?\s*$/i;
 
-async function loadSpecials(fresh = false) {
-  const result = await cyaFetch<{ specials?: unknown[] }>("/specials", {
-    revalidate: fresh ? 0 : 300,
-    signal: AbortSignal.timeout(4500),
-  });
-  if (!Array.isArray(result?.specials)) throw new Error("CYA did not return a specials list.");
-  return result.specials.flatMap(value => {
-    if (!value || typeof value !== "object") return [];
-    const { yachtId, specialId, specialTitle, specialDetails, start_date, end_date } = value as Record<string, unknown>;
-    if (typeof yachtId !== "string" || !/^[a-f0-9]{24}$/i.test(yachtId)) return [];
-    const title = str(specialTitle) ?? "";
-    const details = str(specialDetails) ?? "";
-    if (!title && !details) return [];
-    const end = typeof end_date === "string" ? end_date.trim() : end_date == null ? "" : null;
-    return [{
-      yachtId: yachtId.toLowerCase(), id: str(specialId), title, details,
-      start: str(start_date) ?? "", end,
-    }];
+function loadSpecials() {
+  const signal = AbortSignal.timeout(9000);
+  return readSpecialsList(async () => {
+    const result = await cyaFetch<{ specials?: unknown }>("/specials", { revalidate: 0, signal });
+    return result?.specials;
   });
 }
 
@@ -44,16 +32,18 @@ function isDate(value: string) {
 
 async function listSpecials(fresh: boolean) {
   const today = islandDate.format(new Date());
-  const rows = await loadSpecials(true);
+  const { rows, counts } = await loadSpecials();
+  const report = `CYA sent ${counts.received} records. ${rows.length} readable. ${counts.invalidYacht} invalid yacht IDs, ${counts.missingText} missing offer text, ${counts.malformed} malformed records.`;
   const specials = rows.filter(({ start, end, title, details }) =>
     isDate(start) && end !== null && (!end || (isDate(end) && end >= today && end >= start))
     && !adminTestTitle.test(title) && !brokerTerms.test(`${title} ${details}`),
   );
   const catalogueAreas = new Set<string>();
   if (!specials.length) {
-    return { offers: [], areas: [], message: rows.length
-      ? "No eligible active or upcoming specials in the CYA response."
-      : "CYA returned no readable specials. Try refreshing again." };
+    const message = !counts.received
+      ? "The CYA specials feed returned an empty list twice. Availability is unconfirmed. Your saved offers are unchanged."
+      : !rows.length ? report : report + " None passed the date and content checks.";
+    return { offers: [], areas: [], message };
   }
 
   const ids = new Set(specials.map(offer => offer.yachtId));
@@ -94,7 +84,7 @@ async function listSpecials(fresh: boolean) {
     const byDate = a.timing === "active" ? b.start.localeCompare(a.start) : a.start.localeCompare(b.start);
     return byDate || a.yachtName.localeCompare(b.yachtName);
   });
-  return { offers: listed, areas: [...catalogueAreas], message: listed.length ? "" : matched
+  return { offers: listed, areas: [...catalogueAreas], message: listed.length ? report : matched
     ? "No matched yachts qualified for Caribbean or Bahamas crewed specials."
     : "CYA specials could not be matched to the yacht catalogue. Refresh to retry." };
 }
@@ -117,6 +107,7 @@ export async function GET(request: NextRequest) {
       }
       return NextResponse.json(result, { headers: noStore });
     } catch {
+      console.warn("[admin-cya-specials] List request failed");
       return NextResponse.json({ error: "CYA specials could not be loaded." }, { status: 503, headers: noStore });
     }
   }
@@ -126,13 +117,13 @@ export async function GET(request: NextRequest) {
 
   const [detail, specials] = await Promise.allSettled([
     getYachtDetail(id, AbortSignal.timeout(4500)),
-    loadSpecials(true),
+    loadSpecials(),
   ]);
 
   const record = detail.status === "fulfilled" ? detail.value : null;
   const name = str(record?.yachtName);
   const image = record ? collectGallery(record).find(item => item.src.startsWith("https://"))?.src : undefined;
-  const rows = specials.status === "fulfilled" ? specials.value : null;
+  const rows = specials.status === "fulfilled" && specials.value.rows.length ? specials.value.rows : null;
   const offers = (rows ?? []).filter(offer => offer.yachtId === id).map(({ id, title, details, start, end }) =>
     ({ id, title, details, start, end: end ?? "" }),
   );

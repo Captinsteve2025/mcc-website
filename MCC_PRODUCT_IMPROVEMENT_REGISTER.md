@@ -483,3 +483,7 @@ Preview candidate. Staff can filter and search saved offers, refresh the CYA lis
 ### CYA specials refresh (23 December 2026, preview)
 
 Staff refresh reads current specials and a fresh catalogue. Area choices come from the catalogue or CYA operating areas independently of matching offers. Empty results explain the filtering stage. A failed refresh leaves the previous list visible with selection disabled. No changes to publication or saved offers.
+
+### CYA specials response diagnostics (23 December 2026, preview)
+
+Report received and rejected records before eligibility checks. Retry an empty list once within a shared timeout. Log counts only. Accept trimmed yacht IDs, explicit yacht_id fields and MongoDB ObjectId wrappers. Production response shape remains unverified.
