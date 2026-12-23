@@ -41,3 +41,14 @@ export async function saveSpecialOffer(form: SpecialOfferFields, revision: Pick<
   if (!result.data) return { error: "This offer changed or your access expired. Reload before trying again." };
   return { offer: result.data as SpecialOffer };
 }
+
+export async function deleteSpecialOffer(revision: Pick<SpecialOffer, "id" | "updated_at">) {
+  const database = await getSpecialOffersDatabase();
+  if (!database) return { error: "Staff access expired. Sign in again." };
+  const { data, error } = await database.from("mcc_special_offers")
+    .delete().eq("id", revision.id).eq("updated_at", revision.updated_at)
+    .select("id").maybeSingle();
+  if (error) return { error: "Delete failed. You can archive this offer instead." };
+  if (!data) return { error: "Offer changed or deletion is unavailable. Reload and check the saved offer." };
+  return { error: null };
+}

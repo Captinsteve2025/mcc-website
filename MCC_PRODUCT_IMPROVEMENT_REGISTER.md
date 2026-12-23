@@ -475,3 +475,7 @@ Preview candidate. Move catalogue cache hits ahead of the rate gate, coalesce si
 ### CYA calendar and featured crew protection (23 December 2026)
 
 Preview candidate. Share successful calendar reads in staggered five-minute windows ahead of the rate gate. Merge local ranges separately. Crew verification yields at 27 admissions, search retains 32, yacht-page reads 35 and detail reads 40. Reduce crew batches, retry transient failures once and retain the verified featured list on incomplete refresh. Queue logs distinguish time spent waiting from time until the next slot. No changes to the database pilot, redirects or firewall. Live provider and commercial verification pending.
+
+### Special offers management (23 December 2026)
+
+Preview candidate. Staff can filter and search saved offers, refresh the CYA list without editing saved terms, review duplicate titles and restore archived offers as drafts. Expired approved offers automatically appear in both Expired and Archived using BVI dates. Manual homepage choices come first, followed by approved Crewed Charters offers in deadline order with one card per yacht. Permanent deletion requires the staff-only delete migration and confirmation. Staff workflow and production verification pending.
