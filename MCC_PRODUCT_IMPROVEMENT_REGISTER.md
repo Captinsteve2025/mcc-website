@@ -471,3 +471,7 @@ Preview candidate. Retry a transient detail read once within the same deadline, 
 ### CYA request queue (23 December 2026)
 
 Preview candidate. Move catalogue cache hits ahead of the rate gate, coalesce simultaneous yacht reads and reserve five of forty slots for primary details. The existing 20 BVI and LOOMA refresh paths remain separate. Verify queue behaviour, preview recovery and live data independently.
+
+### CYA calendar and featured crew protection (23 December 2026)
+
+Preview candidate. Share successful calendar reads in staggered five-minute windows ahead of the rate gate. Merge local ranges separately. Crew verification yields at 27 admissions, search retains 32, yacht-page reads 35 and detail reads 40. Reduce crew batches, retry transient failures once and retain the verified featured list on incomplete refresh. Queue logs distinguish time spent waiting from time until the next slot. No changes to the database pilot, redirects or firewall. Live provider and commercial verification pending.

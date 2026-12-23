@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { getYachtDetail, type Yacht } from "../../lib/cya";
+import { CyaApiError, getYachtDetail, withCrewCheckPriority, type Yacht } from "../../lib/cya";
 import { homepageOfferTimings, timeOfferStep } from "../../lib/homepage-offer-timings";
 import { candidateFromCatalogue, fetchFullCatalogue, lengthToFeet } from "../../lib/similar-yachts";
 import { parseCrew } from "../../lib/yacht-detail";
@@ -62,7 +62,20 @@ export function selectFeaturedCandidates(catalogue: Yacht[], style: FeaturedChar
 
 const pendingCrewChecks = new Map<string, Promise<boolean>>();
 
-function checkPublishedCrew(id: string): Promise<boolean> {
+async function readPublishedCrew(id: string) {
+  try {
+    return hasPublishedCharterCrew(await getYachtDetail(id));
+  } catch (error) {
+    // Only retry a transient
+    // transport failure, once, through the same background rate gate.
+    const transient = (error instanceof TypeError && error.message === "fetch failed") ||
+      (error instanceof CyaApiError && [502, 504].includes(error.status) && !error.retryAfterSeconds);
+    if (!transient) throw error;
+    return hasPublishedCharterCrew(await getYachtDetail(id));
+  }
+}
+
+function checkPublishedCrew(id: string, featured: boolean): Promise<boolean> {
   const pending = pendingCrewChecks.get(id);
   if (pending) {
     const timings = homepageOfferTimings.getStore()?.crew;
@@ -70,7 +83,8 @@ function checkPublishedCrew(id: string): Promise<boolean> {
     return pending;
   }
 
-  const result = getYachtDetail(id).then(hasPublishedCharterCrew).finally(() => {
+  const read = featured ? withCrewCheckPriority(() => readPublishedCrew(id)) : readPublishedCrew(id);
+  const result = read.finally(() => {
     pendingCrewChecks.delete(id);
   });
   pendingCrewChecks.set(id, result);
@@ -84,18 +98,25 @@ async function collectPublishedCrews<T extends { id: string }>(candidates: T[], 
   const confirmed: T[] = [];
   if (target <= 0) return { confirmed, crewCheckFailed: false };
 
-  const batchSize = Math.min(target, 6);
+  const batchSize = count === undefined ? 6 : Math.min(target, 3);
   const timings = homepageOfferTimings.getStore()?.crew;
   let crewCheckFailed = false;
-  for (let i = 0; i < shortlisted.length && confirmed.length < target; i += batchSize) {
-    const batch = shortlisted.slice(i, i + batchSize);
+  for (let i = 0; i < shortlisted.length && confirmed.length < target;) {
+    const batch = shortlisted.slice(i, i + Math.min(batchSize, target - confirmed.length));
+    i += batch.length;
     const results = await timeOfferStep(
-      () => Promise.allSettled(batch.map(async (yacht) => await checkPublishedCrew(yacht.id) ? yacht : null)),
+      () => Promise.allSettled(batch.map(async (yacht) => await checkPublishedCrew(yacht.id, count !== undefined) ? yacht : null)),
       timings && ((ms) => { timings.batches.push({ checks: batch.length, elapsedMs: ms }); }),
     );
     for (const result of results) {
-      if (result.status === "rejected") crewCheckFailed = true;
-      else if (result.value) confirmed.push(result.value);
+      if (result.status === "rejected") {
+        const error = result.reason;
+        crewCheckFailed = true;
+        if (error instanceof CyaApiError && (error.status === 429 || error.code === "queue_capacity")) {
+          // Finish processing this batch but avoid adding more load.
+          i = shortlisted.length;
+        }
+      } else if (result.value) confirmed.push(result.value);
     }
   }
 
