@@ -16,7 +16,7 @@ const catalogueFields = [
 ] as const;
 
 type Yacht = Record<string, unknown>;
-type FixtureMode = "warm" | "timeout" | "uncached" | null;
+type FixtureMode = "retry" | "warm" | "timeout" | "uncached" | null;
 const FIXTURE_ID = "aaaaaaaaaaaaaaaaaaaaaaaa";
 const LOOMA_ID = LOOMA_CYA_ID;
 
@@ -78,7 +78,7 @@ async function liveDetail(id: string, fresh = false, fixture: FixtureMode = null
   if (fixture === "warm") {
     return { id, yachtName: "Fixture Catamaran", yachtType: "catamaran", lenght: 60, units: "ft", pax: 10, cabins: 4 };
   }
-  if (fixture) {
+  if (fixture && fixture !== "retry") {
     console.info("[cya-cache-preview-fixture] yacht detail stalled", { id, fixture });
     try {
       await delay(60_000, undefined, { signal });
@@ -87,7 +87,26 @@ async function liveDetail(id: string, fresh = false, fixture: FixtureMode = null
       signal.throwIfAborted();
     }
   }
-  return withYachtPagePriority(() => getYachtDetail(id, signal, { fresh }));
+  let attempt = 0;
+  const read = () => {
+    if (fixture === "retry") {
+      if (++attempt === 1) throw new TypeError("fetch failed");
+      return liveDetail(id, false, "warm");
+    }
+    return withYachtPagePriority(() => getYachtDetail(id, signal, { fresh }));
+  };
+  try {
+    return await read();
+  } catch (error) {
+    // Only retry a foreground transport failure or transient gateway response.
+    // Reuse the original deadline and CYA rate gate. cyaFetch owns 429 retries.
+    const transient = (error instanceof TypeError && error.message === "fetch failed") ||
+      (error instanceof CyaApiError && [502, 503, 504].includes(error.status) &&
+        !error.retryAfterSeconds && error.code !== "missing_config" && error.code !== "invalid_base_url");
+    if (fresh || signal.aborted || !transient) throw error;
+    await delay(200 + Math.floor(Math.random() * 200), undefined, { signal });
+    return read();
+  }
 }
 
 function logFailure(id: string, stage: string, error: unknown) {
@@ -163,6 +182,11 @@ export async function refreshProductionPilotYacht(id: string): Promise<{
 }
 
 export async function loadPreviewYachtDetail(id: string, fixtureRequest?: string): Promise<Yacht> {
+  if (process.env.VERCEL_ENV === "preview" && id === FIXTURE_ID) {
+    if (fixtureRequest === "offline") throw new CyaApiError("Preview upstream unavailable", 503, "preview_offline");
+    if (fixtureRequest === "gone") throw new CyaApiError("Yacht not found.", 404, "yacht_not_found");
+    if (fixtureRequest === "retry") return liveDetail(id, false, "retry");
+  }
   const fixture = fixtureMode(id, fixtureRequest);
   if (fixture === "uncached") return liveDetail(id, false, fixture);
   const production = productionDatabase(id.toLowerCase());

@@ -55,7 +55,12 @@ export async function GET(request: Request) {
   }
   const failed = outcomes.filter(item => item.result === "failed").length;
   const withdrawn = outcomes.filter(item => item.result === "withdrawn").length;
-  console.info("[cya-pilot-refresh]", { total: ids.length, failed, withdrawn, refreshed: ids.length - failed - withdrawn });
+  console.info("[cya-pilot-refresh]", {
+    total: ids.length, failed, withdrawn, refreshed: ids.length - failed - withdrawn,
+    bviFleet: ids.length > 1 ? BVI_PILOT_IDS.length : 0, bviBatch: ids.length - 1,
+    rotationSlot: slot + 1, rotationSlots: 4, loomaIncluded: true,
+    refreshedIds: outcomes.filter(item => item.result === "refreshed").map(item => item.id),
+  });
   return NextResponse.json({
     status: failed ? "partial_failure" : "ok",
     total: ids.length,
