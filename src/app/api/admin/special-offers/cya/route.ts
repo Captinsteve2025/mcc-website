@@ -15,9 +15,9 @@ const islandDate = new Intl.DateTimeFormat("en-CA", {
 const brokerTerms = /\b(?:commissions?|broker[\s-]+(?:only|comms)|agents?[\s-]+only|fam(?:iliari[sz]ation)?[\s-]+trip)\b/i;
 const adminTestTitle = /^\s*(?:this is a )?test from admin[.!]?\s*$/i;
 
-async function loadSpecials() {
+async function loadSpecials(fresh = false) {
   const result = await cyaFetch<{ specials?: unknown[] }>("/specials", {
-    revalidate: 300,
+    revalidate: fresh ? 0 : 300,
     signal: AbortSignal.timeout(4500),
   });
   if (!Array.isArray(result?.specials)) throw new Error("CYA did not return a specials list.");
@@ -42,9 +42,9 @@ function isDate(value: string) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-async function listSpecials(): Promise<CyaListedSpecial[]> {
+async function listSpecials(fresh: boolean): Promise<CyaListedSpecial[]> {
   const today = islandDate.format(new Date());
-  const specials = (await loadSpecials()).filter(({ start, end, title, details }) =>
+  const specials = (await loadSpecials(fresh)).filter(({ start, end, title, details }) =>
     isDate(start) && end !== null && (!end || (isDate(end) && end >= today && end >= start))
     && !adminTestTitle.test(title) && !brokerTerms.test(`${title} ${details}`),
   );
@@ -90,7 +90,7 @@ export async function GET(request: NextRequest) {
   const yacht = request.nextUrl.searchParams.get("yacht");
   if (yacht === null) {
     try {
-      return NextResponse.json(await listSpecials(), { headers: noStore });
+      return NextResponse.json(await listSpecials(request.nextUrl.searchParams.get("refresh") === "1"), { headers: noStore });
     } catch {
       return NextResponse.json({ error: "CYA specials could not be loaded." }, { status: 503, headers: noStore });
     }
@@ -101,7 +101,7 @@ export async function GET(request: NextRequest) {
 
   const [detail, specials] = await Promise.allSettled([
     getYachtDetail(id, AbortSignal.timeout(4500)),
-    loadSpecials(),
+    loadSpecials(true),
   ]);
 
   const record = detail.status === "fulfilled" ? detail.value : null;

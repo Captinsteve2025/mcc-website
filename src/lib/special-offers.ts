@@ -50,3 +50,38 @@ export function getSpecialOfferYachtId(input: string) {
     return null;
   }
 }
+
+const bviDate = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Tortola", year: "numeric", month: "2-digit", day: "2-digit",
+});
+
+export function offerDay() {
+  return bviDate.format(new Date());
+}
+
+export function offerState(offer: SpecialOfferFields, today: string) {
+  if (offer.status === "withdrawn") return "Archived";
+  if (offer.status === "draft") return "Draft";
+  if ((offer.booking_deadline && offer.booking_deadline < today) ||
+      (offer.travel_end && offer.travel_end < today)) return "Expired";
+  return "Active";
+}
+
+export function offerTitleKey(title: string) {
+  return title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+// Input is the approved public feed, ordered by deadline. Only offers
+// already published on Crewed Charters can fill an unassigned slot.
+export function homepageOffers<T extends Pick<SpecialOfferFields, "yacht_id" | "on_homepage" | "on_crewed_page">>(offers: T[]): T[] {
+  const cards: T[] = [];
+  for (const pinned of [true, false]) {
+    for (const offer of offers) {
+      if (offer.on_homepage !== pinned || (!pinned && !offer.on_crewed_page)) continue;
+      if (cards.some(card => card.yacht_id === offer.yacht_id)) continue;
+      cards.push(offer);
+      if (cards.length === 3) return cards;
+    }
+  }
+  return cards;
+}
