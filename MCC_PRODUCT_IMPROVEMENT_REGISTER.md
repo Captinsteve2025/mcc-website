@@ -463,3 +463,7 @@ Catalogue yacht pages give the recommendations section three seconds to load. Wh
 The main catalogue yacht lookup and live availability can use eight reserved CYA request slots per server instance. Background work shares the same 40-request window. Aquanimity and ATLAS render their verified hero and gallery photos immediately. They use live photos when available within three seconds and keep the verified set when the lookup times out or provides no usable images. Preview verification and production release are tracked separately.
 
 The Managed Yachts directory starts with verified photos for all 12 yachts in the full-management register. The cards keep the same photo dimensions while CYA responds and retain their verified photos on a failed or slow lookup. Live verification still removes yachts when CYA confirms a mismatched or unpublished listing.
+
+### Yacht detail recovery and BVI rotation reporting (23 December 2026)
+
+Preview candidate. Retry a transient detail read once within the same deadline, retain confirmed 404s and offer recovery links if no verified details are available. Log the BVI batch, fleet and successful IDs alongside LOOMA. Preview and production verification pending.
