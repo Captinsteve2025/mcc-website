@@ -479,3 +479,7 @@ Preview candidate. Share successful calendar reads in staggered five-minute wind
 ### Special offers management (23 December 2026)
 
 Preview candidate. Staff can filter and search saved offers, refresh the CYA list without editing saved terms, review duplicate titles and restore archived offers as drafts. Expired approved offers automatically appear in both Expired and Archived using BVI dates. Manual homepage choices come first, followed by approved Crewed Charters offers in deadline order with one card per yacht. Permanent deletion requires the staff-only delete migration and confirmation. Staff workflow and production verification pending.
+
+### CYA specials refresh (23 December 2026, preview)
+
+Staff refresh reads current specials and a fresh catalogue. Area choices come from the catalogue or CYA operating areas independently of matching offers. Empty results explain the filtering stage. A failed refresh leaves the previous list visible with selection disabled. No changes to publication or saved offers.
