@@ -90,3 +90,9 @@
   .actions { flex-direction: column; align-items: flex-start; }
   .actions button { min-width: 16rem; }
 }
+
+@media (min-width: 1121px) {
+  .description { max-width: 25rem; }
+  .hero { min-height: 50vw; }
+  .copy { padding-top: 9rem; padding-bottom: 4.25rem; }
+}

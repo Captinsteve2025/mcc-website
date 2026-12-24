@@ -98,8 +98,11 @@ const memoryCache = new Map<string, { data: unknown; expiresAt: number }>();
 // Per-instance sliding-window guard: 40 requests/60s, below CYA's 60/min.
 const INSTANCE_MAX_REQUESTS_PER_MINUTE = 40;
 const YACHT_PAGE_RESERVED_REQUESTS = 8;
+// Crew verification yields before other background work. Search keeps
+// its previous allowance. Primary details retain the final five slots.
+const CREW_RESERVED_REQUESTS = 13;
 const requestTimestamps: number[] = [];
-type CyaRequestPriority = "background" | "yacht-page" | "detail";
+type CyaRequestPriority = "background" | "yacht-page" | "detail" | "crew-check";
 const DETAIL_RESERVED = 5;
 const cyaRequestPriority = new AsyncLocalStorage<CyaRequestPriority>();
 const readSignal = new AsyncLocalStorage<AbortSignal>();
@@ -114,12 +117,17 @@ export function withYachtPagePriority<T>(load: () => Promise<T>): Promise<T> {
   return cyaRequestPriority.run("yacht-page", load);
 }
 
+export function withCrewCheckPriority<T>(load: () => Promise<T>): Promise<T> {
+  return cyaRequestPriority.run("crew-check", load);
+}
+
 async function waitForRateSlot(priority: CyaRequestPriority, timings?: OfferFetchTimings, signal?: AbortSignal): Promise<void> {
   // Preserve the 40/minute ceiling. Keep the last five slots for the
   // primary detail, even when availability and recommendations are busy.
   const limit = INSTANCE_MAX_REQUESTS_PER_MINUTE -
-    (priority === "detail" ? 0 : priority === "yacht-page" ? DETAIL_RESERVED : YACHT_PAGE_RESERVED_REQUESTS);
-  const queueBudget = priority === "detail" ? 3500 : priority === "yacht-page" ? 2500 : Infinity;
+    (priority === "detail" ? 0 : priority === "yacht-page" ? DETAIL_RESERVED :
+      priority === "crew-check" ? CREW_RESERVED_REQUESTS : YACHT_PAGE_RESERVED_REQUESTS);
+  const queueBudget = priority === "detail" ? 3500 : priority === "yacht-page" ? 2500 : priority === "crew-check" ? 1500 : Infinity;
   let queuedAt: number | undefined;
   try {
     for (;;) {
@@ -136,7 +144,7 @@ async function waitForRateSlot(priority: CyaRequestPriority, timings?: OfferFetc
       const nextSlotAt = requestTimestamps[requestTimestamps.length - limit] + 60_000;
       const remaining = queueBudget - (performance.now() - queuedAt);
       if (nextSlotAt - now > remaining || remaining <= 0) {
-        console.warn("[cya-queue]", { priority, depth: requestTimestamps.length, waitMs: nextSlotAt - now });
+        console.warn("[cya-queue]", { priority, depth: requestTimestamps.length, nextSlotMs: nextSlotAt - now, waitedMs: elapsedMs(queuedAt) });
         throw new CyaApiError("Local CYA queue at capacity", 503, "queue_capacity",
           Math.max(1, Math.ceil((nextSlotAt - now) / 1000)));
       }
@@ -262,12 +270,12 @@ export async function getOperatingAreasRaw(): Promise<unknown> {
 export type YachtSearchResponse = Record<string, unknown>;
 export type Yacht = Record<string, unknown>;
 
-export function searchYachts(body: Record<string, unknown>, signal?: AbortSignal): Promise<YachtSearchResponse> {
+export function searchYachts(body: Record<string, unknown>, signal?: AbortSignal, { fresh = false } = {}): Promise<YachtSearchResponse> {
   return cyaFetch<YachtSearchResponse>("/yachts_search", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
-    revalidate: 300,
+    revalidate: fresh ? 0 : 300,
     signal,
   });
 }
@@ -959,11 +967,8 @@ export async function resolveLegacyYachtId(legacyId: string): Promise<string | n
 }
 
 function parseCyaBookings(payload: { bookings?: unknown } | unknown[], fallbackYachtId: string): CyaBooking[] {
-  const list = Array.isArray(payload)
-    ? payload
-    : payload && typeof payload === "object" && Array.isArray((payload as { bookings?: unknown }).bookings)
-      ? (payload as { bookings: unknown[] }).bookings
-      : [];
+  const list = Array.isArray(payload) ? payload : payload?.bookings;
+  if (!Array.isArray(list)) throw new CyaApiError("Invalid bookings response", 502, "invalid_bookings");
   const today = new Date().toISOString().slice(0, 10);
   const bookings: CyaBooking[] = [];
   for (const raw of list) {
@@ -990,14 +995,14 @@ function parseCyaBookings(payload: { bookings?: unknown } | unknown[], fallbackY
   return bookings;
 }
 
-export async function getYachtBookings(yachtId: string): Promise<CyaBooking[]> {
+export async function getYachtBookings(yachtId: string, { fresh = false } = {}): Promise<CyaBooking[]> {
   // The catalogue id is valid in the bookings system (verified live), so it is
   // used directly. Only when CYA answers 404 ("Yacht not found") is the
   // legacy-id mapping attempted and the request retried with the resolved id.
   try {
     const payload = await cyaFetch<{ bookings?: unknown } | unknown[]>(
       `/bookings?yacht_id=${encodeURIComponent(yachtId)}`,
-      { revalidate: 300 }
+      { revalidate: fresh ? 0 : 300 }
     );
     return parseCyaBookings(payload, yachtId);
   } catch (err) {
@@ -1006,7 +1011,7 @@ export async function getYachtBookings(yachtId: string): Promise<CyaBooking[]> {
     if (!resolved || resolved === yachtId) throw err;
     const payload = await cyaFetch<{ bookings?: unknown } | unknown[]>(
       `/bookings?yacht_id=${encodeURIComponent(resolved)}`,
-      { revalidate: 300 }
+      { revalidate: fresh ? 0 : 300 }
     );
     return parseCyaBookings(payload, resolved);
   }

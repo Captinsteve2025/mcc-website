@@ -609,7 +609,7 @@ export async function loadYachtRecommendations(subject: SubjectProfile, signal?:
 // Walks every page of the live catalogue (never a single 100-record subset)
 // through the shared cached searchYachts client, so the per-instance rate
 // guard and Next fetch cache still apply.
-async function walkCatalogue(): Promise<CyaYacht[]> {
+async function walkCatalogue(signal?: AbortSignal): Promise<CyaYacht[]> {
   const timings = homepageOfferTimings.getStore()?.catalogue;
   const all: CyaYacht[] = [];
   const seen = new Set<string>();
@@ -620,7 +620,7 @@ async function walkCatalogue(): Promise<CyaYacht[]> {
   let total: number | null = null;
   for (let page = 1; page <= maxPages; page++) {
     const response = await timeOfferStep(
-      () => searchYachts({ page, limit: pageSize, searchTerm: "", filters: {} }),
+      () => searchYachts({ page, limit: pageSize, searchTerm: "", filters: {} }, signal, { fresh: !!signal }),
       timings && ((ms) => { timings.pageMs.push(ms); }),
     );
     if (!Array.isArray(response.yachts)) throw new Error("CYA did not return a catalogue page.");
@@ -638,7 +638,17 @@ async function walkCatalogue(): Promise<CyaYacht[]> {
     }
     if (all.length === previousSize || (total !== null ? readCount >= total : rows.length < observedPageSize)) break;
   }
+  if (signal && (!all.length || (total !== null && all.length < total))) {
+    throw new Error("Incomplete CYA catalogue");
+  }
   return all;
+}
+
+// Coalesce simultaneous staff refreshes without replacing the public cache.
+let refreshing: Promise<CyaYacht[]> | undefined;
+export function refreshSpecialsCatalogue() {
+  refreshing ??= walkCatalogue(AbortSignal.timeout(25_000)).finally(() => { refreshing = undefined; });
+  return refreshing;
 }
 
 let catalogue: { promise: Promise<CyaYacht[]>; expiresAt: number } | null = null;

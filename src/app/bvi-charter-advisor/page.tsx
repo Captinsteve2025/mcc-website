@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Heart, MessageCircle, MessagesSquare, Phone, Quote, Sailboat, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone, Quote } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Logo } from "@/components/Logo";
 import { CharterConcierge, ConciergeTrigger } from "@/components/concierge/CharterConcierge";
@@ -10,6 +10,7 @@ import { advisorFixtureMode } from "@/lib/concierge/preview";
 import { advisorPath } from "@/lib/concierge/favourites";
 import { canonicalUrl } from "@/lib/seo";
 import reviews from "../reviews/reviews.json";
+import PriceExamples from "./PriceExamples";
 import styles from "./advisor.module.css";
 
 const title = "BVI Crewed Yacht Charter Advisor | My Caribbean Charters";
@@ -30,9 +31,9 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  { Icon: SlidersHorizontal, title: "Tell us about your charter", detail: "Start with your group size. Add dates, budget and the things you love doing on the water." },
-  { Icon: Sailboat, title: "Discover your matches", detail: "See which yachts fit your plans, why they suit you and what a week aboard could cost." },
-  { Icon: Heart, title: "Save your Favourites", detail: "Compare yachts, share your shortlist and ask an MCC expert to check your dates." },
+  { title: "Tell us about your charter", detail: "Start with your group size. Add dates, budget and the things you love doing on the water." },
+  { title: "Discover your matches", detail: "See which yachts fit your plans, why they suit you and what a week aboard could cost." },
+  { title: "Save your Favourites", detail: "Compare yachts, share your shortlist and ask an MCC expert to check your dates." },
 ];
 
 const featuredReviews = ["Rickie Slate Anderson", "Betsy Bills Forbes", "Sheri Green Youn"].flatMap((author) => {
@@ -49,12 +50,16 @@ export default function AdvisorPage() {
         </div>
         <header className={styles.header}>
           <Link href="/" aria-label="My Caribbean Charters home"><Logo className="!h-11 sm:!h-14" /></Link>
-          <div className="flex items-center gap-7">
+          <div className="flex items-center gap-2 sm:gap-4">
             <a className="hidden items-center gap-2 text-sm font-medium hover:underline md:flex" href="tel:+17865201558">
               <Phone className="size-4" aria-hidden="true" /> +1 786 520 1558
             </a>
-            <ConciergeTrigger view="favourites" className="inline-flex items-center gap-2 rounded-full border border-white/55 bg-[#061625]/35 px-4 text-sm font-medium backdrop-blur-sm hover:bg-[#061625]/65">
+            <ConciergeTrigger view="favourites" className="inline-flex items-center gap-2 rounded-full border border-white/55 bg-[#061625]/35 px-2 sm:px-4 min-h-11 text-sm font-medium backdrop-blur-sm hover:bg-[#061625]/65">
               <FavouriteCount />
+            </ConciergeTrigger>
+            <ConciergeTrigger view="expert" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#EE9739] px-2 sm:pr-4 text-sm font-semibold text-[#061625]">
+              <Image src="/images/advisor/andrea-gonzalez.webp" alt="" width={34} height={34} className="size-8 rounded-full object-cover" />
+              <span className="max-sm:sr-only">Talk to Andrea</span>
             </ConciergeTrigger>
           </div>
         </header>
@@ -75,34 +80,22 @@ export default function AdvisorPage() {
         </div>
       </section>
 
-      <section aria-labelledby="steps-title" className="mx-auto max-w-6xl px-6 py-12 text-center sm:py-16">
+      <section aria-labelledby="steps-title" className="mx-auto max-w-6xl px-6 py-11 text-center">
         <h2 id="steps-title" className="font-display text-4xl italic">How it works</h2>
-        <ol className="mt-9 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#061625]/15">
-          {steps.map(({ Icon, title, detail }, index) => <li key={title} className="mx-auto max-w-sm md:px-6 lg:px-9">
-            <div className="mb-4 flex items-center justify-center gap-3">
+        <ol className="mt-7 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#061625]/15">
+          {steps.map(({ title, detail }, index) => <li key={title} className="mx-auto max-w-sm md:px-5 lg:px-6">
+            <div className="mb-2 flex items-center justify-center gap-3">
+              <span className="h-px w-8 bg-[#EE9739]" />
               <span className="font-display text-xl italic">0{index + 1}</span>
               <span className="h-px w-8 bg-[#EE9739]" />
-              <Icon aria-hidden="true" strokeWidth={1.45} className="size-8" />
+
             </div>
             <h3 className="font-display text-2xl italic">{title}</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#061625]/80">{detail}</p>
+            <p className="mt-2 text-[15px] leading-normal text-[#061625]/80">{detail}</p>
           </li>)}
         </ol>
-        <ConciergeTrigger className="mt-9 inline-flex items-center gap-2 rounded-full border border-[#061625]/50 px-6 text-sm font-semibold hover:bg-white">
-          Open the Advisor <ArrowRight className="size-4" aria-hidden="true" />
-        </ConciergeTrigger>
       </section>
-      <section aria-labelledby="help-title" className="bg-white px-6 py-12 sm:py-16">
-        <div className="mx-auto flex max-w-5xl flex-col items-start gap-7 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl">
-            <h2 id="help-title" className="text-balance font-display text-3xl italic sm:text-4xl">Speak with our team in Tortola</h2>
-            <p className="mt-4 leading-relaxed text-[#061625]/80">Our local charter brokers can help you choose a yacht, confirm availability and arrange your charter. A courtesy hold is only in place once MCC confirms it.</p>
-          </div>
-          <ConciergeTrigger view="expert" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-[#EE9739] px-5 text-sm font-semibold hover:bg-[#EA6F33]">
-            <MessagesSquare aria-hidden="true" className="size-5" /> Contact an MCC broker
-          </ConciergeTrigger>
-        </div>
-      </section>
+      <PriceExamples samples={advisorFixtureMode()} />
       <section aria-labelledby="advisor-reviews-title" className="bg-[#F8F7F4] px-6 py-14 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { Suspense } from "react";
 import { MetaAdvertising } from "@/components/MetaAdvertising";
 import { metaEnabled } from "@/lib/meta-server";
@@ -11,9 +11,16 @@ import { CharterAttribution } from "@/components/CharterAttribution";
 import { MCC_ORIGIN } from "@/lib/seo";
 import { OrganizationSchema, WebSiteSchema } from "@/components/StructuredData";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const playfair = Playfair_Display({
-  subsets: ["latin"], variable: "--font-display", style: ["normal", "italic"], display: "swap",
+const inter = localFont({
+  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900", variable: "--font-inter", display: "swap",
+});
+const playfair = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2", weight: "400 900", style: "normal" },
+    { path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2", weight: "400 900", style: "italic" },
+  ],
+  variable: "--font-display", display: "swap", adjustFontFallback: "Times New Roman",
 });
 
 const gtmId = "GTM-W8SLH2F";

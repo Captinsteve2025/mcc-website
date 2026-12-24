@@ -1,3 +1,4 @@
+import { homepageOffers } from "@/lib/special-offers";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { ArrowRight, Tag } from "lucide-react";
@@ -99,8 +100,8 @@ async function getOfferCards(homepage: boolean): Promise<OfferCard[] | null> {
     return (homepage ? getHomepageCrewedSpecialOffers() : getCrewedSpecialOffers()).catch(() => null);
   }
   if (feed.status !== "ready") return null;
-  const offers = feed.offers.filter(offer => homepage ? offer.on_homepage : offer.on_crewed_page);
-  return (homepage ? offers.slice(0, 3) : offers).map(special => ({
+  const offers = homepage ? homepageOffers(feed.offers) : feed.offers.filter(offer => offer.on_crewed_page);
+  return offers.map(special => ({
     id: special.yacht_id, name: special.yacht_name, image: special.image_url, area: special.cruising_area, special,
   }));
 }

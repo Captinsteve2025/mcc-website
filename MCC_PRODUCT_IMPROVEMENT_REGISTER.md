@@ -475,3 +475,23 @@ Preview candidate. Move catalogue cache hits ahead of the rate gate, coalesce si
 ### Mobile homepage performance (23 December 2026)
 
 Preview candidate for review. Use locally served Inter and Playfair Display, defer homepage mobile video until playback, load secondary Advisor panels on demand, and render static sections on the server. Preserve GTM, Meta consent, HubSpot and CYA integration code. Compare matched preview builds separately from production, where integrations differ. Production deployment and approval pending.
+
+### CYA calendar and featured crew protection (23 December 2026)
+
+Preview candidate. Share successful calendar reads in staggered five-minute windows ahead of the rate gate. Merge local ranges separately. Crew verification yields at 27 admissions, search retains 32, yacht-page reads 35 and detail reads 40. Reduce crew batches, retry transient failures once and retain the verified featured list on incomplete refresh. Queue logs distinguish time spent waiting from time until the next slot. No changes to the database pilot, redirects or firewall. Live provider and commercial verification pending.
+
+### Special offers management (23 December 2026)
+
+Preview candidate. Staff can filter and search saved offers, refresh the CYA list without editing saved terms, review duplicate titles and restore archived offers as drafts. Expired approved offers automatically appear in both Expired and Archived using BVI dates. Manual homepage choices come first, followed by approved Crewed Charters offers in deadline order with one card per yacht. Permanent deletion requires the staff-only delete migration and confirmation. Staff workflow and production verification pending.
+
+### CYA specials refresh (23 December 2026, preview)
+
+Staff refresh reads current specials and a fresh catalogue. Area choices come from the catalogue or CYA operating areas independently of matching offers. Empty results explain the filtering stage. A failed refresh leaves the previous list visible with selection disabled. No changes to publication or saved offers.
+
+### CYA specials response diagnostics (23 December 2026, preview)
+
+Report received and rejected records before eligibility checks. Retry an empty list once within a shared timeout. Log counts only. Accept trimmed yacht IDs, explicit yacht_id fields and MongoDB ObjectId wrappers. Production response shape remains unverified.
+
+### BVI Charter Advisor comparison preview — In progress
+
+Guest selector and Value, Premium and Luxury examples use the supplied screenshot, MCC Sail & Stay photos, the published ATLAS roster image and existing Advisor assets. Release authorized. The live comparison uses the Advisor catalogue and the preview branch uses sample inventory. Production verification pending.
