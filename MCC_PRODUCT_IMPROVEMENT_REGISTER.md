@@ -487,3 +487,7 @@ Staff refresh reads current specials and a fresh catalogue. Area choices come fr
 ### CYA specials response diagnostics (23 December 2026, preview)
 
 Report received and rejected records before eligibility checks. Retry an empty list once within a shared timeout. Log counts only. Accept trimmed yacht IDs, explicit yacht_id fields and MongoDB ObjectId wrappers. Production response shape remains unverified.
+
+### BVI Charter Advisor comparison preview — In progress
+
+Guest selector and Value, Premium and Luxury examples use the supplied screenshot, MCC Sail & Stay photos, the published ATLAS roster image and existing Advisor assets. Preview only. Production verification and commercial acceptance pending.
