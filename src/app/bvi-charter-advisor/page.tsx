@@ -95,7 +95,7 @@ export default function AdvisorPage() {
           </li>)}
         </ol>
       </section>
-      {preview ? <PriceExamples /> : (
+      {preview ? <PriceExamples samples={advisorFixtureMode()} /> : (
       <section aria-labelledby="help-title" className="bg-white px-6 py-12 sm:py-16">
         <div className="mx-auto flex max-w-5xl flex-col items-start gap-7 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">

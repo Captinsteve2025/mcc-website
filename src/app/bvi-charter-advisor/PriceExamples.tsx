@@ -1,27 +1,53 @@
 "use client";
 
 import { YachtPhoto } from "@/components/yacht/YachtPhoto";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ConciergeTrigger } from "@/components/concierge/CharterConcierge";
 import { FavouriteHeart } from "@/components/concierge/FavouriteControls";
 import { readSession, updateSession } from "@/components/concierge/session";
-import { managedYachtPreviews } from "@/lib/managed-yacht-previews";
-import { emptyTrip, yachtHref } from "@/lib/concierge/trip";
 
-// Seven-night examples provided for the Advisor design review only.
-const examples = [
-  { ...managedYachtPreviews[0], image: "/images/sail-stay/aquanimity.webp", tier: "Value", rates: [24600,24600,26000,27400] },
-  { id: "6ab6870ed2f6223ab118f2ff", name: "SONGBIRD", image: "/images/sail-stay/songbird.webp", guests: 10, cabins: 5, tier: "Premium", rates: [0,0,0,33000] },
-  { ...managedYachtPreviews[1], tier: "Luxury", rates: [43000,44000,45000,46000] },
-];
+import { type Match, emptyTrip, yachtHref } from "@/lib/concierge/trip";
+
+const tiers = ["Value", "Premium", "Luxury"];
+const detail = (yacht: Match, guests: number) =>
+  ["ATLAS", "AQUANIMITY"].includes(yacht.name) ? "/managed-yachts/" + yacht.name.toLowerCase()
+  : yachtHref(yacht.id, {...emptyTrip, guests, destination: "british-virgin-islands"});
+
 const action = "min-h-11 text-sm font-bold underline underline-offset-2";
 const primary = "mt-2 min-h-12 w-full rounded-full bg-[#EE9739] text-sm font-bold hover:bg-[#EA6F33]";
 
-export default function PriceExamples() {
+export default function PriceExamples({ samples }: { samples: boolean }) {
   const [selection, select] = useState<number>();
   const guests = selection ?? 8;
   const [more, setMore] = useState("");
-  const eligible = examples.filter(yacht => yacht.guests >= guests);
+  const [results, setResults] = useState<{ count: number; matches: Match[]; additional: Match[]; failed?: boolean }>();
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch("/api/charter-concierge/search", {
+          method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
+          body: JSON.stringify({ advisor: true, trip: { ...emptyTrip, destination: "british-virgin-islands", style: "crewed", guests } }),
+        });
+        if (!response.ok) throw new Error();
+        const {matches, additional}: {matches: Match[]; additional: Match[]} = await response.json();
+        // Include an independent mid-range option when it fits the same rate basis.
+        if (matches.length === 3 && matches.every(item => item.managed)) {
+          const [low, middle, high] = matches;
+          const index = additional.findIndex(item => !item.managed && item.basis === middle.basis &&
+            item.amount && low.amount && high.amount && item.amount > low.amount && item.amount < high.amount);
+          if (index >= 0) [matches[1], additional[index]] = [additional[index], middle];
+        }
+        if (!controller.signal.aborted) setResults({count: guests, matches, additional});
+      } catch {
+        if (!controller.signal.aborted) setResults({count: guests, matches: [], additional: [], failed: true});
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, [guests]);
+  const current = results?.count === guests ? results : undefined;
+  const eligible = current?.matches ?? [];
   return <section aria-labelledby="guest-title" className="bg-white py-11 text-center">
     <h2 id="guest-title" className="px-4 font-display text-3xl italic sm:text-4xl">How many guests are sailing?</h2>
     <div className="my-5 flex flex-wrap justify-center gap-1 sm:gap-2">
@@ -35,31 +61,38 @@ export default function PriceExamples() {
             ...(trip.children && trip.children > count ? {children: undefined, youngest: undefined} : {})}});
         }}>{count}</button>)}
     </div>
-    <p aria-live="polite" className="px-4">{eligible.length === 3 ? "Compare three weekly price brackets in the BVI" : eligible.length ? "One BVI example fits your group" : "Ask Andrea for larger yachts or a tandem charter"} · Example for {guests} guests</p>
+    <p aria-live="polite" className="px-4">{!current ? "Finding BVI yachts…" : current.failed ? "Catalogue unavailable. Please contact Andrea" : eligible.length === 3 ? "Compare three weekly price brackets in the BVI" : eligible.length ? "BVI yachts for your group" : "Ask Andrea for larger yachts or a tandem charter"} · Example for {guests} guests</p>
     <div className="mx-auto mt-6 grid w-[90%] max-w-[1184px] justify-center gap-5 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
-      {eligible.map(yacht => {
-        const rate = yacht.rates[guests / 2 - 1];
-        const managed = yacht.name !== "SONGBIRD";
-        const spare = yacht.guests - guests;
+      {eligible.map((yacht, index) => {
+        const rate = yacht.basis?.startsWith("USD|7|") ? yacht.amount : null;
+        const managed = yacht.managed;
+        const spare = (yacht.capacity ?? guests) - guests;
+        const image = ["AQUANIMITY","SONGBIRD"].includes(yacht.name)
+          ? "/images/sail-stay/" + yacht.name.toLowerCase() + ".webp" : yacht.image;
+        const alternatives = [...eligible, ...(current?.additional ?? [])].filter(item =>
+          item.id !== yacht.id && item.basis === yacht.basis && item.amount && rate && Math.abs(item.amount - rate) <= rate * .25)
+          .sort((a,b) => Math.abs(a.amount! - rate!) - Math.abs(b.amount! - rate!));
         return <article key={yacht.id} className="mx-auto flex w-full max-w-[400px] flex-col overflow-hidden rounded-2xl border border-[#061625]/15 text-left">
           <div className="relative aspect-video">
-            <YachtPhoto src={yacht.image} alt={yacht.name} />
+            {image && <YachtPhoto src={image} alt={yacht.name} />}
             <FavouriteHeart overlay id={yacht.id} name={yacht.name} entryPoint="advisor" />
           </div>
           <div className="flex flex-1 flex-col p-5 text-sm md:px-3 lg:px-5">
-            <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#914600]">{yacht.tier}</p>
+            <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#914600]">{eligible.length === 3 && rate ? tiers[index] : "BVI charter"}</p>
             <h3 className="my-2 font-display text-2xl italic">{yacht.name}</h3>
-            <strong>Chef · Watersports</strong>
+            <strong>{samples && ["SONGBIRD","ATLAS","AQUANIMITY"].includes(yacht.name) ? "Chef · Watersports" : yacht.highlights?.slice(0,2).join(" · ")}</strong>
             <div className="my-2 min-h-6">{managed && <span className="inline-block rounded-full bg-[#EE9739]/25 px-3 py-1 text-xs font-bold">MCC Managed</span>}</div>
-            <p>{yacht.name === "ATLAS" ? "Power Catamaran" : "Catamaran"} · {yacht.guests} guests · {yacht.cabins} cabins</p>
-            <p className="my-2 text-lg font-bold">{rate ? "USD $" + rate.toLocaleString("en-US") + " per week" : "Request a weekly rate"}</p>
+            <p>{yacht.yachtType} · {yacht.capacity} guests · {yacht.cabins} cabins</p>
+            <p className="my-2 text-lg font-bold">{rate ? "USD $" + rate.toLocaleString("en-US") + " per week" : yacht.rate}</p>
             {rate ? <p>About ${Math.round(rate / guests / 7)} per guest per night</p> : null}
             <p className="text-[13px]">Based on {guests} guests and 7 nights</p>
-            <p className="my-3 min-h-9 text-[13px] leading-[18px]">All-inclusive · Indicative rate · Availability to be confirmed by MCC</p>
-            <p className="mb-4 flex-1">{managed ? `With ${yacht.cabins} guest cabins, ${yacht.name} accommodates your group of ${guests}. Our BVI team manages this yacht directly.` : `Room for ${guests} guests${spare ? " with space for " + spare + " more" : ""}.`}</p>
-            <a className={action + " flex items-center"} href={managed ? "/managed-yachts/" + yacht.name.toLowerCase() : yachtHref(yacht.id, {...emptyTrip, guests, destination:"british-virgin-islands"})}>Explore yacht ↗</a>
+            <p className="my-3 min-h-9 text-[13px] leading-[18px]">{yacht.basis?.split("|")[3] ?? "Terms to confirm"} · Indicative rate · Availability to be confirmed by MCC</p>
+            <p className="mb-4 flex-1">{!samples ? yacht.fitReason : managed ? `With ${yacht.cabins} guest cabins, ${yacht.name} accommodates your group of ${guests}. Our BVI team manages this yacht directly.` : `Room for ${guests} guests${spare ? " with space for " + spare + " more" : ""}.`}</p>
+            <a className={action + " flex items-center"} href={detail(yacht, guests)}>Explore yacht ↗</a>
             <button className={action + " text-left"} aria-expanded={more === yacht.id} onClick={() => setMore(more === yacht.id ? "" : yacht.id)}>More around this price</button>
-            {more === yacht.id && <div className="rounded-lg bg-[#F8F7F4] p-3">Ask Andrea for comparable {yacht.tier.toLowerCase()} yachts for {guests} guests.<br/><ConciergeTrigger view="expert" className={action}>Talk to Andrea</ConciergeTrigger></div>}
+            {more === yacht.id && <div className="rounded-lg bg-[#F8F7F4] p-3">{alternatives.length ? alternatives.slice(0,3).map(item =>
+              <a key={item.id} href={detail(item, guests)} className="block py-2 underline">{item.name} · {item.rate}</a>
+            ) : "Ask Andrea for similar yachts."}<br/><ConciergeTrigger view="expert" className={action}>Talk to Andrea</ConciergeTrigger></div>}
             <ConciergeTrigger view="expert" className={primary}>Check availability</ConciergeTrigger>
           </div>
         </article>;
