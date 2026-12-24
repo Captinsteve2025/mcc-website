@@ -83,7 +83,7 @@ export default function AdvisorPage() {
       <section aria-labelledby="steps-title" className="mx-auto max-w-6xl px-6 py-11 text-center">
         <h2 id="steps-title" className="font-display text-4xl italic">How it works</h2>
         <ol className="mt-7 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#061625]/15">
-          {steps.map(({ title, detail }, index) => <li key={title} className="mx-auto max-w-sm md:px-6 lg:px-9">
+          {steps.map(({ title, detail }, index) => <li key={title} className="mx-auto max-w-sm md:px-5 lg:px-6">
             <div className="mb-2 flex items-center justify-center gap-3">
               <span className="h-px w-8 bg-[#EE9739]" />
               <span className="font-display text-xl italic">0{index + 1}</span>

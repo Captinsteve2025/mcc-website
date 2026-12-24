@@ -48,7 +48,7 @@ export default function PriceExamples({ samples }: { samples: boolean }) {
   }, [guests]);
   const current = results?.count === guests ? results : undefined;
   const eligible = current?.matches ?? [];
-  return <section aria-labelledby="guest-title" className="bg-white py-11 text-center">
+  return <section aria-labelledby="guest-title" className="bg-white pt-11 pb-10 text-center">
     <h2 id="guest-title" className="px-4 font-display text-3xl italic sm:text-4xl">How many guests are sailing?</h2>
     <div className="my-5 flex flex-wrap justify-center gap-1 sm:gap-2">
       {[2,4,6,8,10,12].map(count => <button key={count} type="button" aria-pressed={selection === count}
@@ -73,8 +73,8 @@ export default function PriceExamples({ samples }: { samples: boolean }) {
           item.id !== yacht.id && item.basis === yacht.basis && item.amount && rate && Math.abs(item.amount - rate) <= rate * .25)
           .sort((a,b) => Math.abs(a.amount! - rate!) - Math.abs(b.amount! - rate!));
         return <article key={yacht.id} className="mx-auto flex w-full max-w-[400px] flex-col overflow-hidden rounded-2xl border border-[#061625]/15 text-left">
-          <div className="relative aspect-video">
-            {image && <YachtPhoto src={image} alt={yacht.name} />}
+          <div className="relative aspect-video lg:[&_button]:size-[72px] lg:[&_svg]:size-9 lg:[&_span]:right-3 lg:[&_span]:top-3">
+            <div className="absolute inset-0">{image && <YachtPhoto src={image} alt={yacht.name} />}</div>
             <FavouriteHeart overlay id={yacht.id} name={yacht.name} entryPoint="advisor" />
           </div>
           <div className="flex flex-1 flex-col p-5 text-sm md:px-3 lg:px-5">
