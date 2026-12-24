@@ -20,7 +20,7 @@ const playfair = localFont({
     { path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2", weight: "400 900", style: "normal" },
     { path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2", weight: "400 900", style: "italic" },
   ],
-  variable: "--font-display", display: "swap", adjustFontFallback: "Times New Roman",
+  variable: "--font-display", preload: false, display: "swap", adjustFontFallback: "Times New Roman",
 });
 
 const gtmId = "GTM-W8SLH2F";
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
   },
   icons: {
-    icon: "/images/icon.png",
+    icon: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     apple: "/apple-touch-icon.png",
   },
 };
