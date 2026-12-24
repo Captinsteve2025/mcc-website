@@ -480,6 +480,10 @@ Preview candidate. Share successful calendar reads in staggered five-minute wind
 
 Preview candidate. Staff can filter and search saved offers, refresh the CYA list without editing saved terms, review duplicate titles and restore archived offers as drafts. Expired approved offers automatically appear in both Expired and Archived using BVI dates. Manual homepage choices come first, followed by approved Crewed Charters offers in deadline order with one card per yacht. Permanent deletion requires the staff-only delete migration and confirmation. Staff workflow and production verification pending.
 
+### Special Offers private preview and reimport (24 December 2026, in review)
+
+Staff can open a private preview of a saved offer without losing an unsaved edit. The preview shares public date and terms formatting. Import retains numeric and string CYA identifiers and keeps the original feed entry available for comparison. Local Chromium checks at 320, 390, 768 and 1440 px covered preview, save, cancel, delete and reimport with fixture services. Isolated PostgreSQL checks covered staff permissions, stale revisions, duplicate rejection and republication. No live offers changed. Signed-in Vercel and commercial review remain open.
+
 ### CYA specials refresh (23 December 2026, preview)
 
 Staff refresh reads current specials and a fresh catalogue. Area choices come from the catalogue or CYA operating areas independently of matching offers. Empty results explain the filtering stage. A failed refresh leaves the previous list visible with selection disabled. No changes to publication or saved offers.

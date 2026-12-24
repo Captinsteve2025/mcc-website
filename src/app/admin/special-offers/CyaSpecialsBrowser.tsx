@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cleanText } from "@/lib/yacht-detail";
 import { offerTitleKey } from "@/lib/special-offers";
 import type { CyaListedSpecial, SpecialOffer } from "@/lib/special-offers";
 
@@ -115,10 +116,11 @@ export function CyaSpecialsBrowser({ savedOffers, onChoose, onManual }: {
               const saved = special.id ? savedOffers.find(offer =>
                 offer.yacht_id === special.yachtId && offer.cya_special_id === special.id,
               ) : undefined;
-              const title = offerTitleKey(special.title);
+              const headline = cleanText(special.title) ?? "";
+              const title = offerTitleKey(headline);
               const similar = title && (savedOffers.some(offer => offer.yacht_id === special.yachtId &&
-                offerTitleKey(offer.headline) === title && offer !== saved) ||
-                specials?.some(other => other !== special && other.yachtId === special.yachtId && offerTitleKey(other.title) === title));
+                offerTitleKey(cleanText(offer.headline) ?? "") === title && offer !== saved) ||
+                specials?.some(other => other !== special && other.yachtId === special.yachtId && offerTitleKey(cleanText(other.title) ?? "") === title));
               const action = saved ? "Edit saved offer" : "Select offer";
               return (
                 <li key={JSON.stringify([special.yachtId, special.id ?? index])} className="flex flex-wrap items-start justify-between gap-3 py-4">
@@ -128,7 +130,7 @@ export function CyaSpecialsBrowser({ savedOffers, onChoose, onManual }: {
                     {similar && <p className="my-2 rounded border-l-4 border-[#EE9739] bg-[#F8F7F4] p-2">
                       Possible duplicate. Compare the dates and terms before importing.
                     </p>}
-                    {special.title && <p>{special.title}</p>}
+                    {headline && <p>{headline}</p>}
                     <p className="text-[#061625]/75">{special.areas.join(" · ")}</p>
                     <p className="mt-1 text-[#061625]/75">
                       {special.timing === "active" ? "Active" : "Upcoming"} · CYA dates {special.start}{special.end && ` to ${special.end}`}
@@ -137,7 +139,7 @@ export function CyaSpecialsBrowser({ savedOffers, onChoose, onManual }: {
                   <Button
                     type="button" variant="outline"
                     disabled={busy || !!error}
-                    aria-label={`${action} for ${special.yachtName}${special.title ? `, ${special.title}` : ""}, CYA start ${special.start}`}
+                    aria-label={`${action} for ${special.yachtName}${headline ? `, ${headline}` : ""}, CYA start ${special.start}`}
                     onClick={() => {
                       if (!saved && similar && !window.confirm("A similar offer exists for this yacht. Start a separate draft?")) return;
                       onChoose(special, saved);
