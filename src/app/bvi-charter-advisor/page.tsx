@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, MessagesSquare, Phone, Quote } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone, Quote } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Logo } from "@/components/Logo";
 import { CharterConcierge, ConciergeTrigger } from "@/components/concierge/CharterConcierge";
@@ -95,19 +95,7 @@ export default function AdvisorPage() {
           </li>)}
         </ol>
       </section>
-      {preview ? <PriceExamples samples={advisorFixtureMode()} /> : (
-      <section aria-labelledby="help-title" className="bg-white px-6 py-12 sm:py-16">
-        <div className="mx-auto flex max-w-5xl flex-col items-start gap-7 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl">
-            <h2 id="help-title" className="text-balance font-display text-3xl italic sm:text-4xl">Speak with our team in Tortola</h2>
-            <p className="mt-4 leading-relaxed text-[#061625]/80">Our local charter brokers can help you choose a yacht, confirm availability and arrange your charter. A courtesy hold is only in place once MCC confirms it.</p>
-          </div>
-          <ConciergeTrigger view="expert" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-[#EE9739] px-5 text-sm font-semibold hover:bg-[#EA6F33]">
-            <MessagesSquare aria-hidden="true" className="size-5" /> Contact an MCC broker
-          </ConciergeTrigger>
-        </div>
-      </section>
-      )}
+      <PriceExamples samples={advisorFixtureMode()} />
       <section aria-labelledby="advisor-reviews-title" className="bg-[#F8F7F4] px-6 py-14 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">

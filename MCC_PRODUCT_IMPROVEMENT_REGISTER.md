@@ -490,4 +490,4 @@ Report received and rejected records before eligibility checks. Retry an empty l
 
 ### BVI Charter Advisor comparison preview — In progress
 
-Guest selector and Value, Premium and Luxury examples use the supplied screenshot, MCC Sail & Stay photos, the published ATLAS roster image and existing Advisor assets. Preview only. Production verification and commercial acceptance pending.
+Guest selector and Value, Premium and Luxury examples use the supplied screenshot, MCC Sail & Stay photos, the published ATLAS roster image and existing Advisor assets. Release authorized. The live comparison uses the Advisor catalogue and the preview branch uses sample inventory. Production verification pending.
