@@ -3,8 +3,10 @@ import { managedYachtPreviews } from "@/lib/managed-yacht-previews";
 import type { Yacht } from "@/lib/cya";
 
 // No runtime switch or request parameter can enable fixtures on the live site.
-// Only the advisor PR preview without a configured catalogue uses these examples.
+// The price comparison review always uses samples. Earlier demos require an unconfigured catalogue.
 export function advisorFixtureMode() {
+  if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_TARGET_ENV !== "production"
+    && process.env.VERCEL_GIT_COMMIT_REF === "codex/advisor-price-preview") return true;
   return process.env.VERCEL_ENV === "preview" && process.env.VERCEL_TARGET_ENV !== "production"
     && ["codex/bvi-ai-charter-funnel", "codex/advisor-discovery"].includes(process.env.VERCEL_GIT_COMMIT_REF ?? "")
     && !process.env.CYA_API_KEY && !process.env.CYA_API_BASE;
@@ -92,6 +94,17 @@ export function advisorFixtures() {
       })),
     }];
   });
+  if (process.env.VERCEL_GIT_COMMIT_REF === "codex/advisor-price-preview") {
+    // Supplied design example. Only the eight-person weekly rate was provided.
+    const seasonAreas = [areas[1].name, areas[3].name];
+    yachts.push({
+      id: "6ab6870ed2f6223ab118f2ff", yachtName: "SONGBIRD", pax: 10, cabins: 5,
+      viewyacht_show: true, yachtType: "catamaran", seasonAreas,
+      seasons: [{ start_date: "2026-11-01", end_date: "2027-04-30",
+        prices: [{ paxes: 8, price: 33000 }], location_areas: seasonAreas,
+        currency: "USD", charter_type: "Inclusive" }],
+    } as Yacht);
+  }
   if (process.env.VERCEL_GIT_COMMIT_REF === "codex/advisor-discovery") {
     const seasonAreas = [areas[1].name, areas[3].name];
     for (const { price, ...details } of sampleRates) {
