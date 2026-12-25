@@ -12,6 +12,8 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 CYA still advertised 25 yachts whose matching details marked them hidden. The sitemap starts with those confirmed withdrawals, learns new ones from detail reads and checks up to two withdrawn listings per rebuild for explicit republication. The local production build read the live catalogue and returned 1,916 unique yacht URLs. None of the 34 paths in the 404 audit appeared. A six-guest BVI search for 5–12 June 2027 completed all 12 CYA calendar reads and returned three matches plus five alternatives. Local checks excluded private MCC records and did not confirm availability.
 
+All 20 pilot calendars returned valid live responses on a separate read-only check. ENDLESS HORIZON and MISCHIEVOUS also returned matching published details. These checks did not write to the production cache. Interrupted crew checks now return only verified offers without storing a partial list as complete.
+
 Production verification and commercial approval remain pending. After release, check the served XML, calendar failures and one complete rotation of the 20-yacht pilot before expanding it.
 
 ### Charter Advisor ranking (In progress)
