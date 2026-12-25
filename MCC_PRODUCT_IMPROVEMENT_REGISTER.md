@@ -6,6 +6,14 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### CYA calendar reliability and yacht indexing (In progress)
+
+25 December 2026. Calendar reads share successful results and keep independent cancellation deadlines. Catalogue work yields to guest calendars and primary details within the existing 40 requests per minute per instance. A dated Advisor search keeps the nine-second inventory budget and allows up to 14 seconds overall. A generic detail outage returns HTTP 500 with a retry and proposal link. Valid managed and offer fallbacks remain available.
+
+CYA still advertised 25 yachts whose matching details marked them hidden. The sitemap starts with those confirmed withdrawals, learns new ones from detail reads and checks up to two withdrawn listings per rebuild for explicit republication. The local production build read the live catalogue and returned 1,916 unique yacht URLs. None of the 34 paths in the 404 audit appeared. A six-guest BVI search for 5–12 June 2027 completed all 12 CYA calendar reads and returned three matches plus five alternatives. Local checks excluded private MCC records and did not confirm availability.
+
+Production verification and commercial approval remain pending. After release, check the served XML, calendar failures and one complete rotation of the 20-yacht pilot before expanding it.
+
 ### Charter Advisor ranking (In progress)
 
 The Advisor samples up to five managed yachts among 14 detail reads when at least nine independent boats qualify. Spare slots remain available to either group. Within comparable price bands, the score awards up to 40 points for preferences, 30 for relative value, 12 for cabins, eight for listed amenities and 10 for full management or five for management lite. Existing eligibility and weekly budget checks still apply. A comparable independent option can replace one of three managed winners within a ten-point gap.

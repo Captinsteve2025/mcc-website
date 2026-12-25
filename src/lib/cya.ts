@@ -6,6 +6,8 @@
 // 403). CYA should confirm this behavior is supported for ongoing
 // server-side integration.
 
+import { rememberVisibility } from "./cya-visibility";
+import { sharedCyaRead } from "./cya-shared-read";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { setTimeout as sleep } from "node:timers/promises";
 import { elapsedMs, getOfferFetchTimings, timeOfferStep, type OfferFetchTimings } from "./homepage-offer-timings";
@@ -99,11 +101,11 @@ const memoryCache = new Map<string, { data: unknown; expiresAt: number }>();
 const INSTANCE_MAX_REQUESTS_PER_MINUTE = 40;
 const YACHT_PAGE_RESERVED_REQUESTS = 8;
 // Crew verification yields before other background work. Search keeps
-// its previous allowance. Primary details retain the final five slots.
+// its previous allowance. Calendars can use six more slots. The final two are for primary details.
 const CREW_RESERVED_REQUESTS = 13;
 const requestTimestamps: number[] = [];
-type CyaRequestPriority = "background" | "yacht-page" | "detail" | "crew-check";
-const DETAIL_RESERVED = 5;
+type CyaRequestPriority = "background" | "yacht-page" | "detail" | "calendar" | "crew-check" | "recommendations";
+const DETAIL_RESERVED = 2;
 const cyaRequestPriority = new AsyncLocalStorage<CyaRequestPriority>();
 const readSignal = new AsyncLocalStorage<AbortSignal>();
 
@@ -121,13 +123,26 @@ export function withCrewCheckPriority<T>(load: () => Promise<T>): Promise<T> {
   return cyaRequestPriority.run("crew-check", load);
 }
 
+export function withRecommendationPriority<T>(load: () => Promise<T>): Promise<T> {
+  return cyaRequestPriority.run("recommendations", load);
+}
+
+export function currentCyaSignal() {
+  return readSignal.getStore();
+}
+
+// Background work yields first. Never raise the provider ceiling, even on retry.
+const admission = {
+  recommendations: { limit: 22, waitMs: 0 },
+  "crew-check": { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE - CREW_RESERVED_REQUESTS, waitMs: 1500 },
+  background: { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE - YACHT_PAGE_RESERVED_REQUESTS, waitMs: 3000 },
+  "yacht-page": { limit: 35, waitMs: 2500 },
+  calendar: { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE - DETAIL_RESERVED, waitMs: 2500 },
+  detail: { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE, waitMs: 3500 },
+};
+
 async function waitForRateSlot(priority: CyaRequestPriority, timings?: OfferFetchTimings, signal?: AbortSignal): Promise<void> {
-  // Preserve the 40/minute ceiling. Keep the last five slots for the
-  // primary detail, even when availability and recommendations are busy.
-  const limit = INSTANCE_MAX_REQUESTS_PER_MINUTE -
-    (priority === "detail" ? 0 : priority === "yacht-page" ? DETAIL_RESERVED :
-      priority === "crew-check" ? CREW_RESERVED_REQUESTS : YACHT_PAGE_RESERVED_REQUESTS);
-  const queueBudget = priority === "detail" ? 3500 : priority === "yacht-page" ? 2500 : priority === "crew-check" ? 1500 : Infinity;
+  const { limit, waitMs: queueBudget } = admission[priority];
   let queuedAt: number | undefined;
   try {
     for (;;) {
@@ -181,7 +196,8 @@ export async function cyaFetch<T>(
   signal?.throwIfAborted();
   const revalidate = init?.revalidate ?? 300;
   const context = cyaRequestPriority.getStore() ?? "background";
-  const priority = context === "yacht-page" && normalizedPath.startsWith("/yachts_get/") ? "detail" : context;
+  const priority = normalizedPath.startsWith("/bookings?") && context !== "recommendations" ? "calendar"
+    : context === "yacht-page" && normalizedPath.startsWith("/yachts_get/") ? "detail" : context;
   const cacheKey = `${normalizedPath}:${JSON.stringify(init?.body ?? "")}`;
 
   const hit = revalidate > 0 ? memoryCache.get(cacheKey) : undefined;
@@ -214,7 +230,18 @@ export async function cyaFetch<T>(
     }),
   );
 
-  let response = await doFetch();
+  let response: Response;
+  try {
+    response = await doFetch();
+  } catch (error) {
+    // A reused connection can close before the CYA response starts. Retry
+    // idempotent calendar reads once, inside the caller's original deadline.
+    const cause = error instanceof TypeError ? error.cause as { code?: string } | undefined : undefined;
+    if (priority !== "calendar" || cause?.code !== "UND_ERR_SOCKET" || signal?.aborted) throw error;
+    await sleep(150, undefined, { signal });
+    await waitForRateSlot(priority, timings, signal);
+    response = await doFetch();
+  }
 
   // Safe 429 handling: honor CYA's Retry-After. Within the 5-second budget a
   // single retry runs; a longer Retry-After is NOT retried early — the
@@ -271,11 +298,22 @@ export type YachtSearchResponse = Record<string, unknown>;
 export type Yacht = Record<string, unknown>;
 
 export function searchYachts(body: Record<string, unknown>, signal?: AbortSignal, { fresh = false } = {}): Promise<YachtSearchResponse> {
+  const payload = JSON.stringify(body);
+  const load = async (read?: AbortSignal) => {
+    const data = await cyaFetch<YachtSearchResponse>("/yachts_search", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: payload, revalidate: 0, signal: read,
+    });
+    if (!Array.isArray(data?.yachts)) throw new CyaApiError("Invalid CYA catalogue", 502, "invalid_catalogue");
+    return data;
+  };
+  if (fresh) return load(signal);
+  if (!body.searchTerm) return sharedCyaRead("catalogue", payload, signal ?? currentCyaSignal(), load);
   return cyaFetch<YachtSearchResponse>("/yachts_search", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    revalidate: fresh ? 0 : 300,
+    body: payload,
+    revalidate: 300,
     signal,
   });
 }
@@ -328,8 +366,9 @@ export type YachtSearchSession = {
   probeLog: Array<{ label: string; body: Record<string, unknown>; totalYachts: number | null; listings: number }>;
 };
 
-const WALK_PAGE_SIZE = 100;
+const WALK_PAGE_SIZE = 200;
 const WALK_MAX_PAGES = 8;
+const WALK_MAX_RECORDS = 800;
 
 function typeViolated(yacht: Yacht, typeWords: string[]): boolean {
   return typeWords.length > 0 && !yachtTypeWordsMatch(yacht, typeWords);
@@ -370,8 +409,11 @@ async function walkInventory(
     if (p === 1) pageSize = yachts.length;
     checked += yachts.length;
     matches.push(...yachts.filter(keep));
-    if (pageSize > 0 && yachts.length < pageSize) break;
-    if (p === WALK_MAX_PAGES) incomplete = true;
+    if ((knownTotal !== null && checked >= knownTotal) || !yachts.length || (pageSize > 0 && yachts.length < pageSize)) break;
+    if (p === WALK_MAX_PAGES || checked >= WALK_MAX_RECORDS) {
+      incomplete = true;
+      break;
+    }
   }
   if (knownTotal !== null && checked < knownTotal) incomplete = true;
   return { matches, checked, incomplete };
@@ -896,10 +938,18 @@ export function yachtSeasonAreaNames(yacht: Yacht): string[] {
  * verification confirmed it works and returns the full field set, so the
  * include-parameter and legacy-path variants are no longer probed. */
 export function getYachtDetail(id: string, signal?: AbortSignal, { fresh = false } = {}): Promise<Record<string, unknown>> {
-  return cyaFetch<Record<string, unknown>>(`/yachts_get/${encodeURIComponent(id)}`, {
-    revalidate: fresh ? 0 : 300,
-    signal,
-  });
+  const load = async (read?: AbortSignal) => {
+    const yacht = await cyaFetch<Yacht>(`/yachts_get/${encodeURIComponent(id)}`, { revalidate: 0, signal: read });
+    if (!yacht || (yacht.id != null && yacht.id !== id) || (yacht._id != null && yacht._id !== id)
+      || (yacht.viewyacht_show !== false && (typeof yacht.yachtName !== "string" || !yacht.yachtName.trim()))) {
+      throw new CyaApiError("Unverified yacht detail.", 502, "invalid_yacht");
+    }
+    if (yacht.viewyacht_show === false && (yacht.id === id || yacht._id === id)) {
+      await rememberVisibility(id, false);
+    }
+    return yacht;
+  };
+  return fresh ? load(signal) : sharedCyaRead("detail", id, signal ?? currentCyaSignal(), load);
 }
 
 // --- Bookings (authorized availability) -------------------------------------

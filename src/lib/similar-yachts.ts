@@ -1,4 +1,4 @@
-import { getYachtDetail, searchYachts } from "./cya";
+import { getYachtDetail, searchYachts, withRecommendationPriority } from "./cya";
 import { homepageOfferTimings, timeOfferStep } from "./homepage-offer-timings";
 import { guestAgeRestriction, parseAccommodation } from "./yacht-detail";
 import type { Yacht as CyaYacht } from "./cya";
@@ -567,7 +567,7 @@ export async function loadYachtRecommendations(subject: SubjectProfile, signal?:
   }
 
   const { priceTolerance, lengthTolerance } = RECOMMENDATION_CONFIG.fallback;
-  const catalogue = await fetchFullCatalogue();
+  const catalogue = await withRecommendationPriority(() => fetchFullCatalogue());
   // The shared catalogue refresh can still serve other pages after this request times out.
   signal?.throwIfAborted();
   const candidates = candidatesFromCatalogue(catalogue);
@@ -579,7 +579,8 @@ export async function loadYachtRecommendations(subject: SubjectProfile, signal?:
   const ranked = rankCandidates(subject, shortlist).slice(0, 8);
   const checked = await Promise.all(ranked.map(async ({ candidate }) => {
     try {
-      const detail = await getYachtDetail(candidate.id, signal);
+      const detail = await withRecommendationPriority(() => getYachtDetail(candidate.id, signal));
+      if (detail.viewyacht_show === false) return null;
       const profile = subjectFromDetail(detail, candidate.id);
       if (profile.minPrice === null || profile.pricingBases.length > 1) return null;
       return {

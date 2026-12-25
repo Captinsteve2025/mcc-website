@@ -1,6 +1,6 @@
 import "server-only";
 
-import { DESTINATION_AREA_MAPPING, getOperatingAreas, getYachtDetail, resolveDestinationAreas, startYachtSearchSession, yachtSeasonAreaNames, type Yacht } from "@/lib/cya";
+import { DESTINATION_AREA_MAPPING, getOperatingAreas, getYachtDetail, resolveDestinationAreas, startYachtSearchSession, withCyaReadSignal, yachtSeasonAreaNames, type Yacht } from "@/lib/cya";
 import { mccFleetRegister } from "@/lib/mcc-fleet-register";
 import { getYachtAvailability } from "@/lib/yacht-content";
 import { collectGallery, guestAgeRestriction, parseAccommodation, parseCrew, parseSeasons, parseWatersports, str, type SeasonRate } from "@/lib/yacht-detail";
@@ -396,7 +396,8 @@ export async function searchConcierge(trip: Trip, price?: PriceSearch, advisorSi
       if (advisorSignal?.aborted) { failed = true; break; }
       const conflicts = new Set<string>();
       await Promise.all(pending.map(async candidate => {
-        const calendar = await getYachtAvailability(candidate.id).catch(() => null);
+        const load = () => getYachtAvailability(candidate.id);
+        const calendar = await (advisorSignal ? withCyaReadSignal(advisorSignal, load) : load()).catch(() => null);
         const buffer = candidate.turnaround * 3_600_000;
         if (calendar?.ranges.some(range => range.status !== "available" &&
           Date.parse(range.startDate) - buffer < end && Date.parse(range.endDate) + buffer >= start)) {

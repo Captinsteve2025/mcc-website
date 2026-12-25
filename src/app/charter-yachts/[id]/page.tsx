@@ -153,26 +153,9 @@ export default async function YachtDetailPage({
     if (error instanceof CyaApiError && error.status === 404) notFound();
     const managed = mccFleetRegister.find(entry => entry.cyaId === id);
     const offers = await specialOffers;
-    if (!managed && offers.length === 0) {
-      const expected = error instanceof CyaApiError || error instanceof TypeError ||
-        error instanceof SyntaxError || (error instanceof Error && ["TimeoutError", "AbortError"].includes(error.name));
-      if (!expected) throw error;
-      console.warn("[yacht-detail-fallback]", {
-        id, cause: error.name, status: error instanceof CyaApiError ? error.status : null,
-        code: error instanceof CyaApiError ? error.code : null,
-      });
-      return (
-        <main className="container mx-auto max-w-4xl px-4 py-16 text-[#061625]">
-          <h1 className="font-display text-4xl italic">Yacht details temporarily unavailable</h1>
-          <p className="my-5" role="status">Please try again or ask our team to check this yacht for you. Your yacht reference is {id}.</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <a href={`/charter-yachts/${id}`} className="inline-flex min-h-11 items-center rounded-full bg-[#EE9739] px-5 font-semibold">Try again</a>
-            <Link href="/charter-yachts" className="underline">Browse yachts</Link>
-            <Link href="/request-my-yacht-proposal#enquire" className="underline">Request a charter proposal</Link>
-          </div>
-        </main>
-      );
-    }
+    // A generic outage page must carry a 5xx status. The route error
+    // boundary keeps the retry and proposal actions available after hydration.
+    if (!managed && offers.length === 0) throw error;
     return (
       <>
         <ManagedYachtPreview id={id} name={managed?.name ?? offers[0]?.yacht_name} />

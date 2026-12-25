@@ -17,10 +17,15 @@ export async function POST(request: Request) {
     || !["near", "less", "more"].includes(price.direction))) {
     return NextResponse.json({ error: "Select a yacht rate to compare." }, { status: 400 });
   }
-  const signal = body?.advisor === true ? AbortSignal.any([request.signal, AbortSignal.timeout(9000)]) : undefined;
+  // Dated requests have a second phase. Keep the original inventory deadline
+  // and leave time for the first calendar checks even on a cold search.
+  const dated = Boolean(trip.start && trip.end);
+  const signal = body?.advisor === true
+    ? AbortSignal.any([request.signal, AbortSignal.timeout(dated ? 14_000 : 9_000)]) : undefined;
+  const inventorySignal = signal && dated ? AbortSignal.any([signal, AbortSignal.timeout(9_000)]) : signal;
   try {
-    const result = signal
-      ? await withCyaReadSignal(signal, () => searchConcierge(trip, price, signal))
+    const result = inventorySignal
+      ? await withCyaReadSignal(inventorySignal, () => searchConcierge(trip, price, signal))
       : await searchConcierge(trip, price);
     return NextResponse.json({ ...result, shortlist: signShortlist(result.matches) }, { headers: { "Cache-Control": "no-store" } });
   } catch {
