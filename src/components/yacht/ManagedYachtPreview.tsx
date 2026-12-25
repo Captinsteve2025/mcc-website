@@ -24,7 +24,7 @@ export function ManagedYachtPreview({ id, name, pending = false }: { id: string;
         <YachtFavourites id={id} name={yacht.name} />
         {advisorFixtureMode() && <p className="mt-4 text-sm"><strong>Preview only. Courtesy holds are disabled.</strong> {holdNotice}</p>}
       </div>}
-      <Link href="/request-my-yacht-proposal#enquire" className="mb-6 inline-flex min-h-11 items-center rounded-full bg-[#EE9739] px-5 font-semibold">
+      <Link id="enquire" href="/request-my-yacht-proposal#enquire" className="mb-6 inline-flex min-h-11 items-center rounded-full bg-[#EE9739] px-5 font-semibold">
         Request a charter proposal
       </Link>
       {yacht && (

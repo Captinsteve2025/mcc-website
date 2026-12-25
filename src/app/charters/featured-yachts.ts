@@ -91,7 +91,7 @@ function checkPublishedCrew(id: string, featured: boolean): Promise<boolean> {
   return result;
 }
 
-async function collectPublishedCrews<T extends { id: string }>(candidates: T[], count?: number) {
+export async function collectPublishedCrews<T extends { id: string }>(candidates: T[], count?: number) {
   // Featured sections need only a shortlist. Full listings verify every match.
   const shortlisted = count === undefined ? candidates : candidates.slice(0, 12);
   const target = count ?? shortlisted.length;
@@ -121,12 +121,6 @@ async function collectPublishedCrews<T extends { id: string }>(candidates: T[], 
   }
 
   return { confirmed: confirmed.slice(0, target), crewCheckFailed };
-}
-
-export async function verifyPublishedCrews<T extends { id: string }>(candidates: T[], count?: number) {
-  const { confirmed, crewCheckFailed } = await collectPublishedCrews(candidates, count);
-  if (confirmed.length === 0 && crewCheckFailed) throw new Error("Could not verify yacht crews.");
-  return confirmed;
 }
 
 class IncompleteFeaturedYachts extends Error {

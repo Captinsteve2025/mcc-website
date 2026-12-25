@@ -1,6 +1,6 @@
-import { unstable_cache } from "next/cache";
+import { sharedCyaRead } from "./cya-shared-read";
 import { getSupabase } from "@/lib/supabase";
-import { CyaApiError, getYachtBookings, type CyaBooking } from "@/lib/cya";
+import { CyaApiError, currentCyaSignal, withCyaReadSignal, getYachtBookings, type CyaBooking } from "@/lib/cya";
 import type { CrewMember } from "@/lib/yacht-detail";
 
 // Server-side reads of MCC yacht content. Availability merges CYA's live,
@@ -97,28 +97,11 @@ export function mergeCrewProfiles(managed: CrewProfile[], cya: CrewMember[]): Cr
 // Look up a successful calendar before spending a provider slot. The
 // time bucket prevents stale-while-revalidate from returning old bookings.
 // Keep admin ranges, hold expiry and the error fallback outside this cache.
-const bookingWindow = 300_000;
-const cachedBookings = unstable_cache(
-  async (id: string, bucket: number) => {
-    const bookings = await getYachtBookings(id, { fresh: true });
-    return { bucket, bookings };
-  },
-  ["mcc-calendar-v1", process.env.CYA_API_BASE ?? ""],
-  { revalidate: 300 },
-);
-const pendingCalendars = new Map<string, ReturnType<typeof cachedBookings>>();
-
 async function readCalendar(id: string) {
   if (!/^[a-f0-9]{24}$/i.test(id)) return getYachtBookings(id);
-  const offset = parseInt(id.slice(-6), 16) % bookingWindow;
-  const bucket = Math.floor((Date.now() + offset) / bookingWindow);
-  const key = id + ":" + bucket;
-  let read = pendingCalendars.get(key);
-  if (!read) {
-    read = cachedBookings(id, bucket).finally(() => pendingCalendars.delete(key));
-    pendingCalendars.set(key, read);
-  }
-  const { bookings } = await read;
+  const normalized = id.toLowerCase();
+  const bookings = await sharedCyaRead("calendar", normalized, currentCyaSignal(),
+    signal => withCyaReadSignal(signal, () => getYachtBookings(normalized, { fresh: true })));
   const today = new Date().toISOString().slice(0, 10);
   return bookings.filter(booking => booking.endDate >= today);
 }
@@ -168,6 +151,8 @@ async function getCyaBookingRanges(cyaYachtId: string): Promise<{ ranges: Availa
     const detail =
       err instanceof CyaApiError
         ? `HTTP ${err.status}${err.code ? ` (${err.code})` : ""}`
+        : currentCyaSignal()?.aborted ? "Search deadline or cancellation"
+        : err instanceof Error && err.name === "TimeoutError" ? "CYA bookings timed out"
         : "Network or unexpected error";
     console.error("[availability] live CYA bookings request failed", {
       yachtId: cyaYachtId,

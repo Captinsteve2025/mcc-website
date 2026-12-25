@@ -196,7 +196,9 @@ function managedFleetDetail(id, yacht) {
 }
 
 const originalFetch = globalThis.fetch;
-const escapadeId = "6af35196bf0715879cfe009e";
+// Two previously withdrawn details still advertised by a flag-less search.
+const withdrawnId = "69f33f1cb5a1600bf78586da";
+const republishedId = "69f383b73c03330912dce85b";
 globalThis.fetch = (input, init) => {
   const url = new URL(input instanceof Request ? input.url : input, "http://localhost");
   if (!upstreamHost.test(url.hostname)) return originalFetch(input, init);
@@ -208,7 +210,7 @@ globalThis.fetch = (input, init) => {
   if (url.pathname === "/yachts_search") {
     // Exercise pagination without spending most of the shared rate limit
     // walking two-record pages for each full-catalogue request.
-    const { page, limit, filters } = JSON.parse(init?.body ?? "{}");
+    const { page, limit, filters, searchTerm } = JSON.parse(init?.body ?? "{}");
     if (limit === 20 && filters?.location_areas?.length === 1 && String(filters.location_areas[0]) === "12") {
       const leewardYacht = {
         ...catalogueYacht,
@@ -242,14 +244,19 @@ globalThis.fetch = (input, init) => {
       ];
       return Promise.resolve(Response.json({ yachts, totalYachts: yachts.length }));
     }
-    if (limit === 100 && !Object.keys(filters ?? {}).length && !JSON.parse(init?.body ?? "{}").searchTerm) {
+    let records = catalogue;
+    if (limit === 200 && !Object.keys(filters ?? {}).length && !searchTerm) {
       const hidden = { ...catalogue[0], id: "bbbbbbbbbbbbbbbbbbbbbbbb", viewyacht_show: false };
-      const records = [...catalogue, catalogue[0], hidden, { id: "invalid", yachtName: "Invalid listing" }];
-      return Promise.resolve(Response.json({ yachts: records, totalYachts: records.length }));
+      records = [
+        ...catalogue, catalogue[0], hidden, { id: hidden.id, yachtName: "Unflagged duplicate" },
+        { id: "invalid", yachtName: "Invalid listing" },
+        { id: withdrawnId, yachtName: "Still withdrawn" },
+        { id: republishedId, yachtName: "Republished" },
+      ];
     }
     const pageSize = limit === 200 ? 12 : 2;
     const offset = (page - 1) * pageSize;
-    return Promise.resolve(Response.json({ yachts: catalogue.slice(offset, offset + pageSize), totalYachts: catalogue.length }));
+    return Promise.resolve(Response.json({ yachts: records.slice(offset, offset + pageSize), totalYachts: records.length }));
   }
   if (url.pathname === `/yachts_get/${yacht.id}`) {
     return Promise.resolve(Response.json(yacht));
@@ -262,7 +269,11 @@ globalThis.fetch = (input, init) => {
     return Promise.resolve(Response.json({ message: "Fixture upstream outage" }, { status: 503 }));
   }
   if (url.pathname.startsWith("/yachts_get/")) {
-    const fleetDetail = managedFleetDetail(url.pathname.split("/").at(-1), yacht);
+    const id = url.pathname.split("/").at(-1);
+    if (id === withdrawnId || id === republishedId) {
+      return Promise.resolve(Response.json({ ...yacht, id, viewyacht_show: id === republishedId }));
+    }
+    const fleetDetail = managedFleetDetail(id, yacht);
     if (fleetDetail) return Promise.resolve(Response.json(fleetDetail));
     const listing = catalogue.find((record) => url.pathname.endsWith(`/${record.id}`));
     if (listing) {
@@ -289,8 +300,16 @@ globalThis.fetch = (input, init) => {
       event_end_date: today,
     }]));
   }
-  if (url.pathname === "/bookings" && url.searchParams.get("yacht_id") === escapadeId) {
-    return Promise.resolve(Response.json({ bookings: [] }));
+  if (url.pathname === "/bookings") {
+    const id = url.searchParams.get("yacht_id");
+    // Keep a real calendar outage distinct from a confirmed empty response.
+    if (id === "e".repeat(24)) {
+      return Promise.resolve(Response.json({ message: "Fixture calendar unavailable" }, { status: 503 }));
+    }
+    if (id === "69f34bbdb5a1600bf7858714" || id === republishedId || catalogue.some(row => row.id === id) ||
+      managedFleetListings.some(([yachtId]) => yachtId === id)) {
+      return Promise.resolve(Response.json({ bookings: [] }));
+    }
   }
   return Promise.resolve(Response.json({ message: "Fixture record not found" }, { status: 404 }));
 };
