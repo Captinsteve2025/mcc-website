@@ -36,6 +36,24 @@ test("concurrent calendar readers can cancel independently and failed calendars 
   }
 });
 
+test("a new cache bucket does not evict a fresh crew check or extend its five-minute lifetime", async () => {
+  const cache = mock.method(nextCache, "unstable_cache", (load: () => Promise<unknown>) => load);
+  let now = 299_999;
+  const clock = mock.method(Date, "now", () => now);
+  let calls = 0;
+  const read = () => sharedCyaRead("detail", "730000000000000000000000", undefined, async () => ++calls);
+  try {
+    expect(await read()).toBe(1);
+    now += 2;
+    expect(await read()).toBe(1);
+    now += 299_998;
+    expect(await read()).toBe(2);
+  } finally {
+    clock.mock.restore();
+    cache.mock.restore();
+  }
+});
+
 test("a socket retry spends a slot, calendar capacity survives a catalogue burst and the overall cap stays at 40", async () => {
   const env = { CYA_API_BASE: process.env.CYA_API_BASE, CYA_API_KEY: process.env.CYA_API_KEY };
   process.env.CYA_API_BASE = "https://cya-fixture.invalid";
