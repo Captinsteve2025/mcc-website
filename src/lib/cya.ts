@@ -133,7 +133,9 @@ export function currentCyaSignal() {
 
 // Background work yields first. Never raise the provider ceiling, even on retry.
 const admission = {
-  recommendations: { limit: 22, waitMs: 0 },
+  // A cold yacht page can need a full catalogue walk and up to eight
+  // comparable brochures. Yield immediately with ten slots still reserved.
+  recommendations: { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE - 10, waitMs: 0 },
   "crew-check": { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE - CREW_RESERVED_REQUESTS, waitMs: 1500 },
   background: { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE - YACHT_PAGE_RESERVED_REQUESTS, waitMs: 3000 },
   "yacht-page": { limit: 35, waitMs: 2500 },

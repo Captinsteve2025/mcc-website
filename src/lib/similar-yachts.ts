@@ -211,6 +211,7 @@ function pricingBasis(value: unknown): string | null {
 }
 
 export function candidateFromCatalogue(rec: Record<string, unknown>): YachtCandidate | null {
+  if (rec.viewyacht_show === false) return null;
   if (typeof rec.id !== "string" || !/^[a-f0-9]{8,32}$/i.test(rec.id)) return null;
   const name = typeof rec.yachtName === "string" ? rec.yachtName.trim() : "";
   if (!name) return null;

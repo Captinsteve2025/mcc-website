@@ -302,6 +302,10 @@ globalThis.fetch = (input, init) => {
   }
   if (url.pathname === "/bookings") {
     const id = url.searchParams.get("yacht_id");
+    // Keep a real calendar outage distinct from a confirmed empty response.
+    if (id === "e".repeat(24)) {
+      return Promise.resolve(Response.json({ message: "Fixture calendar unavailable" }, { status: 503 }));
+    }
     if (id === "69f34bbdb5a1600bf7858714" || id === republishedId || catalogue.some(row => row.id === id) ||
       managedFleetListings.some(([yachtId]) => yachtId === id)) {
       return Promise.resolve(Response.json({ bookings: [] }));
