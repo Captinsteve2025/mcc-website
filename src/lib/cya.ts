@@ -7,7 +7,7 @@
 // server-side integration.
 
 import { rememberVisibility } from "./cya-visibility";
-import { sharedCyaRead } from "./cya-shared-read";
+import { RecommendationDeferred, sharedCyaRead } from "./cya-shared-read";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { setTimeout as sleep } from "node:timers/promises";
 import { elapsedMs, getOfferFetchTimings, timeOfferStep, type OfferFetchTimings } from "./homepage-offer-timings";
@@ -103,8 +103,9 @@ const YACHT_PAGE_RESERVED_REQUESTS = 8;
 // Crew verification yields before other background work. Search keeps
 // its previous allowance. Calendars can use six more slots. The final two are for primary details.
 const CREW_RESERVED_REQUESTS = 13;
-const requestTimestamps: number[] = [];
-type CyaRequestPriority = "background" | "yacht-page" | "detail" | "calendar" | "crew-check" | "recommendations";
+const requests: { at: number; priority: CyaRequestPriority }[] = [];
+const SIMILAR_READS_PER_MINUTE = 6;
+type CyaRequestPriority = "background" | "yacht-page" | "detail" | "calendar" | "crew-check" | "recommendations" | "similar";
 const DETAIL_RESERVED = 2;
 const cyaRequestPriority = new AsyncLocalStorage<CyaRequestPriority>();
 const readSignal = new AsyncLocalStorage<AbortSignal>();
@@ -127,21 +128,48 @@ export function withRecommendationPriority<T>(load: () => Promise<T>): Promise<T
   return cyaRequestPriority.run("recommendations", load);
 }
 
+export function withSimilarYachtPriority<T>(load: () => Promise<T>): Promise<T> {
+  return cyaRequestPriority.run("similar", load);
+}
+
 export function currentCyaSignal() {
   return readSignal.getStore();
 }
 
 // Background work yields first. Never raise the provider ceiling, even on retry.
 const admission = {
-  // A cold yacht page can need a full catalogue walk and up to eight
-  // comparable brochures. Yield immediately with ten slots still reserved.
+  // Sitemap publication checks retain their separate low priority.
   recommendations: { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE - 10, waitMs: 0 },
+  similar: { limit: 28, waitMs: 0 },
   "crew-check": { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE - CREW_RESERVED_REQUESTS, waitMs: 1500 },
   background: { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE - YACHT_PAGE_RESERVED_REQUESTS, waitMs: 3000 },
   "yacht-page": { limit: 35, waitMs: 2500 },
   calendar: { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE - DETAIL_RESERVED, waitMs: 2500 },
   detail: { limit: INSTANCE_MAX_REQUESTS_PER_MINUTE, waitMs: 3500 },
 };
+
+function expireRequests(now: number) {
+  while (requests.length && requests[0].at <= now - 60_000) requests.shift();
+}
+
+// Leave twelve slots in the minute for guests. During a burst of primary
+// reads, stop optional work earlier even if the minute started quietly.
+function similarBudgetAvailable(now: number) {
+  if (requests.length >= admission.similar.limit) return false;
+  let similar = 0;
+  let primary = 0;
+  for (const { at, priority } of requests) {
+    if (priority === "similar") similar++;
+    if (at > now - 5000 && (priority === "detail" || priority === "calendar")) primary++;
+  }
+  return similar < SIMILAR_READS_PER_MINUTE && primary < 6;
+}
+
+export function canRequestSimilarYachts() {
+  const now = Date.now();
+  expireRequests(now);
+  return similarBudgetAvailable(now);
+}
 
 async function waitForRateSlot(priority: CyaRequestPriority, timings?: OfferFetchTimings, signal?: AbortSignal): Promise<void> {
   const { limit, waitMs: queueBudget } = admission[priority];
@@ -150,18 +178,18 @@ async function waitForRateSlot(priority: CyaRequestPriority, timings?: OfferFetc
     for (;;) {
       signal?.throwIfAborted();
       const now = Date.now();
-      while (requestTimestamps.length > 0 && requestTimestamps[0] <= now - 60_000) {
-        requestTimestamps.shift();
-      }
-      if (requestTimestamps.length < limit) {
-        requestTimestamps.push(now);
+      expireRequests(now);
+      // Charge actual cache misses only, including catalogue pages and retries.
+      if (priority === "similar" && !similarBudgetAvailable(now)) throw new RecommendationDeferred();
+      if (requests.length < limit) {
+        requests.push({ at: now, priority });
         return;
       }
       queuedAt ??= performance.now();
-      const nextSlotAt = requestTimestamps[requestTimestamps.length - limit] + 60_000;
+      const nextSlotAt = requests[requests.length - limit].at + 60_000;
       const remaining = queueBudget - (performance.now() - queuedAt);
       if (nextSlotAt - now > remaining || remaining <= 0) {
-        console.warn("[cya-queue]", { priority, depth: requestTimestamps.length, nextSlotMs: nextSlotAt - now, waitedMs: elapsedMs(queuedAt) });
+        console.warn("[cya-queue]", { priority, depth: requests.length, nextSlotMs: nextSlotAt - now, waitedMs: elapsedMs(queuedAt) });
         throw new CyaApiError("Local CYA queue at capacity", 503, "queue_capacity",
           Math.max(1, Math.ceil((nextSlotAt - now) / 1000)));
       }
@@ -210,6 +238,9 @@ export async function cyaFetch<T>(
 
   await waitForRateSlot(priority, timings, signal);
 
+  // A yacht page has a seven-second deadline. Leave time for a single
+  // retry of a stalled detail read, without shortening a 429 backoff.
+  const timeoutMs = priority === "detail" ? 4_000 : 10_000;
   const doFetch = () => timeOfferStep(
     () => fetch(`${baseUrl}${normalizedPath}`, {
       method: init?.method,
@@ -221,7 +252,7 @@ export async function cyaFetch<T>(
         ...(init?.headers as Record<string, string> | undefined),
       },
       body: init?.body,
-      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(10_000)]) : AbortSignal.timeout(10_000),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs),
       next: { revalidate },
     }),
     timings && ((ms) => {
@@ -310,7 +341,7 @@ export function searchYachts(body: Record<string, unknown>, signal?: AbortSignal
     return data;
   };
   if (fresh) return load(signal);
-  if (!body.searchTerm) return sharedCyaRead("catalogue", payload, signal ?? currentCyaSignal(), load);
+  if (!body.searchTerm) return sharedCyaRead("catalogue", payload, signal ?? currentCyaSignal(), load, cyaRequestPriority.getStore() === "similar");
   return cyaFetch<YachtSearchResponse>("/yachts_search", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -951,7 +982,7 @@ export function getYachtDetail(id: string, signal?: AbortSignal, { fresh = false
     }
     return yacht;
   };
-  return fresh ? load(signal) : sharedCyaRead("detail", id, signal ?? currentCyaSignal(), load);
+  return fresh ? load(signal) : sharedCyaRead("detail", id, signal ?? currentCyaSignal(), load, cyaRequestPriority.getStore() === "similar");
 }
 
 // --- Bookings (authorized availability) -------------------------------------

@@ -6,6 +6,12 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Yacht traffic and live calendars (Implemented · awaiting preview and production verification)
+
+On 25 December 2026, a two-minute burst on #113 caused eleven yacht page errors and seven missing live calendars. Similar Yachts now reuses fresh, verified brochures, fills missing positions in small batches and yields when detail or calendar demand rises. Optional catalogue and brochure reads share six calls per rolling minute per instance within the existing limit of 40. A cold page may show fewer alternatives. Publication, age restrictions, region, capacity, current rates and terms still govern eligibility. A stalled primary detail read gets one retry within the original seven-second deadline.
+
+After a production build, run `node tests/yacht-traffic.mjs` with `replay`, `burst`, `sustained` or `retry`. The local simulator has no live CYA credentials. The incident replay uses 45 requests in twelve ten-second groups. The original build lost four pages and seven more calendars. The revised build returned all 41 active pages with booked dates and all four expected withdrawn responses. The 240-request burst across 18 yachts returned all 240 live calendars. Eight simultaneous readers recovered from a stalled brochure and a dropped booking connection. Commercial approval and production checks remain open. Keep the existing BVI 20 pilot unchanged.
+
 ### CYA calendar reliability and yacht indexing (In progress)
 
 25 December 2026. Calendar reads share successful results and keep independent cancellation deadlines. Catalogue work yields to guest calendars and primary details within the existing 40 requests per minute per instance. A dated Advisor search keeps the nine-second inventory budget and allows up to 14 seconds overall. A generic detail outage returns HTTP 500 with a retry and proposal link. Valid managed and offer fallbacks remain available.

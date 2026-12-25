@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { mock } from "node:test";
 import nextCache from "next/cache";
-import { cyaFetch, getYachtBookings, withYachtPagePriority } from "../../src/lib/cya";
-import { sharedCyaRead } from "../../src/lib/cya-shared-read";
+import { canRequestSimilarYachts, cyaFetch, getYachtBookings, withSimilarYachtPriority, withYachtPagePriority } from "../../src/lib/cya";
+import { recentYachtDetails, RecommendationDeferred, sharedCyaRead } from "../../src/lib/cya-shared-read";
 import { hiddenYachtIds, rememberVisibility } from "../../src/lib/cya-visibility";
 
 test("concurrent calendar readers can cancel independently and failed calendars are never cached", async () => {
@@ -100,4 +100,67 @@ test("new withdrawals and verified republications survive other updates in the s
   expect(hidden.has(first)).toBe(false);
   expect(hidden.has(second)).toBe(true);
   await rememberVisibility(second, true);
+});
+
+test("a primary reader can take over when a shared recommendation yields", async () => {
+  const cache = mock.method(nextCache, "unstable_cache", (load: () => Promise<unknown>) => load);
+  const id = "970000000000000000000001";
+  const gate = Promise.withResolvers<never>();
+  const now = Date.now();
+  const clock = mock.method(Date, "now", () => now);
+  try {
+    const optional = sharedCyaRead("detail", id, undefined, () => gate.promise, true);
+    const detail = { id, yachtName: "Test yacht", viewyacht_show: true };
+    let reads = 0;
+    const primary = () => sharedCyaRead("detail", id, undefined, async () => {
+      reads++;
+      return detail;
+    });
+    const guests = Promise.all([primary(), primary()]);
+    gate.reject(new RecommendationDeferred());
+    await expect(optional).rejects.toBeInstanceOf(RecommendationDeferred);
+    expect(await guests).toEqual([detail, detail]);
+    expect(reads).toBe(1);
+    expect(recentYachtDetails().get(id)).toEqual(detail);
+    clock.mock.mockImplementation(() => now + 300_001);
+    expect(recentYachtDetails().has(id)).toBe(false);
+  } finally {
+    clock.mock.restore();
+    cache.mock.restore();
+  }
+});
+
+test("optional CYA calls share six slots per minute and yield early during a rush of primary reads", async () => {
+  const env = { CYA_API_BASE: process.env.CYA_API_BASE, CYA_API_KEY: process.env.CYA_API_KEY };
+  process.env.CYA_API_BASE = "https://cya-fixture.invalid";
+  process.env.CYA_API_KEY = "fixture";
+  let now = Date.now() + 61_000;
+  const clock = mock.method(Date, "now", () => now);
+  const upstream = mock.method(globalThis, "fetch", async () => Response.json({}));
+  const read = () => cyaFetch("/yachts_get/" + "d".repeat(24), { revalidate: 0 });
+  try {
+    const optional = () => withSimilarYachtPriority(read);
+    const outcomes = await Promise.allSettled(Array.from({ length: 20 }, optional));
+    expect(outcomes.filter(result => result.status === "fulfilled")).toHaveLength(6);
+    expect(upstream.mock.callCount()).toBe(6);
+    now += 59_999;
+    expect(canRequestSimilarYachts()).toBe(false);
+    now++;
+    expect(canRequestSimilarYachts()).toBe(true);
+    await Promise.all(Array.from({ length: 6 }, () => withYachtPagePriority(read)));
+    await expect(optional()).rejects.toBeInstanceOf(RecommendationDeferred);
+    expect(upstream.mock.callCount()).toBe(12);
+    now += 5_000;
+    await optional();
+    expect(upstream.mock.callCount()).toBe(13);
+    now += 61_000;
+    expect(canRequestSimilarYachts()).toBe(true);
+  } finally {
+    upstream.mock.restore();
+    clock.mock.restore();
+    for (const [key, value] of Object.entries(env)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
 });
