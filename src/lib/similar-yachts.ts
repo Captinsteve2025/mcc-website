@@ -1,4 +1,5 @@
-import { getYachtDetail, searchYachts, withRecommendationPriority } from "./cya";
+import { canRequestSimilarYachts, getYachtDetail, searchYachts, withSimilarYachtPriority } from "./cya";
+import { recentYachtDetails, RecommendationDeferred } from "./cya-shared-read";
 import { homepageOfferTimings, timeOfferStep } from "./homepage-offer-timings";
 import { guestAgeRestriction, parseAccommodation } from "./yacht-detail";
 import type { Yacht as CyaYacht } from "./cya";
@@ -562,47 +563,88 @@ export function recommendSimilarYachts(
   return { subject, considered: catalogue.length, eligible: ranked, excluded, strictMatches, broaderMatches };
 }
 
+// Use the same brochure checks for a freshly loaded candidate and a recent
+// published detail. Never infer rates, guest capacity or terms from a card.
+function verifiedCandidate(id: string, detail: CyaYacht, listing?: YachtCandidate): YachtCandidate | null {
+  if (detail.viewyacht_show === false) return null;
+  if (!listing && (detail.viewyacht_show !== true || (detail.id !== id && detail._id !== id))) return null;
+  const base = listing ?? candidateFromCatalogue({ ...detail, id, image: detail.main_image ?? detail.image });
+  if (!base) return null;
+  const profile = subjectFromDetail(detail, id);
+  if (profile.minPrice === null || profile.pricingBases.length > 1) return null;
+  return {
+    ...base,
+    rawType: profile.rawType,
+    class: profile.class,
+    lengthFt: profile.lengthFt,
+    guests: profile.guests,
+    cabins: profile.cabins,
+    minPrice: profile.minPrice,
+    minPriceUsd: null,
+    currency: profile.currency,
+    pricingBasis: profile.pricingBases[0] ?? null,
+    regions: profile.regions,
+    seasonDates: profile.seasonDates,
+  };
+}
+
 export async function loadYachtRecommendations(subject: SubjectProfile, signal?: AbortSignal): Promise<RecommendationResult> {
   if (!subject.class || !subject.lengthFt || !subject.guests || !subject.regions.length || subject.minPrice === null) {
     return recommendSimilarYachts(subject, []);
   }
 
-  const { priceTolerance, lengthTolerance } = RECOMMENDATION_CONFIG.fallback;
-  const catalogue = await withRecommendationPriority(() => fetchFullCatalogue());
-  // The shared catalogue refresh can still serve other pages after this request times out.
-  signal?.throwIfAborted();
-  const candidates = candidatesFromCatalogue(catalogue);
-  // The catalogue floor can be older than the brochure. Use it for a
-  // bounded shortlist, then compare current brochure rates and terms.
-  const shortlist = candidates
-    .map((candidate) => ({ ...candidate, pricingBasis: null }))
-    .filter((candidate) => eligibilityCheck(subject, candidate, priceTolerance, lengthTolerance).ok);
-  const ranked = rankCandidates(subject, shortlist).slice(0, 8);
-  const checked = await Promise.all(ranked.map(async ({ candidate }) => {
-    try {
-      const detail = await withRecommendationPriority(() => getYachtDetail(candidate.id, signal));
-      if (detail.viewyacht_show === false) return null;
-      const profile = subjectFromDetail(detail, candidate.id);
-      if (profile.minPrice === null || profile.pricingBases.length > 1) return null;
-      return {
-        ...candidate,
-        rawType: profile.rawType,
-        class: profile.class,
-        lengthFt: profile.lengthFt,
-        guests: profile.guests,
-        cabins: profile.cabins,
-        minPrice: profile.minPrice,
-        minPriceUsd: null,
-        currency: profile.currency,
-        pricingBasis: profile.pricingBases[0] ?? null,
-        regions: profile.regions,
-        seasonDates: profile.seasonDates,
-      };
-    } catch {
-      return null;
-    }
+  const recent = recentYachtDetails();
+  const fromRecent = () => recommendSimilarYachts(subject, [...recent].flatMap(([id, detail]) => {
+    const candidate = verifiedCandidate(id, detail);
+    return candidate ? [candidate] : [];
   }));
-  const result = recommendSimilarYachts(subject, checked.filter((candidate) => candidate !== null));
+  // Under pressure we can still show verified alternatives without making a
+  // single provider request. A partial catalogue is never ranked or cached.
+  if (!catalogue || catalogue.expiresAt <= Date.now()) {
+    const available = fromRecent();
+    if (available.strictMatches.length === RECOMMENDATION_CONFIG.maxResults || !canRequestSimilarYachts()) {
+      return available;
+    }
+  }
+  const records = await withSimilarYachtPriority(() => fetchFullCatalogue(true)).catch(error => {
+    if (error instanceof RecommendationDeferred) return null;
+    throw error;
+  });
+  signal?.throwIfAborted();
+  if (!records) return fromRecent();
+
+  const candidates = candidatesFromCatalogue(records);
+  const { priceTolerance, lengthTolerance } = RECOMMENDATION_CONFIG.fallback;
+  const shortlist = candidates
+    .map(candidate => ({ ...candidate, pricingBasis: null }))
+    .filter(candidate => eligibilityCheck(subject, candidate, priceTolerance, lengthTolerance).ok);
+  const ranked = rankCandidates(subject, shortlist);
+  const checked: YachtCandidate[] = [];
+  for (const { candidate } of ranked) {
+    const detail = recent.get(candidate.id);
+    const match = detail && verifiedCandidate(candidate.id, detail, candidate);
+    if (match) checked.push(match);
+  }
+
+  // Reuse already verified brochures first. Only fill missing places, stopping
+  // once three strict alternatives pass the existing commercial checks.
+  const remaining = ranked.slice(0, 8).filter(({ candidate }) => !recent.has(candidate.id));
+  let result = recommendSimilarYachts(subject, checked);
+  while (remaining.length && canRequestSimilarYachts()) {
+    signal?.throwIfAborted();
+    const needed = RECOMMENDATION_CONFIG.maxResults - result.strictMatches.length;
+    if (!needed) break;
+    const batch = await Promise.all(remaining.splice(0, needed).map(async ({ candidate }) => {
+      try {
+        const detail = await withSimilarYachtPriority(() => getYachtDetail(candidate.id, signal));
+        return verifiedCandidate(candidate.id, detail, candidate);
+      } catch {
+        return null;
+      }
+    }));
+    for (const match of batch) if (match) checked.push(match);
+    result = recommendSimilarYachts(subject, checked);
+  }
   return { ...result, considered: candidates.length };
 }
 
@@ -655,11 +697,16 @@ export function refreshSpecialsCatalogue() {
 
 let catalogue: { promise: Promise<CyaYacht[]>; expiresAt: number } | null = null;
 
-export function fetchFullCatalogue(): Promise<CyaYacht[]> {
+export function fetchFullCatalogue(optional = false): Promise<CyaYacht[]> {
   if (catalogue && catalogue.expiresAt > Date.now()) {
     const timings = homepageOfferTimings.getStore()?.catalogue;
     if (timings) timings.reused = true;
-    return catalogue.promise;
+    // A required consumer may have joined a low-priority catalogue walk.
+    // Resume from cached pages under its own priority if that walk yielded.
+    return optional ? catalogue.promise : catalogue.promise.catch(error => {
+      if (error instanceof RecommendationDeferred) return fetchFullCatalogue();
+      throw error;
+    });
   }
   const promise = walkCatalogue().catch((error) => {
     if (catalogue?.promise === promise) catalogue = null;

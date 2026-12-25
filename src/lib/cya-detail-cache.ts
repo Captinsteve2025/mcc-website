@@ -98,9 +98,12 @@ async function liveDetail(id: string, fresh = false, fixture: FixtureMode = null
   try {
     return await read();
   } catch (error) {
-    // Retry one transient transport or gateway failure within the same lease.
+    // Retry one stalled read or transient transport/gateway failure within the same lease.
     // Reuse the original deadline and CYA rate gate. cyaFetch owns 429 retries.
-    const transient = (error instanceof TypeError && error.message === "fetch failed") ||
+    const timeout = error instanceof Error && (error.name === "TimeoutError" ||
+      (error.name === "AbortError" && error.cause instanceof Error && error.cause.name === "TimeoutError"));
+    const transient = timeout ||
+      (error instanceof TypeError && error.message === "fetch failed") ||
       (error instanceof CyaApiError && [502, 503, 504].includes(error.status) &&
         !error.retryAfterSeconds && error.code !== "missing_config" && error.code !== "invalid_base_url");
     if (signal.aborted || !transient) throw error;

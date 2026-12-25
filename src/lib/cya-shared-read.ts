@@ -9,8 +9,25 @@ const pending = new Map<string, Flight>();
 // Keep the original expiry on cache hits. A bucket boundary can otherwise
 // evict a brochure seconds after a crew check and charge a second CYA slot.
 const lifetime = 300_000;
-const recent = new Map<string, { value: unknown; expiresAt: number }>();
+const recent = new Map<string, { value: unknown; expiresAt: number; detailId?: string; source?: string }>();
 const maxEntries = 80;
+
+// A brochure already fetched for another guest can be compared without
+// asking CYA for a catalogue or using another slot. Never extend its expiry.
+export function recentYachtDetails() {
+  const now = Date.now();
+  const details = new Map<string, Record<string, unknown>>();
+  for (const entry of recent.values()) {
+    if (entry.detailId && entry.source === process.env.CYA_API_BASE && entry.expiresAt > now) {
+      details.set(entry.detailId, entry.value as Record<string, unknown>);
+    }
+  }
+  return details;
+}
+
+// Only optional work can yield. A primary reader which joined that work
+// must be able to take over with its own priority and remaining deadline.
+export class RecommendationDeferred extends Error {}
 
 async function follow<T>(flight: Flight, signal?: AbortSignal): Promise<T> {
   flight.readers++;
@@ -36,6 +53,7 @@ export function sharedCyaRead<T>(
   key: string,
   signal: AbortSignal | undefined,
   load: (signal: AbortSignal) => Promise<T>,
+  optional = false,
 ): Promise<T> {
   if (signal?.aborted) return Promise.reject(signal.reason);
   const offset = operation === "catalogue" ? 0 : parseInt(key.slice(-6), 16) || 0;
@@ -47,7 +65,12 @@ export function sharedCyaRead<T>(
   if (hit && hit.expiresAt > now) return Promise.resolve(hit.value as T);
   if (hit) recent.delete(id);
   const current = pending.get(id);
-  if (current && !current.controller.signal.aborted) return follow<T>(current, signal);
+  if (current && !current.controller.signal.aborted) {
+    return follow<T>(current, signal).catch(error => {
+      if (optional || !(error instanceof RecommendationDeferred)) throw error;
+      return sharedCyaRead(operation, key, signal, load);
+    });
+  }
 
   const controller = new AbortController();
   const cached = unstable_cache(async () => {
@@ -59,7 +82,9 @@ export function sharedCyaRead<T>(
   const result = cached().then(entry => {
     controller.signal.throwIfAborted();
     if (recent.size >= maxEntries) recent.delete(recent.keys().next().value!);
-    recent.set(id, entry);
+    recent.set(id, operation === "detail"
+      ? { ...entry, detailId: key, source: process.env.CYA_API_BASE }
+      : entry);
     return entry.value;
   }).finally(() => {
     if (pending.get(id)?.controller === controller) pending.delete(id);
