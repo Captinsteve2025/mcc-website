@@ -2,6 +2,12 @@ function text(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+function specialId(value: unknown) {
+  if (typeof value === "number" && Number.isSafeInteger(value)) return String(value);
+  const id = text(value);
+  return id && id.length <= 200 ? id : null;
+}
+
 export function parseCyaSpecials(values: unknown[]) {
   const counts = { received: values.length, malformed: 0, invalidYacht: 0, missingText: 0 };
   const rows = values.flatMap(value => {
@@ -24,7 +30,7 @@ export function parseCyaSpecials(values: unknown[]) {
     }
     const end = raw.end_date;
     return [{
-      yachtId, id: text(raw.specialId ?? raw.special_id) || null, title, details,
+      yachtId, id: specialId(raw.specialId ?? raw.special_id), title, details,
       start: text(raw.start_date), end: end == null || typeof end === "string" ? text(end) : null,
     }];
   });

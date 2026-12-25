@@ -28,3 +28,12 @@ test("bound retries and avoid repeating transport or format failures", async () 
   await assert.rejects(readSpecialsList(async () => { calls++; return {}; }));
   assert.equal(calls, 4);
 });
+test("keep the yacht and offer identity stable across numeric and string CYA responses", () => {
+  const { rows } = parseCyaSpecials([
+    { ...offer, specialId: 1234 }, { ...offer, special_id: " 1234 " },
+    { ...offer, specialId: 0 }, { ...offer, specialId: "0001" },
+    { ...offer, specialId: Number.MAX_SAFE_INTEGER + 1 }, { ...offer, specialId: 1.5 },
+    { ...offer, specialId: "x".repeat(201) }, { ...offer, specialId: {} },
+  ]);
+  assert.deepEqual(rows.map(row => row.id), ["1234", "1234", "0", "0001", null, null, null, null]);
+});

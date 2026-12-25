@@ -496,6 +496,12 @@ Preview candidate. Share successful calendar reads in staggered five-minute wind
 
 Preview candidate. Staff can filter and search saved offers, refresh the CYA list without editing saved terms, review duplicate titles and restore archived offers as drafts. Expired approved offers automatically appear in both Expired and Archived using BVI dates. Manual homepage choices come first, followed by approved Crewed Charters offers in deadline order with one card per yacht. Permanent deletion requires the staff-only delete migration and confirmation. Staff workflow and production verification pending.
 
+### Special Offers private preview and reimport (24 December 2026, in review)
+
+Staff can open a private preview of a saved offer without losing an unsaved edit. The preview shares public date and terms formatting. Import retains numeric and string CYA identifiers and keeps the original feed entry available for comparison. Local Chromium checks at 320, 390, 768 and 1440 px covered preview, save, cancel, delete and reimport with fixture services. Isolated PostgreSQL checks covered staff permissions, stale revisions, duplicate rejection and republication. No live offers changed. Signed-in Vercel and commercial review remain open.
+
+25 December 2026. Updated [#112](https://github.com/Captinsteve2025/mcc-website/pull/112) through #114 (`94017fa`). The original desktop failures involved the crewed and bareboat link crawls and two yacht outage checks. The branch now includes the independent fixture servers and HTTP error handling from #113. TypeScript, the build, eight offer tests and both isolated database fixtures passed. The PR tracks the desktop rerun and the signed-in Vercel check with a temporary database and a read-only sample of CYA offers. Production verification and commercial approval remain separate.
+
 ### CYA specials refresh (23 December 2026, preview)
 
 Staff refresh reads current specials and a fresh catalogue. Area choices come from the catalogue or CYA operating areas independently of matching offers. Empty results explain the filtering stage. A failed refresh leaves the previous list visible with selection disabled. No changes to publication or saved offers.

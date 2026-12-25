@@ -4,7 +4,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { YachtPhoto } from "@/components/yacht/YachtPhoto";
+import { cleanText } from "@/lib/yacht-detail";
+import { specialOfferTerms } from "@/lib/special-offer-display";
+import { OfferPreview } from "./OfferPreview";
 import {
   offerDay, offerState, getSpecialOfferYachtId, specialOfferStatuses, type CyaListedSpecial, type CyaOfferSource, type SpecialOffer,
   type SpecialOfferFields,
@@ -46,12 +48,18 @@ export function SpecialOffersEditor({ initialOffers }: { initialOffers: SpecialO
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [preview, setPreview] = useState<SpecialOfferFields | null>(null);
+  const previewDialog = useRef<HTMLDialogElement>(null);
   const editorHeading = useRef<HTMLLegendElement>(null);
   const yachtId = getSpecialOfferYachtId(form.yacht_id);
 
   useEffect(() => {
     if (editing) editorHeading.current?.focus();
   }, [editing, selected?.id]);
+
+  useEffect(() => {
+    if (preview) previewDialog.current?.showModal();
+  }, [preview]);
 
   function change<K extends keyof SpecialOfferFields>(key: K, value: SpecialOfferFields[K]) {
     setForm(current => ({ ...current, [key]: value }));
@@ -81,8 +89,8 @@ export function SpecialOffersEditor({ initialOffers }: { initialOffers: SpecialO
       cruising_area: special.areas.join(", ").slice(0, 500),
       image_url: special.image,
       cya_special_id: special.id,
-      headline: special.title.slice(0, 120),
-      terms: special.details.slice(0, 6000),
+      headline: cleanText(special.title)?.slice(0, 120) ?? "",
+      terms: specialOfferTerms(special.details)?.slice(0, 6000) ?? "",
     });
   }
 
@@ -125,8 +133,8 @@ export function SpecialOffersEditor({ initialOffers }: { initialOffers: SpecialO
     }
     setError("");
     setForm(current => ({
-      ...current, booking_deadline: null, travel_start: null, travel_end: null, cya_special_id: offer.id, headline: offer.title.slice(0, 120),
-      terms: offer.details.slice(0, 6000), status: "draft",
+      ...current, booking_deadline: null, travel_start: null, travel_end: null, cya_special_id: offer.id, headline: cleanText(offer.title)?.slice(0, 120) ?? "",
+      terms: specialOfferTerms(offer.details)?.slice(0, 6000) ?? "", status: "draft",
     }));
     setMessage("Offer copied to the form as a draft. Review the terms and enter the booking and travel dates before approval.");
   }
@@ -214,6 +222,14 @@ export function SpecialOffersEditor({ initialOffers }: { initialOffers: SpecialO
 
   return (
     <>
+      <dialog ref={previewDialog} aria-labelledby="preview-title" onClose={() => setPreview(null)}
+        className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl bg-[#F8F7F4] px-4 pb-4 text-[#061625] backdrop:bg-[#061625]/60">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 bg-[#F8F7F4] py-3">
+          <h2 id="preview-title" className="font-semibold">Private offer preview</h2>
+          <Button type="button" variant="outline" onClick={() => previewDialog.current?.close()}>Close</Button>
+        </div>
+        {preview && <OfferPreview offer={preview} />}
+      </dialog>
       {error && <p role="alert" className="mb-4 rounded-lg border border-[#EA6F33] p-3 text-sm">{error}</p>}
       {message && <p role="status" className="mb-4 rounded-lg bg-white p-3 text-sm">{message}</p>}
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
@@ -307,7 +323,10 @@ export function SpecialOffersEditor({ initialOffers }: { initialOffers: SpecialO
                         {specialOfferStatuses.map(status => <option key={status} value={status}>{statusLabel[status]}</option>)}
                       </select>
                     </div>
-                    <Button type="submit">{busy ? "Working…" : "Save offer"}</Button>
+                    <div className="flex flex-wrap gap-2">
+                      <Button type="button" variant="outline" onClick={() => setPreview(form)}>Preview</Button>
+                      <Button type="submit">{busy ? "Working…" : "Save offer"}</Button>
+                    </div>
                   </div>
                 </fieldset>
               </form>
@@ -315,18 +334,7 @@ export function SpecialOffersEditor({ initialOffers }: { initialOffers: SpecialO
               {form.headline.trim() && (
                 <section className={cardClass} aria-labelledby="offer-preview">
                   <h2 className="mb-3 text-lg font-semibold" id="offer-preview">Private offer preview</h2>
-                  {form.image_url && <div className="mb-3 aspect-[4/3] max-w-80 overflow-hidden rounded-lg">
-                    <YachtPhoto key={form.image_url} src={form.image_url} alt={form.yacht_name} />
-                  </div>}
-                  <p className="inline-block break-words rounded-full bg-[#EE9739] px-3 py-1 text-sm font-semibold">{form.badge}</p>
-                  <h3 className="mt-2 break-words font-display text-2xl">{form.headline}</h3>
-                  <p className="break-words text-sm">{[form.yacht_name, form.cruising_area].filter(Boolean).join(" · ")}</p>
-                  {form.booking_deadline && <p className="mt-2 text-sm">Book by {form.booking_deadline}</p>}
-                  {(form.travel_start || form.travel_end) && <p className="text-sm">
-                    Travel dates · {[form.travel_start, form.travel_end].filter(Boolean).join(" to ")}
-                  </p>}
-                  <p className="my-2 whitespace-pre-wrap break-words">{form.terms}</p>
-                  {yachtId && <a href={`/charter-yachts/${yachtId}`} target="_blank" rel="noreferrer" className="text-sm underline">View yacht page</a>}
+                  <OfferPreview offer={form} />
                 </section>
               )}
             </>
@@ -360,6 +368,7 @@ export function SpecialOffersEditor({ initialOffers }: { initialOffers: SpecialO
                   {offer.on_homepage && <span className="font-semibold">Homepage priority</span>}
                 </button>
                 <div className="mb-3 flex flex-wrap gap-2">
+                  <Button type="button" variant="outline" disabled={busy} onClick={() => setPreview(offer)}>Preview</Button>
                   <Button type="button" variant="outline" disabled={busy} onClick={() => chooseOffer(offer)}>Edit</Button>
                   {["Archived", "Expired"].includes(offerState(offer, today))
                     ? <Button type="button" variant="outline" disabled={busy} onClick={() => manage(offer, "restore")}>Restore draft</Button>

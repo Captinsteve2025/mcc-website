@@ -1,5 +1,8 @@
 import "server-only";
 
+import { specialOfferTerms } from "@/lib/special-offer-display";
+export { formatSpecialOfferDate } from "@/lib/special-offer-display";
+
 import { cleanText } from "@/lib/yacht-detail";
 
 export type PublicSpecialOffer = {
@@ -23,9 +26,6 @@ type OfferFeed = { status: "ready"; offers: PublicSpecialOffer[] } | { status: "
 
 const islandDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Tortola", year: "numeric", month: "2-digit", day: "2-digit",
-});
-const dateLabel = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "UTC", day: "numeric", month: "short", year: "numeric",
 });
 const uuidPattern = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const yachtIdPattern = /^[a-f0-9]{24}$/;
@@ -54,8 +54,7 @@ async function loadPublicOffers(base: string, key: string, today: string): Promi
     const yachtName = cleanText(offer.yacht_name);
     const headline = cleanText(offer.headline);
     const badge = cleanText(offer.badge);
-    // Some source descriptions start with a paragraph marker missing its opening angle bracket.
-    const terms = cleanText(offer.terms?.replace(/^p>(?=\s*<)/i, ""));
+    const terms = specialOfferTerms(offer.terms);
     if (!yachtName || !headline || !badge || !terms) return [];
     return [{
       ...offer, yacht_name: yachtName, headline, badge, terms,
@@ -84,8 +83,4 @@ export async function getYachtPublicSpecialOffers(yachtId: string) {
 
 export function specialOfferAnchor(offer: PublicSpecialOffer) {
   return `special-offer-${offer.id}`;
-}
-
-export function formatSpecialOfferDate(date: string) {
-  return dateLabel.format(new Date(`${date}T00:00:00Z`));
 }
