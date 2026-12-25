@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
+import { CyaApiError } from "@/lib/cya";
 import { refreshProductionPilotYacht } from "@/lib/cya-detail-cache";
 import { BVI_PILOT_IDS, LOOMA_CYA_ID } from "@/lib/cya-pilot-yachts";
 
@@ -49,7 +50,11 @@ export async function GET(request: Request) {
       outcomes.push({ id, result: result.status });
     } catch (error) {
       const message = error instanceof Error ? error.name : "UnknownError";
-      console.error("[cya-pilot-refresh]", { id, status: "failed", cause: message });
+      console.error("[cya-pilot-refresh]", {
+        id, status: "failed", cause: message,
+        ...(error instanceof CyaApiError && { httpStatus: error.status,
+          code: error.code && /^[a-z_]{1,48}$/.test(error.code) ? error.code : undefined }),
+      });
       outcomes.push({ id, result: "failed" });
     }
   }

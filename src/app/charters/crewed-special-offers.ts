@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 import { cyaFetch } from "@/lib/cya";
 import { homepageOfferTimings, logHomepageOfferTimings, timeOfferStep } from "@/lib/homepage-offer-timings";
 import { candidateFromCatalogue, fetchFullCatalogue } from "@/lib/similar-yachts";
-import { excludesCrewedCharter, isCaribbeanCruisingArea, verifyPublishedCrews } from "./featured-yachts";
+import { collectPublishedCrews, excludesCrewedCharter, isCaribbeanCruisingArea } from "./featured-yachts";
 import { recentSpecialOfferCards } from "./recent-special-offers";
 
 const islandDate = new Intl.DateTimeFormat("en-CA", {
@@ -12,6 +12,12 @@ const brokerTerms = /\b(?:commissions?|broker[\s-]+(?:only|comms)|agents?[\s-]+o
 const adminTestTitle = /^\s*(?:this is a )?test from admin[.!]?\s*$/i;
 
 type SpecialOfferCard = { id: string; name: string; image: string | null; area: string; snapshot?: true };
+
+class IncompleteCrewedOffers extends Error {
+  constructor(readonly confirmed: SpecialOfferCard[]) {
+    super("Could not verify all yacht crews for special offers.");
+  }
+}
 
 function isDate(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -78,15 +84,19 @@ async function loadCrewedSpecialOffers(today: string, limit?: number) {
     return [{ id: yacht.id, name: yacht.name, image: yacht.image, area: areas.join(", "), start }];
   }).sort((a, b) => compareOfferStarts(a.start, b.start, today) || a.name.localeCompare(b.name));
 
-  return timeOfferStep(
-    () => verifyPublishedCrews(candidates, limit),
+  const { confirmed, crewCheckFailed } = await timeOfferStep(
+    () => collectPublishedCrews(candidates, limit),
     timings && ((ms) => { timings.crew.elapsedMs = ms; }),
   );
+  // Never cache an interrupted verification as the complete list. On a
+  // cold read the caller can still show the individually verified offers.
+  if (crewCheckFailed) throw new IncompleteCrewedOffers(confirmed);
+  return confirmed;
 }
 
 const getCachedCrewedPageOffers = unstable_cache(
   (today: string) => loadCrewedSpecialOffers(today),
-  ["charters-crewed-page-special-offers", process.env.CYA_API_BASE ?? ""],
+  ["charters-crewed-page-special-offers-v2", process.env.CYA_API_BASE ?? ""],
   { revalidate: 300 },
 );
 
@@ -96,6 +106,7 @@ export async function getCrewedSpecialOffers(limit?: number): Promise<SpecialOff
     const offers = await (limit === undefined ? getCachedCrewedPageOffers(today) : loadCrewedSpecialOffers(today, limit));
     return offers.length ? offers : recentSpecialOfferCards(limit);
   } catch (error) {
+    if (error instanceof IncompleteCrewedOffers && error.confirmed.length) return error.confirmed;
     const recent = recentSpecialOfferCards(limit);
     if (recent.length) return recent;
     throw error;

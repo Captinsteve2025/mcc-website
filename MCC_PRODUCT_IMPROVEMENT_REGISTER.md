@@ -6,6 +6,22 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Yacht traffic and live calendars (Implemented · awaiting preview and production verification)
+
+On 25 December 2026, a two-minute burst on #113 caused eleven yacht page errors and seven missing live calendars. Similar Yachts now reuses fresh, verified brochures, fills missing positions in small batches and yields when detail or calendar demand rises. Optional catalogue and brochure reads share six calls per rolling minute per instance within the existing limit of 40. A cold page may show fewer alternatives. Publication, age restrictions, region, capacity, current rates and terms still govern eligibility. A stalled primary detail read gets one retry within the original seven-second deadline.
+
+After a production build, run `node tests/yacht-traffic.mjs` with `replay`, `burst`, `sustained` or `retry`. The local simulator has no live CYA credentials. The incident replay uses 45 requests in twelve ten-second groups. The original build lost four pages and seven more calendars. The revised build returned all 41 active pages with booked dates and all four expected withdrawn responses. The 240-request burst across 18 yachts returned all 240 live calendars. Eight simultaneous readers recovered from a stalled brochure and a dropped booking connection. Commercial approval and production checks remain open. Keep the existing BVI 20 pilot unchanged.
+
+### CYA calendar reliability and yacht indexing (In progress)
+
+25 December 2026. Calendar reads share successful results and keep independent cancellation deadlines. Catalogue work yields to guest calendars and primary details within the existing 40 requests per minute per instance. A dated Advisor search keeps the nine-second inventory budget and allows up to 14 seconds overall. A generic detail outage returns HTTP 500 with a retry and proposal link. Valid managed and offer fallbacks remain available.
+
+CYA still advertised 25 yachts whose matching details marked them hidden. The sitemap starts with those confirmed withdrawals, learns new ones from detail reads and checks up to two withdrawn listings per rebuild for explicit republication. The local production build read the live catalogue and returned 1,916 unique yacht URLs. None of the 34 paths in the 404 audit appeared. A six-guest BVI search for 5–12 June 2027 completed all 12 CYA calendar reads and returned three matches plus five alternatives. Local checks excluded private MCC records and did not confirm availability.
+
+All 20 pilot calendars returned valid live responses on a separate read-only check. ENDLESS HORIZON and MISCHIEVOUS also returned matching published details. These checks did not write to the production cache. Interrupted crew checks now return only verified offers without storing a partial list as complete.
+
+Production verification and commercial approval remain pending. After release, check the served XML, calendar failures and one complete rotation of the 20-yacht pilot before expanding it.
+
 ### Charter Advisor ranking (In progress)
 
 The Advisor samples up to five managed yachts among 14 detail reads when at least nine independent boats qualify. Spare slots remain available to either group. Within comparable price bands, the score awards up to 40 points for preferences, 30 for relative value, 12 for cabins, eight for listed amenities and 10 for full management or five for management lite. Existing eligibility and weekly budget checks still apply. A comparable independent option can replace one of three managed winners within a ten-point gap.
@@ -483,6 +499,8 @@ Preview candidate. Staff can filter and search saved offers, refresh the CYA lis
 ### Special Offers private preview and reimport (24 December 2026, in review)
 
 Staff can open a private preview of a saved offer without losing an unsaved edit. The preview shares public date and terms formatting. Import retains numeric and string CYA identifiers and keeps the original feed entry available for comparison. Local Chromium checks at 320, 390, 768 and 1440 px covered preview, save, cancel, delete and reimport with fixture services. Isolated PostgreSQL checks covered staff permissions, stale revisions, duplicate rejection and republication. No live offers changed. Signed-in Vercel and commercial review remain open.
+
+25 December 2026. Updated [#112](https://github.com/Captinsteve2025/mcc-website/pull/112) through #114 (`94017fa`). The original desktop failures involved the crewed and bareboat link crawls and two yacht outage checks. The branch now includes the independent fixture servers and HTTP error handling from #113. TypeScript, the build, eight offer tests and both isolated database fixtures passed. The PR tracks the desktop rerun and the signed-in Vercel check with a temporary database and a read-only sample of CYA offers. Production verification and commercial approval remain separate.
 
 ### CYA specials refresh (23 December 2026, preview)
 

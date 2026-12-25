@@ -26,6 +26,8 @@ test("yacht sitemap publishes unique active catalogue IDs and robots names both 
   expect(xml.trim().endsWith("</urlset>")).toBe(true);
   const urls = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
   expect(urls).toContain(origin + yachtPath);
+  expect(urls).not.toContain(origin + "/charter-yachts/69f33f1cb5a1600bf78586da");
+  expect(urls).toContain(origin + "/charter-yachts/69f383b73c03330912dce85b");
   expect(new Set(urls).size).toBe(urls.length);
   expect(xml).not.toMatch(/bbbbbbbbbbbbbbbbbbbbbbbb|invalid|<lastmod>/);
   for (const url of [origin + yachtPath, urls.at(-1)!]) {

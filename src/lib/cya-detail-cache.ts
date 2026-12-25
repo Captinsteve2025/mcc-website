@@ -1,7 +1,6 @@
 import "server-only";
 
 import { setTimeout as delay } from "node:timers/promises";
-import { unstable_cache } from "next/cache";
 import { after } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { CyaApiError, getYachtDetail, withYachtPagePriority } from "@/lib/cya";
@@ -74,7 +73,7 @@ function cacheDatabase(url: string, key: string, gateway?: string) {
 
 type Database = ReturnType<typeof cacheDatabase>;
 
-async function liveDetail(id: string, fresh = false, fixture: FixtureMode = null, outerCache = false): Promise<Yacht> {
+async function liveDetail(id: string, fresh = false, fixture: FixtureMode = null): Promise<Yacht> {
   const signal = AbortSignal.timeout(7_000);
   if (fixture === "warm") {
     return { id, yachtName: "Fixture Catamaran", yachtType: "catamaran", lenght: 60, units: "ft", pax: 10, cabins: 4 };
@@ -94,17 +93,20 @@ async function liveDetail(id: string, fresh = false, fixture: FixtureMode = null
       if (++attempt === 1) throw new TypeError("fetch failed");
       return liveDetail(id, false, "warm");
     }
-    return withYachtPagePriority(() => getYachtDetail(id, signal, { fresh: fresh || outerCache }));
+    return withYachtPagePriority(() => getYachtDetail(id, signal, { fresh }));
   };
   try {
     return await read();
   } catch (error) {
-    // Only retry a foreground transport failure or transient gateway response.
+    // Retry one stalled read or transient transport/gateway failure within the same lease.
     // Reuse the original deadline and CYA rate gate. cyaFetch owns 429 retries.
-    const transient = (error instanceof TypeError && error.message === "fetch failed") ||
+    const timeout = error instanceof Error && (error.name === "TimeoutError" ||
+      (error.name === "AbortError" && error.cause instanceof Error && error.cause.name === "TimeoutError"));
+    const transient = timeout ||
+      (error instanceof TypeError && error.message === "fetch failed") ||
       (error instanceof CyaApiError && [502, 503, 504].includes(error.status) &&
         !error.retryAfterSeconds && error.code !== "missing_config" && error.code !== "invalid_base_url");
-    if (fresh || signal.aborted || !transient) throw error;
+    if (signal.aborted || !transient) throw error;
     await delay(200 + Math.floor(Math.random() * 200), undefined, { signal });
     return read();
   }
@@ -182,23 +184,17 @@ export async function refreshProductionPilotYacht(id: string): Promise<{
   }
 }
 
-// Shared page detail lookup before admission to the per-instance request queue.
-// A staggered bucket bounds freshness even if Next revalidates stale entries.
-const sharedDetail = unstable_cache(async (id: string, bucket: number, simulation: boolean) => {
+// The five-minute detail cache is shared with Advisor, crew checks and
+// recommendations in getYachtDetail. Pilot refreshes still read fresh data.
+async function sharedDetail(id: string, bucket: number, simulation: boolean) {
   if (simulation && process.env.VERCEL_ENV === "preview" && id === FIXTURE_ID) {
     console.info("[cya-preview-queue] cache miss", { bucket });
     return liveDetail(id, false, "warm");
   }
-  const yacht = await liveDetail(id, false, null, true);
-  if (!yacht || yacht.viewyacht_show === false) {
-    throw new CyaApiError("Yacht not found.", 404, "yacht_not_found");
-  }
-  if (typeof yacht.yachtName !== "string" || !yacht.yachtName.trim() ||
-      (yacht.id != null && yacht.id !== id) || (yacht._id != null && yacht._id !== id)) {
-    throw new CyaApiError("Unverified yacht detail.", 502, "invalid_yacht");
-  }
+  const yacht = await liveDetail(id);
+  if (yacht.viewyacht_show === false) throw new CyaApiError("Yacht not found.", 404, "yacht_not_found");
   return yacht;
-}, ["mcc-public-yacht-detail-v1"], { revalidate: 300 });
+}
 
 const pending = new Map<string, Promise<Yacht>>();
 function readCatalogue(id: string, simulation = false): Promise<Yacht> {

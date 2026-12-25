@@ -407,7 +407,9 @@ test.describe("browser", () => {
     await page.goto("/destinations/bahamas?utm_source=journey");
     await page.getByRole("link", { name: "All Charter Yachts", exact: true }).first().click();
     await page.getByRole("link", { name: "View Fixture Catamaran" }).click();
-    await expect(page.getByRole("heading", { name: "Fixture Catamaran", exact: true })).toBeVisible();
+    // The same text appears on the catalogue card while navigation is pending.
+    await expect(page).toHaveURL(/\/charter-yachts\/aaaaaaaaaaaaaaaaaaaaaaaa(?:[/?#]|$)/);
+    await expect(page.getByRole("heading", { name: "Fixture Catamaran", level: 1, exact: true })).toBeVisible();
     await page.getByRole("link", { name: /My Caribbean Charters - Home/ }).first().click();
     const link = page.getByRole("link", { name: "Open the full proposal page" });
     await expect(link).toHaveAttribute("href", /yacht=aaaaaaaaaaaaaaaaaaaaaaaa/);

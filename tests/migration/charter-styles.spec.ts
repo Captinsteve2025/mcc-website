@@ -16,24 +16,30 @@ test.beforeEach(async ({ page }) => {
 for (const charter of charterStyles) {
   const path = charterStyleHref(charter.slug);
 
-  checkMigrationPage({
-    path,
-    content: "main article",
-    heading: charter.name,
-    title: `Caribbean ${charter.name} | My Caribbean Charters`,
-    description: charter.description,
-    canonical: `https://www.mycaribbeancharters.com${path}`,
-    // The catalogue and each linked yacht share the fixture server's rate limit.
-    linkCheckTimeout: charter.slug === "crewed" || charter.slug === "luxury" ? 120_000 : undefined,
-    callsToAction: [
-      ...(charter.slug !== "crewed" ? [{ name: "Plan my charter", href: "#enquire" }] : []),
-      ...(charter.slug === "luxury" || charter.slug === "crewed"
-        ? [{ name: "Yacht Search", href: "/charter-yachts" }] : []),
-      {
-        name: "Request a yacht proposal",
-        href: `/request-my-yacht-proposal?origin=${encodeURIComponent(path + "/")}#enquire`,
-      },
-    ],
+  // Crawling every luxury link also opens the crewed guide and its offers.
+  // Run that crawl independently so it cannot pre-fill the crewed test's
+  // request window or cache a partially verified selection for the next test.
+  test.describe(() => {
+    if (charter.slug !== "crewed") test.use({ baseURL: browserOrigins.guides });
+    checkMigrationPage({
+      path,
+      content: "main article",
+      heading: charter.name,
+      title: `Caribbean ${charter.name} | My Caribbean Charters`,
+      description: charter.description,
+      canonical: `https://www.mycaribbeancharters.com${path}`,
+      // The catalogue and each linked yacht share the fixture server's rate limit.
+      linkCheckTimeout: charter.slug === "crewed" || charter.slug === "luxury" ? 120_000 : undefined,
+      callsToAction: [
+        ...(charter.slug !== "crewed" ? [{ name: "Plan my charter", href: "#enquire" }] : []),
+        ...(charter.slug === "luxury" || charter.slug === "crewed"
+          ? [{ name: "Yacht Search", href: "/charter-yachts" }] : []),
+        {
+          name: "Request a yacht proposal",
+          href: `/request-my-yacht-proposal?origin=${encodeURIComponent(path + "/")}#enquire`,
+        },
+      ],
+    });
   });
 }
 
