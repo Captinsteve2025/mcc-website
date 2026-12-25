@@ -1,5 +1,3 @@
-"use client";
-
 import { Anchor, Compass, Users, Award, Ship, MapPin } from "lucide-react";
 import Image from "next/image";
 
@@ -47,7 +45,7 @@ export function AuthoritySection() {
           alt="Caribbean water background"
           fill
           className="object-cover"
-          priority
+          sizes="100vw"
         />
         {/* Light overlay for text readability */}
         <div className="absolute inset-0 bg-white/[0.08]" />

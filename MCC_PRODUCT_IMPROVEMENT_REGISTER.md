@@ -482,6 +482,12 @@ Preview candidate. Retry a transient detail read once within the same deadline, 
 
 Preview candidate. Move catalogue cache hits ahead of the rate gate, coalesce simultaneous yacht reads and reserve five of forty slots for primary details. The existing 20 BVI and LOOMA refresh paths remain separate. Verify queue behaviour, preview recovery and live data independently.
 
+### Mobile homepage performance (23 December 2026)
+
+Preview candidate for review. Use locally served Inter and Playfair Display, defer homepage mobile video until playback, load secondary Advisor panels on demand, and render static sections on the server. Preserve GTM, Meta consent, HubSpot and CYA integration code. Compare matched preview builds separately from production, where integrations differ. Production deployment and approval pending.
+
+On 24 December 2026, #106 incorporated collaborate through aeb48cff. The browser can fetch Playfair Display when needed and reuse the 180 px MCC icon. In a local production build with fixture data, three mobile Lighthouse runs moved from 81, 86 and 90 to 93, 94 and 92. Vercel analytics and live advertising delivery are outside this test. Public PageSpeed, commercial approval and end-to-end verification remain open. A quick return home from yacht details can lose the preferred yacht before the proposal opens.
+
 ### CYA calendar and featured crew protection (23 December 2026)
 
 Preview candidate. Share successful calendar reads in staggered five-minute windows ahead of the rate gate. Merge local ranges separately. Crew verification yields at 27 admissions, search retains 32, yacht-page reads 35 and detail reads 40. Reduce crew batches, retry transient failures once and retain the verified featured list on incomplete refresh. Queue logs distinguish time spent waiting from time until the next slot. No changes to the database pilot, redirects or firewall. Live provider and commercial verification pending.

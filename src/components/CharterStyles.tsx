@@ -1,16 +1,11 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { charterStyleIcons } from "@/components/charter-style-icons";
 import { ConciergeTrigger } from "@/components/concierge/CharterConcierge";
 import { charterStyleHref, charterStyles } from "@/lib/charter-styles";
 
 export function CharterStyles() {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
   return (
     <section
       id="charter-styles"
@@ -32,42 +27,27 @@ export function CharterStyles() {
 
         {/* Charter Style Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4">
-          {charterStyles.map((style, index) => {
+          {charterStyles.map((style) => {
             const Icon = charterStyleIcons[style.slug];
-            const isHovered = hoveredIndex === index;
 
             return (
               <Link
                 key={style.slug}
                 href={charterStyleHref(style.slug)}
                 className="group relative rounded-2xl"
-                onMouseEnter={() => setHoveredIndex(index)}
-                onMouseLeave={() => setHoveredIndex(null)}
               >
-                <div className={`relative h-[336px] rounded-2xl overflow-hidden transition-all duration-500 ${isHovered ? 'scale-[1.02]' : 'scale-100'}`}>
-                  {style.slug === "crewed" ? (
-                    <Image
-                      src={style.image}
-                      alt=""
-                      fill
-                      // The 16:9 source needs about 600px of width to cover the 336px-tall card.
-                      sizes="600px"
-                      quality={65}
-                      className="object-cover transition-transform duration-700 ease-out"
-                      style={{ transform: isHovered ? "scale(1.1)" : "scale(1)" }}
-                    />
-                  ) : (
-                    <div
-                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out"
-                      style={{
-                        backgroundImage: `url('${style.image}')`,
-                        transform: isHovered ? "scale(1.1)" : "scale(1)",
-                      }}
-                    />
-                  )}
+                <div className="relative h-[336px] rounded-2xl overflow-hidden transition-all duration-500 scale-100 group-hover:scale-[1.02] group-focus-visible:scale-[1.02]">
+                  <Image
+                    src={style.image}
+                    alt=""
+                    fill
+                    sizes="600px"
+                    quality={65}
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 group-focus-visible:scale-110"
+                  />
 
                   {/* Gradient Overlay */}
-                  <div className={`absolute inset-0 transition-opacity duration-500 ${isHovered ? 'opacity-90' : 'opacity-70'}`}
+                  <div className="absolute inset-0 transition-opacity duration-500 opacity-70 group-hover:opacity-90 group-focus-visible:opacity-90"
                     style={{
                       background: `linear-gradient(to top, ${style.color}ee 0%, ${style.color}99 30%, transparent 70%)`
                     }}
@@ -79,7 +59,7 @@ export function CharterStyles() {
                   {/* Content */}
                   <div className="absolute inset-0 flex flex-col justify-between p-6">
                     {/* Top - Icon */}
-                    <div className={`self-start transition-all duration-500 ${isHovered ? 'opacity-100 translate-y-0' : 'opacity-70 translate-y-2'}`}>
+                    <div className="self-start transition-all duration-500 opacity-70 translate-y-2 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:translate-y-0 group-focus-visible:translate-y-0">
                       <div
                         className="w-12 h-12 rounded-full flex items-center justify-center backdrop-blur-sm"
                         style={{ backgroundColor: `${style.color}40` }}
@@ -92,7 +72,7 @@ export function CharterStyles() {
                     <div>
                       {/* Tagline */}
                       <span
-                        className={`inline-block text-xs font-semibold uppercase tracking-wider mb-3 px-3 py-1.5 rounded-full backdrop-blur-sm transition-all duration-500 ${isHovered ? 'opacity-100 scale-105' : 'opacity-95'}`}
+                        className="inline-block text-xs font-semibold uppercase tracking-wider mb-3 px-3 py-1.5 rounded-full backdrop-blur-sm transition-all duration-500 opacity-95 group-hover:opacity-100 group-focus-visible:opacity-100 group-hover:scale-105 group-focus-visible:scale-105"
                         style={{
                           backgroundColor: `${style.color}cc`,
                           color: '#ffffff',
@@ -109,7 +89,7 @@ export function CharterStyles() {
                       </h3>
 
                       {/* Description - shows on hover */}
-                      <div className={`transition-all duration-500 overflow-hidden ${isHovered ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'}`}>
+                      <div className="transition-all duration-500 overflow-hidden max-h-0 opacity-0 group-hover:max-h-40 group-focus-visible:max-h-40 group-hover:opacity-100 group-focus-visible:opacity-100">
                         <p className="text-white/80 text-sm leading-relaxed mb-4">
                           {style.description}
                         </p>
@@ -128,16 +108,16 @@ export function CharterStyles() {
                       </div>
 
                       {/* CTA */}
-                      <div className={`flex items-center gap-2 transition-all duration-500 ${isHovered ? 'translate-x-2 opacity-100' : 'translate-x-0 opacity-70'}`}>
+                      <div className="flex items-center gap-2 transition-all duration-500 translate-x-0 opacity-70 group-hover:translate-x-2 group-focus-visible:translate-x-2 group-hover:opacity-100 group-focus-visible:opacity-100">
                         <span className="text-sm font-medium text-white">Explore</span>
-                        <ArrowRight className={`w-4 h-4 text-white transition-transform duration-300 ${isHovered ? 'translate-x-1' : ''}`} />
+                        <ArrowRight className="w-4 h-4 text-white transition-transform duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1" />
                       </div>
                     </div>
                   </div>
 
                   {/* Animated border on hover */}
                   <div
-                    className={`absolute inset-0 rounded-2xl border-2 transition-opacity duration-500 pointer-events-none ${isHovered ? 'opacity-100' : 'opacity-0'}`}
+                    className="absolute inset-0 rounded-2xl border-2 transition-opacity duration-500 pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
                     style={{ borderColor: style.color }}
                   />
                 </div>

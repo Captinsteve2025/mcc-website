@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { Suspense } from "react";
 import { MetaAdvertising } from "@/components/MetaAdvertising";
 import { metaEnabled } from "@/lib/meta-server";
@@ -9,6 +10,18 @@ import "./globals.css";
 import { CharterAttribution } from "@/components/CharterAttribution";
 import { MCC_ORIGIN } from "@/lib/seo";
 import { OrganizationSchema, WebSiteSchema } from "@/components/StructuredData";
+
+const inter = localFont({
+  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900", variable: "--font-inter", display: "swap",
+});
+const playfair = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2", weight: "400 900", style: "normal" },
+    { path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2", weight: "400 900", style: "italic" },
+  ],
+  variable: "--font-display", preload: false, display: "swap", adjustFontFallback: "Times New Roman",
+});
 
 const gtmId = "GTM-W8SLH2F";
 const gtmBootstrap = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -42,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
   },
   icons: {
-    icon: "/images/icon.png",
+    icon: { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     apple: "/apple-touch-icon.png",
   },
 };
@@ -55,7 +68,7 @@ export default function RootLayout({
   const showMetaAdvertising = metaEnabled();
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <head>
         <script id="mcc-gtm" dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />
       </head>

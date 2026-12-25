@@ -13,9 +13,11 @@ export function CharterBackdrop({
   mobilePoster,
   videoSrc = assetDirectory + "tortola-hero.mp4",
   mobileVideoSrc,
-}: { poster?: string; mobilePoster?: string; videoSrc?: string; mobileVideoSrc?: string } = {}) {
+  playMobileOnDemand = false,
+}: { poster?: string; mobilePoster?: string; videoSrc?: string; mobileVideoSrc?: string; playMobileOnDemand?: boolean } = {}) {
   const video = useRef<HTMLVideoElement>(null);
   const [selectedSource, setSelectedSource] = useState<string | null>(null);
+  const [requested, setRequested] = useState(false);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -33,7 +35,13 @@ export function CharterBackdrop({
     return () => preference.removeEventListener("change", update);
   }, [mobileVideoSrc, videoSrc]);
 
+  // Keep the mobile poster visible until the visitor chooses playback.
+  const waiting = playMobileOnDemand && selectedSource === mobileVideoSrc && !requested;
   function togglePlayback() {
+    if (waiting) {
+      setRequested(true);
+      return;
+    }
     const element = video.current;
     if (!element) return;
     if (element.paused) void element.play().catch(() => setPlaying(false));
@@ -50,7 +58,7 @@ export function CharterBackdrop({
       ) : (
         <Image src={poster} alt="" fill priority sizes="100vw" className="object-cover" />
       )}
-      {selectedSource && !failed && (
+      {selectedSource && !failed && !waiting && (
         <video
           ref={video}
           autoPlay

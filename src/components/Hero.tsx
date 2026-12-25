@@ -56,6 +56,7 @@ export function Hero() {
           poster="/images/homepage/caribbean-charter-desktop-poster.webp"
           mobilePoster="/images/homepage/caribbean-charter-mobile-poster.webp"
           videoSrc="/images/homepage/caribbean-charter-720p.mp4"
+          playMobileOnDemand
           mobileVideoSrc="/images/homepage/caribbean-charter-480p.mp4"
         />
       </div>
@@ -77,7 +78,7 @@ export function Hero() {
               e.preventDefault();
               handleSearch();
             }}
-            className="bg-white/10 backdrop-blur-md rounded-xl p-4 md:p-5 text-left"
+            className="bg-[#061625]/50 md:bg-white/10 md:backdrop-blur-md rounded-xl p-4 md:p-5 text-left"
           >
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
               {/* Yacht name — full-width with autocomplete */}
@@ -193,7 +194,7 @@ export function Hero() {
             {/* One prominent submission button */}
             <button
               type="submit"
-              className="mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-md bg-[#EE9739] text-base font-semibold text-white transition-colors hover:bg-[#EA6F33]"
+              className="mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-md bg-[#EE9739] text-base font-semibold text-[#061625] transition-colors hover:bg-[#EA6F33]"
             >
               <Search className="h-5 w-5" aria-hidden="true" />
               Search Yachts

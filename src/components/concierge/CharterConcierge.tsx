@@ -1,10 +1,8 @@
 "use client";
 
-import { Discovery } from "./Discovery";
 import dynamic from "next/dynamic";
 import { charterTypes } from "@/lib/charter-enquiry-fields";
 import { FavouriteCount, FavouriteHeart, useFavourites } from "./FavouriteControls";
-import { AdvisorOptions } from "./AdvisorOptions";
 import * as Dialog from "@radix-ui/react-dialog";
 import { track } from "@vercel/analytics";
 import { ArrowRight, Ship } from "lucide-react";
@@ -17,10 +15,19 @@ import { money } from "@/lib/yacht-pricing";
 import { interpretLocally, nextQuestion, type Interpretation, type Question } from "@/lib/concierge/conversation";
 import { destinations, displayDates, emptyTrip, preferences, validNumber, yachtHref, type Destination, type Match, type PriceSearch, type Trip } from "@/lib/concierge/trip";
 import { action, chip, control, Panel, textLink } from "./Panel";
-import { RequestForm, type RequestTarget } from "./RequestForm";
+import type { RequestTarget } from "./RequestForm";
 import { readSession, updateSession } from "./session";
 import styles from "./concierge.module.css";
 
+const Discovery = dynamic(() => import("./Discovery").then(module => module.Discovery), {
+  loading: () => <p role="status">Loading yacht matches…</p>,
+});
+const AdvisorOptions = dynamic(() => import("./AdvisorOptions").then(module => module.AdvisorOptions), {
+  loading: () => <p role="status">Loading preferences…</p>,
+});
+const RequestForm = dynamic(() => import("./RequestForm").then(module => module.RequestForm), {
+  loading: () => <p role="status">Opening enquiry…</p>,
+});
 const Favourites = dynamic(() => import("./Favourites"), { loading: () => <p role="status">Opening Favourites…</p> });
 const AdvisorEnquiry = dynamic(() => import("./AdvisorEnquiry"), { loading: () => <p role="status">Opening enquiry…</p> });
 type View = "advisor" | "favourites" | "expert";

@@ -14,6 +14,13 @@ for (const width of [1440, 768, 390, 320]) {
     const video = page.locator("video");
     const resolution = width < 768 ? 480 : 720;
     const source = `/images/homepage/caribbean-charter-${resolution}p.mp4`;
+    if (width < 768) {
+      const play = page.getByRole("button", { name: "Play background video" });
+      await expect(play).toBeVisible();
+      await expect(video).toHaveCount(0);
+      expect([...requestedVideos]).toEqual([]);
+      await play.click();
+    }
     await expect(video).toHaveAttribute("src", source);
     await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
     expect(await video.evaluate((element: HTMLVideoElement) => element.videoHeight)).toBe(resolution);

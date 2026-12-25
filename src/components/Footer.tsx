@@ -1,5 +1,3 @@
-"use client";
-
 import { MCC_BOOKINGS_EMAIL } from "@/lib/bookings-contact";
 
 import Link from "next/link";
@@ -85,7 +83,7 @@ export function Footer({ showLogin = false }: { showLogin?: boolean }) {
             <Link href="/reviews" className="mb-6 inline-block rounded-sm text-sm text-white/80 underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
               Guest Reviews
             </Link>
-            <h4 className="font-semibold text-lg mb-4">Connect With Us</h4>
+            <h2 className="font-semibold text-lg mb-4">Connect With Us</h2>
             <ul className="flex flex-wrap gap-3">
               {connectLinks.map(({ icon, label, href }) => (
                 <li key={icon}>
@@ -109,7 +107,7 @@ export function Footer({ showLogin = false }: { showLogin?: boolean }) {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-lg mb-4">Charter Styles</h4>
+            <h2 className="font-semibold text-lg mb-4">Charter Styles</h2>
             <ul className="space-y-2">
               {charterStyles.map((style) => (
                 <li key={style.slug}><Link href={charterStyleHref(style.slug)} className="text-white/70 hover:text-white text-sm transition-colors">{style.name}</Link></li>
@@ -118,11 +116,11 @@ export function Footer({ showLogin = false }: { showLogin?: boolean }) {
             </ul>
           </div>
           <div>
-            <h4 className="mb-4 text-lg font-semibold"><Link href="/destinations" className="hover:underline focus-visible:underline">Destinations</Link></h4>
+            <h2 className="mb-4 text-lg font-semibold"><Link href="/destinations" className="hover:underline focus-visible:underline">Destinations</Link></h2>
             <ul className="space-y-2">{destinationGuides.map((dest) => <li key={dest.id}><Link href={dest.href} className="text-white/70 hover:text-white text-sm transition-colors">{dest.name}</Link></li>)}</ul>
           </div>
           <div>
-            <h4 className="font-semibold text-lg mb-4">Contact Us</h4>
+            <h2 className="font-semibold text-lg mb-4">Contact Us</h2>
             <ul className="space-y-4">
               <li>
                 <a href={`mailto:${MCC_BOOKINGS_EMAIL}`} className="flex items-center gap-3 text-white/70 hover:text-white text-sm transition-colors">
@@ -159,7 +157,7 @@ export function Footer({ showLogin = false }: { showLogin?: boolean }) {
         {/* Proud Members / Authority Badges Section */}
         <div className="mt-12 pt-8 border-t border-white/10">
           <div className="flex flex-col items-center gap-6">
-            <h4 className="font-semibold text-lg">Proud Members</h4>
+            <h2 className="font-semibold text-lg">Proud Members</h2>
             <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
               {authorityBadges.map((badge) => {
                 const image = (
