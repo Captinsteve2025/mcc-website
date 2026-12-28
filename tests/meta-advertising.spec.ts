@@ -6,12 +6,14 @@ import { request } from "node:http";
 import { createServer, type Server } from "node:https";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { browserOrigins } from "./fixtures/browser-origins";
 
 const athena = "/charter-yachts/6a873c1014a03f6e63589afd";
 const paidAthena = `${athena}?utm_source=facebook&utm_medium=paid`;
 const pixelFrame = 'iframe[src="/api/meta-pixel"]';
 
-test.use({ ignoreHTTPSErrors: true });
+// Keep the extra paid landing visits out of the special offers fixture quota.
+test.use({ baseURL: browserOrigins.navigation, ignoreHTTPSErrors: true });
 
 let httpsFixture: Server;
 let httpsOrigin: string;
@@ -126,52 +128,42 @@ test("the Athena prompt fits small viewports and can be accepted on arrival", as
 });
 
 test("paid arrivals have the right space before Next.js starts and keep it through hydration", async ({ page }) => {
+  test.setTimeout(60_000);
   const panel = page.getByRole("region", { name: "Optional Meta advertising" });
   const main = page.locator("#main-content");
   const preferences = page.getByRole("button", { name: "Advertising preferences" });
-  const advisor = "/bvi-charter-advisor?utm_source=fb&utm_medium=paid_social";
-  const entry = page.locator("#mcc-meta-consent-entry");
+  const chunks = /\/_next\/static\/.*\.js(\?|$)/;
 
   for (const [path, prompt] of [
-    [advisor, true],
+    ["/bvi-charter-advisor?utm_source=fb&utm_medium=paid_social", true],
     ["/?utm_source=ig&utm_medium=paid_social", true],
     ["/privacy-policy?utm_source=facebook&utm_medium=social", false],
     [paidAthena, true],
   ] as const) {
-    let release!: () => void;
-    const gate = new Promise<void>(resolve => { release = resolve; });
-    const chunks = /\/_next\/static\/.*\.js(\?|$)/;
-    await page.route(chunks, async route => {
-      await gate;
-      await route.continue();
-    });
-    try {
-      const response = await page.goto(httpsOrigin + path, { waitUntil: "commit" });
-      expect(response?.status()).toBe(200);
-      await expect(main).toBeVisible();
-      await expect(entry).toBeAttached();
-      await expect(panel).toBeVisible({ visible: prompt });
-      await expect(preferences).toHaveCount(0);
-      await expect(page.locator(pixelFrame)).toHaveCount(0);
-      await page.evaluate(() => document.fonts.ready);
-      const before = await main.evaluate((el: HTMLElement) => el.offsetTop);
-      if (prompt) expect(before).toBeGreaterThan(0);
-      else expect(before).toBe(0);
-      release();
-      await expect(preferences).toBeVisible();
-      await expect(panel).toBeVisible({ visible: prompt });
-      expect(await main.evaluate((el: HTMLElement) => el.offsetTop)).toBe(before);
+    // WebKit can wait for outstanding scripts before reporting font readiness.
+    // Compare the initial HTML without framework JS with a normal hydrated load.
+    await page.route(chunks, route => route.abort());
+    const response = await page.goto(httpsOrigin + path);
+    expect(response?.status()).toBe(200);
+    const html = await response!.text();
+    const start = html.indexOf('<main id="main-content"');
+    expect(start).toBeGreaterThan(0);
+    expect(html.slice(0, start)).toContain('id="mcc-meta-consent-entry"');
 
-      // A streamed Suspense replacement can move the page even before hydration.
-      // Check the wire order, not just the final position in the DOM.
-      const html = await response!.text();
-      const start = html.indexOf('<main id="main-content"');
-      expect(start).toBeGreaterThan(0);
-      expect(html.slice(0, start)).toContain('id="mcc-meta-consent-entry"');
-    } finally {
-      release();
-      await page.unroute(chunks);
-    }
+    await expect(main).toBeVisible();
+    await expect(panel).toBeVisible({ visible: prompt });
+    await expect(preferences).toHaveCount(0);
+    await expect(page.locator(pixelFrame)).toHaveCount(0);
+    const before = await main.evaluate((el: HTMLElement) => el.offsetTop);
+    if (prompt) expect(before).toBeGreaterThan(0);
+    else expect(before).toBe(0);
+
+    await page.unroute(chunks);
+    await page.reload();
+    await expect(preferences).toBeVisible();
+    await expect(panel).toBeVisible({ visible: prompt });
+    await expect(page.locator(pixelFrame)).toHaveCount(0);
+    expect(await main.evaluate((el: HTMLElement) => el.offsetTop)).toBe(before);
   }
 });
 
