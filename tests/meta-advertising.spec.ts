@@ -12,7 +12,7 @@ const athena = "/charter-yachts/6a873c1014a03f6e63589afd";
 const paidAthena = `${athena}?utm_source=facebook&utm_medium=paid`;
 const pixelFrame = 'iframe[src="/api/meta-pixel"]';
 
-// Keep the extra paid landing visits out of the special offers fixture quota.
+// Keep paid landing visits out of the default homepage fixture queue.
 test.use({ baseURL: browserOrigins.navigation, ignoreHTTPSErrors: true });
 
 let httpsFixture: Server;
