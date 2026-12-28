@@ -30,6 +30,8 @@ An undated eight-guest BVI search returned nine managed boats in the first 12 on
 
 ### BVI Charter Advisor and Favourites (Shipped · Verified in production)
 
+Advisor badge change pending review. Price examples and search results omit the MCC Managed badge on this page only.
+
 On 20 December 2026 [#92](https://github.com/Captinsteve2025/mcc-website/pull/92) released the [Advisor](https://www.mycaribbeancharters.com/bvi-charter-advisor) with live CYA inventory, the Lagoon 51 photograph and the complete homepage footer. The www domain served `33029ff`. The authenticated LOOMA check passed without changing caching settings.
 
 Production checks at 320, 390, 768 and 1440 px covered the landing page and expert form. Desktop and phone checks covered live search, comparison and selected enquiry preparation. A fresh browser opened a shared two-yacht list. Six guests in the BVI with a USD 30,000 budget returned three partial matches for 6–13 March 2027. Brokers must confirm availability. The catalogue timed out once and returned ten listings on retry. Check external yacht photos on a connected phone and reconcile a separately authorized enquiry before wider promotion. No test email, hold or booking was sent.

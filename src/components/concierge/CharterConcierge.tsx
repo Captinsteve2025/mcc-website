@@ -423,7 +423,7 @@ export function CharterConcierge({ destination, children, crewed = false, adviso
                     <div className="flex flex-1 flex-col gap-2 p-3">
                       <h4 className="break-words font-display text-lg italic">{match.name}</h4>
                       {match.highlights?.length ? <span className="text-xs font-semibold text-[#061625]/85">{match.highlights.includes("Families welcome") && trip.preferences.includes("Family") ? "Families welcome" : match.highlights.includes("Watersports") && trip.preferences.includes("Watersports") ? "Watersports onboard" : match.highlights.slice(0, 2).join(" · ")}</span> : null}
-                      {match.managed && <span className="self-start rounded-full bg-[#EE9739]/25 px-2 py-0.5 text-xs font-semibold">MCC Managed</span>}
+                      {!advisor && match.managed && <span className="self-start rounded-full bg-[#EE9739]/25 px-2 py-0.5 text-xs font-semibold">MCC Managed</span>}
                       <p className="text-xs text-[#061625]/80">
                         {[match.yachtType ?? "Type to confirm", match.capacity ? match.capacity + " guests" : "Capacity to confirm",
                           match.cabins ? match.cabins + " cabins" : "Cabins to confirm"].join(" · ")}
