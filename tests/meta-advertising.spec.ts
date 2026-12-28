@@ -146,7 +146,8 @@ test("paid arrivals have the right space before Next.js starts and keep it throu
       await route.continue();
     });
     try {
-      await page.goto(httpsOrigin + path, { waitUntil: "commit" });
+      const response = await page.goto(httpsOrigin + path, { waitUntil: "commit" });
+      expect(response?.status()).toBe(200);
       await expect(main).toBeVisible();
       await expect(entry).toBeAttached();
       await expect(panel).toBeVisible({ visible: prompt });
@@ -160,6 +161,13 @@ test("paid arrivals have the right space before Next.js starts and keep it throu
       await expect(preferences).toBeVisible();
       await expect(panel).toBeVisible({ visible: prompt });
       expect(await main.evaluate((el: HTMLElement) => el.offsetTop)).toBe(before);
+
+      // A streamed Suspense replacement can move the page even before hydration.
+      // Check the wire order, not just the final position in the DOM.
+      const html = await response!.text();
+      const start = html.indexOf('<main id="main-content"');
+      expect(start).toBeGreaterThan(0);
+      expect(html.slice(0, start)).toContain('id="mcc-meta-consent-entry"');
     } finally {
       release();
       await page.unroute(chunks);

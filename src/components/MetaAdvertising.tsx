@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   metaConsentChanged, receiveMetaFrame, setMetaConsent, stopMetaIfDenied, trackMetaPageView,
@@ -28,9 +28,18 @@ const revealPrompt = `(() => {
   }
 })();`;
 
+// Only the tracking effect needs the query subscription. Keep the visible
+// prompt outside its Suspense boundary so it cannot arrive in a later stream.
+function MetaPageViews({ path }: { path: string }) {
+  const search = useSearchParams();
+  useEffect(() => {
+    trackMetaPageView(path);
+  }, [path, search]);
+  return null;
+}
+
 export function MetaAdvertising() {
   const path = usePathname();
-  const search = useSearchParams();
   const [choice, setChoice] = useState<MetaConsent | null>();
   const [editing, setEditing] = useState(false);
   const [arrival, setArrival] = useState<string>();
@@ -68,10 +77,6 @@ export function MetaAdvertising() {
       document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
-
-  useEffect(() => {
-    if (publicPage && choice === "granted") trackMetaPageView(path);
-  }, [publicPage, path, search, choice]);
 
   useEffect(() => {
     if (arrival && arrival !== path) setArrival(undefined);
@@ -143,6 +148,7 @@ export function MetaAdvertising() {
         </div>
       )}
       {preferencesSlot && createPortal(preferences, preferencesSlot)}
+      {choice === "granted" && <Suspense fallback={null}><MetaPageViews path={path} /></Suspense>}
     </>
   );
 }
