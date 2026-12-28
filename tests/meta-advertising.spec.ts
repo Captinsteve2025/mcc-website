@@ -68,7 +68,7 @@ test("organic visits offer preferences without prompting", async ({ page }) => {
   const preferences = page.getByRole("button", { name: "Advertising preferences" });
 
   for (const query of ["", "?fbclid=organic-click-id-12345", "?utm_source=instagram&utm_medium=social", "?utm_source=google&utm_medium=cpc"]) {
-    await page.goto(`${httpsOrigin}/about-us${query}`);
+    await page.goto(`${httpsOrigin}/privacy-policy${query}`);
     await expect(preferences).toBeVisible();
     await expect(panel).toHaveCount(0);
     await expect(page.locator(pixelFrame)).toHaveCount(0);
@@ -123,4 +123,85 @@ test("the Athena prompt fits small viewports and can be accepted on arrival", as
   await page.getByRole("button", { name: "Allow Meta advertising" }).click();
   await expect(page.locator(pixelFrame)).toHaveCount(1);
   await expect(panel).toHaveCount(0);
+});
+
+test("paid arrivals have the right space before Next.js starts and keep it through hydration", async ({ page }) => {
+  const panel = page.getByRole("region", { name: "Optional Meta advertising" });
+  const main = page.locator("#main-content");
+  const preferences = page.getByRole("button", { name: "Advertising preferences" });
+  const advisor = "/bvi-charter-advisor?utm_source=fb&utm_medium=paid_social";
+  const entry = page.locator("#mcc-meta-consent-entry");
+
+  for (const [path, prompt] of [
+    [advisor, true],
+    ["/?utm_source=ig&utm_medium=paid_social", true],
+    ["/privacy-policy?utm_source=facebook&utm_medium=social", false],
+    [paidAthena, true],
+  ] as const) {
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    const chunks = /\/_next\/static\/.*\.js(\?|$)/;
+    await page.route(chunks, async route => {
+      await gate;
+      await route.continue();
+    });
+    try {
+      await page.goto(httpsOrigin + path, { waitUntil: "commit" });
+      await expect(main).toBeVisible();
+      await expect(entry).toBeAttached();
+      await expect(panel).toBeVisible({ visible: prompt });
+      await expect(preferences).toHaveCount(0);
+      await expect(page.locator(pixelFrame)).toHaveCount(0);
+      await page.evaluate(() => document.fonts.ready);
+      const before = await main.evaluate((el: HTMLElement) => el.offsetTop);
+      if (prompt) expect(before).toBeGreaterThan(0);
+      else expect(before).toBe(0);
+      release();
+      await expect(preferences).toBeVisible();
+      await expect(panel).toBeVisible({ visible: prompt });
+      expect(await main.evaluate((el: HTMLElement) => el.offsetTop)).toBe(before);
+    } finally {
+      release();
+      await page.unroute(chunks);
+    }
+  }
+});
+
+test("paid Advisor visits preserve attribution and send one PageView only after consent", async ({ page }) => {
+  const click = "fixture-click-1234567890";
+  const url = httpsOrigin + "/bvi-charter-advisor?utm_source=ig&utm_medium=paid_social&fbclid=" + click;
+  const cookies = () => page.context().cookies(httpsOrigin);
+  const panel = page.getByRole("region", { name: "Optional Meta advertising" });
+  const preferences = page.getByRole("button", { name: "Advertising preferences" });
+  // The SDK request is blocked. Inspect only the messages queued by our real frame.
+  const events = () => page.frameLocator(pixelFrame).locator("body").evaluate(() => {
+    const pixel = (window as Window & { fbq?: { queue: IArguments[] } }).fbq;
+    return pixel?.queue.filter(args => args[0] === "trackSingle").map(args => args[2]);
+  });
+
+  await page.goto(url);
+  await expect(preferences).toBeVisible();
+  await expect(panel).toBeVisible();
+  await expect(page.locator(pixelFrame)).toHaveCount(0);
+  expect(await cookies()).not.toContainEqual(expect.objectContaining({ name: "_fbc" }));
+
+  await page.getByRole("button", { name: "Allow Meta advertising" }).click();
+  await expect(panel).toHaveCount(0);
+  await expect.poll(events).toEqual(["PageView"]);
+  expect(await cookies()).toContainEqual(expect.objectContaining({
+    name: "_fbc", value: expect.stringContaining("." + click), secure: true,
+  }));
+
+  await page.reload();
+  await expect(preferences).toBeVisible();
+  await expect(panel).toHaveCount(0);
+  await expect.poll(events).toEqual(["PageView"]);
+  await preferences.click();
+  await page.getByRole("button", { name: "Decline", exact: true }).click();
+  await expect(page.locator(pixelFrame)).toHaveCount(0);
+  expect(await cookies()).not.toContainEqual(expect.objectContaining({ name: "_fbc" }));
+  await page.reload();
+  await expect(preferences).toBeVisible();
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator(pixelFrame)).toHaveCount(0);
 });

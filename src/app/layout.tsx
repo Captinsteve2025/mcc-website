@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { MetaAdvertising } from "@/components/MetaAdvertising";
 import { metaEnabled } from "@/lib/meta-server";
-import { META_CONSENT_ENTRY_ID } from "@/lib/meta-tracking";
+import { META_PREFERENCES_SLOT } from "@/lib/meta-tracking";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -77,11 +77,11 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        {showMetaAdvertising && <div id={META_CONSENT_ENTRY_ID} />}
+        {showMetaAdvertising && <Suspense fallback={null}><MetaAdvertising /></Suspense>}
         <main id="main-content">
           {children}
         </main>
-        {showMetaAdvertising && <Suspense fallback={null}><MetaAdvertising /></Suspense>}
+        {showMetaAdvertising && <div id={META_PREFERENCES_SLOT} />}
         <Analytics />
         <SpeedInsights />
       </body>

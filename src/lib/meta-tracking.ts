@@ -2,12 +2,12 @@ export const META_PIXEL_ID = "2966243653469550";
 export const META_SITE_ORIGIN = "https://www.mycaribbeancharters.com";
 export const META_CONSENT_COOKIE = "__Host-mcc-meta-consent";
 export const META_FRAME_PATH = "/api/meta-pixel";
-export const META_CONSENT_ENTRY_ID = "mcc-meta-consent-entry";
+export const META_PREFERENCES_SLOT = "mcc-meta-preferences-slot";
 
 export const metaEventIdPattern = /^[a-f0-9]{64}$/;
 const clickIdPattern = /^[A-Za-z0-9_-]{20,300}$/;
-const metaAdSources = new Set(["facebook", "instagram", "meta", "fb", "ig"]);
-const paidAdMedia = new Set(["paid", "paid_social", "paid-social", "paidsocial", "cpc", "ppc", "cpm"]);
+export const metaAdSources = ["facebook", "instagram", "meta", "fb", "ig"];
+export const paidAdMedia = ["paid", "paid_social", "paid-social", "paidsocial", "cpc", "ppc", "cpm"];
 export const metaClickCookiePattern = /^fb\.1\.\d{13}\.[A-Za-z0-9_-]{20,300}$/;
 export const metaBrowserCookiePattern = /^fb\.\d+\.\d{13}\.\d{1,20}$/;
 
@@ -32,5 +32,5 @@ export function clickCookie(url: URL, now: number) {
 export function isMetaAdArrival(url: URL) {
   const source = url.searchParams.get("utm_source")?.trim().toLowerCase() ?? "";
   const medium = url.searchParams.get("utm_medium")?.trim().toLowerCase() ?? "";
-  return metaAdSources.has(source) && paidAdMedia.has(medium);
+  return metaAdSources.includes(source) && paidAdMedia.includes(medium);
 }
