@@ -30,7 +30,7 @@ An undated eight-guest BVI search returned nine managed boats in the first 12 on
 
 ### BVI Charter Advisor and Favourites (Shipped · Verified in production)
 
-Advisor badge change pending review. Price examples and search results omit the MCC Managed badge on this page only.
+On 28 December 2026 [#115](https://github.com/Captinsteve2025/mcc-website/pull/115) shipped in `134eebb`. Chromium checks on www at 320, 390, 768 and 1440 px showed AQUANIMITY and ATLAS without MCC Managed badges in both the BVI Advisor price examples and eight-guest results. The homepage kept four fleet badges and three badges in its separate eight-guest search. The test environment could not load the external CYA photo CDN, so these checks cover the badges and text only.
 
 On 20 December 2026 [#92](https://github.com/Captinsteve2025/mcc-website/pull/92) released the [Advisor](https://www.mycaribbeancharters.com/bvi-charter-advisor) with live CYA inventory, the Lagoon 51 photograph and the complete homepage footer. The www domain served `33029ff`. The authenticated LOOMA check passed without changing caching settings.
 
@@ -70,7 +70,9 @@ A Log in link in the homepage footer opens the shared sign-in entry for approved
 
 The application owns MCC Pixel PageViews and deduplicated browser and Conversions API Leads for saved charter enquiries, concierge availability and courtesy holds. Meta requires separate advertising consent. GTM retains the existing Google tags and event triggers. The [Meta tracking audit and release checklist](docs/meta-conversion-tracking.md) records the activation settings and production acceptance steps.
 
-The compact advertising prompt is implemented for tagged paid Meta arrivals. Visitors can open Advertising preferences from any public page. Preview and production verification are pending.
+On 28 December 2026 a first paid Meta visit moved the homepage and BVI Charter Advisor down 184 px on mobile. On the 360 × 700 homepage this produced 0.263 cumulative layout shift. The fix includes the consent panel in the initial HTML. An inline check reveals it before the main content only for eligible paid visits without a saved choice. No visitor's cookie is written into shared HTML. The existing consent checks still control the Pixel and Conversions API.
+
+The HTTPS fixture tests delay Next.js scripts to check the initial layout, then check attribution, PageView count and withdrawal with the Meta SDK blocked. Meta measurement is disabled on Vercel Preview. Verify the production release separately.
 
 ### Google Ads and GA4 tracking (Implemented for review)
 

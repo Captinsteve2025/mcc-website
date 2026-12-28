@@ -6,12 +6,14 @@ import { request } from "node:http";
 import { createServer, type Server } from "node:https";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { browserOrigins } from "./fixtures/browser-origins";
 
 const athena = "/charter-yachts/6a873c1014a03f6e63589afd";
 const paidAthena = `${athena}?utm_source=facebook&utm_medium=paid`;
 const pixelFrame = 'iframe[src="/api/meta-pixel"]';
 
-test.use({ ignoreHTTPSErrors: true });
+// Keep paid landing visits out of the default homepage fixture queue.
+test.use({ baseURL: browserOrigins.navigation, ignoreHTTPSErrors: true });
 
 let httpsFixture: Server;
 let httpsOrigin: string;
@@ -68,7 +70,7 @@ test("organic visits offer preferences without prompting", async ({ page }) => {
   const preferences = page.getByRole("button", { name: "Advertising preferences" });
 
   for (const query of ["", "?fbclid=organic-click-id-12345", "?utm_source=instagram&utm_medium=social", "?utm_source=google&utm_medium=cpc"]) {
-    await page.goto(`${httpsOrigin}/about-us${query}`);
+    await page.goto(`${httpsOrigin}/privacy-policy${query}`);
     await expect(preferences).toBeVisible();
     await expect(panel).toHaveCount(0);
     await expect(page.locator(pixelFrame)).toHaveCount(0);
@@ -123,4 +125,83 @@ test("the Athena prompt fits small viewports and can be accepted on arrival", as
   await page.getByRole("button", { name: "Allow Meta advertising" }).click();
   await expect(page.locator(pixelFrame)).toHaveCount(1);
   await expect(panel).toHaveCount(0);
+});
+
+test("paid arrivals have the right space before Next.js starts and keep it through hydration", async ({ page }) => {
+  test.setTimeout(60_000);
+  const panel = page.getByRole("region", { name: "Optional Meta advertising" });
+  const main = page.locator("#main-content");
+  const preferences = page.getByRole("button", { name: "Advertising preferences" });
+  const chunks = /\/_next\/static\/.*\.js(\?|$)/;
+
+  for (const [path, prompt] of [
+    ["/bvi-charter-advisor?utm_source=fb&utm_medium=paid_social", true],
+    ["/?utm_source=ig&utm_medium=paid_social", true],
+    ["/privacy-policy?utm_source=facebook&utm_medium=social", false],
+    [paidAthena, true],
+  ] as const) {
+    // WebKit can wait for outstanding scripts before reporting font readiness.
+    // Compare the initial HTML without framework JS with a normal hydrated load.
+    await page.route(chunks, route => route.abort());
+    const response = await page.goto(httpsOrigin + path);
+    expect(response?.status()).toBe(200);
+    const html = await response!.text();
+    const start = html.indexOf('<main id="main-content"');
+    expect(start).toBeGreaterThan(0);
+    expect(html.slice(0, start)).toContain('id="mcc-meta-consent-entry"');
+
+    await expect(main).toBeVisible();
+    await expect(panel).toBeVisible({ visible: prompt });
+    await expect(preferences).toHaveCount(0);
+    await expect(page.locator(pixelFrame)).toHaveCount(0);
+    const before = await main.evaluate((el: HTMLElement) => el.offsetTop);
+    if (prompt) expect(before).toBeGreaterThan(0);
+    else expect(before).toBe(0);
+
+    await page.unroute(chunks);
+    await page.reload();
+    await expect(preferences).toBeVisible();
+    await expect(panel).toBeVisible({ visible: prompt });
+    await expect(page.locator(pixelFrame)).toHaveCount(0);
+    expect(await main.evaluate((el: HTMLElement) => el.offsetTop)).toBe(before);
+  }
+});
+
+test("paid Advisor visits preserve attribution and send one PageView only after consent", async ({ page }) => {
+  const click = "fixture-click-1234567890";
+  const url = httpsOrigin + "/bvi-charter-advisor?utm_source=ig&utm_medium=paid_social&fbclid=" + click;
+  const cookies = () => page.context().cookies(httpsOrigin);
+  const panel = page.getByRole("region", { name: "Optional Meta advertising" });
+  const preferences = page.getByRole("button", { name: "Advertising preferences" });
+  // The SDK request is blocked. Inspect only the messages queued by our real frame.
+  const events = () => page.frameLocator(pixelFrame).locator("body").evaluate(() => {
+    const pixel = (window as Window & { fbq?: { queue: IArguments[] } }).fbq;
+    return pixel?.queue.filter(args => args[0] === "trackSingle").map(args => args[2]);
+  });
+
+  await page.goto(url);
+  await expect(preferences).toBeVisible();
+  await expect(panel).toBeVisible();
+  await expect(page.locator(pixelFrame)).toHaveCount(0);
+  expect(await cookies()).not.toContainEqual(expect.objectContaining({ name: "_fbc" }));
+
+  await page.getByRole("button", { name: "Allow Meta advertising" }).click();
+  await expect(panel).toHaveCount(0);
+  await expect.poll(events).toEqual(["PageView"]);
+  expect(await cookies()).toContainEqual(expect.objectContaining({
+    name: "_fbc", value: expect.stringContaining("." + click), secure: true,
+  }));
+
+  await page.reload();
+  await expect(preferences).toBeVisible();
+  await expect(panel).toHaveCount(0);
+  await expect.poll(events).toEqual(["PageView"]);
+  await preferences.click();
+  await page.getByRole("button", { name: "Decline", exact: true }).click();
+  await expect(page.locator(pixelFrame)).toHaveCount(0);
+  expect(await cookies()).not.toContainEqual(expect.objectContaining({ name: "_fbc" }));
+  await page.reload();
+  await expect(preferences).toBeVisible();
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator(pixelFrame)).toHaveCount(0);
 });

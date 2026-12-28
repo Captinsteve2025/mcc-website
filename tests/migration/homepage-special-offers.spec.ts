@@ -1,4 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { browserOrigins } from "../fixtures/browser-origins";
+
+// Keep the full list of offers out of the burst of homepage fleet reads.
+// This server uses the same catalogue and limits, with its own request queue.
+test.use({ baseURL: browserOrigins.navigation });
 
 for (const width of [1440, 768, 390, 320]) {
   test(`homepage shows three offers below Choose Your Style at ${width}px`, async ({ page, isMobile }) => {

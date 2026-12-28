@@ -2,32 +2,59 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   metaConsentChanged, receiveMetaFrame, setMetaConsent, stopMetaIfDenied, trackMetaPageView,
 } from "@/lib/meta-browser";
 import {
-  consentValue, isMetaAdArrival, META_CONSENT_ENTRY_ID, META_SITE_ORIGIN, type MetaConsent,
+  consentValue, isMetaAdArrival, metaAdSources, paidAdMedia, META_CONSENT_COOKIE,
+  META_PREFERENCES_SLOT, META_SITE_ORIGIN, type MetaConsent,
 } from "@/lib/meta-tracking";
+
+// Shared HTML must never contain a visitor's cookie or query. Reveal the real
+// in-flow panel before the browser parses <main>, even with slow Next.js chunks.
+// This only controls visibility. React rechecks consent before any measurement.
+const revealPrompt = `(() => {
+  if (location.origin !== ${JSON.stringify(META_SITE_ORIGIN)} && !["localhost", "127.0.0.1"].includes(location.hostname)) return;
+  const params = new URLSearchParams(location.search);
+  const tag = key => (params.get(key) || "").trim().toLowerCase();
+  if (!${JSON.stringify(metaAdSources)}.includes(tag("utm_source")) ||
+      !${JSON.stringify(paidAdMedia)}.includes(tag("utm_medium"))) return;
+  const prefix = ${JSON.stringify(META_CONSENT_COOKIE + "=")};
+  const cookie = document.cookie.split(";").map(part => part.trim()).find(part => part.startsWith(prefix));
+  if (cookie !== prefix + "denied" && cookie !== prefix + "granted") {
+    document.currentScript.parentElement.hidden = false;
+  }
+})();`;
+
+// Only the tracking effect needs the query subscription. Keep the visible
+// prompt outside its Suspense boundary so it cannot arrive in a later stream.
+function MetaPageViews({ path }: { path: string }) {
+  const search = useSearchParams();
+  useEffect(() => {
+    trackMetaPageView(path);
+  }, [path, search]);
+  return null;
+}
 
 export function MetaAdvertising() {
   const path = usePathname();
-  const search = useSearchParams();
   const [choice, setChoice] = useState<MetaConsent | null>();
   const [editing, setEditing] = useState(false);
-  const [arrival, setArrival] = useState<{ path: string; slot: HTMLElement }>();
+  const [arrival, setArrival] = useState<string>();
+  const [preferencesSlot, setPreferencesSlot] = useState<HTMLElement | null>(null);
   const settings = useRef<HTMLButtonElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const publicPage = path && !/^\/(admin|api)(\/|$)/.test(path);
   const hasYachtActionBar = /^\/(charter-yachts|managed-yachts)\/[^/]+/.test(path);
-  const showArrival = choice === null && !editing && arrival && arrival.path === path;
+  const showArrival = choice === null && !editing && arrival === path;
 
   useEffect(() => {
     if (location.origin !== META_SITE_ORIGIN && !["localhost", "127.0.0.1"].includes(location.hostname)) return;
     const entryUrl = new URL(location.href);
-    const slot = document.getElementById(META_CONSENT_ENTRY_ID);
-    if (slot && isMetaAdArrival(entryUrl)) setArrival({ path: entryUrl.pathname, slot });
+    setPreferencesSlot(document.getElementById(META_PREFERENCES_SLOT));
+    if (isMetaAdArrival(entryUrl)) setArrival(entryUrl.pathname);
 
     function refresh() {
       stopMetaIfDenied();
@@ -52,11 +79,7 @@ export function MetaAdvertising() {
   }, []);
 
   useEffect(() => {
-    if (publicPage && choice === "granted") trackMetaPageView(path);
-  }, [publicPage, path, search, choice]);
-
-  useEffect(() => {
-    if (arrival && arrival.path !== path) setArrival(undefined);
+    if (arrival && arrival !== path) setArrival(undefined);
   }, [arrival, path]);
 
   useEffect(() => {
@@ -70,7 +93,7 @@ export function MetaAdvertising() {
     if (editing) settings.current?.focus();
   }
 
-  if (!publicPage || choice === undefined) return null;
+  if (!publicPage) return null;
 
   const panel = (
     <section
@@ -97,15 +120,11 @@ export function MetaAdvertising() {
     </section>
   );
 
-  return (
+  const preferences = (
     <div
       id="advertising-preferences"
       className={`bg-[#061625] px-5 py-2 text-center text-white ${hasYachtActionBar ? "pb-[calc(4rem+env(safe-area-inset-bottom))]" : ""}`}
     >
-      {showArrival && createPortal(
-        <div className="bg-[#061625] pt-16 lg:pt-20">{panel}</div>,
-        arrival.slot,
-      )}
       <button
         ref={settings}
         type="button"
@@ -118,5 +137,18 @@ export function MetaAdvertising() {
       </button>
       {editing && panel}
     </div>
+  );
+
+  return (
+    <>
+      {(choice === undefined || showArrival) && (
+        <div id="mcc-meta-consent-entry" hidden={!showArrival} suppressHydrationWarning className="bg-[#061625] pt-16 lg:pt-20">
+          {panel}
+          <script dangerouslySetInnerHTML={{ __html: revealPrompt }} />
+        </div>
+      )}
+      {preferencesSlot && createPortal(preferences, preferencesSlot)}
+      {choice === "granted" && <Suspense fallback={null}><MetaPageViews path={path} /></Suspense>}
+    </>
   );
 }
