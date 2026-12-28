@@ -83,7 +83,6 @@ export default function PriceExamples({ samples }: { samples: boolean }) {
             <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#914600]">{comparable && rate ? tiers[index] : "BVI charter"}</p>
             <h3 className="my-2 font-display text-2xl italic">{yacht.name}</h3>
             <strong>{samples && ["SONGBIRD","ATLAS","AQUANIMITY"].includes(yacht.name) ? "Chef · Watersports" : yacht.highlights?.slice(0,2).join(" · ")}</strong>
-            <div className="my-2 min-h-6">{managed && <span className="inline-block rounded-full bg-[#EE9739]/25 px-3 py-1 text-xs font-bold">MCC Managed</span>}</div>
             <p>{[yacht.yachtType, yacht.capacity && yacht.capacity + " guests", yacht.cabins && yacht.cabins + " cabins"].filter(Boolean).join(" · ")}</p>
             <p className="my-2 text-lg font-bold">{rate ? "USD $" + rate.toLocaleString("en-US") + " per week" : yacht.rate}</p>
             {rate ? <p>About ${Math.round(rate / guests / 7)} per guest per night</p> : null}
