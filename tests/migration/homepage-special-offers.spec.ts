@@ -34,6 +34,10 @@ for (const width of [1440, 768, 390, 320]) {
       await expect(photo).toHaveAttribute("height", "300");
       await expect(photo).toHaveAttribute("loading", "lazy");
       await photo.scrollIntoViewIfNeeded();
+      // WebKit can abort decode() while the lazy image is still selecting its source.
+      await expect.poll(() => photo.evaluate((img: HTMLImageElement) =>
+        img.complete && img.naturalWidth > 0 && img.naturalHeight > 0
+      ), { message: "Special offer photo should finish loading before decoding" }).toBe(true);
       const ratio = await photo.evaluate(async (img: HTMLImageElement) => {
         await img.decode();
         return img.clientWidth / img.clientHeight;
