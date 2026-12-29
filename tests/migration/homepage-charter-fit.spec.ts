@@ -27,6 +27,11 @@ for (const width of [1440, 768, 390, 320]) {
       const photo = card.getByRole("img");
       await photo.scrollIntoViewIfNeeded();
       await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      await expect(photo).toHaveAttribute("loading", "lazy");
+      const chosen = await photo.evaluate((img: HTMLImageElement) => new URL(img.currentSrc).pathname);
+      expect(chosen).toMatch(new RegExp(`^/images/homepage/charter-fit/${fit}-(384|576|720|900)\\.avif$`));
+      if (!isMobile) expect(chosen).toContain("-384.avif");
+      await expect(photo).toHaveAttribute("srcset", /\.webp/);
     }
 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);

@@ -5,7 +5,12 @@ import { useState } from "react";
 // Renders CYA photographs directly from their original URLs (no rehosting or
 // server-side caching, per CYA media policy), with lazy loading and a
 // placeholder when a photo is genuinely unavailable.
-export function YachtPhoto({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
+export function YachtPhoto({ src, alt, priority = false, frame }: {
+  src: string;
+  alt: string;
+  priority?: boolean;
+  frame?: { width: number; height: number };
+}) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -20,6 +25,8 @@ export function YachtPhoto({ src, alt, priority = false }: { src: string; alt: s
     <img
       src={src}
       alt={alt}
+      width={frame?.width}
+      height={frame?.height}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"

@@ -6,6 +6,14 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Homepage photo delivery (In preview · awaiting review)
+
+29 December 2026. The four Best for your group cards now offer responsive AVIF crops of the same MCC photos. The mobile hero keeps the full video poster frame. Original files remain available as fallbacks. Run `node scripts/homepage-photos.mjs` to recreate these assets from the local WebPs. Special offers and featured fleet photos have explicit 4:3 frame dimensions and continue to load directly from CYA.
+
+At 412 CSS pixels and 1.75 device scale, local Chromium selected four 720 px cards and the 854 × 480 poster. The five response bodies totalled 93,365 bytes (91.2 KiB). The 29 December PageSpeed report listed about 179 KiB for those images. Production measurements require a fresh audit after release. Local checks covered the original fallbacks and the card crops at 320, 390, 412, 768 and 1440 px. Commercial review and production verification remain open.
+
+The [PR #118 preview](https://github.com/Captinsteve2025/mcc-website/pull/118) includes the responsive photos. The 390 px WebKit test for Special Offers now waits for each lazy image to finish loading with positive intrinsic dimensions before decoding it and checking the displayed 4:3 frame. This test change leaves the website code unchanged.
+
 ### Mobile Advisor layout and initial page load (Implemented locally · awaiting preview)
 
 29 December 2026. The BVI Advisor reserves space for the three price examples while the search runs. The site serves Inter and Playfair Display from the Next.js build and gives the decorative homepage background lower priority. Yacht detail requests start the published crew lookup alongside the brochure. A correctly formatted ID can trigger this read even if the brochure later returns 404. The calendar still waits for a valid detail record. The CYA limits, cache policy, consent and enquiry flow are unchanged.

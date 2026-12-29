@@ -3,6 +3,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ConciergeTrigger } from "@/components/concierge/CharterConcierge";
 
+// Match the container, card borders and grid gaps. Regenerate with scripts/homepage-photos.mjs.
+const cardSizes = "(min-width: 1536px) 356px, (min-width: 1280px) 292px, (min-width: 1024px) 484px, (min-width: 768px) 356px, (min-width: 640px) 292px, calc(100vw - 34px)";
+
 const charterFits = [
   {
     name: "Families",
@@ -59,15 +62,20 @@ export function CharterFit() {
                 aria-labelledby={`charter-fit-link-${fit}`}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#061625]/10 bg-white shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D85F2D]"
               >
-                <div className="relative aspect-[3/2] shrink-0 overflow-hidden bg-[#061625]/10">
+                <picture className="relative block aspect-[3/2] shrink-0 overflow-hidden bg-[#061625]/10">
+                  <source
+                    type="image/avif"
+                    sizes={cardSizes}
+                    srcSet={[384, 576, 720, 900].map(w => `/images/homepage/charter-fit/${fit}-${w}.avif ${w}w`).join(", ")}
+                  />
                   <Image
                     src={image}
                     alt={alt}
                     fill
-                    sizes="(min-width: 1536px) 364px, (min-width: 1280px) 294px, (min-width: 768px) 50vw, (min-width: 640px) 294px, 100vw"
+                    sizes={cardSizes}
                     className={`object-cover ${crop} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105`}
                   />
-                </div>
+                </picture>
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <h3 className="font-display text-2xl font-normal italic">{name}</h3>
                   <p className="mb-5 mt-3 text-sm leading-relaxed text-[#061625]/85 sm:text-base">{advice}</p>

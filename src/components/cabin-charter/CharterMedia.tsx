@@ -11,9 +11,10 @@ const heroPoster = assetDirectory + "hero-poster.webp";
 export function CharterBackdrop({
   poster = heroPoster,
   mobilePoster,
+  mobilePosterAvif,
   videoSrc = assetDirectory + "tortola-hero.mp4",
   mobileVideoSrc,
-}: { poster?: string; mobilePoster?: string; videoSrc?: string; mobileVideoSrc?: string } = {}) {
+}: { poster?: string; mobilePoster?: string; mobilePosterAvif?: string; videoSrc?: string; mobileVideoSrc?: string } = {}) {
   const video = useRef<HTMLVideoElement>(null);
   const [selectedSource, setSelectedSource] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -44,6 +45,7 @@ export function CharterBackdrop({
     <>
       {mobilePoster ? (
         <picture className="absolute inset-0">
+          {mobilePosterAvif && <source media="(width < 768px)" type="image/avif" srcSet={mobilePosterAvif} />}
           <source media="(width < 768px)" srcSet={mobilePoster} />
           <Image src={poster} alt="" fill sizes="100vw" loading="eager" fetchPriority="high" className="object-cover" />
         </picture>
