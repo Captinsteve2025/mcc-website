@@ -55,6 +55,7 @@ export function Hero() {
         <CharterBackdrop
           poster="/images/homepage/caribbean-charter-desktop-poster.webp"
           mobilePoster="/images/homepage/caribbean-charter-mobile-poster.webp"
+          mobilePosterAvif="/images/homepage/caribbean-charter-mobile-poster.avif"
           videoSrc="/images/homepage/caribbean-charter-720p.mp4"
           mobileVideoSrc="/images/homepage/caribbean-charter-480p.mp4"
         />

@@ -39,7 +39,7 @@ export function ManagedFleetSection() {
                   className="group flex h-full flex-col overflow-hidden rounded-xl bg-white text-[#061625] shadow-sm transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE9739] focus-visible:ring-offset-2"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#061625]/10 motion-reduce:[&_img]:transition-none motion-reduce:[&_img]:transform-none">
-                    <YachtPhoto src={yacht.image} alt={`${yacht.name} yacht`} />
+                    <YachtPhoto src={yacht.image} alt={`${yacht.name} yacht`} frame={{ width: 400, height: 300 }} />
                     <span className="absolute left-3 top-3 rounded-full bg-[#061625] px-3 py-1 text-xs font-medium text-white">
                       MCC Managed
                     </span>

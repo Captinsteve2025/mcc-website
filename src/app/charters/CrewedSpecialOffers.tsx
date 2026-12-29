@@ -25,7 +25,7 @@ function OfferCards({ yachts }: { yachts: OfferCard[] }) {
           const href = `/charter-yachts/${yacht.id}`;
           const special = yacht.special;
           const offerHref = special?.on_yacht_page ? `${href}#${specialOfferAnchor(special)}` : href;
-          const photo = yacht.image ? <YachtPhoto src={yacht.image} alt="" /> : (
+          const photo = yacht.image ? <YachtPhoto src={yacht.image} alt="" frame={{ width: 400, height: 300 }} /> : (
             <div className="flex h-full items-center justify-center text-sm text-[#061625]/70">Photo not available</div>
           );
 

@@ -45,7 +45,9 @@ test("the homepage shows the matching hero poster when reduced motion is preferr
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const poster = page.locator('picture img[src*="caribbean-charter-desktop-poster.webp"]');
-  const expectedPoster = `caribbean-charter-${isMobile ? "mobile" : "desktop"}-poster.webp`;
+  const expectedPoster = isMobile ? "caribbean-charter-mobile-poster.avif" : "caribbean-charter-desktop-poster.webp";
+  await expect(poster).toHaveAttribute("fetchpriority", "high");
+  await expect(page.locator('picture source[srcset$="caribbean-charter-mobile-poster.webp"]')).toHaveCount(1);
   await expect.poll(() => poster.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
   expect(await poster.evaluate((element: HTMLImageElement) => element.currentSrc)).toContain(expectedPoster);
   await expect(page.locator("video")).toHaveCount(0);

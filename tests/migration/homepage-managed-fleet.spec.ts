@@ -53,6 +53,9 @@ for (const width of [1440, 768, 390, 320]) {
         await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
       }
       await expect(image).toHaveAttribute("src", `${brochureRoot}/${id}/${photo}`);
+      await expect(image).toHaveAttribute("width", "400");
+      await expect(image).toHaveAttribute("height", "300");
+      await expect(image).toHaveAttribute("loading", "lazy");
     }
 
     await expect.poll(() => list.evaluate((element) => {
