@@ -143,7 +143,10 @@ export default async function YachtDetailPage({
   const { id } = await params;
   if (!CYA_YACHT_ID.test(id)) notFound();
 
+  // Both public lookups only need a well-formed ID. Overlap them with the
+  // brochure, but keep calendar reads behind the publication check below.
   const specialOffers = getYachtPublicSpecialOffers(id.toLowerCase());
+  const crewRequest = getYachtCrew(id);
 
   const query = await searchParams;
   let yacht: Record<string, unknown> | null = null;
@@ -172,14 +175,15 @@ export default async function YachtDetailPage({
 
   // Keep the primary yacht content outside streaming fallbacks. Independent
   // widgets below can still stream without inserting a second heading.
-  return <YachtDetailContent id={id} yacht={yacht} query={query} specialOffers={specialOffers} />;
+  return <YachtDetailContent id={id} yacht={yacht} query={query} specialOffers={specialOffers} crewRequest={crewRequest} />;
 }
 
-async function YachtDetailContent({ id, yacht, query, specialOffers }: {
+async function YachtDetailContent({ id, yacht, query, specialOffers, crewRequest }: {
   id: string;
   yacht: Record<string, unknown>;
   query: Record<string, string | string[] | undefined>;
   specialOffers: ReturnType<typeof getYachtPublicSpecialOffers>;
+  crewRequest: ReturnType<typeof getYachtCrew>;
 }) {
   const one = (key: string) => {
     const value = query[key];
@@ -192,7 +196,7 @@ async function YachtDetailContent({ id, yacht, query, specialOffers }: {
   const partySize = /^\d{1,3}$/.test(one("guests")) ? Number(one("guests")) : 0;
   if (partySize > 0) subject.guests = partySize;
   const availability = withYachtPagePriority(() => getYachtAvailability(id));
-  const [managedCrew, offers] = await Promise.all([getYachtCrew(id), specialOffers]);
+  const [managedCrew, offers] = await Promise.all([crewRequest, specialOffers]);
   // Crew: admin-approved profiles first, then crew CYA supplies in the detail
   // record. When neither source has crew, the section is skipped — and the
   // missing-fields note below distinguishes "no crew published" from a

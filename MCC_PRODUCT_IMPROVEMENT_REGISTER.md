@@ -6,6 +6,14 @@ Statuses: Shipped · Verified in production · Failed commercial acceptance · I
 
 ## Milestones
 
+### Mobile Advisor layout and initial page load (Implemented locally · awaiting preview)
+
+29 December 2026. The BVI Advisor reserves space for the three price examples while the search runs. The site serves Inter and Playfair Display from the Next.js build and gives the decorative homepage background lower priority. Yacht detail requests start the published crew lookup alongside the brochure. A correctly formatted ID can trigger this read even if the brochure later returns 404. The calendar still waits for a valid detail record. The CYA limits, cache policy, consent and enquiry flow are unchanged.
+
+In a local Chromium test that scrolled to the guest selector before prices arrived, layout shift at 390 px fell from 0.597 to 0.004. The grid grew by 8 px instead of 2,131 px. Tests also covered 320, 768 and 1440 px. With simulated 300 ms brochure and 250 ms crew responses, median time to first byte across seven uncached yachts fell from 576 to 324 ms. Run `node tests/yacht-traffic.mjs overlap` after the build to check concurrency. The burst, retry and incident replay checks retained every expected live calendar.
+
+The production build, type check, lint and 54 targeted desktop and mobile browser tests passed locally. Preview, commercial review and production verification remain open. Compare the same routes and devices after release, including paid visits. Capture a slow desktop navigation with redirect, DNS, connection, TLS and response timings before attributing the full browser delay to server work.
+
 ### Yacht traffic and live calendars (Implemented · awaiting preview and production verification)
 
 On 25 December 2026, a two-minute burst on #113 caused eleven yacht page errors and seven missing live calendars. Similar Yachts now reuses fresh, verified brochures, fills missing positions in small batches and yields when detail or calendar demand rises. Optional catalogue and brochure reads share six calls per rolling minute per instance within the existing limit of 40. A cold page may show fewer alternatives. Publication, age restrictions, region, capacity, current rates and terms still govern eligibility. A stalled primary detail read gets one retry within the original seven-second deadline.

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Playfair_Display } from "next/font/google";
 import { MetaAdvertising } from "@/components/MetaAdvertising";
 import { metaEnabled } from "@/lib/meta-server";
 import { META_PREFERENCES_SLOT } from "@/lib/meta-tracking";
@@ -8,6 +9,19 @@ import "./globals.css";
 import { CharterAttribution } from "@/components/CharterAttribution";
 import { MCC_ORIGIN } from "@/lib/seo";
 import { OrganizationSchema, WebSiteSchema } from "@/components/StructuredData";
+
+// Serve the existing typefaces with the site. Only preload the Latin subsets.
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-display",
+});
 
 const gtmId = "GTM-W8SLH2F";
 const gtmBootstrap = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -54,7 +68,7 @@ export default function RootLayout({
   const showMetaAdvertising = metaEnabled();
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <head>
         <script id="mcc-gtm" dangerouslySetInnerHTML={{ __html: gtmBootstrap }} />
       </head>

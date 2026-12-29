@@ -1,5 +1,23 @@
 import { expect, test } from "@playwright/test";
 
+test("serves the homepage fonts locally and defers the decorative background", async ({ page, baseURL }) => {
+  const remoteFonts: string[] = [];
+  await page.route(url => url.origin !== baseURL, route => {
+    const request = route.request();
+    if (["font", "stylesheet"].includes(request.resourceType())) remoteFonts.push(request.url());
+    return route.abort();
+  });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  expect(remoteFonts).toEqual([]);
+  const fonts = await page.evaluate(() => performance.getEntriesByType("resource")
+    .filter(entry => entry.name.endsWith(".woff2") && new URL(entry.name).origin === location.origin));
+  expect(fonts.length).toBeGreaterThan(0);
+  const background = page.locator('img[src*="caribbean-water-bg"]');
+  await expect(background).toHaveAttribute("loading", "lazy");
+  await expect(page.locator('link[rel="preload"][imagesrcset*="caribbean-water-bg"]')).toHaveCount(0);
+});
+
 for (const width of [1440, 768, 390, 320]) {
   test(`the homepage loads one hero video and lets visitors pause it at ${width}px`, async ({ page, isMobile }) => {
     test.skip(Boolean(isMobile) !== (width < 768), "Run at the matching device profile");

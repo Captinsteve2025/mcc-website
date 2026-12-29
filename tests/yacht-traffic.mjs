@@ -1,5 +1,5 @@
 // Run after npm run build. Only starts a loopback Next server with an isolated fake upstream.
-// node tests/yacht-traffic.mjs [replay|sustained|burst|retry]
+// node tests/yacht-traffic.mjs [replay|sustained|burst|retry|overlap]
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { setTimeout as pause } from "node:timers/promises";
 
 const mode = process.argv[2] ?? "burst";
-assert(["replay", "sustained", "burst", "retry"].includes(mode));
+assert(["replay", "sustained", "burst", "retry", "overlap"].includes(mode));
 // 25 Dec 16:11–16:13 UTC. Anonymous yacht indices preserve repeats and
 // arrivals in each ten-second window. Three distinct yachts had been withdrawn.
 const bins = [
@@ -15,14 +15,15 @@ const bins = [
   [16,13], [17,17,12,13,8,18,19], [20,21,22,23], [20,17,21,24,22], [8,1,25,26], [27,28,29],
 ];
 const id = i => "81" + String(i).padStart(22, "0");
-const port = { replay: 18381, burst: 18382, retry: 18383, sustained: 18384 }[mode];
+const port = { replay: 18381, burst: 18382, retry: 18383, sustained: 18384, overlap: 18385 }[mode];
 const origin = "http://127.0.0.1:" + port;
 const fixture = fileURLToPath(new URL("./fixtures/yacht-traffic.mjs", import.meta.url));
 const app = spawn(process.execPath, ["--import", fixture, "./node_modules/next/dist/bin/next",
   "start", "-H", "127.0.0.1", "-p", String(port)], {
   env: { PATH: process.env.PATH, NODE_ENV: "production", NEXT_TELEMETRY_DISABLED: "1",
     CYA_API_KEY: "fixture", CYA_API_BASE: `https://traffic-${randomUUID()}.invalid`, CYA_ALLOWED_ORIGIN: origin,
-    NEXT_PUBLIC_SUPABASE_URL: "", NEXT_PUBLIC_SUPABASE_ANON_KEY: "", TRAFFIC_MODE: mode },
+    NEXT_PUBLIC_SUPABASE_URL: mode === "overlap" ? "https://crew-fixture.invalid" : "",
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: mode === "overlap" ? "fixture" : "", TRAFFIC_MODE: mode },
 });
 let log = "";
 for (const stream of [app.stdout, app.stderr]) stream.on("data", data => { log += data; });
@@ -31,6 +32,7 @@ async function read(i) {
   const start = performance.now();
   const res = await fetch(origin + "/charter-yachts/" + id(i), { signal: AbortSignal.timeout(16000) });
   const html = (await res.text()).replaceAll('\\"', '"');
+  if (mode === "overlap") assert.match(html, /Fixture Captain/, "Expected the published crew on the page");
   const hidden = [1, 4, 14].includes(i);
   return {
     index: i, hidden, status: res.status, ms: Math.round(performance.now() - start),
@@ -57,6 +59,9 @@ try {
     for (let i = 0; i < 10; i++) {
       rows.push(...await Promise.all(Array.from({ length: 24 }, (_, k) => read(40 + (i * 24 + k) % 18))));
     }
+  } else if (mode === "overlap") {
+    rows.push(await read(42));
+    assert.match(log, /\[traffic-overlap\] concurrent/, "Crew and brochure requests must overlap");
   } else {
     rows.push(...await Promise.all(Array.from({ length: 8 }, () => read(42))));
   }
