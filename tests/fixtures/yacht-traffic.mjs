@@ -13,9 +13,24 @@ const catalogue = Array.from({ length: 1941 }, (_, index) => ({
 const byId = new Map(catalogue.map(row => [row.id, row]));
 const withdrawn = new Set([1, 4, 14].map(makeId));
 const failures = new Set();
+// In overlap mode hold both reads until the other starts. Check ordering
+// directly so CI speed does not determine the result.
+const crewStarted = Promise.withResolvers();
+const brochureStarted = Promise.withResolvers();
+const waitForPeer = peer => Promise.race([peer.promise, pause(2000, false, { ref: false })]);
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async (input, init) => {
   const url = new URL(input instanceof Request ? input.url : input);
+  if (process.env.TRAFFIC_MODE === "overlap" && url.origin === "https://crew-fixture.invalid") {
+    if ((init?.method ?? input.method ?? "GET") !== "GET") throw new Error("Only fixture reads are supported");
+    if (url.pathname === "/rest/v1/yacht_crew" && url.searchParams.get("published") === "eq.true"
+        && url.searchParams.get("cya_yacht_id") === "eq." + makeId(42)) {
+      crewStarted.resolve(true);
+      if (!await waitForPeer(brochureStarted)) return Response.json([]);
+      return Response.json([{ id: "captain", name: "Fixture Captain", role: "Captain" }]);
+    }
+    return Response.json([]);
+  }
   if (url.hostname !== host) {
     if (url.hostname === "127.0.0.1") return originalFetch(input, init);
     throw new Error("External calls disabled for yacht traffic test");
@@ -39,6 +54,10 @@ globalThis.fetch = async (input, init) => {
     return Response.json([{ _id: id, yacht_id: id, category: "Booked", event_start_date: date, event_end_date: date }]);
   }
   if (url.pathname === "/yachts_get/" + id) {
+    if (process.env.TRAFFIC_MODE === "overlap" && id === makeId(42)) {
+      brochureStarted.resolve(true);
+      if (await waitForPeer(crewStarted)) console.log("[traffic-overlap] concurrent");
+    }
     if (process.env.TRAFFIC_MODE === "retry" && !failures.has("detail")) {
       failures.add("detail");
       await pause(12000, undefined, { signal });

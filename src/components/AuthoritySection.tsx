@@ -47,7 +47,9 @@ export function AuthoritySection() {
           alt="Caribbean water background"
           fill
           className="object-cover"
-          priority
+          sizes="100vw"
+          loading="lazy"
+          fetchPriority="low"
         />
         {/* Light overlay for text readability */}
         <div className="absolute inset-0 bg-white/[0.08]" />

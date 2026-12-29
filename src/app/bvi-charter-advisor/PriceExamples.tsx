@@ -15,6 +15,24 @@ const detail = (yacht: Match, guests: number) =>
 
 const action = "min-h-11 text-sm font-bold underline underline-offset-2";
 const primary = "mt-2 min-h-12 w-full rounded-full bg-[#EE9739] text-sm font-bold hover:bg-[#EA6F33]";
+const card = "mx-auto flex w-full max-w-[400px] flex-col overflow-hidden rounded-2xl border border-[#061625]/15 text-left";
+
+// Match the photo and typical text area while live prices load. The cards
+// stack on phones, so an empty grid can move the next section by three screens.
+function LoadingExamples() {
+  return tiers.map(tier => (
+    <div key={tier} aria-hidden="true" className={card}>
+      <div className="aspect-video bg-[#061625]/10" />
+      <div className="flex min-h-[31rem] flex-col gap-4 p-5 md:min-h-[40rem] lg:min-h-[31rem]">
+        <div className="h-3 w-1/3 rounded bg-[#061625]/10" />
+        <div className="h-7 w-2/3 rounded bg-[#061625]/10" />
+        <div className="h-4 rounded bg-[#061625]/5" />
+        <div className="h-4 w-3/4 rounded bg-[#061625]/5" />
+        <div className="mt-auto h-12 rounded-full bg-[#061625]/10" />
+      </div>
+    </div>
+  ));
+}
 
 export default function PriceExamples({ samples }: { samples: boolean }) {
   const [selection, select] = useState<number>();
@@ -63,8 +81,9 @@ export default function PriceExamples({ samples }: { samples: boolean }) {
             ...(trip.children && trip.children > count ? {children: undefined, youngest: undefined} : {})}});
         }}>{count}</button>)}
     </div>
-    <p aria-live="polite" className="px-4">{!current ? "Finding BVI yachts…" : current.failed ? "Catalogue unavailable. Please contact Andrea" : comparable ? "Compare three weekly price brackets in the BVI" : eligible.length ? "BVI yachts for your group" : "Ask Andrea for larger yachts or a tandem charter"} · Example for {guests} guests</p>
-    <div className="mx-auto mt-6 grid w-[90%] max-w-[1184px] justify-center gap-5 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
+    <p aria-live="polite" className="min-h-[4.5em] px-4 min-[375px]:min-h-[3em] sm:min-h-6">{!current ? "Finding BVI yachts…" : current.failed ? "Catalogue unavailable. Please contact Andrea" : comparable ? "Compare three weekly price brackets in the BVI" : eligible.length ? "BVI yachts for your group" : "Ask Andrea for larger yachts or a tandem charter"} · Example for {guests} guests</p>
+    <div aria-busy={!current} className="mx-auto mt-6 grid w-[90%] max-w-[1184px] grid-cols-1 justify-center gap-5 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
+      {!current && <LoadingExamples />}
       {eligible.map((yacht, index) => {
         const rate = yacht.basis?.startsWith("USD|7|") ? yacht.amount : null;
         const managed = yacht.managed;
@@ -74,7 +93,7 @@ export default function PriceExamples({ samples }: { samples: boolean }) {
         const alternatives = [...eligible, ...(current?.additional ?? [])].filter(item =>
           item.id !== yacht.id && item.basis === yacht.basis && item.amount && rate && Math.abs(item.amount - rate) <= rate * .25)
           .sort((a,b) => Math.abs(a.amount! - rate!) - Math.abs(b.amount! - rate!));
-        return <article key={yacht.id} className="mx-auto flex w-full max-w-[400px] flex-col overflow-hidden rounded-2xl border border-[#061625]/15 text-left">
+        return <article key={yacht.id} className={card}>
           <div className="relative aspect-video lg:[&_button]:size-[72px] lg:[&_svg]:size-9 lg:[&_span]:right-3 lg:[&_span]:top-3">
             <div className="absolute inset-0">{image ? <YachtPhoto src={image} alt={yacht.name} /> : <div className="grid h-full place-items-center bg-[#F8F7F4]">Photo not available</div>}</div>
             <FavouriteHeart overlay id={yacht.id} name={yacht.name} entryPoint="advisor" />

@@ -6,6 +6,48 @@ test.use({ baseURL: browserOrigins.crawl });
 
 const path = "/bvi-charter-advisor";
 const hero = "/images/cabin-charter/lagoon-51-hero.webp";
+
+test("reserves room for late prices and clears loading cards on failure", async ({ page, isMobile }) => {
+  await page.setViewportSize({ width: isMobile ? 390 : 1440, height: 844 });
+  let release!: () => void;
+  const delayed = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/api/charter-concierge/search", async route => {
+    if (route.request().postDataJSON().trip.guests !== 8) {
+      return route.fulfill({ status: 503, json: {} });
+    }
+    await delayed;
+    const matches = [1, 2, 3].map(index => ({
+      id: String(index).repeat(24), name: `Fixture yacht ${index}`, capacity: 8, cabins: 4,
+      yachtType: "Catamaran", amount: 20000 * index, basis: "USD|7|8|Inclusive",
+      highlights: ["Watersports"], fitReason: "Room for eight guests.",
+    }));
+    return route.fulfill({ json: { matches, additional: [] } });
+  });
+  await page.goto(path);
+  const section = page.getByRole("region", { name: "How many guests are sailing?" });
+  const grid = section.locator("[aria-busy]");
+  const position = () => grid.evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return { y: rect.top + scrollY, height: rect.height };
+  });
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await section.getByRole("heading", { level: 2 }).scrollIntoViewIfNeeded();
+  await expect(grid).toHaveAttribute("aria-busy", "true");
+  await expect(grid.getByRole("link")).toHaveCount(0);
+  const before = await position();
+  release();
+  await expect(grid.getByRole("article")).toHaveCount(3);
+  await expect(grid).toHaveAttribute("aria-busy", "false");
+  const after = await position();
+  expect(Math.abs(before.y - after.y)).toBeLessThan(2);
+  expect(Math.abs(before.height - after.height)).toBeLessThan(after.height * 0.2);
+
+  await section.getByRole("button", { name: "6", exact: true }).click();
+  await expect(section.getByText(/Catalogue unavailable/)).toBeVisible();
+  await expect(grid).toBeEmpty();
+  await expect(section.getByRole("button", { name: "Talk to Andrea" })).toBeVisible();
+});
+
 checkMigrationPage({
   path, content: "#charter-advisor",
   heading: "Find Your Perfect Crewed Yacht in the BVI",
