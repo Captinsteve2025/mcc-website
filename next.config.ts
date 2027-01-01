@@ -60,15 +60,17 @@ const nextConfig: NextConfig = {
       }],
     }));
     return [
-      {
-        source: "/",
+      // Cache public HTML at the edge. App Router payloads and the homepage's
+      // Sail + Stay variants still use their existing request-time behavior.
+      ...["/", "/about-andrea-expert-caribbean-yacht-broker"].map(source => ({
+        source,
         missing: [
           { type: "header" as const, key: "authorization" },
           { type: "header" as const, key: "rsc" },
           { type: "query" as const, key: "mc_sail_stay" },
         ],
         headers: [{ key: "Vercel-CDN-Cache-Control", value: "public, max-age=60" }],
-      },
+      })),
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       ...(process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development" ? [
         { source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },

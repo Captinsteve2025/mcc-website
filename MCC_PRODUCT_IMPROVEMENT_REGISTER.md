@@ -195,6 +195,8 @@ The [seven-day BVI family itinerary](https://www.mycaribbeancharters.com/the-bes
 
 The [existing About URL](https://www.mycaribbeancharters.com/about-andrea-expert-caribbean-yacht-broker/) retains its public canonical, title and description. The page introduces owners Steve Varrow and Andrea González, explains the charter broker's role and fee arrangement, and links to the existing proposal, booking and reviews pages. It uses only the [joint owners photograph from the MCC media library](https://www.mycaribbeancharters.com/wp-content/uploads/2025/06/Image_20250428_135329_339-scaled-2.webp). Production verification and commercial approval are pending.
 
+The About page now uses the same 60-second Vercel HTML cache policy as the homepage. App Router requests and other routes retain their existing rendering behavior. Production verification of the About page cache is pending.
+
 ### Development stabilization (In progress)
 
 Node 22, the npm lockfile, and the validation workflow define the development baseline. Fixture-based Playwright coverage checks the catalogue-to-detail flow on desktop and mobile, including iPhone WebKit. Live-data verification and production acceptance are pending.
